@@ -202,6 +202,34 @@ footer{text-align:center;padding:12px 15px 20px;color:#aab0b9;font-size:13px}
 .modal-body h4{margin:16px 0 5px;color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:12px}
 .modal-body p{margin:7px 0 12px}
 
+
+/* One true card frame: keep it on the card edge, never layer a second outline */
+.card::before{content:none!important;display:none!important}
+.card{border:2px solid!important;box-sizing:border-box;box-shadow:inset 0 0 18px #ffffff08}
+.card.cyber{border-color:#16d7ff!important;box-shadow:0 0 12px #16d7ff65,inset 0 0 18px #16d7ff22}
+.card.psych,.card.tools{border-color:#c43cff!important;box-shadow:0 0 12px #c43cff65,inset 0 0 18px #c43cff22}
+.card.games{border-color:#65ff00!important;box-shadow:0 0 14px #65ff0070,inset 0 0 22px #65ff0033}
+.games .card-copy::before{content:"";position:absolute;inset:-190% -5% -12%;pointer-events:none;z-index:-1;opacity:.95;background:
+ linear-gradient(#65ff00,#65ff00) left top/30px 3px no-repeat,
+ linear-gradient(#65ff00,#65ff00) left top/3px 30px no-repeat,
+ linear-gradient(#65ff00,#65ff00) right top/30px 3px no-repeat,
+ linear-gradient(#65ff00,#65ff00) right top/3px 30px no-repeat,
+ linear-gradient(#65ff00,#65ff00) left bottom/30px 3px no-repeat,
+ linear-gradient(#65ff00,#65ff00) left bottom/3px 30px no-repeat,
+ linear-gradient(#65ff00,#65ff00) right bottom/30px 3px no-repeat,
+ linear-gradient(#65ff00,#65ff00) right bottom/3px 30px no-repeat;
+filter:drop-shadow(0 0 5px #65ff00)}
+/* Enhanced split neon rails around the section title */
+.section-heading:before,.section-heading:after{
+ height:24px;max-width:190px;border:0;transform:none;position:relative;
+ background:linear-gradient(90deg,transparent 0%,currentColor 18%,currentColor 82%,transparent 100%);
+ clip-path:polygon(0 55%,12% 40%,88% 40%,100% 55%,88% 70%,12% 70%);
+}
+.section-heading:before{color:var(--green);filter:drop-shadow(0 0 5px var(--green))}
+.section-heading:after{color:var(--purple);filter:drop-shadow(0 0 5px var(--purple))}
+.section-heading{transform:translateY(-7px);margin-bottom:14px}
+.hero-copy{top:11.5%}
+
 </style>
 </head>
 <body>
