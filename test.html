@@ -182,6 +182,26 @@ footer{text-align:center;padding:12px 15px 20px;color:#aab0b9;font-size:13px}
 
 
 .games{background:linear-gradient(145deg,#141027,#05070d)}.games .controller-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;background:linear-gradient(135deg,#07101b,#21102e 58%,#07140c);mix-blend-mode:screen}.tools{background:#070710}
+
+/* Neon card frames sit directly on the card edges */
+.start .coffee-icon{font-size:1.35em;line-height:1;filter:drop-shadow(0 0 5px #65ff00);font-style:normal}
+.card{border:0!important}
+.card::before{content:"";position:absolute;inset:0;z-index:5;border:2px solid;border-radius:inherit;pointer-events:none;box-sizing:border-box}
+.card.cyber::before{border-color:#16d7ff;box-shadow:inset 0 0 10px #16d7ff55,0 0 10px #16d7ff55}
+.card.psych::before,.card.tools::before{border-color:#c43cff;box-shadow:inset 0 0 10px #c43cff55,0 0 10px #c43cff55}
+.card.games::before{border-color:#65ff00;box-shadow:inset 0 0 12px #65ff0066,0 0 12px #65ff0066}
+.privacy-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border:1.5px solid var(--cyan);border-radius:999px;background:linear-gradient(120deg,#07151b,#170a20);color:#fff;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:.04em;text-shadow:0 0 8px #16d7ff88;box-shadow:0 0 10px #16d7ff55,inset 0 0 12px #16d7ff18;cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .2s}
+.privacy-link:hover{border-color:var(--green);box-shadow:0 0 14px #65ff0088,inset 0 0 12px #65ff0022;transform:translateY(-1px)}
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(2,2,4,.86);backdrop-filter:blur(6px)}
+.modal-backdrop.open{display:flex}
+.modal-box{width:min(560px,100%);max-height:86dvh;overflow:auto;background:#080811;border:1px solid var(--purple);border-radius:14px;box-shadow:0 0 24px #c43cff55,0 0 55px #16d7ff22}
+.modal-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #c43cff66}
+.modal-title{font-family:'Orbitron',sans-serif;font-size:16px;color:#fff;text-shadow:0 0 10px #c43cff88}
+.modal-close{border:0;background:transparent;color:var(--green);font-size:23px;cursor:pointer}
+.modal-body{padding:16px 18px;color:#d9d9e3;font-size:15px;line-height:1.55}
+.modal-body h4{margin:16px 0 5px;color:var(--cyan);font-family:'Orbitron',sans-serif;font-size:12px}
+.modal-body p{margin:7px 0 12px}
+
 </style>
 </head>
 <body>
@@ -198,7 +218,7 @@ footer{text-align:center;padding:12px 15px 20px;color:#aab0b9;font-size:13px}
 <div class="hero-copy">
 <h1 id="hero-title"><span>Every hard question</span><span><em>gets easier</em></span><span>with practice.</span></h1>
 <p>I made these study materials for myself, but wanted to share them. If you found them helpful, feel free to support the site.</p>
-<a class="start" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee <b aria-hidden="true">›</b></a>
+<a class="start" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer"><span class="coffee-icon" aria-hidden="true">☕</span><span>Buy Me a Coffee</span> <b aria-hidden="true">›</b></a>
 </div>
 </section>
 <section class="paths" id="paths" aria-labelledby="paths-title">
@@ -224,6 +244,28 @@ footer{text-align:center;padding:12px 15px 20px;color:#aab0b9;font-size:13px}
       <button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button>
     </div>
   </footer>
+
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-title" id="privacy-title">Privacy Policy</div>
+        <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Effective Date:</strong> November 17, 2026</p>
+        <h4>1. Information We Collect</h4>
+        <p>Jesse's Study Guides is a static, informational study website. We do not require user registration, accounts, or logins, and we do not directly collect names, email addresses, or payment details on this site. Theme preference and language choice are stored only in your browser.</p>
+        <h4>2. Hosting and Server Logs</h4>
+        <p>This website is hosted via Vercel. As part of standard web delivery and security operations, our hosting provider may automatically process basic technical request data such as your IP address, browser type, operating system, and timestamps in temporary server logs.</p>
+        <h4>3. Cookies and Tracking</h4>
+        <p>This website does not use advertising trackers or third-party marketing cookies. The language tool may set a translation cookie so your selected language persists.</p>
+        <h4>4. Third-Party Links</h4>
+        <p>This site includes external links to Buy Me a Coffee, LinkedIn, and university websites. If you choose to visit those external platforms, any information you provide is governed by their respective privacy policies and terms of service.</p>
+        <h4>5. Changes to This Policy</h4>
+        <p>This policy may be updated as new features or study modules are added to the site. Questions regarding this notice can be directed to the site owner, Jesse Johnson.</p>
+      </div>
+    </div>
+  </div>
 </main>
 <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
 <div class="menu-head"><strong>Explore</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
@@ -240,7 +282,23 @@ function toggleMenu(open){
  button.setAttribute('aria-expanded',String(open));
  document.body.style.overflow=open?'hidden':'';
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
+function wirePrivacy(){
+ const open=document.getElementById('open-privacy-btn');
+ const modal=document.getElementById('privacy-modal');
+ const close=document.getElementById('privacy-close-btn');
+ if(!open||!modal||!close)return;
+ open.addEventListener('click',()=>{modal.classList.add('open');document.body.style.overflow='hidden';});
+ close.addEventListener('click',()=>{modal.classList.remove('open');document.body.style.overflow='';});
+ modal.addEventListener('click',e=>{if(e.target===modal){modal.classList.remove('open');document.body.style.overflow='';}});
+}
+wirePrivacy();
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  toggleMenu(false);
+  const modal=document.getElementById('privacy-modal');
+  if(modal&&modal.classList.contains('open')){modal.classList.remove('open');document.body.style.overflow='';}
+ }
+});
 </script>
 </body>
 </html>
