@@ -264,6 +264,73 @@ filter:drop-shadow(0 0 5px #65ff00)}
 .section-heading{transform:translateY(-11px)!important;margin-bottom:12px!important}
 .hero-copy{top:9.5%!important}
 
+
+/* Responsive category layout: size cards from the available viewport, never fixed pixels */
+.paths,
+.cards,
+.card { min-width: 0; }
+.paths { width: 100%; max-width: 100%; }
+.cards {
+  display: grid;
+  width: 100%;
+  max-width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(8px, 2.2vw, 18px);
+  row-gap: clamp(10px, 2.6vw, 20px);
+  padding: 0;
+  margin: 0;
+}
+.card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  border: 1px solid transparent !important;
+  border-radius: clamp(9px, 2vw, 14px);
+}
+.card.cyber { border-color: #16d7ff !important; box-shadow: 0 0 10px #16d7ff50, inset 0 0 14px #16d7ff18 !important; }
+.card.psych, .card.tools { border-color: #c43cff !important; box-shadow: 0 0 10px #c43cff50, inset 0 0 14px #c43cff18 !important; }
+.card.games { border-color: #65ff00 !important; box-shadow: 0 0 10px #65ff0050, inset 0 0 14px #65ff0018 !important; }
+/* Corner accents complete the decorative frame without creating a second outline. */
+.card::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(currentColor,currentColor) left top / clamp(18px, 5vw, 34px) 2px no-repeat,
+    linear-gradient(currentColor,currentColor) left top / 2px clamp(18px, 5vw, 34px) no-repeat,
+    linear-gradient(currentColor,currentColor) right top / clamp(18px, 5vw, 34px) 2px no-repeat,
+    linear-gradient(currentColor,currentColor) right top / 2px clamp(18px, 5vw, 34px) no-repeat,
+    linear-gradient(currentColor,currentColor) left bottom / clamp(18px, 5vw, 34px) 2px no-repeat,
+    linear-gradient(currentColor,currentColor) left bottom / 2px clamp(18px, 5vw, 34px) no-repeat,
+    linear-gradient(currentColor,currentColor) right bottom / clamp(18px, 5vw, 34px) 2px no-repeat,
+    linear-gradient(currentColor,currentColor) right bottom / 2px clamp(18px, 5vw, 34px) no-repeat;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.card.cyber { color: #16d7ff; }
+.card.psych, .card.tools { color: #c43cff; }
+.card.games { color: #65ff00; }
+.card-copy { min-width: 0; max-width: 100%; }
+.card h3, .card p, .card .action { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 360px) {
+  .paths { padding-left: 10px; padding-right: 10px; }
+  .cards { column-gap: 8px; row-gap: 10px; }
+  .card h3 { font-size: clamp(11px, 3.6vw, 13px); }
+  .card p, .card .action { font-size: clamp(9px, 2.9vw, 11px); }
+}
+@media (min-width: 361px) {
+  .paths { padding-left: clamp(12px, 3vw, 24px); padding-right: clamp(12px, 3vw, 24px); }
+}
+
 </style>
 </head>
 <body>
