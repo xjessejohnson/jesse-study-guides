@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 <style>
 :root{color-scheme:dark;--g:#75ff19;--p:#c45bff;--c:#31dfff;--ink:#05070b;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif;--rose:#fb7185;--amber:#fbbf24}
 *{box-sizing:border-box}html{min-width:320px;background:var(--ink);scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 8% 24%,rgba(117,255,25,.1),transparent 32rem),radial-gradient(ellipse at 92% 36%,rgba(196,91,255,.11),transparent 34rem),#030509;color:#f7f8fc;font-family:var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #b2ff5b;outline-offset:4px}
@@ -28,7 +29,7 @@
 .coach-box{display:flex;align-items:flex-start;gap:1rem;background:rgba(49,223,255,.1);border:2px solid var(--c);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.5rem;box-shadow:0 8px 28px rgba(49,223,255,.12);transition:background .3s,border-color .3s,box-shadow .3s}
 .coach-box.success{background:rgba(117,255,25,.1);border-color:var(--g);box-shadow:0 8px 28px rgba(117,255,25,.12)}
 .coach-box.error{background:rgba(251,113,133,.1);border-color:var(--rose);box-shadow:0 8px 28px rgba(251,113,133,.12)}
-.coach-avatar{font-size:2rem;background:#fff;border-radius:50%;height:56px;width:56px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.coach-avatar{width:190px;min-width:150px;height:170px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(145deg,rgba(49,223,255,.1),rgba(196,91,255,.08));border:1px solid rgba(49,223,255,.22);border-radius:12px;overflow:hidden}.coach-avatar svg{display:block;width:100%;height:100%}
 .coach-text{font-size:clamp(1.02rem,1.5vw,1.15rem);line-height:1.45;color:#fff;font-weight:600}
 .coach-text strong{color:var(--c);font-family:var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.08em;font-size:.78em;display:block;margin-bottom:.28rem}
 .coach-box.success .coach-text strong{color:var(--g)}
@@ -79,53 +80,13 @@
 .modal-body h4{color:#fff;margin:18px 0 8px;font-family:var(--display);font-style:italic}
 .modal-body a{color:var(--c)}
 
-@media (max-width:640px){
-  .coach-box{flex-direction:column;align-items:flex-start}
-}
+@media (max-width:760px){.coach-box{align-items:flex-start;gap:.8rem;padding:.85rem}.coach-avatar{width:112px;min-width:112px;height:132px}}
+@media (max-width:520px){.coach-box{flex-direction:column}.coach-avatar{width:100%;height:150px}}
+.main-area{min-width:0;flex:1;display:flex;flex-direction:column}.content-body{width:100%;max-width:none;padding:clamp(20px,3vw,42px);flex:1}.trainer{padding:0;max-width:100%;width:100%}.legal-footer{margin-top:auto}
 </style>
 </head>
 <body>
-<div class="site">
-  <header class="topbar">
-    <a class="brand" href="index.html">
-      <span class="version-tag">LOGIC</span>
-      <span class="brand-wordmark"><span>Jesse's</span><span>Study Guides</span></span>
-    </a>
-    <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
-  </header>
-
-  <main class="trainer">
-    <div class="page-kicker">
-      <div class="crumb"><a href="nce.html">NCE</a> / Exam Logic Trainer</div>
-      <div class="progress-chip" id="progress-chip">Question 1 of 3</div>
-    </div>
-    <h1 class="page-title">NCE Exam <em>Logic</em> Trainer</h1>
-    <p class="page-lead">This is not a practice test. A coach stands over your shoulder and makes you dissect the stem before you are allowed to pick an answer. Find the clue. Name the trap. Cross out the junk. Then solve.</p>
-
-    <div class="task-pill" id="task-pill">Keyword hunt</div>
-
-    <div class="coach-box" id="coach-box">
-      <div class="coach-avatar" id="coach-avatar">🎓</div>
-      <div class="coach-text" id="coach-text">
-        <strong>Step 1</strong>
-        Let's break this down. Read the scenario below.
-      </div>
-    </div>
-
-    <div class="stem-box" id="q-stem"></div>
-    <div class="options-wrapper" id="options-wrapper"></div>
-    <div class="action-row" id="action-row">
-      <button class="btn-next" id="btn-next" type="button">Next Question ›</button>
-    </div>
-  </main>
-
-  <footer class="legal-footer">
-    <p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn">Copyright &amp; trademark information</button></p>
-    <div class="footer-links">
-      <button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button>
-    </div>
-  </footer>
-</div>
+<div class="frame-wrapper"><aside><div class="brand-block"><div class="brand-row"><div><a href="index.html" class="brand-title">Jesse's Study Guides</a><div class="brand-tagline">Unofficial compiled training database v1.0</div></div><button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-drawer">Menu &#9776;</button></div><a class="coffee-btn" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">&#9749; Buy Me a Coffee</a></div><nav class="nav-drawer" id="nav-drawer"><div class="nav-section"><div class="nav-label">Cybersecurity</div><a href="cissp.html" class="nav-item"><span>CISSP</span><span class="badge live">Active</span></a><a href="cism.html" class="nav-item"><span>CISM</span><span class="badge live">Active</span></a><a href="secplus.html" class="nav-item"><span>Security+</span><span class="badge live">Active</span></a><a href="ceh.html" class="nav-item"><span>CEH</span><span class="badge live">Active</span></a></div><div class="nav-section"><div class="nav-label">Psychology</div><a href="nce.html" class="nav-item"><span>NCE</span><span class="badge live">Active</span></a><a href="nce-exam-logic.html" class="nav-item"><span>NCE Exam Logic</span><span class="badge live">Active</span></a><a href="olere.html" class="nav-item"><span>OLERE (Oklahoma)</span><span class="badge live">Active</span></a><a href="texas.html" class="nav-item"><span>Texas LPC Jurisprudence</span><span class="badge live">Active</span></a></div></nav></aside><div class="main-area"><main class="content-body"><div class="trainer"><div class="page-kicker"><div class="crumb"><a href="nce.html">NCE</a> / Exam Logic Trainer</div><div class="progress-chip" id="progress-chip">Lesson 1 of 18</div></div><h1 class="page-title">NCE Exam <em>Logic</em> Trainer</h1><p class="page-lead">Learn to think through NCE questions with a professor guiding you at the board. Find the clue, identify the trap, eliminate weak choices, and understand why the best answer works.</p><div class="task-pill" id="task-pill">Keyword hunt</div><div class="coach-box" id="coach-box"><div class="coach-avatar" id="coach-avatar" role="img" aria-label="Professor teaching at a classroom board"><svg viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142b3a"/><stop offset="1" stop-color="#09131f"/></linearGradient><linearGradient id="jacket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263c58"/><stop offset="1" stop-color="#101b2b"/></linearGradient><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5ad83"/><stop offset="1" stop-color="#ad694c"/></linearGradient></defs><rect x="7" y="10" width="206" height="150" rx="9" fill="url(#board)" stroke="#31dfff" stroke-opacity=".55"/><path d="M23 43H105M23 58H91M23 73H111" stroke="#75ff19" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><path d="M23 94H81M23 108H96" stroke="#31dfff" stroke-width="2" stroke-linecap="round" opacity=".65"/><circle cx="173" cy="38" r="13" fill="#c45bff" opacity=".8"/><path d="M164 38l6 6 12-14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M152 80L125 54" stroke="#f0c08f" stroke-width="4" stroke-linecap="round"/><path d="M125 54l-5-9" stroke="#f0c08f" stroke-width="3" stroke-linecap="round"/><path d="M119 45l8 4" stroke="#f0c08f" stroke-width="3" stroke-linecap="round"/><path d="M148 82c-3-18-1-29 9-34 12-6 23 1 25 14l-1 20z" fill="url(#skin)"/><path d="M153 48c2-17 28-20 34-2l-3 9c-9-6-18-8-31-3z" fill="#24202a"/><path d="M160 61h5m9 0h5" stroke="#28212a" stroke-width="2" stroke-linecap="round"/><path d="M168 70q6 5 11 0" stroke="#7c3e37" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M145 83q22-12 40 2l17 75h-77z" fill="url(#jacket)"/><path d="M164 84l-8 26 11 13 11-13-8-26" fill="#f4f0e8"/><path d="M166 90l-3 12 5 7 5-7-4-12" fill="#c45bff"/><path d="M146 88l-20-31" stroke="#d49a70" stroke-width="10" stroke-linecap="round"/><path d="M126 57l-7-11" stroke="#e5ad83" stroke-width="7" stroke-linecap="round"/><path d="M119 46l-7-7" stroke="#e5ad83" stroke-width="6" stroke-linecap="round"/><path d="M119 45l-8-10" stroke="#e5ad83" stroke-width="5" stroke-linecap="round"/><path d="M148 87l-17 30 10 9 18-26" fill="#263c58"/><path d="M138 157h69" stroke="#31dfff" stroke-opacity=".45" stroke-width="3"/><text x="24" y="137" fill="#dce2ec" font-size="9" font-family="Arial" letter-spacing="1.2">READ THE CLUE</text></svg></div><div class="coach-text" id="coach-text"><strong>Professor's lesson</strong>Welcome to class. Read the scenario carefully, and I'll show you what the exam is really testing.</div></div><div class="stem-box" id="q-stem"></div><div class="options-wrapper" id="options-wrapper"></div><div class="action-row" id="action-row"><button class="btn-next" id="btn-next" type="button">Next Lesson ›</button></div></div></main><footer class="legal-footer"><p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn">Copyright &amp; trademark information</button></p><div class="footer-links"><button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button></div></footer></div></div>
 
 <div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title">
   <div class="modal-box">
@@ -170,12 +131,7 @@
   </div>
 </div>
 
-<nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
-  <div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
-  <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
-  <div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE Mock Exam</a><a href="nce-exam-logic.html" class="current">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
-  <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
-</nav>
+
 
 <script>
 (function(){
@@ -307,13 +263,13 @@ function updateCoach(status, title, message) {
   let icon = '🎓';
   if (status === 'success') icon = '✅';
   if (status === 'error') icon = '❌';
-  coachAvatar.textContent = icon;
+  coachAvatar.setAttribute("data-status", status || "teaching");
   coachText.innerHTML = '<strong>' + title + '</strong> ' + message;
 }
 
 function renderQuestion() {
   if (currentQIndex >= questions.length) {
-    progressChip.textContent = 'Complete';
+    progressChip.textContent = 'All lessons complete';
     taskPill.textContent = 'Training complete';
     updateCoach('success', 'Training complete', 'You finished the exam-logic tutorial. You found clues, named traps, and eliminated junk before solving.');
     qStem.innerHTML = 'Great job breaking those questions down instead of guessing. That is the skill the NCE actually rewards.';
@@ -327,7 +283,7 @@ function renderQuestion() {
   currentPhase = 0;
   elimCount = 0;
   actionRow.classList.remove('visible');
-  progressChip.textContent = 'Question ' + (currentQIndex + 1) + ' of ' + questions.length;
+  progressChip.textContent = 'Lesson ' + (currentQIndex + 1) + ' of ' + questions.length;
   taskPill.textContent = q.pill;
 
   qStem.innerHTML = q.q;
@@ -442,6 +398,7 @@ document.getElementById('btn-next').addEventListener('click', function() {
   renderQuestion();
 });
 
+const mobileMenuBtn=document.getElementById('mobile-menu-btn');const navDrawer=document.getElementById('nav-drawer');if(mobileMenuBtn&&navDrawer){mobileMenuBtn.addEventListener('click',function(){const isOpen=navDrawer.classList.toggle('open');mobileMenuBtn.setAttribute('aria-expanded',String(isOpen));mobileMenuBtn.innerHTML=isOpen?'Close &#10005;':'Menu &#9776;';});}
 renderQuestion();
 </script>
 </body>
