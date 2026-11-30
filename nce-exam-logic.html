@@ -29,7 +29,7 @@
 .coach-box{display:flex;align-items:flex-start;gap:1rem;background:rgba(49,223,255,.1);border:2px solid var(--c);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.5rem;box-shadow:0 8px 28px rgba(49,223,255,.12);transition:background .3s,border-color .3s,box-shadow .3s}
 .coach-box.success{background:rgba(117,255,25,.1);border-color:var(--g);box-shadow:0 8px 28px rgba(117,255,25,.12)}
 .coach-box.error{background:rgba(251,113,133,.1);border-color:var(--rose);box-shadow:0 8px 28px rgba(251,113,133,.12)}
-.coach-avatar{width:190px;min-width:150px;height:170px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(145deg,rgba(49,223,255,.1),rgba(196,91,255,.08));border:1px solid rgba(49,223,255,.22);border-radius:12px;overflow:hidden}.coach-avatar svg{display:none}.professor-image{display:block;width:100%;height:100%;background-image:url('assets/nce-professor-triptych.webp');background-repeat:no-repeat;background-size:300% 100%;background-position:0% center;transition:background-position .25s ease}.coach-avatar[data-status="success"] .professor-image{background-position:50% center}.coach-avatar[data-status="error"] .professor-image{background-position:100% center}
+.coach-avatar{width:190px;min-width:150px;aspect-ratio:1/1;height:auto;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:linear-gradient(145deg,rgba(49,223,255,.1),rgba(196,91,255,.08));border:1px solid rgba(49,223,255,.22);border-radius:12px;overflow:hidden}.coach-avatar svg{display:none}.professor-image{display:block;width:100%;height:100%;background-image:url('assets/nce-professor-triptych.webp');background-repeat:no-repeat;background-size:300% 100%;background-position:0% center;transition:background-position .25s ease}.coach-avatar[data-status="success"] .professor-image{background-position:50% center}.coach-avatar[data-status="error"] .professor-image{background-position:100% center}
 .coach-text{font-size:clamp(1.02rem,1.5vw,1.15rem);line-height:1.45;color:#fff;font-weight:600}
 .coach-text strong{color:var(--c);font-family:var(--display);font-style:italic;text-transform:uppercase;letter-spacing:.08em;font-size:.78em;display:block;margin-bottom:.28rem}
 .coach-box.success .coach-text strong{color:var(--g)}
@@ -54,7 +54,7 @@
 .btn-next{padding:.9rem 1.5rem;border-radius:9px;border:1px solid rgba(117,255,25,.8);background:linear-gradient(110deg,rgba(117,255,25,.2),rgba(7,12,10,.92));color:#fff;font-family:var(--display);font-style:italic;font-weight:800;font-size:clamp(12px,1.3vw,15px);cursor:pointer;box-shadow:0 0 18px rgba(117,255,25,.15);transition:.2s}
 .btn-next:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(117,255,25,.32);background:rgba(117,255,25,.22)}
 
-.task-pill{display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:6px;border:1px solid rgba(196,91,255,.5);background:rgba(196,91,255,.1);color:#efd8ff;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lesson-reveal{width:100%;padding:1.05rem 1.15rem;border:1px solid rgba(49,223,255,.42);border-radius:12px;background:linear-gradient(120deg,rgba(49,223,255,.12),rgba(196,91,255,.08));color:#fff;text-align:left;font-weight:800;font-size:1rem;cursor:pointer}.lesson-reveal:hover{border-color:var(--g);background:rgba(117,255,25,.1)}.lesson-breakdown{padding:1.15rem 1.25rem;border:1px solid rgba(117,255,25,.35);border-radius:12px;background:rgba(117,255,25,.07);color:#eef6e9;line-height:1.55}.lesson-breakdown h3{margin:0 0 .55rem;color:var(--g);font-family:var(--display);font-size:1rem}.lesson-answer{margin:.3rem 0 .75rem;color:#fff;font-weight:800;font-size:1.08rem}.lesson-takeaway{margin-top:.85rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.14);color:#cceeff}.task-pill{display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:6px;border:1px solid rgba(196,91,255,.5);background:rgba(196,91,255,.1);color:#efd8ff;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 
 .legal-footer{margin-top:auto;padding:22px clamp(18px,5vw,72px) 28px;border-top:1px solid rgba(255,255,255,.1);color:#c8cfda;font-size:14px;font-weight:600}
 .legal-footer p{margin:0 0 8px}.footer-links{display:flex;gap:14px;flex-wrap:wrap}
@@ -80,8 +80,8 @@
 .modal-body h4{color:#fff;margin:18px 0 8px;font-family:var(--display);font-style:italic}
 .modal-body a{color:var(--c)}
 
-@media (max-width:760px){.coach-box{align-items:flex-start;gap:.8rem;padding:.85rem}.coach-avatar{width:112px;min-width:112px;height:132px}}
-@media (max-width:520px){.coach-box{flex-direction:column}.coach-avatar{width:100%;height:150px}}
+@media (max-width:760px){.coach-box{align-items:flex-start;gap:.8rem;padding:.85rem}.coach-avatar{width:112px;min-width:112px;height:auto;aspect-ratio:1/1}}
+@media (max-width:520px){.coach-box{flex-direction:row;align-items:flex-start}.coach-avatar{width:112px;min-width:112px;height:auto;aspect-ratio:1/1}}
 .main-area{min-width:0;flex:1;display:flex;flex-direction:column}.content-body{width:100%;max-width:none;padding:clamp(20px,3vw,42px);flex:1}.trainer{padding:0;max-width:100%;width:100%}.legal-footer{margin-top:auto}
 
 .site{width:100%;max-width:1500px;margin:0 auto;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#05070b,#080c14 58%,#05070b);box-shadow:0 0 90px #000}
@@ -375,10 +375,9 @@ function renderQuestion() {
   if (currentQIndex >= questions.length) {
     progressChip.textContent = 'All lessons complete';
     taskPill.textContent = 'Training complete';
-    updateCoach('success', 'Training complete', 'You completed all 50 lessons. You practiced spotting clues, naming traps, and eliminating distractors before choosing an answer.');
-    qStem.innerHTML = 'Great job breaking those questions down instead of guessing. That is the skill the NCE actually rewards.';
+    updateCoach('success', 'Training complete', 'You completed all 50 guided lessons. You practiced reading carefully, recognizing what matters, and understanding why one response is stronger than another.');
+    qStem.textContent = 'You have completed the walkthroughs. The goal is not to memorize answer patterns—it is to understand how to reason through unfamiliar NCE questions.';
     optsWrapper.innerHTML = '';
-    optsWrapper.classList.remove('hidden');
     actionRow.classList.remove('visible');
     return;
   }
@@ -388,127 +387,23 @@ function renderQuestion() {
   elimCount = 0;
   actionRow.classList.remove('visible');
   progressChip.textContent = 'Lesson ' + (currentQIndex + 1) + ' of ' + questions.length;
-  taskPill.textContent = q.pill;
+  taskPill.textContent = 'GUIDED LESSON · ' + String(q.pill || 'Reasoning').replace(/^[^·]+·\s*/, '');
+  const plainStem = document.createElement('div');
+  plainStem.innerHTML = q.q || '';
+  qStem.textContent = plainStem.textContent || plainStem.innerText || '';
 
-  qStem.innerHTML = q.q;
-  optsWrapper.innerHTML = q.opts.map((opt, i) =>
-    '<button type="button" class="option-card" data-idx="' + i + '">' +
-    '<span class="opt-letter">' + String.fromCharCode(65 + i) + '.</span>' +
-    '<span>' + opt + '</span></button>'
-  ).join('');
+  optsWrapper.innerHTML = '<button type="button" class="lesson-reveal" id="lesson-reveal">Show the professor\'s walkthrough <span aria-hidden="true">→</span></button>';
+  updateCoach('default', 'Let’s work through it', 'Read the situation without looking for a letter choice. Notice what the question is asking, what information matters, and what should happen first.');
 
-  if (q.task === 'keyword') {
-    optsWrapper.classList.add('hidden');
-    updateCoach('default', 'Step 1: Find the clue', q.coachInit);
-    document.querySelectorAll('.kw-anchor').forEach(function(anchor) {
-      anchor.addEventListener('click', function() {
-        if (currentPhase > 0) return;
-        const isTarget = this.getAttribute('data-target') === 'true';
-        if (isTarget) {
-          this.classList.add('found');
-          currentPhase = 1;
-          optsWrapper.classList.remove('hidden');
-          updateCoach('success', 'Clue found', q.coachFound);
-        } else {
-          updateCoach('error', 'Not quite', q.coachWrongWord);
-        }
-      });
-    });
-  } else if (q.task === 'eliminate') {
-    optsWrapper.classList.remove('hidden');
-    updateCoach('default', 'Step 1: Eliminate', q.coachInit);
-  } else if (q.task === 'trap') {
-    optsWrapper.classList.remove('hidden');
-    updateCoach('default', 'Step 1: Find the trick', q.coachInit);
-  } else if (q.task === 'scenario' || q.task === 'logic') {
-    optsWrapper.classList.remove('hidden');
-    updateCoach('default', q.task === 'scenario' ? 'Professor: Work the scenario' : 'Professor: Use the logic', q.coachInit);
-  }
-
-  document.querySelectorAll('.option-card').forEach(function(card) {
-    card.addEventListener('click', function() {
-      handleOptionClick(this, parseInt(this.getAttribute('data-idx'), 10), q);
-    });
+  document.getElementById('lesson-reveal').addEventListener('click', function() {
+    const answer = Array.isArray(q.opts) && Number.isInteger(q.ans) ? q.opts[q.ans] : 'Apply the principle described below';
+    const explanation = q.coachWin || q.coachElimDone || q.coachFound || 'Compare the available information with the task the question is asking you to perform.';
+    const focus = q.coachInit || 'Separate the relevant facts from details that do not change the decision.';
+    optsWrapper.innerHTML = '<section class="lesson-breakdown"><h3>Professor’s walkthrough</h3><div class="lesson-answer">' + answer + '</div><div>' + explanation + '</div><div class="lesson-takeaway"><strong>What to remember:</strong> ' + focus + '</div></section>';
+    updateCoach('success', 'Here’s the reasoning', 'The point is to understand why this response fits the situation—not to guess a letter or race through a quiz.');
+    actionRow.classList.add('visible');
   });
 }
-
-function handleOptionClick(card, idx, q) {
-  if (card.classList.contains('eliminated') || card.classList.contains('correct-final') || card.classList.contains('trap-found')) return;
-
-  if (q.task === 'eliminate') {
-    if (currentPhase === 0) {
-      if (idx === q.ans) {
-        updateCoach('error', 'Oops', 'You just tried to cross out the correct answer. Look for a different one to eliminate.');
-        return;
-      }
-      card.classList.add('eliminated');
-      elimCount++;
-      if (elimCount === 1) updateCoach('success', 'Good start', q.coachHalfway);
-      else if (elimCount >= 2) {
-        currentPhase = 1;
-        updateCoach('success', 'Ready to solve', q.coachElimDone);
-      }
-    } else if (currentPhase === 1) {
-      if (idx === q.ans) {
-        card.classList.add('correct-final');
-        updateCoach('success', 'Correct', q.coachWin);
-        actionRow.classList.add('visible');
-      } else {
-        updateCoach('error', 'Try again', (q.optionFeedback && q.optionFeedback[idx]) || 'That option is less appropriate at this stage. Re-check the specific FIRST/NEXT/BEST task and the facts that remain unknown.');
-      }
-    }
-  } else if (q.task === 'trap') {
-    if (currentPhase === 0) {
-      if (typeof q.trapIdx === 'number' && idx === q.trapIdx) {
-        card.classList.add('trap-found');
-        if (q.ans === q.trapIdx) {
-          card.classList.add('correct-final');
-          updateCoach('success', 'Nailed it', q.coachWin);
-          actionRow.classList.add('visible');
-        } else {
-          currentPhase = 1;
-          updateCoach('success', 'Trap named', 'Good. You found the trick. Now pick the actual best answer.');
-        }
-      } else if (idx === q.ans && q.ans !== q.trapIdx) {
-        updateCoach('error', 'Not yet', q.coachEarlyAnswer || 'Wait. We are looking for the trap right now, not the final answer.');
-      } else {
-        card.classList.add('eliminated');
-        updateCoach('error', 'Not the main trick', 'Wrong, and not the specific trap we are hunting. Keep looking.');
-      }
-    } else if (currentPhase === 1) {
-      if (idx === q.ans) {
-        card.classList.add('correct-final');
-        updateCoach('success', 'Correct', q.coachWin);
-        actionRow.classList.add('visible');
-      } else {
-        updateCoach('error', 'Try again', (q.optionFeedback && q.optionFeedback[idx]) || 'You identified the trap. Now choose the action that corrects it without creating a new ethical or clinical problem.');
-      }
-    }
-  } else if (q.task === 'scenario' || q.task === 'logic') {
-    if (idx === q.ans) {
-      card.classList.add('correct-final');
-      updateCoach('success', 'Correct', q.coachWin);
-      actionRow.classList.add('visible');
-    } else {
-      card.classList.add('eliminated');
-      updateCoach('error', 'Not the best answer yet', (q.optionFeedback && q.optionFeedback[idx]) || ((q.coachWrong || 'Re-read the stem and compare the timing, safety, ethics, and information available.') + ' ' + (q.coachWin || '')));
-    }
-  } else if (q.task === 'keyword') {
-    if (currentPhase !== 1) {
-      updateCoach('error', 'Not yet', 'Find and click the legal clue in the question first. The answers stay locked until you do.');
-      return;
-    }
-    if (idx === q.ans) {
-      card.classList.add('correct-final');
-      updateCoach('success', 'Perfect', q.coachWin);
-      actionRow.classList.add('visible');
-    } else {
-      card.classList.add('eliminated');
-      updateCoach('error', 'Incorrect', 'Return to the clue you identified and compare it with the concept being tested. ' + (q.coachWin || '') + ' Choose again after checking whether the option answers the actual question.');
-    }
-  }
-}
-
 document.getElementById('btn-next').addEventListener('click', function() {
   currentQIndex++;
   renderQuestion();
