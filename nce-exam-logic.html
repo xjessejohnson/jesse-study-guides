@@ -4,105 +4,87 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NCE Exam Logic Trainer | Jesse's Study Guides</title>
-  <meta name="description" content="Interactive 8-Task NCE Exam Logic Trainer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
-    /* Integrated Exam Logic Engine Styles */
     :root {
-      --cyan-dim: rgba(34, 211, 238, 0.12);
-      --lime-dim: rgba(158, 255, 51, 0.12);
-      --rose-dim: rgba(251, 113, 133, 0.12);
-      --amber-dim: rgba(251, 191, 36, 0.12);
-      --purple-dim: rgba(192, 132, 252, 0.12);
-      --blue-dim: rgba(96, 165, 250, 0.12);
       --bg-card: rgba(15, 23, 42, 0.85);
-      --bg-card-hover: rgba(30, 41, 59, 0.92);
+      --bg-hover: rgba(30, 41, 59, 0.92);
       --border-slate: rgba(148, 163, 184, 0.22);
+      --cyan: #22d3ee;
+      --lime: #9eff33;
+      --rose: #fb7185;
+      --amber: #fbbf24;
     }
 
-    .top-bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-slate);
+    /* Coach Box */
+    .coach-box {
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(34, 211, 238, 0.1); border: 2px solid var(--cyan);
+      border-radius: 12px; padding: 1.2rem; margin-bottom: 2rem;
+      box-shadow: 0 4px 15px rgba(34, 211, 238, 0.1);
+      transition: all 0.3s ease;
     }
-    .hud-tracker {
-      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700;
-      padding: 0.4rem 0.8rem; border-radius: 6px; background: var(--cyan-dim);
-      border: 1px solid rgba(34, 211, 238, 0.3); color: var(--cyan);
-    }
-
-    /* 8 Task Banners */
-    .task-banner {
-      border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.5rem;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.5;
-      display: flex; flex-direction: column; gap: 0.4rem; border-left: 5px solid;
-    }
-    .task-banner .task-label { font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
-    .task-banner .task-desc { font-family: 'Plus Jakarta Sans', sans-serif; color: #fff; }
+    .coach-box.success { background: rgba(158, 255, 51, 0.1); border-color: var(--lime); }
+    .coach-box.error { background: rgba(251, 113, 133, 0.1); border-color: var(--rose); }
     
-    .task-banner.eliminate { border-color: var(--cyan); background: var(--cyan-dim); }
-    .task-banner.eliminate .task-label { color: var(--cyan); }
-    .task-banner.keyword { border-color: var(--amber); background: var(--amber-dim); }
-    .task-banner.keyword .task-label { color: var(--amber); }
-    .task-banner.trap { border-color: var(--rose); background: var(--rose-dim); }
-    .task-banner.trap .task-label { color: var(--rose); }
-    .task-banner.opposite { border-color: #c084fc; background: var(--purple-dim); }
-    .task-banner.opposite .task-label { color: #c084fc; }
-    .task-banner.priority { border-color: var(--lime); background: var(--lime-dim); }
-    .task-banner.priority .task-label { color: var(--lime); }
-    .task-banner.diagnosis { border-color: #60a5fa; background: var(--blue-dim); }
-    .task-banner.diagnosis .task-label { color: #60a5fa; }
-    .task-banner.ethics { border-color: #f97316; background: rgba(249, 115, 22, 0.12); }
-    .task-banner.ethics .task-label { color: #f97316; }
-    .task-banner.stat-logic { border-color: #14b8a6; background: rgba(20, 184, 166, 0.12); }
-    .task-banner.stat-logic .task-label { color: #14b8a6; }
+    .coach-avatar {
+      font-size: 2.5rem; background: #fff; border-radius: 50%;
+      height: 60px; width: 60px; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .coach-text { font-size: 1.1rem; line-height: 1.5; color: #fff; font-weight: 600; }
+    .coach-text strong { color: var(--cyan); font-family: 'Archivo Black', sans-serif; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9em; display: block; margin-bottom: 0.3rem;}
+    .coach-box.success .coach-text strong { color: var(--lime); }
+    .coach-box.error .coach-text strong { color: var(--rose); }
 
-    /* Stem Box & Anchors */
+    /* Question Area */
     .stem-box {
-      font-size: 1.1rem; line-height: 1.7; color: #fff; margin-bottom: 1.5rem;
+      font-size: 1.15rem; line-height: 1.8; color: #f8fafc; margin-bottom: 2rem;
+      padding: 1.5rem; background: rgba(0,0,0,0.3); border-radius: 10px;
     }
     .kw-anchor {
-      display: inline-block; padding: 0.12rem 0.5rem; margin: 0 0.2rem;
-      border: 1.5px dashed var(--amber); border-radius: 6px;
-      background: rgba(251, 191, 36, 0.08); color: #fef3c7;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.94em; font-weight: 700;
-      cursor: pointer; transition: all 0.2s ease;
+      display: inline-block; padding: 0.1rem 0.5rem; margin: 0 0.2rem;
+      border: 2px dashed var(--amber); border-radius: 6px;
+      background: rgba(251, 191, 36, 0.1); color: var(--amber);
+      font-weight: 700; cursor: pointer; transition: all 0.2s ease;
     }
-    .kw-anchor:hover { background: var(--amber); color: #05070c; }
+    .kw-anchor:hover { background: var(--amber); color: #000; }
+    .kw-anchor.found { background: var(--lime); border-color: var(--lime); color: #000; border-style: solid; pointer-events: none; }
 
     /* Options */
-    .options-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .options-wrapper { display: flex; flex-direction: column; gap: 1rem; transition: opacity 0.4s ease; }
+    .options-wrapper.hidden { opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
+    
     .option-card {
-      display: flex; align-items: flex-start; gap: 0.9rem; padding: 1.1rem 1.25rem;
+      display: flex; align-items: flex-start; gap: 1rem; padding: 1.2rem;
       border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-slate);
-      color: #f8fafc; font-size: 0.98rem; line-height: 1.55; text-align: left;
-      cursor: pointer; transition: all 0.15s ease; user-select: none;
+      color: #fff; font-size: 1rem; line-height: 1.5; cursor: pointer; transition: all 0.2s ease;
     }
-    .option-card:hover { border-color: var(--cyan); background: var(--bg-card-hover); }
+    .option-card:hover { border-color: var(--cyan); background: var(--bg-hover); transform: translateX(5px); }
+    
     .option-card.eliminated {
-      opacity: 0.38; text-decoration: line-through;
-      background: rgba(251, 113, 133, 0.06); border-color: rgba(251, 113, 133, 0.35);
-      pointer-events: none;
+      opacity: 0.4; text-decoration: line-through;
+      background: rgba(251, 113, 133, 0.1); border-color: var(--rose);
+      pointer-events: none; transform: none;
     }
-    .option-card.selected { border-color: var(--lime); background: var(--lime-dim); }
-    .option-card.trap-found { border-color: var(--rose); background: var(--rose-dim); }
+    .option-card.correct-final {
+      background: rgba(158, 255, 51, 0.15); border-color: var(--lime);
+      pointer-events: none; transform: none;
+    }
     .opt-letter { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--cyan); flex-shrink: 0; }
 
-    /* Modals */
-    .logic-step-box {
-      margin-top: 1.2rem; background: rgba(255, 255, 255, 0.05);
-      border-left: 3px solid var(--cyan); border-radius: 8px; padding: 1rem;
-      font-size: 0.95rem; line-height: 1.6;
+    /* Next Button */
+    .action-row { margin-top: 2rem; text-align: right; display: none; }
+    .action-row.visible { display: block; }
+    .btn-next {
+      padding: 1rem 2rem; border-radius: 8px; border: none;
+      background: var(--cyan); color: #000; font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 1rem; text-transform: uppercase; cursor: pointer;
     }
-    .logic-step-box strong { color: var(--cyan); }
-    .btn-action {
-      margin-top: 1.5rem; padding: 0.8rem 1.6rem; border-radius: 8px; border: none;
-      background: var(--cyan); color: #05070c; font-family: 'JetBrains Mono', monospace;
-      font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease;
-    }
-    .btn-action:hover { background: #fff; }
+    .btn-next:hover { background: #fff; }
   </style>
 </head>
 <body>
@@ -113,347 +95,254 @@
         <div class="brand-row">
           <div>
             <a href="index.html" class="brand-title">Jesse's Study Guides</a>
-            <div class="brand-tagline">Unofficial compiled training database v2.0</div>
+            <div class="brand-tagline">Interactive Logic Engine</div>
           </div>
-          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-drawer">
-            Menu &#9776;
-          </button>
+          <button class="mobile-menu-btn" id="mobile-menu-btn">Menu &#9776;</button>
         </div>
-        <a class="coffee-btn" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">
-          &#9749; Buy Me a Coffee
-        </a>
       </div>
       <nav class="nav-drawer" id="nav-drawer">
         <div class="nav-section">
-          <div class="nav-label">Cybersecurity</div>
-          <a href="cissp.html" class="nav-item"><span>CISSP</span><span class="badge live">Active</span></a>
-          <a href="cism.html" class="nav-item"><span>CISM</span><span class="badge live">Active</span></a>
-          <a href="secplus.html" class="nav-item"><span>Security+</span><span class="badge live">Active</span></a>
-          <a href="ceh.html" class="nav-item"><span>CEH</span><span class="badge live">Active</span></a>
-        </div>
-        <div class="nav-section">
           <div class="nav-label">Psychology</div>
-          <a href="nce.html" class="nav-item"><span>NCE</span><span class="badge live">Active</span></a>
-          <a href="olere.html" class="nav-item"><span>OLERE (Oklahoma)</span><span class="badge live">Active</span></a>
-          <a href="texas.html" class="nav-item"><span>Texas LPC Jurisprudence</span><span class="badge live">Active</span></a>
+          <a href="nce.html" class="nav-item"><span>NCE Mock Exam</span></a>
+          <a href="#" class="nav-item"><span style="color:var(--cyan);">NCE Exam Logic</span></a>
         </div>
       </nav>
     </aside>
 
     <div class="main-area">
-      <main class="content-body" id="exam-main">
-        <div class="top-bar">
-          <h2 style="margin:0; font-family: 'Archivo Black', sans-serif; color: #fff;">Exam Logic Trainer</h2>
-          <div class="hud-tracker" id="hud-tracker">Question 1 / 200</div>
-        </div>
+      <main class="content-body">
         
-        <!-- Application Mount Point -->
-        <div id="exam-logic-app"></div>
+        <!-- The Coach / Tutor Box -->
+        <div class="coach-box" id="coach-box">
+          <div class="coach-avatar" id="coach-avatar">🎓</div>
+          <div class="coach-text" id="coach-text">
+            <strong>Step 1</strong>
+            Let's break this down. Read the scenario below.
+          </div>
+        </div>
+
+        <!-- Question Area -->
+        <div class="stem-box" id="q-stem"></div>
+        
+        <!-- Options Area -->
+        <div class="options-wrapper" id="options-wrapper"></div>
+
+        <!-- Next Button -->
+        <div class="action-row" id="action-row">
+          <button class="btn-next" id="btn-next">Next Question &rarr;</button>
+        </div>
 
       </main>
     </div>
   </div>
 
-  <!-- Logic Feedback Modal -->
-  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true">
-    <div class="modal-box" id="feedback-box">
-      <div class="modal-top" style="border-bottom:none;padding-bottom:0;">
-        <div class="modal-title" id="feedback-title"></div>
-      </div>
-      <div class="modal-body" style="padding-top:0;">
-        <div id="feedback-msg" style="font-size: 1.05rem; margin-bottom: 0.5rem; color: #fff;"></div>
-        <div class="logic-step-box" id="feedback-breakdown"></div>
-        <div style="text-align: right;">
-          <button type="button" class="btn-action" id="feedback-next-btn">Continue &rarr;</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Privacy Policy Modal -->
-  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
-    <div class="modal-box">
-      <div class="modal-top">
-        <div class="modal-title" id="privacy-title">Privacy Policy</div>
-        <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <p><strong>Effective Date:</strong> November 17, 2026</p>
-        <p>Jesse's Study Guides is a static, informational study website. We do not require user registration, accounts, or logins, and we do not directly collect names, email addresses, or payment details on this site.</p>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    <p>&copy; 2026 Jesse Johnson. All rights reserved.</p>
-    <div class="footer-links">
-      <button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button>
-    </div>
-  </footer>
-
   <script>
     // ==========================================================================
-    // NCE EXAM LOGIC ENGINE — 8 DISTINCT TASKS DATABASE
+    // INTERACTIVE TUTORIAL DATABASE
+    // Tasks: 
+    // "keyword": Find the hidden clue first. Options are hidden until found.
+    // "trap": Find and cross out the trick answer first.
+    // "eliminate": Cross out 2 wrong answers first.
     // ==========================================================================
     const rawQuestions = [
       {
-        id: 1,
-        task: "eliminate",
-        q: "A 15-year-old high school student tells you in a school counseling session that she is pregnant and asks for information about local health clinics. She begs you not to tell her parents, saying she is afraid they will hit her. In a state where teens have the legal right to keep reproductive health care a secret, what is the best thing to do FIRST?",
-        opts: [
-          "Call the parents right away, because parents always have the final say in a school setting.",
-          "Refuse to give her the clinic information because it goes against your personal morals.",
-          "Talk with the student about her fears of being hit and figure out who else can support her right now.",
-          "Immediately call Child Protective Services (CPS) to report that abuse is going to happen."
-        ],
-        ans: 2,
-        exp: "<strong>Step 1:</strong> Cross out A (this breaks the state law).<br><strong>Step 2:</strong> Cross out B (you can't force your personal morals on a client).<br><strong>Step 3:</strong> Cross out D (acting too fast; you don't have proof of abuse yet).<br><strong>Winning Answer:</strong> Option C is right because it keeps her information private but still checks to make sure she is safe."
-      },
-      {
-        id: 2,
         task: "keyword",
-        q: "You are a licensed counselor. A lawyer for your client's ex-husband sends you a <span class='kw-anchor' data-isanchor='true'>subpoena duces tecum</span> (a demand for documents). Your client has told you <span class='kw-anchor' data-isanchor='false'>NOT to release</span> any of her records. What is your first step?",
+        q: "A lawyer for your client's ex-husband sends you a <span class='kw-anchor' data-target='true'>subpoena duces tecum</span> (a demand for documents). Your client has told you <span class='kw-anchor' data-target='false'>NOT to release</span> any of her records. What is your first step?",
         opts: [
           "Send the complete file to the court right away.",
           "Only send a summary of dates she attended and her billing records.",
-          "Throw the paper away because lawyer requests don't mean anything.",
-          "Refuse to hand over the records to the lawyer and wait until a judge officially orders you to do it."
-        ],
-        ans: 3,
-        exp: "The keyword is <strong>'subpoena duces tecum'</strong> (a request from a lawyer, NOT a judge). Without the client's permission or a judge's official order, you must keep the records private."
-      },
-      {
-        id: 3,
-        task: "trap",
-        q: "During a second counseling session, an adult client who is very depressed says: 'Honestly, with everything piling up, sometimes I think it would be better if I just didn't wake up tomorrow.' You immediately start the paperwork to lock the client in a psychiatric hospital. Which classic trick answer did you just fall for?",
-        opts: [
-          "Breaking the client's right to make their own choices.",
-          "Acting Too Fast: skipping a proper suicide risk check and safety plan.",
-          "Ignoring the client's childhood issues.",
-          "Failing to look up the exact diagnosis in the DSM manual."
-        ],
-        ans: 1,
-        exp: "<strong>Trick Answer: Acting Too Fast.</strong> When a client makes a vague comment about dying, you must ask more questions to see how much danger they are really in before taking away their freedom and locking them in a hospital."
-      },
-      {
-        id: 4,
-        task: "opposite",
-        q: "In Carl Rogers' Person-Centered Therapy, a counselor needs to be genuine, caring, and understanding to help a client change. Which of the answers below is the EXACT OPPOSITE of how a Person-Centered counselor should act?",
-        opts: [
-          "The counselor acts like a blank wall, showing no emotion so the client can figure things out on their own.",
-          "The counselor believes the client is the ultimate expert on their own life.",
-          "The counselor reflects feelings instead of giving the client a list of tasks to do.",
-          "The counselor is very real and authentic with the client."
-        ],
-        ans: 0,
-        exp: "<strong>Exact Opposite:</strong> Option A describes the old psychoanalytic way (being a blank wall), which is the exact opposite of Rogers wanting counselors to be real, warm, and open."
-      },
-      {
-        id: 5,
-        task: "priority",
-        q: "A client with Bipolar Disorder has been doing well on lithium for two years. During a summer session after running a long race, the client is slurring their words, shaking badly, and seems very confused. What MUST the counselor do first?",
-        opts: [
-          "Help the client do some deep breathing to calm down.",
-          "Call for an ambulance or get them emergency medical help right away.",
-          "Ask questions to figure out if they are having a manic episode.",
-          "Tell the client to stop taking their meds until they talk to a doctor."
-        ],
-        ans: 1,
-        exp: "<strong>What to do First:</strong> Dehydration while taking lithium makes the medicine toxic fast. Signs like slurred speech and shaking mean it is a medical emergency. Keeping them alive is always more important than doing therapy."
-      },
-      {
-        id: 6,
-        task: "diagnosis",
-        q: "A 28-year-old was in a bad car crash and is now having flashbacks, can't sleep, and feels numb. These feelings started 10 days after the crash and have lasted for exactly 18 days. What is the specific clue that means this is Acute Stress Disorder and NOT PTSD?",
-        opts: [
-          "They didn't space out or dissociate during the crash.",
-          "The symptoms have lasted between 3 days and 1 month.",
-          "PTSD only happens if someone intentionally tries to hurt you.",
-          "The crash happened when they were an adult, not a child."
-        ],
-        ans: 1,
-        exp: "<strong>Mental Health Clue:</strong> Acute Stress Disorder lasts between 3 days and 1 month. PTSD is only diagnosed if the symptoms last longer than 1 full month."
-      },
-      {
-        id: 7,
-        task: "ethics",
-        q: "An adult client who is very depressed refuses to go to the hospital. He tells you he has a huge stash of deadly pills, has written goodbye letters, and is going to take the pills as soon as he gets home. You are stuck between the client's right to choose (Autonomy) and your duty to keep them safe. Which rule wins in this situation?",
-        opts: [
-          "Right to Choose: A competent adult can refuse medical help.",
-          "Keeping Promises: You promised to keep their secrets during the first session.",
-          "Duty to Protect: Saving a life from clear and present danger is more important than their right to choose.",
-          "Fairness: Forcing him into a hospital isn't fair to him."
+          "Refuse to hand over the records to the lawyer and wait until a judge officially orders you to do it.",
+          "Throw the paper away because lawyer requests don't mean anything."
         ],
         ans: 2,
-        exp: "<strong>Which Rule Wins:</strong> Under the ACA rules, saving a life from clear, immediate danger is more important than the client's right to choose or keep things private."
+        coachInit: "Before we look at the answers, click the highlighted word in the story that tells us exactly what kind of legal paper this is.",
+        coachFound: "Great job! A 'subpoena duces tecum' is just a request from a lawyer, NOT a judge. Now, pick the right answer based on that.",
+        coachWrongWord: "That word is helpful, but it's not the main legal clue. Try clicking the other one!",
+        coachWin: "Exactly! Because it's not from a judge, you must protect the client's privacy and refuse the lawyer."
       },
       {
-        id: 8,
-        task: "stat-logic",
-        q: "A researcher tests a new 12-week anxiety therapy on one group of people. They take a test before the therapy and after the therapy. The scores show their anxiety went down a lot. What is the biggest mistake in how this research was done?",
+        task: "trap",
+        q: "An adult client who is very depressed says: 'Honestly, sometimes I think it would be better if I just didn't wake up tomorrow.' You immediately start the paperwork to lock the client in a psychiatric hospital. Which trick answer did you just fall for?",
         opts: [
-          "The math they used wasn't powerful enough.",
-          "There was no control group, so we don't know if the therapy worked or if they just got better over time.",
-          "The test was too reliable, making the results look better than they are.",
-          "The researcher was too strict with their math rules."
+          "Breaking the client's right to make their own choices.",
+          "Acting Too Fast: skipping a proper suicide risk check.",
+          "Ignoring the client's childhood issues.",
+          "Failing to look up the exact diagnosis in the manual."
+        ],
+        trapIdx: 1, // The trap they need to click first
+        ans: 1, // In this specific question, the question is asking FOR the trap.
+        coachInit: "In this scenario, the counselor made a huge mistake. Click the option that describes the classic 'Acting Too Fast' trick.",
+        coachWin: "Nailed it! When a client makes a vague comment about dying, you must ask more questions to see how much danger they are really in before taking away their freedom."
+      },
+      {
+        task: "eliminate",
+        q: "A 15-year-old student tells you she is pregnant and asks for clinic info. She begs you not to tell her parents, saying she is afraid they will hit her. In a state where teens have the legal right to keep health care a secret, what is the best thing to do FIRST?",
+        opts: [
+          "Call the parents right away.",
+          "Talk with the student about her fears and check if she is safe right now.",
+          "Refuse to give her the info because it goes against your personal morals.",
+          "Immediately call Child Protective Services (CPS) before talking to her."
         ],
         ans: 1,
-        exp: "<strong>Research Mistake:</strong> Without a control group (a group that didn't get the therapy) to compare to, you can't tell if the therapy is what helped, or if the clients just got better over time on their own."
+        coachInit: "Let's use the process of elimination. Read the options and click on TWO answers that are definitely wrong (like breaking the law or acting too fast).",
+        coachHalfway: "Good! You crossed out one bad answer. Find one more.",
+        coachElimDone: "Perfect. Now, look at the answers you have left and pick the best one.",
+        coachWin: "Spot on! Option B is right because it keeps her information private (following the law) but still checks to make sure she is safe."
       }
-      
-      // INSERT YOUR REMAINING QUESTIONS HERE
     ];
 
-    // Engine State
     let questions = [...rawQuestions].sort(() => Math.random() - 0.5);
     let currentQIndex = 0;
-    let eliminateCount = 0;
+    let currentPhase = 0; 
+    let elimCount = 0;
 
-    // DOM Elements
-    const appEl = document.getElementById('exam-logic-app');
-    const hudTracker = document.getElementById('hud-tracker');
-    const modal = document.getElementById('feedback-modal');
-    const modalBox = document.getElementById('feedback-box');
-    const modalTitle = document.getElementById('feedback-title');
-    const modalMsg = document.getElementById('feedback-msg');
-    const modalBreakdown = document.getElementById('feedback-breakdown');
-    const nextBtn = document.getElementById('feedback-next-btn');
+    // DOM
+    const qStem = document.getElementById('q-stem');
+    const optsWrapper = document.getElementById('options-wrapper');
+    const coachBox = document.getElementById('coach-box');
+    const coachText = document.getElementById('coach-text');
+    const coachAvatar = document.getElementById('coach-avatar');
+    const actionRow = document.getElementById('action-row');
 
-    const taskConfigs = {
-      "eliminate": { label: "Task: Cross Out Wrong Answers", desc: "Click on 2 wrong answers to cross them out before picking your final answer.", class: "eliminate" },
-      "keyword": { label: "Task: Find the Keyword", desc: "Click the highlighted word in the story that completely changes the answer.", class: "keyword" },
-      "trap": { label: "Task: Spot the Trick Answer", desc: "Find the answer that is a classic trick, like doing something too early or breaking a rule.", class: "trap" },
-      "opposite": { label: "Task: Find the Exact Opposite", desc: "Look for the answer that means the exact opposite of what the theory teaches.", class: "opposite" },
-      "priority": { label: "Task: What to do First", desc: "Pick the step the counselor MUST do first, before doing anything else.", class: "priority" },
-      "diagnosis": { label: "Task: Find the Mental Health Clue", desc: "Find the specific clue in the story that proves it is one disorder and not another.", class: "diagnosis" },
-      "ethics": { label: "Task: Which Rule Wins?", desc: "Decide which ethical rule or law is the most important to follow in this situation.", class: "ethics" },
-      "stat-logic": { label: "Task: Spot the Research Mistake", desc: "Find the mistake in how the research or test was done.", class: "stat-logic" }
-    };
+    function updateCoach(status, title, message) {
+      coachBox.className = 'coach-box ' + status;
+      
+      let icon = "🎓";
+      if(status === 'success') icon = "✅";
+      if(status === 'error') icon = "❌";
+      coachAvatar.innerHTML = icon;
+
+      coachText.innerHTML = `<strong>${title}</strong> ${message}`;
+    }
 
     function renderQuestion() {
       if (currentQIndex >= questions.length) {
-        appEl.innerHTML = `
-          <div class="task-banner eliminate">
-            <div class="task-label">Exam Complete!</div>
-            <div class="task-desc">You have finished all the questions for this session.</div>
-          </div>`;
+        updateCoach('success', 'Training Complete', 'You have finished the exam logic tutorial!');
+        qStem.innerHTML = "Great job breaking down those questions.";
+        optsWrapper.innerHTML = "";
+        actionRow.classList.remove('visible');
         return;
       }
 
       const q = questions[currentQIndex];
-      eliminateCount = 0;
-      hudTracker.textContent = `Question ${currentQIndex + 1} / ${questions.length}`;
+      currentPhase = 0;
+      elimCount = 0;
+      actionRow.classList.remove('visible');
 
-      const config = taskConfigs[q.task] || taskConfigs["eliminate"];
-      
-      let bannerHtml = `
-        <div class="task-banner ${config.class}">
-          <div class="task-label">${config.label}</div>
-          <div class="task-desc">${config.desc}</div>
+      // 1. Render Question Text
+      qStem.innerHTML = q.q;
+
+      // 2. Render Options
+      optsWrapper.innerHTML = q.opts.map((opt, i) => `
+        <div class="option-card" data-idx="${i}">
+          <span class="opt-letter">${String.fromCharCode(65+i)}.</span> 
+          <span>${opt}</span>
         </div>
-      `;
+      `).join('');
 
-      let qHtml = `<div class="stem-box">${q.q}</div>`;
-      
-      let optsHtml = `<div class="options-list">`;
+      // 3. Setup Initial State based on Task Type
       if (q.task === "keyword") {
-         optsHtml += q.opts.map((opt, i) => `
-          <div class="option-card" style="pointer-events:none;">
-            <span class="opt-letter">${String.fromCharCode(65+i)}.</span> 
-            <span>${opt}</span>
-          </div>`).join('');
-      } else {
-         optsHtml += q.opts.map((opt, i) => `
-          <div class="option-card opt-clickable" data-idx="${i}">
-            <span class="opt-letter">${String.fromCharCode(65+i)}.</span> 
-            <span>${opt}</span>
-          </div>`).join('');
-      }
-      optsHtml += `</div>`;
-
-      appEl.innerHTML = bannerHtml + qHtml + optsHtml;
-      attachListeners(q);
-    }
-
-    function attachListeners(q) {
-      if (q.task === "keyword") {
+        optsWrapper.classList.add('hidden'); // Hide options initially
+        updateCoach('default', 'Step 1: Find the Clue', q.coachInit);
+        
         document.querySelectorAll('.kw-anchor').forEach(anchor => {
           anchor.addEventListener('click', function() {
-            const isCorrect = this.getAttribute('data-isanchor') === 'true';
-            if (isCorrect) {
-              showFeedback(true, "Great Job!", "You found the word that changes everything.", q.exp);
+            if (currentPhase > 0) return; // Already found it
+            
+            const isTarget = this.getAttribute('data-target') === 'true';
+            if (isTarget) {
+              this.classList.add('found');
+              currentPhase = 1; // Move to answering phase
+              optsWrapper.classList.remove('hidden'); // Reveal answers
+              updateCoach('success', 'Clue Found!', q.coachFound);
             } else {
-              showFeedback(false, "Not Quite", "That word is helpful, but it's not the main clue.", q.exp);
+              updateCoach('error', 'Not quite...', q.coachWrongWord);
             }
           });
         });
-      } else if (q.task === "eliminate") {
-        document.querySelectorAll('.opt-clickable').forEach(card => {
-          card.addEventListener('click', function() {
-            if (this.classList.contains('eliminated')) return;
-            const idx = parseInt(this.getAttribute('data-idx'));
-            this.classList.add('eliminated');
-            eliminateCount++;
-            if (idx === q.ans) {
-              showFeedback(false, "Oops!", "You just crossed out the correct answer.", q.exp);
-            } else if (eliminateCount === 2) {
-              showFeedback(true, "Good Logic!", "You successfully crossed out two wrong answers.", q.exp);
-            }
-          });
+      } 
+      else if (q.task === "eliminate") {
+        optsWrapper.classList.remove('hidden');
+        updateCoach('default', 'Step 1: Eliminate', q.coachInit);
+      }
+      else if (q.task === "trap") {
+        optsWrapper.classList.remove('hidden');
+        updateCoach('default', 'Step 1: Find the Trick', q.coachInit);
+      }
+
+      // Attach clicks for Options
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', function() {
+          handleOptionClick(this, parseInt(this.getAttribute('data-idx')), q);
         });
-      } else {
-        document.querySelectorAll('.opt-clickable').forEach(card => {
-          card.addEventListener('click', function() {
-            const idx = parseInt(this.getAttribute('data-idx'));
-            if (idx === q.ans) {
-              this.classList.add('selected');
-              showFeedback(true, "Correct!", "You figured it out.", q.exp);
-            } else {
-              this.classList.add('trap-found');
-              showFeedback(false, "Incorrect", "You fell for one of the trick answers.", q.exp);
-            }
-          });
-        });
+      });
+    }
+
+    function handleOptionClick(card, idx, q) {
+      if (card.classList.contains('eliminated') || card.classList.contains('correct-final')) return;
+
+      // ELIMINATE TASK LOGIC
+      if (q.task === "eliminate") {
+        if (currentPhase === 0) { // Still in elimination mode
+          if (idx === q.ans) {
+            updateCoach('error', 'Oops!', 'You just tried to cross out the correct answer! Look for a different one to eliminate.');
+            return;
+          }
+          card.classList.add('eliminated');
+          elimCount++;
+          if (elimCount === 1) {
+            updateCoach('success', 'Good Start', q.coachHalfway);
+          } else if (elimCount === 2) {
+            currentPhase = 1; // Move to answering phase
+            updateCoach('success', 'Ready to Solve', q.coachElimDone);
+          }
+        } 
+        else if (currentPhase === 1) { // Answering mode
+          if (idx === q.ans) {
+            card.classList.add('correct-final');
+            updateCoach('success', 'Correct!', q.coachWin);
+            actionRow.classList.add('visible');
+          } else {
+            updateCoach('error', 'Try Again', 'That is not the best answer. Try the other one.');
+          }
+        }
+      }
+
+      // TRAP TASK LOGIC
+      else if (q.task === "trap") {
+        if (idx === q.ans) {
+          card.classList.add('correct-final');
+          updateCoach('success', 'Nailed it!', q.coachWin);
+          actionRow.classList.add('visible');
+        } else {
+          card.classList.add('eliminated');
+          updateCoach('error', 'Not the main trick', 'That answer is wrong, but it is not the specific trick we are looking for. Keep looking.');
+        }
+      }
+
+      // KEYWORD TASK LOGIC (Phase 1 is answering)
+      else if (q.task === "keyword") {
+        if (currentPhase === 1) {
+          if (idx === q.ans) {
+            card.classList.add('correct-final');
+            updateCoach('success', 'Perfect!', q.coachWin);
+            actionRow.classList.add('visible');
+          } else {
+            card.classList.add('eliminated');
+            updateCoach('error', 'Incorrect', 'Think back to the clue you found. Try again.');
+          }
+        }
       }
     }
 
-    function showFeedback(isSuccess, title, msg, breakdown) {
-      const modalBoxWrapper = document.getElementById('feedback-box');
-      modalBoxWrapper.className = 'modal-box ' + (isSuccess ? 'success' : 'failure');
-      modalTitle.textContent = title;
-      modalMsg.textContent = msg;
-      modalBreakdown.innerHTML = breakdown;
-      document.getElementById('feedback-modal').classList.add('open');
-    }
-
-    nextBtn.addEventListener('click', () => {
-      document.getElementById('feedback-modal').classList.remove('open');
+    document.getElementById('btn-next').addEventListener('click', () => {
       currentQIndex++;
       renderQuestion();
     });
 
-    // Handle Mobile Menu & Modals
-    const menuBtn = document.getElementById("mobile-menu-btn");
-    const navDrawer = document.getElementById("nav-drawer");
-    if (menuBtn && navDrawer) {
-      menuBtn.addEventListener("click", () => {
-        const isOpen = navDrawer.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(isOpen));
-        menuBtn.innerHTML = isOpen ? "Close &#10005;" : "Menu &#9776;";
-      });
-    }
-
-    const privacyModal = document.getElementById("privacy-modal");
-    if(document.getElementById("open-privacy-btn")) {
-      document.getElementById("open-privacy-btn").addEventListener("click", () => privacyModal.classList.add("open"));
-    }
-    if(document.getElementById("privacy-close-btn")) {
-      document.getElementById("privacy-close-btn").addEventListener("click", () => privacyModal.classList.remove("open"));
-    }
-
-    // Init Engine
+    // Init
     renderQuestion();
+
   </script>
-  <script src="theme.js"></script>
 </body>
 </html>
