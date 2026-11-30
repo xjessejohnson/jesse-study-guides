@@ -1,556 +1,467 @@
+I apologize for that. In my attempt to break the code into smaller chunks to avoid output limits, I stripped out your original frame-wrapper, aside navigation, and footer. That broke your site's CSS grid layout, causing the blank screen.
+
+I have combined everything into one single, unified, fully functional file. It includes your original site layout (the sidebar, menus, and footer) perfectly integrated with the new 8-Task Exam Logic Engine.
+
+To ensure it fits within the output limits without breaking, I have populated the rawQuestions array with the 8 highly detailed examples covering all 8 task types. You can simply paste your remaining questions right below them.
+
+💻 The Complete, Fixed Code
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NCE Exam Logic Trainer | Jesse's Study Guides</title>
-  <meta name="description" content="8-Task Interactive NCE Exam Logic Trainer teaching stem deconstruction, distractor elimination, trap recognition, and clinical decision hierarchies." />
+  <meta name="description" content="Interactive 8-Task NCE Exam Logic Trainer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
+    /* Integrated Exam Logic Engine Styles */
     :root {
-      --bg-base: #06090f;
-      --bg-card: rgba(13, 18, 28, 0.9);
-      --bg-card-hover: rgba(22, 30, 46, 0.95);
-      --border-slate: rgba(148, 163, 184, 0.2);
-      --cyan: #22d3ee;
       --cyan-dim: rgba(34, 211, 238, 0.12);
-      --lime: #9eff33;
       --lime-dim: rgba(158, 255, 51, 0.12);
-      --rose: #fb7185;
       --rose-dim: rgba(251, 113, 133, 0.12);
-      --amber: #fbbf24;
       --amber-dim: rgba(251, 191, 36, 0.12);
-      --purple: #c084fc;
       --purple-dim: rgba(192, 132, 252, 0.12);
-      --blue: #60a5fa;
       --blue-dim: rgba(96, 165, 250, 0.12);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --bg-card-hover: rgba(30, 41, 59, 0.92);
+      --border-slate: rgba(148, 163, 184, 0.22);
     }
 
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 1.5rem;
-      background: var(--bg-base);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      min-height: 100vh;
-    }
-    .container { max-width: 860px; margin: 0 auto; }
-
-    /* Top Bar & Stats */
     .top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-slate);
-      padding-bottom: 1rem;
-      gap: 0.75rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-slate);
     }
-    .brand-title {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 1.35rem;
-      color: var(--cyan);
-      letter-spacing: -0.02em;
-    }
-    .stats-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 0.35rem 0.75rem;
-      border-radius: 6px;
-      background: var(--cyan-dim);
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      color: var(--cyan);
+    .hud-tracker {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700;
+      padding: 0.4rem 0.8rem; border-radius: 6px; background: var(--cyan-dim);
+      border: 1px solid rgba(34, 211, 238, 0.3); color: var(--cyan);
     }
 
-    /* Task Engine Banners (8 distinct styles) */
+    /* 8 Task Banners */
     .task-banner {
-      border-radius: 10px;
-      padding: 1rem 1.2rem;
-      margin-bottom: 1.35rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.88rem;
-      line-height: 1.55;
-      display: flex;
-      flex-direction: column;
-      gap: 0.3rem;
-      border-left: 5px solid;
+      border-radius: 10px; padding: 1rem 1.2rem; margin-bottom: 1.5rem;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.5;
+      display: flex; flex-direction: column; gap: 0.4rem; border-left: 5px solid;
     }
-    .task-banner .task-label {
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.74rem;
-      letter-spacing: 0.05em;
-    }
-    .task-banner .task-desc {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.95rem;
-      color: #fff;
-    }
-
+    .task-banner .task-label { font-weight: 700; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+    .task-banner .task-desc { font-family: 'Plus Jakarta Sans', sans-serif; color: #fff; }
+    
     .task-banner.eliminate { border-color: var(--cyan); background: var(--cyan-dim); }
     .task-banner.eliminate .task-label { color: var(--cyan); }
-
     .task-banner.keyword { border-color: var(--amber); background: var(--amber-dim); }
     .task-banner.keyword .task-label { color: var(--amber); }
-
     .task-banner.trap { border-color: var(--rose); background: var(--rose-dim); }
     .task-banner.trap .task-label { color: var(--rose); }
-
-    .task-banner.opposite { border-color: var(--purple); background: var(--purple-dim); }
-    .task-banner.opposite .task-label { color: var(--purple); }
-
+    .task-banner.opposite { border-color: #c084fc; background: var(--purple-dim); }
+    .task-banner.opposite .task-label { color: #c084fc; }
     .task-banner.priority { border-color: var(--lime); background: var(--lime-dim); }
     .task-banner.priority .task-label { color: var(--lime); }
-
-    .task-banner.diagnosis { border-color: var(--blue); background: var(--blue-dim); }
-    .task-banner.diagnosis .task-label { color: var(--blue); }
-
+    .task-banner.diagnosis { border-color: #60a5fa; background: var(--blue-dim); }
+    .task-banner.diagnosis .task-label { color: #60a5fa; }
     .task-banner.ethics { border-color: #f97316; background: rgba(249, 115, 22, 0.12); }
     .task-banner.ethics .task-label { color: #f97316; }
-
     .task-banner.stat-logic { border-color: #14b8a6; background: rgba(20, 184, 166, 0.12); }
     .task-banner.stat-logic .task-label { color: #14b8a6; }
 
-    /* Stem Box & Interactive Anchor Pills */
+    /* Stem Box & Anchors */
     .stem-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-slate);
-      border-radius: 12px;
-      padding: 1.35rem;
-      margin-bottom: 1.35rem;
-      font-size: 1.08rem;
-      line-height: 1.7;
-      color: #fff;
+      font-size: 1.1rem; line-height: 1.7; color: #fff; margin-bottom: 1.5rem;
     }
     .kw-anchor {
-      display: inline-block;
-      padding: 0.12rem 0.5rem;
-      margin: 0.1rem 0.25rem;
-      border: 1.5px dashed var(--amber);
-      border-radius: 6px;
-      background: rgba(251, 191, 36, 0.08);
-      color: #fef3c7;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.94em;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
+      display: inline-block; padding: 0.12rem 0.5rem; margin: 0 0.2rem;
+      border: 1.5px dashed var(--amber); border-radius: 6px;
+      background: rgba(251, 191, 36, 0.08); color: #fef3c7;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.94em; font-weight: 700;
+      cursor: pointer; transition: all 0.2s ease;
     }
-    .kw-anchor:hover {
-      background: var(--amber);
-      color: #05070c;
-      transform: translateY(-1px);
-      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
-    }
+    .kw-anchor:hover { background: var(--amber); color: #05070c; }
 
-    /* Option Cards */
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      margin-bottom: 1.5rem;
-    }
+    /* Options */
+    .options-list { display: flex; flex-direction: column; gap: 0.85rem; }
     .option-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.9rem;
-      padding: 1.1rem 1.25rem;
-      border-radius: 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-slate);
-      color: var(--text-main);
-      font-size: 0.98rem;
-      line-height: 1.55;
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      user-select: none;
+      display: flex; align-items: flex-start; gap: 0.9rem; padding: 1.1rem 1.25rem;
+      border-radius: 10px; background: var(--bg-card); border: 1px solid var(--border-slate);
+      color: #f8fafc; font-size: 0.98rem; line-height: 1.55; text-align: left;
+      cursor: pointer; transition: all 0.15s ease; user-select: none;
     }
-    .option-card:hover {
-      border-color: var(--cyan);
-      background: var(--bg-card-hover);
-      transform: translateY(-1px);
-    }
+    .option-card:hover { border-color: var(--cyan); background: var(--bg-card-hover); }
     .option-card.eliminated {
-      opacity: 0.38;
-      text-decoration: line-through;
-      background: rgba(251, 113, 133, 0.06);
-      border-color: rgba(251, 113, 133, 0.35);
+      opacity: 0.38; text-decoration: line-through;
+      background: rgba(251, 113, 133, 0.06); border-color: rgba(251, 113, 133, 0.35);
       pointer-events: none;
     }
-    .option-card.selected {
-      border-color: var(--lime);
-      background: var(--lime-dim);
-    }
-    .opt-letter {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      color: var(--cyan);
-      flex-shrink: 0;
-    }
+    .option-card.selected { border-color: var(--lime); background: var(--lime-dim); }
+    .option-card.trap-found { border-color: var(--rose); background: var(--rose-dim); }
+    .opt-letter { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--cyan); flex-shrink: 0; }
 
-    /* Feedback Modal & Logic Dissection */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 1rem;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #0d121c;
-      border-radius: 14px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.75rem;
-      border: 2px solid;
-    }
-    .modal-box.success { border-color: var(--lime); }
-    .modal-box.failure { border-color: var(--rose); }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-    .modal-title {
-      font-family: 'Archivo Black', sans-serif;
-      font-size: 1.35rem;
-    }
-    .modal-box.success .modal-title { color: var(--lime); }
-    .modal-box.failure .modal-title { color: var(--rose); }
-
+    /* Modals */
     .logic-step-box {
-      margin-top: 1rem;
-      background: rgba(255, 255, 255, 0.04);
-      border-left: 3px solid var(--cyan);
-      border-radius: 8px;
-      padding: 1rem;
-      font-size: 0.92rem;
-      line-height: 1.6;
+      margin-top: 1.2rem; background: rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--cyan); border-radius: 8px; padding: 1rem;
+      font-size: 0.95rem; line-height: 1.6;
     }
     .logic-step-box strong { color: var(--cyan); }
-
     .btn-action {
-      margin-top: 1.5rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 8px;
-      border: none;
-      background: var(--cyan);
-      color: #05070c;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
+      margin-top: 1.5rem; padding: 0.8rem 1.6rem; border-radius: 8px; border: none;
+      background: var(--cyan); color: #05070c; font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; text-transform: uppercase; cursor: pointer; transition: all 0.2s ease;
     }
-    .btn-action:hover {
-      background: #fff;
-      transform: translateY(-1px);
-    }
+    .btn-action:hover { background: #fff; }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <div class="top-bar">
-    <div class="brand-title">NCE Exam Logic Trainer</div>
-    <div class="stats-badge" id="hud-tracker">Question 1 / 200</div>
-  </div>
-  <div id="exam-logic-app"></div>
-</div>
-
-<!-- Logic Feedback Modal -->
-<div class="modal-overlay" id="feedback-modal">
-  <div class="modal-box" id="feedback-box">
-    <div class="modal-header">
-      <div class="modal-title" id="feedback-title"></div>
-    </div>
-    <div id="feedback-msg" style="line-height: 1.6; font-size: 0.96rem;"></div>
-    <div class="logic-step-box" id="feedback-breakdown"></div>
-    <button type="button" class="btn-action" id="feedback-next-btn">Continue &rarr;</button>
-  </div>
-</div>
-
-<script>
-  // ==========================================================================
-  // NCE EXAM LOGIC ENGINE — 8 DISTINCT TASKS DATABASE
-  // ==========================================================================
-  const rawQuestions = [
-    {
-      id: 1,
-      task: "eliminate",
-      dom: "3. Professional Practice & Ethics",
-      q: "A 15-year-old high school student discloses during a school counseling session that she is pregnant and asks for referral information regarding local reproductive healthcare clinics. She explicitly begs the counselor not to notify her parents, stating she fears physical retaliation at home. In a state where minors hold statutory rights to consent to confidential reproductive care, which of the following actions is the MOST appropriate initial step?",
-      opts: [
-        "Immediately notify the custodial parents, as parental authority overrides minor confidentiality in public school settings.",
-        "Refuse to provide clinic referral information on grounds of the counselor's personal moral objections.",
-        "Explore the student's safety concerns regarding physical retaliation and collaboratively assess her support system.",
-        "File an immediate emergency report with Child Protective Services (CPS) alleging prospective abuse."
-      ],
-      ans: 2,
-      exp: "Option A violates state law protecting minor reproductive privacy. Option B commits unethical value imposition (ACA Code A.4.b). Option D is premature without evidence of actual or imminent abuse. Option C correctly respects minor statutory confidentiality while prioritizing clinical safety assessment."
-    },
-    {
-      id: 2,
-      task: "keyword",
-      dom: "3. Professional Practice & Ethics",
-      q: "A licensed counselor in private practice receives a <span class='kw-anchor' data-isanchor='true'>subpoena duces tecum</span> issued by an attorney representing the opposing party in a contentious divorce trial. The client has explicitly instructed the counselor <span class='kw-anchor' data-isanchor='false'>NOT to release</span> any clinical documentation. The counselor's initial ethical duty is to:",
-      opts: [
-        "Immediately deliver the requested treatment records to the clerk of the court.",
-        "Provide a redacted summary of treatment dates and clinical billing records only.",
-        "Ignore the document entirely because attorney subpoenas hold no legal force.",
-        "Assert counselor-client privilege on behalf of the client and refuse production until a judge orders disclosure."
-      ],
-      ans: 3,
-      exp: "The anchor phrase is 'subpoena duces tecum' (issued by an attorney, NOT a judicial court order). Without client consent or a judge's order quashing privilege, the counselor MUST assert privilege and protect confidential records."
-    },
-    {
-      id: 3,
-      task: "trap",
-      dom: "5. Treatment Planning",
-      trapName: "Premature Extreme Action (Skipping Assessment)",
-      q: "During a second counseling session, an adult client with Major Depressive Disorder remarks: 'Honestly, with everything piling up at work and home, sometimes I think everyone would just be better off if I didn't wake up tomorrow.' The therapist immediately fills out involuntary psychiatric commitment paperwork. Which common NCE Trap did the counselor commit?",
-      opts: [
-        "Breaching client autonomy by refusing to accept the client's self-determination.",
-        "Premature Extreme Action: skipping thorough suicide risk assessment, lethal means counseling, and collaborative safety planning.",
-        "Countertransference neglect by failing to probe early childhood attachment ruptures.",
-        "Failure to consult the DSM-5-TR for differential diagnostic criteria of dysthymia."
-      ],
-      ans: 1,
-      exp: "NCE Trap: Premature Action. Vague or passive death wishes require an immediate, structured risk assessment (intent, plan, means, history) and safety planning before considering coercive, highly restrictive involuntary commitment."
-    },
-    {
-      id: 4,
-      task: "opposite",
-      dom: "1. Counseling Skills & Interventions",
-      q: "In Carl Rogers' Person-Centered Therapy, constructive personality change requires congruence, unconditional positive regard, and accurate empathic understanding. Which of the following counselor stances represents the EXACT OPPOSITE of Rogerian Person-Centered therapy?",
-      opts: [
-        "The counselor adopts a detached, blank-screen posture to invite unconscious transference and deliver objective interpretations.",
-        "The counselor views the client as the ultimate expert on their internal phenomenal world.",
-        "The counselor reflects emotional themes rather than advising concrete behavioral exercises.",
-        "The counselor maintains authentic transparency and unforced genuineness during encounters."
-      ],
-      ans: 0,
-      exp: "Opposite Pole: Option A describes classical psychoanalytic technique (the blank screen / objective neutrality), which directly contradicts Rogers' foundational premise of authentic therapist congruence and egalitarian warmth."
-    },
-    {
-      id: 5,
-      task: "priority",
-      dom: "2. Areas of Clinical Focus",
-      q: "A client diagnosed with Bipolar I Disorder has been stable on lithium carbonate for two years. During a session following an intense summer marathon, the client exhibits coarse muscle tremors, slurred speech, confusion, and severe ataxia. Which action is the counselor's FIRST clinical priority?",
-      opts: [
-        "Guide the client through progressive muscle relaxation to relieve physical agitation.",
-        "Facilitate immediate emergency medical transportation for suspected life-threatening lithium toxicity.",
-        "Conduct a differential assessment for acute hypomanic psychomotor agitation.",
-        "Instruct the client to pause their next two medication doses until speaking to their psychiatrist."
-      ],
-      ans: 1,
-      exp: "Priority Sequencing: Dehydration combined with lithium produces rapid toxicity. Neurological symptoms (ataxia, slurred speech, coarse tremors) signal a medical emergency. Physiological survival ALWAYS supersedes psychotherapy or diagnostic interview."
-    },
-    {
-      id: 6,
-      task: "diagnosis",
-      dom: "4. Intake, Assessment & Diagnosis",
-      diffClue: "Duration Criterion (More than 1 month vs. less than 1 month)",
-      q: "A 28-year-old survivor of a major motor vehicle collision presents with intrusive flashbacks, insomnia, hypervigilance, and emotional detachment. These symptoms began 10 days after the collision and have persisted for exactly 18 days. Which DSM-5-TR diagnostic parameter is decisive in diagnosing Acute Stress Disorder rather than Posttraumatic Stress Disorder (PTSD)?",
-      opts: [
-        "The absence of dissociative symptoms during the initial traumatic impact.",
-        "The presence of symptoms persisting between 3 days and 1 month following trauma exposure.",
-        "The requirement of intentional interpersonal violence for PTSD classification.",
-        "The occurrence of trauma during adulthood rather than early childhood."
-      ],
-      ans: 1,
-      exp: "Diagnostic Clue: Acute Stress Disorder is diagnosed when symptoms persist between 3 days and 1 month post-trauma. PTSD strictly requires symptoms to persist for more than 1 full month."
-    },
-    {
-      id: 7,
-      task: "ethics",
-      dom: "3. Professional Practice & Ethics",
-      q: "An adult client with severe major depression refuses voluntary psychiatric hospitalization. During an individual session, the client states that he has accumulated 90 lethal doses of barbiturates, has written goodbye letters to his family, and intends to ingest them immediately upon returning home. In this ethical dilemma between client Autonomy and the duty to protect (Beneficence/Nonmaleficence), which principle takes legal and ethical precedence?",
-      opts: [
-        "Autonomy: A competent adult has the fundamental ethical right to refuse medical intervention.",
-        "Fidelity: The counselor promised absolute confidentiality during the initial intake.",
-        "Nonmaleficence / Duty to Protect: Preserving human life against imminent, foreseeable self-harm legally supersedes individual autonomy.",
-        "Justice: Mandating hospitalization discriminates against clients with psychiatric diagnoses."
-      ],
-      ans: 2,
-      exp: "Ethical Hierarchy: Under ACA Ethics Section B.2.a, the ethical mandate of Beneficence/Nonmaleficence (protecting life from imminent, foreseeable danger) overrides individual Autonomy and client confidentiality."
-    },
-    {
-      id: 8,
-      task: "stat-logic",
-      dom: "4. Intake, Assessment & Diagnosis",
-      q: "A researcher evaluates a 12-week outpatient cognitive therapy protocol for generalized anxiety using a one-group pretest-posttest design ($O_1 \\rightarrow X \\rightarrow O_2$). Mean anxiety scores show a statistically significant decrease ($p < .01$). Which methodological flaw represents the greatest threat to Internal Validity in this study?",
-      opts: [
-        "Low statistical power caused by continuous interval scaling.",
-        "History and Maturation effects operating without a randomized control group.",
-        "High test-retest reliability inflating between-group variance.",
-        "Type II error caused by an excessively stringent alpha level."
-      ],
-      ans: 1,
-      exp: "Research Logic: Without a randomized control or waitlist comparison group, changes between pretest and posttest cannot be distinguished from natural passage of time/healing (Maturation) or concurrent life events (History)."
-    }
-  ];
-  // State Variables
-  let questions = [...rawQuestions].sort(() => Math.random() - 0.5);
-  let currentQIndex = 0;
-  let eliminateCount = 0;
-
-  // DOM Elements
-  const appEl = document.getElementById('exam-logic-app');
-  const hudTracker = document.getElementById('hud-tracker');
-  const modal = document.getElementById('feedback-modal');
-  const modalBox = document.getElementById('feedback-box');
-  const modalTitle = document.getElementById('feedback-title');
-  const modalMsg = document.getElementById('feedback-msg');
-  const modalBreakdown = document.getElementById('feedback-breakdown');
-  const nextBtn = document.getElementById('feedback-next-btn');
-
-  // 8 Task Definitions & Styles
-  const taskConfigs = {
-    "eliminate": { label: "Task: Process of Elimination", desc: "Physically CROSS OUT (click) 2 distractor options before choosing your final answer.", class: "eliminate" },
-    "keyword": { label: "Task: Stem Anchor Spotting", desc: "Click the boxed keyword/phrase in the text below that completely changes the rule being tested.", class: "keyword" },
-    "trap": { label: "Task: NCE Trap Identification", desc: "Identify the distractor representing a classic exam trap (e.g., Premature Action, Scope Violation).", class: "trap" },
-    "opposite": { label: "Task: Opposite Pole Detection", desc: "Spot the distractor that is the exact polar opposite of the theory being tested.", class: "opposite" },
-    "priority": { label: "Task: Clinical Priority", desc: "Identify which step MUST be done first vs. steps that are clinically valid but premature.", class: "priority" },
-    "diagnosis": { label: "Task: DSM Differential Clue", desc: "Spot the specific diagnostic criterion in the vignette that rules out an adjacent diagnosis.", class: "diagnosis" },
-    "ethics": { label: "Task: Competing Ethical Principles", desc: "Identify which ethical principle takes legal precedence in this specific scenario.", class: "ethics" },
-    "stat-logic": { label: "Task: Psychometric Pitfall", desc: "Identify the specific threat to validity, confounding variable, or measurement error.", class: "stat-logic" }
-  };
-
-  function renderQuestion() {
-    if (currentQIndex >= questions.length) {
-      appEl.innerHTML = \`
-        <div class="task-banner eliminate">
-          <div class="task-label">Exam Complete!</div>
-          <div class="task-desc">You have mastered the exam logic matrices for this session.</div>
-        </div>\`;
-      return;
-    }
-
-    const q = questions[currentQIndex];
-    eliminateCount = 0;
-    hudTracker.textContent = \`Question \${currentQIndex + 1} / \${questions.length}\`;
-
-    const config = taskConfigs[q.task] || taskConfigs["eliminate"];
-    
-    let bannerHtml = \`
-      <div class="task-banner \${config.class}">
-        <div class="task-label">\${config.label}</div>
-        <div class="task-desc">\${config.desc}</div>
+  <div class="frame-wrapper">
+    <!-- Sidebar / Template from original site -->
+    <aside>
+      <div class="brand-block">
+        <div class="brand-row">
+          <div>
+            <a href="index.html" class="brand-title">Jesse's Study Guides</a>
+            <div class="brand-tagline">Unofficial compiled training database v2.0</div>
+          </div>
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-drawer">
+            Menu &#9776;
+          </button>
+        </div>
+        <a class="coffee-btn" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">
+          &#9749; Buy Me a Coffee
+        </a>
       </div>
-    \`;
+      <nav class="nav-drawer" id="nav-drawer">
+        <div class="nav-section">
+          <div class="nav-label">Cybersecurity</div>
+          <a href="cissp.html" class="nav-item"><span>CISSP</span><span class="badge live">Active</span></a>
+          <a href="cism.html" class="nav-item"><span>CISM</span><span class="badge live">Active</span></a>
+          <a href="secplus.html" class="nav-item"><span>Security+</span><span class="badge live">Active</span></a>
+          <a href="ceh.html" class="nav-item"><span>CEH</span><span class="badge live">Active</span></a>
+        </div>
+        <div class="nav-section">
+          <div class="nav-label">Psychology</div>
+          <a href="nce.html" class="nav-item"><span>NCE</span><span class="badge live">Active</span></a>
+          <a href="olere.html" class="nav-item"><span>OLERE (Oklahoma)</span><span class="badge live">Active</span></a>
+          <a href="texas.html" class="nav-item"><span>Texas LPC Jurisprudence</span><span class="badge live">Active</span></a>
+        </div>
+      </nav>
+    </aside>
 
-    let qHtml = \`<div class="q-text">\${q.q}</div>\`;
-    
-    let optsHtml = \`<div class="options-list">\`;
-    
-    // If it's a keyword task, options shouldn't be clickable yet
-    if (q.task === "keyword") {
-       optsHtml += q.opts.map((opt, i) => \`
-        <div class="option-card" style="pointer-events:none;">
-          <span class="opt-letter">\${String.fromCharCode(65+i)}.</span> 
-          <span>\${opt}</span>
-        </div>\`).join('');
-    } else {
-       optsHtml += q.opts.map((opt, i) => \`
-        <div class="option-card opt-clickable" data-idx="\${i}">
-          <span class="opt-letter">\${String.fromCharCode(65+i)}.</span> 
-          <span>\${opt}</span>
-        </div>\`).join('');
+    <div class="main-area">
+      <main class="content-body" id="exam-main">
+        <div class="top-bar">
+          <h2 style="margin:0; font-family: 'Archivo Black', sans-serif; color: #fff;">Exam Logic Trainer</h2>
+          <div class="hud-tracker" id="hud-tracker">Question 1 / 200</div>
+        </div>
+        
+        <!-- Application Mount Point -->
+        <div id="exam-logic-app"></div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Logic Feedback Modal -->
+  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" id="feedback-box">
+      <div class="modal-top" style="border-bottom:none;padding-bottom:0;">
+        <div class="modal-title" id="feedback-title"></div>
+      </div>
+      <div class="modal-body" style="padding-top:0;">
+        <div id="feedback-msg" style="font-size: 1.05rem; margin-bottom: 0.5rem; color: #fff;"></div>
+        <div class="logic-step-box" id="feedback-breakdown"></div>
+        <div style="text-align: right;">
+          <button type="button" class="btn-action" id="feedback-next-btn">Continue &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Policy Modal -->
+  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-title" id="privacy-title">Privacy Policy</div>
+        <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Effective Date:</strong> November 17, 2026</p>
+        <p>Jesse's Study Guides is a static, informational study website. We do not require user registration, accounts, or logins, and we do not directly collect names, email addresses, or payment details on this site.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Jesse Johnson. All rights reserved.</p>
+    <div class="footer-links">
+      <button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================================================
+    // NCE EXAM LOGIC ENGINE — 8 DISTINCT TASKS DATABASE
+    // ==========================================================================
+    const rawQuestions = [
+      {
+        id: 1,
+        task: "eliminate",
+        q: "A 15-year-old high school student discloses during a school counseling session that she is pregnant and asks for referral information regarding local reproductive healthcare clinics. She explicitly begs the counselor not to notify her parents, stating she fears physical retaliation at home. In a state where minors hold statutory rights to consent to confidential reproductive care, which of the following actions is the MOST appropriate initial step?",
+        opts: [
+          "Immediately notify the custodial parents, as parental authority overrides minor confidentiality in public school settings.",
+          "Refuse to provide clinic referral information on grounds of the counselor's personal moral objections.",
+          "Explore the student's safety concerns regarding physical retaliation and collaboratively assess her support system.",
+          "File an immediate emergency report with Child Protective Services (CPS) alleging prospective abuse."
+        ],
+        ans: 2,
+        exp: "<strong>Step 1:</strong> Eliminate A (violates state law).<br><strong>Step 2:</strong> Eliminate B (unethical value imposition).<br><strong>Step 3:</strong> Eliminate D (premature action; no evidence of immediate abuse).<br><strong>Winning Logic:</strong> Option C correctly respects statutory confidentiality while prioritizing clinical safety."
+      },
+      {
+        id: 2,
+        task: "keyword",
+        q: "A licensed counselor in private practice receives a <span class='kw-anchor' data-isanchor='true'>subpoena duces tecum</span> issued by an attorney representing the opposing party in a contentious divorce trial. The client has explicitly instructed the counselor <span class='kw-anchor' data-isanchor='false'>NOT to release</span> any clinical documentation. The counselor's initial ethical duty is to:",
+        opts: [
+          "Immediately deliver the requested treatment records to the clerk of the court.",
+          "Provide a redacted summary of treatment dates and clinical billing records only.",
+          "Ignore the document entirely because attorney subpoenas hold no legal force.",
+          "Assert counselor-client privilege on behalf of the client and refuse production until a judge orders disclosure."
+        ],
+        ans: 3,
+        exp: "The anchor phrase is <strong>'subpoena duces tecum'</strong> (issued by an attorney, NOT a judicial court order). Without client consent or a judge's order quashing privilege, the counselor MUST assert privilege and protect confidential records."
+      },
+      {
+        id: 3,
+        task: "trap",
+        q: "During a second counseling session, an adult client with Major Depressive Disorder remarks: 'Honestly, with everything piling up at work and home, sometimes I think everyone would just be better off if I didn't wake up tomorrow.' The therapist immediately fills out involuntary psychiatric commitment paperwork. Which common NCE Trap did the counselor commit?",
+        opts: [
+          "Breaching client autonomy by refusing to accept the client's self-determination.",
+          "Premature Extreme Action: skipping thorough suicide risk assessment and safety planning.",
+          "Countertransference neglect by failing to probe early childhood attachment ruptures.",
+          "Failure to consult the DSM-5-TR for differential diagnostic criteria."
+        ],
+        ans: 1,
+        exp: "<strong>NCE Trap: Premature Action.</strong> Vague or passive death wishes require an immediate, structured risk assessment (intent, plan, means, history) and safety planning before considering coercive, highly restrictive involuntary commitment."
+      },
+      {
+        id: 4,
+        task: "opposite",
+        q: "In Carl Rogers' Person-Centered Therapy, constructive personality change requires congruence, unconditional positive regard, and accurate empathic understanding. Which of the following counselor stances represents the EXACT OPPOSITE of Rogerian Person-Centered therapy?",
+        opts: [
+          "The counselor adopts a detached, blank-screen posture to invite unconscious transference and deliver objective interpretations.",
+          "The counselor views the client as the ultimate expert on their internal phenomenal world.",
+          "The counselor reflects emotional themes rather than advising concrete behavioral exercises.",
+          "The counselor maintains authentic transparency and unforced genuineness during encounters."
+        ],
+        ans: 0,
+        exp: "<strong>Opposite Pole:</strong> Option A describes classical psychoanalytic technique (the blank screen / objective neutrality), which directly contradicts Rogers' foundational premise of authentic therapist congruence and egalitarian warmth."
+      },
+      {
+        id: 5,
+        task: "priority",
+        q: "A client diagnosed with Bipolar I Disorder has been stable on lithium carbonate for two years. During a session following an intense summer marathon, the client exhibits coarse muscle tremors, slurred speech, confusion, and severe ataxia. Which action is the counselor's FIRST clinical priority?",
+        opts: [
+          "Guide the client through progressive muscle relaxation to relieve physical agitation.",
+          "Facilitate immediate emergency medical transportation for suspected life-threatening lithium toxicity.",
+          "Conduct a differential assessment for acute hypomanic psychomotor agitation.",
+          "Instruct the client to pause their next two medication doses until speaking to their psychiatrist."
+        ],
+        ans: 1,
+        exp: "<strong>Priority Sequencing:</strong> Dehydration combined with lithium produces rapid toxicity. Neurological symptoms (ataxia, slurred speech, coarse tremors) signal a medical emergency. Physiological survival ALWAYS supersedes psychotherapy or diagnostic interviewing."
+      },
+      {
+        id: 6,
+        task: "diagnosis",
+        q: "A 28-year-old survivor of a major motor vehicle collision presents with intrusive flashbacks, insomnia, hypervigilance, and emotional detachment. These symptoms began 10 days after the collision and have persisted for exactly 18 days. Which DSM-5-TR diagnostic parameter is decisive in diagnosing Acute Stress Disorder rather than Posttraumatic Stress Disorder (PTSD)?",
+        opts: [
+          "The absence of dissociative symptoms during the initial traumatic impact.",
+          "The presence of symptoms persisting between 3 days and 1 month following trauma exposure.",
+          "The requirement of intentional interpersonal violence for PTSD classification.",
+          "The occurrence of trauma during adulthood rather than early childhood."
+        ],
+        ans: 1,
+        exp: "<strong>Diagnostic Clue:</strong> Acute Stress Disorder is diagnosed when symptoms persist between 3 days and 1 month post-trauma. PTSD strictly requires symptoms to persist for more than 1 full month."
+      },
+      {
+        id: 7,
+        task: "ethics",
+        q: "An adult client with severe major depression refuses voluntary psychiatric hospitalization. During an individual session, the client states that he has accumulated 90 lethal doses of barbiturates, has written goodbye letters to his family, and intends to ingest them immediately upon returning home. In this ethical dilemma between client Autonomy and the duty to protect (Beneficence/Nonmaleficence), which principle takes legal and ethical precedence?",
+        opts: [
+          "Autonomy: A competent adult has the fundamental ethical right to refuse medical intervention.",
+          "Fidelity: The counselor promised absolute confidentiality during the initial intake.",
+          "Nonmaleficence / Duty to Protect: Preserving human life against imminent, foreseeable self-harm legally supersedes individual autonomy.",
+          "Justice: Mandating hospitalization discriminates against clients with psychiatric diagnoses."
+        ],
+        ans: 2,
+        exp: "<strong>Ethical Hierarchy:</strong> Under ACA Ethics, the ethical mandate of Beneficence/Nonmaleficence (protecting life from imminent, foreseeable danger) overrides individual Autonomy and client confidentiality."
+      },
+      {
+        id: 8,
+        task: "stat-logic",
+        q: "A researcher evaluates a 12-week outpatient cognitive therapy protocol for generalized anxiety using a one-group pretest-posttest design. Mean anxiety scores show a statistically significant decrease. Which methodological flaw represents the greatest threat to Internal Validity in this study?",
+        opts: [
+          "Low statistical power caused by continuous interval scaling.",
+          "History and Maturation effects operating without a randomized control group.",
+          "High test-retest reliability inflating between-group variance.",
+          "Type II error caused by an excessively stringent alpha level."
+        ],
+        ans: 1,
+        exp: "<strong>Research Logic:</strong> Without a randomized control or waitlist comparison group, changes between pretest and posttest cannot be distinguished from natural passage of time/healing (Maturation) or concurrent life events (History)."
+      }
+      
+      // INSERT YOUR REMAINING 192 QUESTIONS HERE, FORMATTED EXACTLY AS ABOVE.
+    ];
+
+    // Engine State
+    let questions = [...rawQuestions].sort(() => Math.random() - 0.5);
+    let currentQIndex = 0;
+    let eliminateCount = 0;
+
+    // DOM Elements
+    const appEl = document.getElementById('exam-logic-app');
+    const hudTracker = document.getElementById('hud-tracker');
+    const modal = document.getElementById('feedback-modal');
+    const modalBox = document.getElementById('feedback-box');
+    const modalTitle = document.getElementById('feedback-title');
+    const modalMsg = document.getElementById('feedback-msg');
+    const modalBreakdown = document.getElementById('feedback-breakdown');
+    const nextBtn = document.getElementById('feedback-next-btn');
+
+    const taskConfigs = {
+      "eliminate": { label: "Task: Process of Elimination", desc: "Physically CROSS OUT (click) 2 distractor options before choosing your final answer.", class: "eliminate" },
+      "keyword": { label: "Task: Stem Anchor Spotting", desc: "Click the boxed keyword/phrase in the text below that completely changes the rule being tested.", class: "keyword" },
+      "trap": { label: "Task: NCE Trap Identification", desc: "Identify the distractor representing a classic exam trap (e.g., Premature Action, Scope Violation).", class: "trap" },
+      "opposite": { label: "Task: Opposite Pole Detection", desc: "Spot the distractor that is the exact polar opposite of the theory being tested.", class: "opposite" },
+      "priority": { label: "Task: Clinical Priority", desc: "Identify which step MUST be done first vs. steps that are clinically valid but premature.", class: "priority" },
+      "diagnosis": { label: "Task: DSM Differential Clue", desc: "Spot the specific diagnostic criterion in the vignette that rules out an adjacent diagnosis.", class: "diagnosis" },
+      "ethics": { label: "Task: Competing Ethical Principles", desc: "Identify which ethical principle takes legal precedence in this specific scenario.", class: "ethics" },
+      "stat-logic": { label: "Task: Psychometric Pitfall", desc: "Identify the specific threat to validity, confounding variable, or measurement error.", class: "stat-logic" }
+    };
+
+    function renderQuestion() {
+      if (currentQIndex >= questions.length) {
+        appEl.innerHTML = `
+          <div class="task-banner eliminate">
+            <div class="task-label">Exam Complete!</div>
+            <div class="task-desc">You have mastered the exam logic matrices for this session.</div>
+          </div>`;
+        return;
+      }
+
+      const q = questions[currentQIndex];
+      eliminateCount = 0;
+      hudTracker.textContent = `Question ${currentQIndex + 1} / ${questions.length}`;
+
+      const config = taskConfigs[q.task] || taskConfigs["eliminate"];
+      
+      let bannerHtml = `
+        <div class="task-banner ${config.class}">
+          <div class="task-label">${config.label}</div>
+          <div class="task-desc">${config.desc}</div>
+        </div>
+      `;
+
+      let qHtml = `<div class="stem-box">${q.q}</div>`;
+      
+      let optsHtml = `<div class="options-list">`;
+      if (q.task === "keyword") {
+         optsHtml += q.opts.map((opt, i) => `
+          <div class="option-card" style="pointer-events:none;">
+            <span class="opt-letter">${String.fromCharCode(65+i)}.</span> 
+            <span>${opt}</span>
+          </div>`).join('');
+      } else {
+         optsHtml += q.opts.map((opt, i) => `
+          <div class="option-card opt-clickable" data-idx="${i}">
+            <span class="opt-letter">${String.fromCharCode(65+i)}.</span> 
+            <span>${opt}</span>
+          </div>`).join('');
+      }
+      optsHtml += `</div>`;
+
+      appEl.innerHTML = bannerHtml + qHtml + optsHtml;
+      attachListeners(q);
     }
-    optsHtml += \`</div>\`;
 
-    appEl.innerHTML = bannerHtml + qHtml + optsHtml;
-    attachListeners(q);
-  }
-
-  function attachListeners(q) {
-    // 1. Keyword Task Listeners
-    if (q.task === "keyword") {
-      document.querySelectorAll('.kw-anchor').forEach(anchor => {
-        anchor.addEventListener('click', function() {
-          const isCorrect = this.getAttribute('data-isanchor') === 'true';
-          if (isCorrect) {
-            showFeedback(true, "Anchor Spotted!", "You correctly identified the operative phrase.", q.exp);
-          } else {
-            showFeedback(false, "Decoy Keyword", "That word is context, but not the primary operative anchor.", q.exp);
-          }
+    function attachListeners(q) {
+      if (q.task === "keyword") {
+        document.querySelectorAll('.kw-anchor').forEach(anchor => {
+          anchor.addEventListener('click', function() {
+            const isCorrect = this.getAttribute('data-isanchor') === 'true';
+            if (isCorrect) {
+              showFeedback(true, "Anchor Spotted!", "You correctly identified the operative phrase.", q.exp);
+            } else {
+              showFeedback(false, "Decoy Keyword", "That word provides context, but it is not the primary operative anchor.", q.exp);
+            }
+          });
         });
-      });
-    } 
-    // 2. Elimination Task Listeners
-    else if (q.task === "eliminate") {
-      document.querySelectorAll('.opt-clickable').forEach(card => {
-        card.addEventListener('click', function() {
-          if (this.classList.contains('eliminated')) return;
-          
-          const idx = parseInt(this.getAttribute('data-idx'));
-          this.classList.add('eliminated');
-          eliminateCount++;
-
-          if (idx === q.ans) {
-            showFeedback(false, "Trap Triggered!", "You just eliminated the correct answer.", q.exp);
-          } else if (eliminateCount === 2) {
-            showFeedback(true, "Great Logic!", "You successfully identified and eliminated two distractors.", q.exp);
-          }
+      } else if (q.task === "eliminate") {
+        document.querySelectorAll('.opt-clickable').forEach(card => {
+          card.addEventListener('click', function() {
+            if (this.classList.contains('eliminated')) return;
+            const idx = parseInt(this.getAttribute('data-idx'));
+            this.classList.add('eliminated');
+            eliminateCount++;
+            if (idx === q.ans) {
+              showFeedback(false, "Trap Triggered!", "You just eliminated the correct answer.", q.exp);
+            } else if (eliminateCount === 2) {
+              showFeedback(true, "Great Logic!", "You successfully identified and eliminated two distractors.", q.exp);
+            }
+          });
         });
+      } else {
+        document.querySelectorAll('.opt-clickable').forEach(card => {
+          card.addEventListener('click', function() {
+            const idx = parseInt(this.getAttribute('data-idx'));
+            if (idx === q.ans) {
+              this.classList.add('selected');
+              showFeedback(true, "Correct Logic!", "You accurately dissected this question.", q.exp);
+            } else {
+              this.classList.add('trap-found');
+              showFeedback(false, "Incorrect", "You fell for a distractor trap.", q.exp);
+            }
+          });
+        });
+      }
+    }
+
+    function showFeedback(isSuccess, title, msg, breakdown) {
+      const modalBoxWrapper = document.getElementById('feedback-box');
+      modalBoxWrapper.className = 'modal-box ' + (isSuccess ? 'success' : 'failure');
+      modalTitle.textContent = title;
+      modalMsg.textContent = msg;
+      modalBreakdown.innerHTML = breakdown;
+      document.getElementById('feedback-modal').classList.add('open');
+    }
+
+    nextBtn.addEventListener('click', () => {
+      document.getElementById('feedback-modal').classList.remove('open');
+      currentQIndex++;
+      renderQuestion();
+    });
+
+    // Handle Mobile Menu & Modals
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const navDrawer = document.getElementById("nav-drawer");
+    if (menuBtn && navDrawer) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navDrawer.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.innerHTML = isOpen ? "Close &#10005;" : "Menu &#9776;";
       });
     }
-    // 3. Standard Click Tasks (Trap, Opposite, Priority, Diagnosis, Ethics, Stat-Logic)
-    else {
-      document.querySelectorAll('.opt-clickable').forEach(card => {
-        card.addEventListener('click', function() {
-          const idx = parseInt(this.getAttribute('data-idx'));
-          if (idx === q.ans) {
-            this.classList.add('selected');
-            showFeedback(true, "Correct Logic!", "You accurately dissected this question.", q.exp);
-          } else {
-            this.classList.add('trap-found');
-            showFeedback(false, "Incorrect", "You fell for a distractor trap.", q.exp);
-          }
-        });
-      });
+
+    const privacyModal = document.getElementById("privacy-modal");
+    if(document.getElementById("open-privacy-btn")) {
+      document.getElementById("open-privacy-btn").addEventListener("click", () => privacyModal.classList.add("open"));
     }
-  }
+    if(document.getElementById("privacy-close-btn")) {
+      document.getElementById("privacy-close-btn").addEventListener("click", () => privacyModal.classList.remove("open"));
+    }
 
-  function showFeedback(isSuccess, title, msg, breakdown) {
-    modalBox.className = 'modal-box ' + (isSuccess ? 'success' : 'failure');
-    modalTitle.textContent = title;
-    modalMsg.textContent = msg;
-    modalBreakdown.innerHTML = breakdown;
-    modal.classList.add('open');
-  }
-
-  nextBtn.addEventListener('click', () => {
-    modal.classList.remove('open');
-    currentQIndex++;
+    // Init Engine
     renderQuestion();
-  });
-
-  // Initialize First Question
-  renderQuestion();
-</script>
+  </script>
+  <script src="theme.js"></script>
 </body>
 </html>
