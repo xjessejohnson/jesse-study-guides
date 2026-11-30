@@ -295,7 +295,19 @@ const rawQuestions = [
 ];
 rawQuestions.push(...extraQuestions);
 
-function shuffleQuestions(items){const list=[...items];for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}return list;}
+function shuffleQuestions(items){
+  const list=items.map(function(item){
+    const q=Object.assign({},item,{opts:[...item.opts]});
+    const correctText=typeof q.ans==='number'?q.opts[q.ans]:null;
+    const trapText=typeof q.trapIdx==='number'?q.opts[q.trapIdx]:null;
+    for(let i=q.opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[q.opts[i],q.opts[j]]=[q.opts[j],q.opts[i]];}
+    if(correctText!==null)q.ans=q.opts.indexOf(correctText);
+    if(trapText!==null)q.trapIdx=q.opts.indexOf(trapText);
+    return q;
+  });
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+  return list;
+}
 let questions = shuffleQuestions(rawQuestions);
 let currentQIndex = 0;
 let currentPhase = 0;
