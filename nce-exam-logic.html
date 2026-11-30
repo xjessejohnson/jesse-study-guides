@@ -56,7 +56,7 @@
 
 .lesson-reveal{width:100%;padding:1.05rem 1.15rem;border:1px solid rgba(49,223,255,.42);border-radius:12px;background:linear-gradient(120deg,rgba(49,223,255,.12),rgba(196,91,255,.08));color:#fff;text-align:left;font-weight:800;font-size:1rem;cursor:pointer}.lesson-reveal:hover{border-color:var(--g);background:rgba(117,255,25,.1)}.lesson-breakdown{padding:1.15rem 1.25rem;border:1px solid rgba(117,255,25,.35);border-radius:12px;background:rgba(117,255,25,.07);color:#eef6e9;line-height:1.55}.lesson-breakdown h3{margin:0 0 .55rem;color:var(--g);font-family:var(--display);font-size:1rem}.lesson-answer{margin:.3rem 0 .75rem;color:#fff;font-weight:800;font-size:1.08rem}.lesson-takeaway{margin-top:.85rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.14);color:#cceeff}.task-pill{display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:6px;border:1px solid rgba(196,91,255,.5);background:rgba(196,91,255,.1);color:#efd8ff;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 
-.legal-footer{margin-top:auto;padding:22px clamp(18px,5vw,72px) 28px;border-top:1px solid rgba(255,255,255,.1);color:#c8cfda;font-size:14px;font-weight:600}
+.lesson-stage,.teaching-panel{padding:clamp(18px,2.5vw,30px);border:1px solid rgba(49,223,255,.28);border-radius:16px;background:linear-gradient(145deg,rgba(11,19,30,.98),rgba(5,8,14,.98));box-shadow:0 14px 34px rgba(0,0,0,.24);line-height:1.6}.stage-number,.board-label{font:800 11px var(--display);letter-spacing:.12em;color:var(--g);margin-bottom:10px}.lesson-stage>p,.teaching-panel>p{font-size:1.06rem;color:#e7edf5;margin:8px 0 16px}.clue-area{padding:16px;border-radius:10px;background:#060a11;border:1px solid rgba(255,255,255,.12);line-height:1.9}.micro-hint{color:#fbbf24!important;font-weight:700}.stage-next{margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}.choice-instruction{font-weight:800;color:#d9e5f2;margin:4px 0 12px}.choice-list{display:grid;gap:10px}.option-card{cursor:pointer}.option-card:disabled{cursor:default}.option-card.eliminated{opacity:.35}.thinking-prompts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.thinking-prompts>div{display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid rgba(196,91,255,.3);border-radius:12px;background:rgba(196,91,255,.07)}.thinking-prompts b{font:800 18px var(--display);color:var(--p)}.thinking-prompts span{font-weight:800;color:#fff}.thinking-prompts small{font-size:.9rem;line-height:1.35;color:#cbd5e1}.lesson-reveal{margin-top:10px}.teaching-panel h3{margin:0 0 12px;font:800 clamp(18px,2vw,24px) var(--display);color:var(--g)}.answer-line{padding:13px 15px;border-left:3px solid var(--g);background:rgba(117,255,25,.08)}.reasoning-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.reasoning-grid>div{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:10px;background:rgba(255,255,255,.045)}.reasoning-grid b{color:var(--c);font-family:var(--display);font-size:12px}.reasoning-grid span{color:#e3eaf3}.coach-avatar{width:clamp(150px,18vw,220px);min-width:clamp(150px,18vw,220px);height:auto;aspect-ratio:1/1;overflow:hidden}.professor-image{background-size:300% 100%;background-repeat:no-repeat;background-position:0 50%;image-rendering:auto}.coach-avatar[data-status="success"] .professor-image{background-position:50% 50%}.coach-avatar[data-status="error"] .professor-image{background-position:100% 50%}@media(max-width:700px){.thinking-prompts,.reasoning-grid{grid-template-columns:1fr}.coach-avatar{width:104px;min-width:104px}.coach-box{align-items:flex-start}}.legal-footer{margin-top:auto;padding:22px clamp(18px,5vw,72px) 28px;border-top:1px solid rgba(255,255,255,.1);color:#c8cfda;font-size:14px;font-weight:600}
 .legal-footer p{margin:0 0 8px}.footer-links{display:flex;gap:14px;flex-wrap:wrap}
 .privacy-link{background:none;border:none;padding:0;color:var(--c);cursor:pointer;border-bottom:1px solid rgba(49,223,255,.35);font-weight:700}
 .privacy-link:hover{color:#fff}
@@ -367,48 +367,77 @@ const taskPill = document.getElementById('task-pill');
 
 function updateCoach(status, title, message) {
   coachBox.className = 'coach-box ' + (status || '');
-  coachAvatar.setAttribute("data-status", status === 'success' ? 'success' : status === 'error' ? 'error' : 'teaching');
+  coachAvatar.setAttribute('data-status', status === 'success' ? 'success' : status === 'error' ? 'error' : 'teaching');
   coachText.innerHTML = '<strong>' + title + '</strong> ' + message;
 }
-
-function renderQuestion() {
-  if (currentQIndex >= questions.length) {
-    progressChip.textContent = 'All lessons complete';
-    taskPill.textContent = 'Training complete';
-    updateCoach('success', 'Training complete', 'You completed all 50 guided lessons. You practiced reading carefully, recognizing what matters, and understanding why one response is stronger than another.');
-    qStem.textContent = 'You have completed the walkthroughs. The goal is not to memorize answer patterns—it is to understand how to reason through unfamiliar NCE questions.';
-    optsWrapper.innerHTML = '';
-    actionRow.classList.remove('visible');
-    return;
-  }
-
-  const q = questions[currentQIndex];
-  currentPhase = 0;
-  elimCount = 0;
-  actionRow.classList.remove('visible');
-  progressChip.textContent = 'Lesson ' + (currentQIndex + 1) + ' of ' + questions.length;
-  taskPill.textContent = 'GUIDED LESSON · ' + String(q.pill || 'Reasoning').replace(/^[^·]+·\s*/, '');
-  const plainStem = document.createElement('div');
-  plainStem.innerHTML = q.q || '';
-  qStem.textContent = plainStem.textContent || plainStem.innerText || '';
-
-  optsWrapper.innerHTML = '<button type="button" class="lesson-reveal" id="lesson-reveal">Show the professor\'s walkthrough <span aria-hidden="true">→</span></button>';
-  updateCoach('default', 'Let’s work through it', 'Read the situation without looking for a letter choice. Notice what the question is asking, what information matters, and what should happen first.');
-
-  document.getElementById('lesson-reveal').addEventListener('click', function() {
-    const answer = Array.isArray(q.opts) && Number.isInteger(q.ans) ? q.opts[q.ans] : 'Apply the principle described below';
-    const explanation = q.coachWin || q.coachElimDone || q.coachFound || 'Compare the available information with the task the question is asking you to perform.';
-    const focus = q.coachInit || 'Separate the relevant facts from details that do not change the decision.';
-    optsWrapper.innerHTML = '<section class="lesson-breakdown"><h3>Professor’s walkthrough</h3><div class="lesson-answer">' + answer + '</div><div>' + explanation + '</div><div class="lesson-takeaway"><strong>What to remember:</strong> ' + focus + '</div></section>';
-    updateCoach('success', 'Here’s the reasoning', 'The point is to understand why this response fits the situation—not to guess a letter or race through a quiz.');
-    actionRow.classList.add('visible');
-  });
+function safeText(value){return String(value||'').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function getPlainQuestion(q){const el=document.createElement('div');el.innerHTML=q.q||'';return (el.textContent||el.innerText||'').trim();}
+function buildOptions(q,mode){
+  const letters=['A','B','C','D'];
+  return '<div class="choice-instruction">'+(mode==='eliminate'?'Cross out two choices that clearly fail.':mode==='trap'?'Identify the reasoning trap in the counselor’s action.':'Now choose the strongest response based on the clue you identified.')+'</div>'+
+    '<div class="choice-list">'+q.opts.map((v,i)=>'<button type="button" class="option-card" data-choice="'+i+'"><span class="opt-letter">'+letters[i]+'</span><span>'+safeText(v)+'</span></button>').join('')+'</div>';
 }
-document.getElementById('btn-next').addEventListener('click', function() {
-  currentQIndex++;
-  renderQuestion();
-});
-
+function finishLesson(q,selected,correct){
+  const answer=q.opts[q.ans]||'';
+  const explanation=q.coachWin||q.coachElimDone||q.coachFound||q.coachWrong||'The strongest response is the one that fits the exact task, the known facts, and the counselor’s responsibilities.';
+  const wrong=q.coachWrong||'This choice misses the most important clue or moves beyond what the available information supports.';
+  optsWrapper.innerHTML='<section class="teaching-panel"><div class="board-label">BOARD NOTES · WHY IT WORKS</div><h3>'+(correct?'You got the reasoning':'Let’s correct the reasoning')+'</h3><p class="answer-line"><strong>Best answer:</strong> '+safeText(answer)+'</p><p>'+safeText(correct?explanation:wrong)+'</p><div class="reasoning-grid"><div><b>What mattered</b><span>'+safeText(q.coachInit||'Use the question wording and the most decision-relevant facts.')+'</span></div><div><b>Exam habit</b><span>Do not choose the most dramatic or sophisticated response. Choose the action justified by the facts at this point in the case.</span></div></div></section>';
+  updateCoach(correct?'success':'error',correct?'Good reasoning':'Let’s slow it down',correct?'Notice how the key detail points toward the answer. Keep that reasoning pattern.':'A wrong answer is useful when you can explain why it fails. Compare the answer with the facts and the timing in the question.');
+  actionRow.classList.add('visible');
+}
+function renderQuestion() {
+  if(currentQIndex>=questions.length){
+    progressChip.textContent='Class complete';taskPill.textContent='Training complete';
+    updateCoach('success','You finished the class','You practiced reading the task, noticing relevant facts, testing answer choices, and explaining why the strongest response fits.');
+    qStem.textContent='You have completed all 50 lessons. The goal is not to guess the test writer’s mind; it is to make a defensible decision from the information provided.';
+    optsWrapper.innerHTML='<section class="teaching-panel"><h3>Your next step</h3><p>Review any lesson that felt difficult. On the actual NCE, combine this reasoning process with strong counseling knowledge and careful reading.</p></section>';
+    actionRow.classList.remove('visible');return;
+  }
+  const q=questions[currentQIndex], plain=getPlainQuestion(q), task=q.task||'scenario';
+  actionRow.classList.remove('visible');
+  progressChip.textContent='Lesson '+(currentQIndex+1)+' of '+questions.length;
+  taskPill.textContent=String(q.pill||'Reasoning').replace(/^[^·—]+[·—]\s*/,'');
+  qStem.textContent=plain;
+  updateCoach('default','Professor at the board','Before choosing an answer, tell yourself: What is the question asking, what facts change the decision, and what would be premature?');
+  const intro=task==='keyword'?'Today’s skill: separate a clinically meaningful clue from a distracting detail. Click the clue in the case before you see the choices.':
+    task==='trap'?'Today’s skill: recognize a reasoning error. The counselor has already acted. Identify what went wrong before deciding what should happen instead.':
+    task==='eliminate'?'Today’s skill: remove choices that violate safety, ethics, law, or sound sequencing before selecting the best remaining response.':
+    task==='logic'?'Today’s skill: translate the wording of the question into a decision rule. The best answer is the best fit for this moment—not necessarily a good intervention in general.':
+    'Today’s skill: reason from the case facts. Identify the detail that changes the counselor’s next move before comparing the answers.';
+  if(task==='keyword'){
+    optsWrapper.innerHTML='<section class="lesson-stage"><div class="stage-number">01 · FIND THE CLUE</div><p>'+intro+'</p><div class="clue-area">'+(q.q||'')+'</div><p class="micro-hint">Tap the highlighted phrase that matters most.</p></section>';
+    const marks=optsWrapper.querySelectorAll('.kw-anchor');
+    marks.forEach(m=>m.addEventListener('click',function(){
+      if(this.dataset.target==='true'){this.classList.add('found');updateCoach('success','That is the clue',q.coachFound||'Now connect that detail to the task the question asks you to perform.');optsWrapper.insertAdjacentHTML('beforeend','<div class="stage-next"><p><strong>Now apply it.</strong> What response best fits that clue?</p>'+buildOptions(q,'answer')+'</div>');wireAnswer(q);}
+      else{updateCoach('error','Look again',q.coachWrongWord||'That detail may sound important, but it does not control the decision being tested.');}
+    }));
+    if(!marks.length){optsWrapper.innerHTML+='<button class="lesson-reveal" id="continue-stage">I have identified the key clue — continue</button>';document.getElementById('continue-stage').onclick=()=>{optsWrapper.insertAdjacentHTML('beforeend',buildOptions(q,'answer'));wireAnswer(q);};}
+  } else if(task==='trap'){
+    optsWrapper.innerHTML='<section class="lesson-stage"><div class="stage-number">01 · NAME THE TRAP</div><p>'+intro+'</p><p class="micro-hint">Choose the reasoning error—not the final clinical intervention.</p>'+buildOptions(q,'trap')+'</section>';
+    wireAnswer(q);
+  } else if(task==='eliminate'){
+    let eliminated=[];
+    optsWrapper.innerHTML='<section class="lesson-stage"><div class="stage-number">01 · CROSS OUT THE WEAK CHOICES</div><p>'+intro+'</p><p class="micro-hint">Select exactly two answers that are clearly indefensible. Then choose the best remaining answer.</p>'+buildOptions(q,'eliminate')+'</section>';
+    optsWrapper.querySelectorAll('[data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+      const i=Number(btn.dataset.choice);if(eliminated.includes(i))return;
+      if(i===q.ans){updateCoach('error','Keep that one in play','That is the strongest answer. Do not eliminate it. Find a choice that clearly violates a sound counseling principle.');return;}
+      eliminated.push(i);btn.classList.add('eliminated');btn.disabled=true;
+      if(eliminated.length===1)updateCoach('default','One down','Good. Find one more choice that is clearly wrong—not merely less attractive.');
+      if(eliminated.length===2){updateCoach('success','Now make the final decision',q.coachElimDone||'Two weak options are out. Compare the remaining choices against the exact task in the question.');optsWrapper.insertAdjacentHTML('beforeend','<div class="stage-next"><p><strong>Choose the strongest remaining response.</strong></p>'+q.opts.map((v,j)=>eliminated.includes(j)?'':'<button type="button" class="option-card final-choice" data-final="'+j+'"><span class="opt-letter">'+['A','B','C','D'][j]+'</span><span>'+safeText(v)+'</span></button>').join('')+'</div>');optsWrapper.querySelectorAll('[data-final]').forEach(b=>b.onclick=()=>finishLesson(q,Number(b.dataset.final),Number(b.dataset.final)===q.ans));}
+    }));
+  } else {
+    optsWrapper.innerHTML='<section class="lesson-stage"><div class="stage-number">01 · THINK BEFORE YOU CHOOSE</div><p>'+intro+'</p><div class="thinking-prompts"><div><b>1</b><span>What is the task?</span><small>FIRST, NEXT, BEST, MOST appropriate, or identify a concept?</small></div><div><b>2</b><span>What fact changes the decision?</span><small>Look for risk, missing information, client preference, context, or timing.</small></div><div><b>3</b><span>What would be premature?</span><small>Rule out assumptions, overreactions, and interventions unsupported by the facts.</small></div></div><button class="lesson-reveal" id="ready-to-reason">I’ve worked through those three questions — show the choices</button></section>';
+    document.getElementById('ready-to-reason').onclick=()=>{optsWrapper.insertAdjacentHTML('beforeend','<div class="stage-next"><p><strong>Now choose the strongest response.</strong> Be ready to explain why it fits better than the alternatives.</p>'+buildOptions(q,'answer')+'</div>');wireAnswer(q);updateCoach('default','Compare, don’t guess','Read every option. Ask which one best fits the client, the counselor’s role, and the timing.');};
+  }
+}
+function wireAnswer(q){
+  optsWrapper.querySelectorAll('.choice-list [data-choice]').forEach(btn=>btn.addEventListener('click',()=>{
+    const i=Number(btn.dataset.choice);
+    if(q.task==='trap'&&Number.isInteger(q.trapIdx)){finishLesson(q,i,i===q.trapIdx);return;}
+    finishLesson(q,i,i===q.ans);
+  }));
+}
+document.getElementById('btn-next').addEventListener('click',function(){currentQIndex++;renderQuestion();});
 const mobileMenuBtn=document.getElementById('mobile-menu-btn');const navDrawer=document.getElementById('nav-drawer');if(mobileMenuBtn&&navDrawer){mobileMenuBtn.addEventListener('click',function(){const isOpen=navDrawer.classList.toggle('open');mobileMenuBtn.setAttribute('aria-expanded',String(isOpen));mobileMenuBtn.innerHTML=isOpen?'Close &#10005;':'Menu &#9776;';});}
 renderQuestion();
 </script>
