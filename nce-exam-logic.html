@@ -491,7 +491,7 @@ function handleOptionClick(card, idx, q) {
       actionRow.classList.add('visible');
     } else {
       card.classList.add('eliminated');
-      updateCoach('error', 'Not the best answer yet', (q.optionFeedback && q.optionFeedback[idx]) || q.coachWrong || 'Re-read the stem and compare the timing, safety, ethics, and information available. ' + (q.coachWin || ''));
+      updateCoach('error', 'Not the best answer yet', (q.optionFeedback && q.optionFeedback[idx]) || ((q.coachWrong || 'Re-read the stem and compare the timing, safety, ethics, and information available.') + ' ' + (q.coachWin || '')));
     }
   } else if (q.task === 'keyword') {
     if (currentPhase !== 1) {
