@@ -476,7 +476,7 @@ function handleOptionClick(card, idx, q) {
       actionRow.classList.add('visible');
     } else {
       card.classList.add('eliminated');
-      updateCoach('error', 'Not the best answer yet', q.coachWrong + ' Compare the timing and purpose of each option: what does the stem establish, what remains unknown, and what action is justified at this stage?');
+      updateCoach('error', 'Not the best answer yet', q.coachWrong + ' ' + (q.coachWin || '') + ' Test-taking check: identify what the stem establishes, what remains unknown, and why the best response is justified at this point in the counseling process.');
     }
   } else if (q.task === 'keyword') {
     if (currentPhase !== 1) {
@@ -489,7 +489,7 @@ function handleOptionClick(card, idx, q) {
       actionRow.classList.add('visible');
     } else {
       card.classList.add('eliminated');
-      updateCoach('error', 'Incorrect', 'Think back to the clue you found. Try again.');
+      updateCoach('error', 'Incorrect', 'Return to the clue you identified and compare it with the concept being tested. ' + (q.coachWin || '') + ' Choose again after checking whether the option answers the actual question.');
     }
   }
 }
