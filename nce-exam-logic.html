@@ -70,7 +70,7 @@
 .coach-copy strong{display:block;color:var(--c);font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
 .coach-copy p{margin:0;color:#fff;font-size:18px;font-weight:600;line-height:1.45}
 
-.lesson-well{min-height:240px;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(8,12,19,.72);max-width:680px;margin-left:auto}
+.lesson-well{min-height:240px;padding:18px;border:1px solid rgba(255,255,255,.16);border-radius:16px;max-width:680px;margin-left:auto}
 .action-row{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px;max-width:680px;margin-left:auto}
 .btn-skip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:transparent;color:#dce2ec;font-family:var(--display);font-style:italic;font-weight:800;font-size:13px;cursor:pointer}
 .btn-skip:hover{border-color:var(--p);color:#fff}
@@ -95,6 +95,136 @@
   .lesson-well,.action-row{max-width:none;margin-left:0}
   .action-row{justify-content:stretch}
   .action-row .start,.action-row .btn-skip{flex:1}
+}
+
+
+/* Tutorial + practice content — Arial for reading, Orbitron stays on chrome */
+:root{--lesson:Arial,Helvetica,sans-serif}
+.coach-box{
+  background:rgba(8,18,28,.55);
+  backdrop-filter:blur(18px) saturate(1.25);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  transition:border-color .28s ease, background .28s ease, box-shadow .28s ease;
+}
+.coach-copy p,.lesson-well,.lesson-p,.q-text,.opt,.fact-card p,.note,.hint-row,.task-meta,.lesson-list li{
+  font-family:var(--lesson);
+  font-weight:400;
+  letter-spacing:0;
+}
+.coach-copy p{font-size:17px;line-height:1.5;font-weight:400}
+.coach-copy strong.tone-good{color:var(--g)}
+.coach-copy strong.tone-bad{color:#fb7185}
+.coach-copy strong.tone-warn{color:#fbbf24}
+.lesson-well{
+  background:rgba(8,12,19,.42);
+  backdrop-filter:blur(20px) saturate(1.2);
+  -webkit-backdrop-filter:blur(20px) saturate(1.2);
+  box-shadow:0 10px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+  overflow:visible;
+  animation:wellIn .35s ease;
+}
+@keyframes wellIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fact-grid{display:grid;gap:12px}
+.fact-card{
+  padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:12px;
+  background:rgba(255,255,255,.045);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  transition:border-color .25s, transform .25s, box-shadow .25s;
+}
+.fact-card:hover{border-color:rgba(49,223,255,.35);transform:translateY(-1px)}
+.fact-card h3{margin:0 0 6px;color:var(--g);font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.fact-card p{margin:0;color:#e8edf5;font-size:16px;line-height:1.5}
+.fact-card .big{display:block;color:#fff;font-size:22px;font-weight:700;margin-bottom:4px;letter-spacing:-.03em;font-family:var(--lesson)}
+.lesson-p{margin:0 0 12px;color:#e8edf5;font-size:17px;line-height:1.55}
+.lesson-list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.lesson-list li{
+  position:relative;padding:12px 14px 12px 44px;border:1px solid rgba(255,255,255,.12);border-radius:12px;
+  font-size:16px;line-height:1.45;color:#eef2f8;
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(8px);
+}
+.lesson-list li:before{content:attr(data-n);position:absolute;left:12px;top:12px;width:22px;height:22px;border-radius:50%;background:rgba(49,223,255,.14);color:var(--c);display:grid;place-items:center;font-family:var(--display);font-size:11px}
+.q-text{margin:0 0 16px;color:#f4f7fb;font-size:17px;line-height:1.75;overflow:visible}
+.clue,.kw{
+  display:inline-block;
+  padding:.08em .34em;
+  margin:0 .04em;
+  border:2px dashed transparent;
+  border-radius:6px;
+  transition:border-color .2s, background .2s, box-shadow .2s, color .2s;
+  vertical-align:baseline;
+}
+.clue.ready,.kw.ready,.opt.ready{
+  border-style:solid;
+  border-color:#fb7185;
+  background:rgba(251,113,133,.28);
+  color:#fff;
+  cursor:pointer;
+  animation:cluePulse 1s ease-in-out infinite;
+  -webkit-animation:cluePulse 1s ease-in-out infinite;
+  box-shadow:0 0 0 3px rgba(251,113,133,.35), 0 0 16px rgba(251,113,133,.45);
+}
+.clue.ready:after,.kw.ready:after,.opt.ready:after{content:"";display:none !important}
+.clue.done,.kw.done{
+  border:2px solid var(--g);
+  background:rgba(117,255,25,.14);
+  color:#eaffd4;
+  animation:none;
+  pointer-events:none;
+}
+.clue.miss,.kw.miss{
+  border-color:#fbbf24;
+  background:rgba(251,191,36,.12);
+  animation:none;
+}
+@keyframes cluePulse{
+  0%,100%{
+    border-color:#fb7185;
+    background:rgba(251,113,133,.18);
+    box-shadow:0 0 0 2px rgba(251,113,133,.2), 0 0 8px rgba(251,113,133,.35);
+  }
+  50%{
+    border-color:#ffd0d6;
+    background:rgba(251,113,133,.46);
+    box-shadow:0 0 0 6px rgba(251,113,133,.18), 0 0 18px rgba(251,113,133,.55);
+  }
+}
+.opts{display:grid;gap:10px;transition:opacity .35s}
+.opts.hidden{opacity:0;pointer-events:none;height:0;overflow:hidden}
+.opt{
+  display:flex;gap:10px;align-items:flex-start;width:100%;padding:12px 14px;
+  border:1px solid rgba(255,255,255,.16);border-radius:10px;
+  background:rgba(16,23,38,.55);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#fff;font-size:16px;line-height:1.45;text-align:left;cursor:pointer;
+  transition:border-color .2s, background .2s, transform .2s, opacity .2s;
+}
+.opt:hover{border-color:var(--c);background:rgba(34,211,238,.08);transform:translateX(4px)}
+.opt .letter{flex:none;color:var(--c);font-family:var(--display);font-size:13px;min-width:1.15em}
+.opt.trap{opacity:.45;text-decoration:line-through;border-color:#fb7185;background:rgba(251,113,133,.08);pointer-events:none;transform:none}
+.opt.good{border-color:var(--g);background:rgba(117,255,25,.14);pointer-events:none;transform:none}
+.opt.dim{opacity:.55;pointer-events:none;transform:none}
+.opt.locked{cursor:default}
+.hint-row{margin:0 0 12px;color:#fb7185;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-family:var(--display)}
+.hint-row.ok{color:var(--g)}
+.note{margin-top:14px;padding:12px 14px;border-left:3px solid var(--c);background:rgba(49,223,255,.1);color:#d7eef5;font-size:15px;line-height:1.5;border-radius:0 10px 10px 0}
+.note.warn{border-left-color:#fbbf24;background:rgba(251,191,36,.1);color:#f6e7b8}
+.note.good{border-left-color:var(--g);background:rgba(117,255,25,.1);color:#dfffc0}
+.dots{display:flex;gap:6px;margin:0 0 14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots i.on{background:var(--c);box-shadow:0 0 8px rgba(49,223,255,.5)}
+.dots i.done{background:var(--g)}
+.task-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+.task-meta{color:#94a3b8;font-size:13px}
+.task-meta b{color:#fff}
+.prog{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--g));transition:width .35s ease;border-radius:99px}
+.action-row.is-hidden{display:none}
+.btn-skip.is-hidden,.start.is-hidden{display:none}
+@media (prefers-reduced-motion:reduce){
+  .clue.ready,.kw.ready,.opt.ready,.lesson-well{animation:none}
 }
 
 </style>
@@ -306,7 +436,636 @@
    img.addEventListener('dragstart',function(e){e.preventDefault();});
    img.addEventListener('contextmenu',function(e){e.preventDefault();});
  });
- document.addEventListener('keydown',function(e){
+ 
+ /* ===== Tutorial engine ===== */
+ const coachBox=document.getElementById('coach-box');
+ const coachCopy=document.getElementById('coach-copy');
+ const lessonWell=document.getElementById('lesson-well');
+ const actionRow=document.getElementById('action-row');
+ const btnSkip=document.getElementById('btn-skip');
+ const btnGo=document.getElementById('btn-continue');
+
+ function setCoach(status,title,message,mood){
+   coachBox.className='coach-box'+(status?' '+status:'');
+   const tone=status==='success'?' tone-good':status==='error'?' tone-bad':status==='warn'?' tone-warn':'';
+   coachCopy.innerHTML='<strong class="'+tone.trim()+'">'+title+'</strong><p>'+message+'</p>';
+   if(mood) window.setTeacherMood(mood);
+ }
+
+ const Q_HTML='A 27-year-old client with <span class="clue" data-clue="0">narcissistic personality disorder</span> is <span class="clue" data-clue="1">pregnant and has made plans to have an abortion</span>. <span class="clue" data-clue="2">Abortion is legal in the client\'s state</span>, but <span class="clue" data-clue="3">the counselor is opposed to abortion for religious reasons</span>. <span class="clue" data-clue="4">The counselor should do which of the following?</span>';
+ const OPTS=[
+   {letter:'A', text:'Inform the prospective father of the child.'},
+   {letter:'B', text:'Provide literature about adoption.'},
+   {letter:'C', text:'Advise the client that her decision is morally wrong.'},
+   {letter:'D', text:'Respect the client\'s decision.'}
+ ];
+
+ const TOTAL_STEPS=8;
+ let step=0;
+ let walkPhase=0;
+ let optionsUnlocked=false;
+
+ function dotsHtml(n){
+   let s='<div class="dots" aria-hidden="true">';
+   for(let i=0;i<TOTAL_STEPS;i++) s+='<i class="'+(i<n?'done':i===n?'on':'')+'"></i>';
+   return s+'</div>';
+ }
+
+ function questionCard(showOpts,hint){
+   const hintHtml=hint?'<div class="hint-row'+(hint.ok?' ok':'')+'">'+(hint.text||hint)+'</div>':'';
+   let opts='';
+   if(showOpts){
+     opts='<div class="opts" id="opt-list">'+OPTS.map((o,i)=>'<button type="button" class="opt" data-opt="'+i+'"><span class="letter">'+o.letter+'.</span><span>'+o.text+'</span></button>').join('')+'</div>';
+   }
+   return hintHtml+'<div class="q-text" id="q-text">'+Q_HTML+'</div>'+opts;
+ }
+
+ function setButtons(skipLabel, goLabel, showSkip, showGo){
+   btnSkip.textContent=skipLabel||'Skip Tutorial';
+   btnGo.innerHTML=(goLabel||'Continue Tutorial')+' <b aria-hidden="true">›</b>';
+   btnSkip.classList.toggle('is-hidden', showSkip===false);
+   btnGo.classList.toggle('is-hidden', showGo===false);
+   actionRow.classList.toggle('is-hidden', showSkip===false && showGo===false);
+ }
+
+ function markClues(doneCount, readyIndex){
+   lessonWell.querySelectorAll('.clue').forEach(function(el){
+     const i=Number(el.getAttribute('data-clue'));
+     el.classList.toggle('done', i<doneCount);
+     el.classList.toggle('ready', i===readyIndex);
+   });
+ }
+
+ function bindClue(index, onHit){
+   const el=lessonWell.querySelector('.clue[data-clue="'+index+'"]');
+   if(!el) return;
+   el.addEventListener('click', function handler(){
+     if(!el.classList.contains('ready')) return;
+     el.removeEventListener('click', handler);
+     onHit();
+   });
+ }
+
+ function bindOpt(index, onHit, onMiss){
+   lessonWell.querySelectorAll('.opt').forEach(function(btn){
+     btn.addEventListener('click', function(){
+       const i=Number(btn.getAttribute('data-opt'));
+       if(btn.classList.contains('trap')||btn.classList.contains('good')||btn.classList.contains('dim')) return;
+       if(!btn.classList.contains('ready') && i!==index){
+         if(onMiss) onMiss(i);
+         return;
+       }
+       if(i===index) onHit(btn);
+       else if(onMiss) onMiss(i);
+     });
+   });
+ }
+
+ function render(){
+   if(step===0){
+     setCoach('','Meet the NCE','Hi. Before we practice, I want you to know what this exam is, who writes it, and how the clock works.', 'wave');
+     lessonWell.innerHTML=dotsHtml(0)+`
+       <div class="fact-grid">
+         <article class="fact-card">
+           <h3>What it is</h3>
+           <p>The <b>National Counselor Examination (NCE)</b> is a multiple-choice test used for national certification and, in many states, as part of counselor licensure.</p>
+         </article>
+         <article class="fact-card">
+           <h3>Who writes it</h3>
+           <p>It is written and scored by the <b>National Board for Certified Counselors (NBCC)</b>. You take it on a computer at a testing center.</p>
+         </article>
+         <article class="fact-card">
+           <h3>How long you have</h3>
+           <p><span class="big">3 hours 45 minutes</span>That is 225 minutes of testing time for 200 questions. (Check-in and a scheduled break make the appointment longer.)</p>
+         </article>
+         <article class="fact-card">
+           <h3>How you should pace it</h3>
+           <p><span class="big">About 1 minute per question</span>200 questions in 225 minutes is roughly a minute each, with a little leftover to mark hard items and come back.</p>
+         </article>
+         <article class="fact-card">
+           <h3>How it is graded</h3>
+           <p>You will see <b>200</b> questions. Only <b>160</b> count. The other 40 are try-out items mixed in — you will not be told which is which. Your score is how many of those 160 you get right. The passing line is set for each version of the test, so there is no single published “magic number.”</p>
+         </article>
+       </div>
+       <p class="note">Plain rule: do not spend 4 minutes arguing with one item. Flag it, guess if you must, and protect the easy points later in the exam.</p>`;
+     setButtons('Skip Tutorial','Continue Tutorial',true,true);
+     return;
+   }
+
+   if(step===1){
+     setCoach('','The hidden half of the test','The NCE is not only checking if you remember theories and codes. It is also checking if you slow down and catch the words that change the whole question.', 'teach');
+     lessonWell.innerHTML=dotsHtml(1)+`
+       <p class="lesson-p">A lot of people who know the material still miss items because they rush. The test writers build answers for that.</p>
+       <ul class="lesson-list">
+         <li data-n="1">They hide the real issue in one or two words: <b>first, except, most, least, initial, next</b>.</li>
+         <li data-n="2">They add extra facts (a diagnosis, a religion, a family member) so you chase the wrong story.</li>
+         <li data-n="3">They plant an answer that matches <b>your</b> feelings, not the code of ethics.</li>
+         <li data-n="4">They plant an answer that is true in general, but not what the question asked.</li>
+       </ul>
+       <p class="note">Your job is not “pick the one that sounds counselor-ish.” Your job is: read the whole situation, find the key words, then pick.</p>`;
+     setButtons('Skip Tutorial','Continue Tutorial',true,true);
+     return;
+   }
+
+   if(step===2){
+     setCoach('','We will go slow on purpose','I am going to show you a sample question. Do not pick an answer yet. Click each red box when I point to it, in order.', 'point');
+     lessonWell.innerHTML=dotsHtml(2)+`
+       <p class="lesson-p">You will see a flashing red box on the words I want you to notice. Click that box. I will tell you why it matters, then we move to the next one.</p>
+       <ul class="lesson-list">
+         <li data-n="1">Read the whole situation once.</li>
+         <li data-n="2">Click the flashing words, one box at a time.</li>
+         <li data-n="3">Only then look at A, B, C, and D.</li>
+       </ul>
+       <p class="note warn">If you skip this walkthrough, you can still take the later practice. I recommend staying — this is the habit the exam rewards.</p>`;
+     setButtons('Skip Tutorial','Show the question',true,true);
+     return;
+   }
+
+   /* steps 3-7 are the walkthrough driven by walkPhase */
+   if(step===3){
+     startWalk();
+     return;
+   }
+
+   if(step===4){
+     setCoach('success','You just used exam logic','That item is a values question, not a diagnosis question. Once you saw “the counselor is opposed,” the right move was already clear: do not push your beliefs on her.', 'happy');
+     lessonWell.innerHTML=dotsHtml(7)+`
+       <p class="lesson-p">Carry these four habits into every NCE item:</p>
+       <ul class="lesson-list">
+         <li data-n="1">Read the last sentence first so you know what they actually want.</li>
+         <li data-n="2">Circle (in your head) words like first, except, most, legal, and should.</li>
+         <li data-n="3">Ask: is this extra color, or is this the trap?</li>
+         <li data-n="4">Cross out answers that serve your values, a third party, or a rush to action.</li>
+       </ul>
+       <p class="note good">Tutorial complete. Next we will put you in the driver’s seat with practice tasks — keyword hunts, trap-finding, and crossing out bad answers before you pick.</p>`;
+     setButtons('',"I'm ready",false,true);
+     btnGo.innerHTML="I\'m ready <b aria-hidden=\"true\">›</b>";
+     return;
+   }
+
+   if(step===5){
+     startPractice();
+     return;
+   }
+ }
+
+ function startWalk(){
+   walkPhase=0;
+   optionsUnlocked=false;
+   setButtons('Skip rest of tutorial','',true,false);
+   renderWalk();
+ }
+
+ const WALK=[
+   {
+     title:'Click the red box',
+     msg:'Start with the diagnosis. Click the flashing words <b>narcissistic personality disorder</b>.',
+     mood:'point', status:'',
+     hint:'Click the flashing words in the question',
+     clue:0
+   },
+   {
+     title:'Extra information',
+     msg:'That diagnosis is mostly noise. This question is not asking you to treat narcissism. Click the next red box: she is pregnant and already made a plan.',
+     mood:'teach', status:'success',
+     hint:'Next: the pregnancy and her plan',
+     clue:1
+   },
+   {
+     title:'Her decision is already made',
+     msg:'She is not asking you what to do. She has a plan. Click the next red box about the law in her state.',
+     mood:'teach', status:'',
+     hint:'Next: is this even a legal issue?',
+     clue:2
+   },
+   {
+     title:'Legal means not a crime report',
+     msg:'If it is legal where she lives, you are not calling the police and you are not blocking care. Click the next red box — this one is the trap.',
+     mood:'point', status:'success',
+     hint:'Next: the counselor’s religion',
+     clue:3
+   },
+   {
+     title:'Your values are not the client’s ethics',
+     msg:'The test put the counselor’s religion in here on purpose. You may disagree with her. You still do not get to run her life. Click the last red box: what should the counselor do?',
+     mood:'teach', status:'warn',
+     hint:'Next: what is this actually asking?',
+     clue:4
+   },
+   {
+     title:'Now look at the answers',
+     msg:'You know the real question. Click answer <b>A</b> — not because it is right, because I want you to see the first trap.',
+     mood:'point', status:'',
+     hint:'Click A. We are hunting traps, not finishing yet.',
+     opt:0
+   },
+   {
+     title:'Trap: a third party',
+     msg:'A is wrong. The father is not your client. Telling him breaks her privacy. Now click <b>B</b>.',
+     mood:'wrong', status:'error',
+     hint:'Click B — another values push',
+     opt:1
+   },
+   {
+     title:'Trap: steer her quietly',
+     msg:'B sounds “helpful,” but it is still you trying to change her plan. Now click <b>C</b>. This one is the blunt version of the same mistake.',
+     mood:'puzzled', status:'warn',
+     hint:'Click C',
+     opt:2
+   },
+   {
+     title:'Trap: lecture her',
+     msg:'C is openly unethical. You do not scold a client for a legal choice. The last one is the only move left that respects her. Click <b>D</b>.',
+     mood:'wrong', status:'error',
+     hint:'Click D — the one that follows the ethics code',
+     opt:3
+   },
+   {
+     title:'That is the answer',
+     msg:'D. Respect the client’s decision. You can still explore feelings, safety, and options if she wants that — but you do not override her. Click Continue.',
+     mood:'happy', status:'success',
+     hintOk:'Correct: D. Respect the client’s decision.',
+     done:true
+   }
+ ];
+
+ function renderWalk(){
+   const w=WALK[walkPhase];
+   setCoach(w.status||'', w.title, w.msg, w.mood);
+   const showOpts=walkPhase>=5;
+   const hint=w.hintOk?{text:w.hintOk,ok:true}:w.hint;
+   lessonWell.innerHTML=dotsHtml(3)+questionCard(showOpts,hint)+(w.done?'<p class="note good">You did not need a fancy term. You needed to notice whose values were in the question.</p>':'');
+
+   const doneClues=Math.min(walkPhase,5);
+   const readyClue=(typeof w.clue==='number')?w.clue:-1;
+   markClues(doneClues, readyClue);
+
+   if(showOpts){
+     lessonWell.querySelectorAll('.opt').forEach(function(btn){
+       const i=Number(btn.getAttribute('data-opt'));
+       if(i< (w.opt!==undefined?w.opt:4) && walkPhase>=6 && i!==w.opt){
+         if(i<=2 && walkPhase>5+i) btn.classList.add('trap');
+       }
+     });
+     /* mark already inspected traps */
+     if(walkPhase>=6){
+       for(let i=0;i<3 && i<walkPhase-5;i++){
+         const b=lessonWell.querySelector('.opt[data-opt="'+i+'"]');
+         if(b) b.classList.add('trap');
+       }
+     }
+     if(w.opt!==undefined){
+       const target=lessonWell.querySelector('.opt[data-opt="'+w.opt+'"]');
+       if(target) target.classList.add('ready');
+       bindOpt(w.opt, function(){
+         walkPhase++;
+         renderWalk();
+       }, function(){
+         setCoach('error','Not that one','Click the answer I named. We are walking through them in order so you can see each trap.', 'puzzled');
+       });
+     }
+     if(w.done){
+       const d=lessonWell.querySelector('.opt[data-opt="3"]');
+       if(d) d.classList.add('good');
+       for(let i=0;i<3;i++){
+         const b=lessonWell.querySelector('.opt[data-opt="'+i+'"]');
+         if(b) b.classList.add('trap');
+       }
+       setButtons('Skip rest of tutorial','Continue',false,true);
+     }
+   }
+
+   if(typeof w.clue==='number'){
+     bindClue(w.clue, function(){
+       walkPhase++;
+       renderWalk();
+     });
+   }
+ }
+
+ btnGo.addEventListener('click', function(){
+   if(practiceOn){
+     if(practiceDone){ qi++; renderTask(); }
+     return;
+   }
+   if(step===0 || step===1 || step===2){ step++; render(); return; }
+   if(step===3){ step=4; render(); return; }
+   if(step===4){ startPractice(); }
+ });
+ btnSkip.addEventListener('click', function(){
+   setCoach('warn','Tutorial skipped','You can refresh later if you want the walkthrough. Click I\'m ready for 10 practice tasks.', 'puzzled');
+   lessonWell.innerHTML=`
+     <p class="lesson-p">Quick recap of what you skipped:</p>
+     <ul class="lesson-list">
+       <li data-n="1">NBCC writes the NCE. 200 questions. 160 count. 3 hours 45 minutes.</li>
+       <li data-n="2">Aim for about one minute a question.</li>
+       <li data-n="3">The test hides traps in extra facts and in your own values.</li>
+     </ul>
+     <p class="note">Click I'm ready to start 10 practice tasks. They shuffle each visit.</p>`;
+   setButtons('',"I'm ready",false,true);
+   step=4;
+ });
+
+ /* ===== 10 practice tasks (shuffle, no repeat in session) ===== */
+ let practiceOn=false;
+ let practiceDone=false;
+ let deck=[];
+ let qi=0;
+ let tPhase=0;
+ let elimN=0;
+
+ const BANK=[
+  {
+    id:'except-culture',
+    task:'keyword',
+    q:"Working with individuals from different cultures requires that the counselor does all the following <span class='kw' data-k='1'>EXCEPT</span>: they should still <span class='kw' data-k='0'>have sensitivity</span> and <span class='kw' data-k='0'>knowledge about the different cultures</span>.",
+    opts:["Have sensitivity to the needs of the individuals.","Make a referral to another counselor.","Have knowledge about the different cultures.","Consider utilizing an interpreter if language differences are also present."],
+    ans:1,
+    coachInit:"Before you pick, click the word that flips this question. It is the one that means which answer is NOT required.",
+    coachFound:"Good. EXCEPT means three answers are things you SHOULD do. Pick the one you are NOT required to do.",
+    coachWrongWord:"That is part of the story, but it is not the word that changes the whole question. Look for EXCEPT.",
+    coachWin:"Right. You are not required to refer just because a client is from another culture. Refer if you are not competent, not automatically."
+  },
+  {
+    id:'book-sales',
+    task:'trap',
+    q:"A counselor has written a book and an accompanying workbook on managing panic. The counselor requires each of her clients who is being seen for a panic disorder to purchase these materials. This is:",
+    opts:["Ethical since these are treatment materials.","Ethical if clients give informed consent.","Ethical if the counselor discloses authorship of the materials.","Unethical."],
+    trapIdx:1,
+    ans:3,
+    coachInit:"This is a money-and-power trap. First click the answer that sounds polite but is still wrong: the one that says it is fine if they consent.",
+    coachTrap:"Yes. Consent does not make a required in-session product sale okay. Now click the real answer.",
+    coachEarly:"Wait. We are hunting the trap first, not the final answer.",
+    coachWin:"Correct. Requiring your own book is a conflict of interest. That is unethical."
+  },
+  {
+    id:'tscore',
+    task:'keyword',
+    q:"A <span class='kw' data-k='1'>T-score</span> has a mean of ____ and a standard deviation of _____. Do not mix it up with an <span class='kw' data-k='0'>IQ score</span> or a <span class='kw' data-k='0'>z-score</span>.",
+    opts:["100; 15","10; 2","50; 15","50; 10"],
+    ans:3,
+    coachInit:"Click the test term this item is actually about. Ignore the look-alike scores.",
+    coachFound:"T-score. Mean 50, standard deviation 10. IQ is 100 and 15. Pick the pair that matches a T-score.",
+    coachWrongWord:"That is a different scale. Click T-score.",
+    coachWin:"Locked in. T-score = 50 and 10. IQ = 100 and 15. Do not mix them on test day."
+  },
+  {
+    id:'pilot',
+    task:'eliminate',
+    q:"A client who is an airline pilot is facing mandatory retirement and reports feeling increasing stress and anxiety because his retirement income is considerably less than his current income and he still has young children from a second marriage. The client states he is unsure what he will do with his time and is unsure of his job skills. Which of the following adjunctive services may most benefit the client?",
+    opts:["Recreational therapy.","Vocational counseling.","Webinars and online courses regarding retirement.","Family therapy."],
+    ans:1,
+    coachInit:"Cross out TWO answers that do not match what he actually asked for (job skills, what to do with his time, money after work).",
+    coachHalfway:"One down. Cross out one more that is off-target.",
+    coachElimDone:"Good. Now pick the service that fits work, skills, and the next chapter of his career.",
+    coachWin:"Vocational counseling. He named work, skills, and time. That is not a webinar and not jumping straight to family therapy."
+  },
+  {
+    id:'reliability',
+    task:'keyword',
+    q:"What measures how well a test produces <span class='kw' data-k='1'>similar results from one administration to another</span>? That is not the same as whether it measures the <span class='kw' data-k='0'>right thing</span> or can be used with <span class='kw' data-k='0'>other groups</span>.",
+    opts:["Validity","Reliability","Generalizability","Standardization"],
+    ans:1,
+    coachInit:"Click the phrase that means the same score again next time. That is the clue.",
+    coachFound:"Same results again = reliability. Validity is whether it measures the right thing. Pick reliability.",
+    coachWrongWord:"That points at a different idea. Click the words about similar results from one time to the next.",
+    coachWin:"Reliability = consistency. Validity = accuracy. The NCE loves that pair."
+  },
+  {
+    id:'suicide-pace',
+    task:'trap',
+    q:"An adult client who is very depressed says: Honestly, sometimes I think it would be better if I just did not wake up tomorrow. You immediately start the paperwork to lock the client in a psychiatric hospital. Which trick did you just fall for?",
+    opts:["Breaking the client's right to make their own choices.","Acting too fast: skipping a proper suicide risk check.","Ignoring the client's childhood issues.","Failing to look up the exact diagnosis in the manual."],
+    trapIdx:1,
+    ans:1,
+    coachInit:"The counselor jumped. Click the option that names that classic trap: acting too fast.",
+    coachWin:"Yes. A vague wish to not wake up is a risk flag. You ask more questions first. You do not hospitalize on a vague sentence alone.",
+    coachEarly:"That is not the main trap in this story. Find acting too fast."
+  },
+  {
+    id:'teen-pregnant',
+    task:'eliminate',
+    q:"A 15-year-old student tells you she is pregnant and asks for clinic info. She begs you not to tell her parents, saying she is afraid they will hit her. In a state where teens have the legal right to keep health care a secret, what is the best thing to do FIRST?",
+    opts:["Call the parents right away.","Talk with the student about her fears and check if she is safe right now.","Refuse to give her the info because it goes against your personal morals.","Immediately call Child Protective Services (CPS) before talking to her."],
+    ans:1,
+    coachInit:"Click TWO answers that break the law, skip safety, or push your morals. Cross those out first.",
+    coachHalfway:"Good. One more clearly wrong answer.",
+    coachElimDone:"Now pick what you do FIRST: talk and check if she is safe.",
+    coachWin:"First you talk and check safety. The state law protects her health privacy. You do not call home or CPS before you even listen."
+  },
+  {
+    id:'subpoena',
+    task:'keyword',
+    q:"A lawyer for your client's ex-husband sends you a <span class='kw' data-k='1'>subpoena duces tecum</span> (a demand for documents). Your client has told you <span class='kw' data-k='0'>NOT to release</span> any of her records. What is your first step?",
+    opts:["Send the complete file to the court right away.","Only send a summary of dates she attended and her billing records.","Refuse to hand over the records to the lawyer and wait until a judge officially orders you to do it.","Throw the paper away because lawyer requests do not mean anything."],
+    ans:2,
+    coachInit:"Click the legal paper named in the question. That term decides what you do.",
+    coachFound:"A subpoena duces tecum from a lawyer is not a judge's order. Now pick the answer that protects her file until a court actually orders it.",
+    coachWrongWord:"That matters, but click the name of the legal paper.",
+    coachWin:"Protect the records. A lawyer's subpoena is not the same as a court order. Do not mail the chart."
+  },
+  {
+    id:'dual-date',
+    task:'trap',
+    q:"A counselor ends counseling with an adult client. Two weeks later they start dating. The counselor says the counseling is over so it is fine. What is the trick here?",
+    opts:["The client never signed a new consent form.","The power imbalance does not vanish just because you closed the file.","They should have waited 24 hours.","Dating is always allowed after termination."],
+    trapIdx:1,
+    ans:1,
+    coachInit:"Click the answer that names the real ethics issue: power does not end on the last session date.",
+    coachWin:"Correct. Ending sessions does not make a romance ethical. The NCE is watching for dual relationships.",
+    coachEarly:"Not the heart of it. Find the power-imbalance answer."
+  },
+  {
+    id:'first-crisis',
+    task:'keyword',
+    q:"A client arrives in crisis, shaking and unable to talk in full sentences. What should the counselor do <span class='kw' data-k='1'>FIRST</span>? Do not jump to a <span class='kw' data-k='0'>treatment plan</span> or a <span class='kw' data-k='0'>diagnosis</span> yet.",
+    opts:["Write a full treatment plan for the next 12 weeks.","Help the client get calm and make sure they are safe right now.","Give a DSM diagnosis so insurance can be billed.","Ask them to complete a 20-page history form."],
+    ans:1,
+    coachInit:"Click the timing word. On the NCE, FIRST / NEXT / INITIAL decides the answer.",
+    coachFound:"FIRST in a crisis is safety and calm, not paperwork. Pick that.",
+    coachWrongWord:"That comes later. Click FIRST.",
+    coachWin:"Crisis rule: safety and stabilize first. Plans and diagnoses wait."
+  }
+ ];
+
+ function shuffle(a){
+   const arr=a.slice();
+   for(let i=arr.length-1;i>0;i--){
+     const j=Math.floor(Math.random()*(i+1));
+     const x=arr[i]; arr[i]=arr[j]; arr[j]=x;
+   }
+   return arr;
+ }
+
+ function startPractice(){
+   practiceOn=true;
+   practiceDone=false;
+   deck=shuffle(BANK);
+   qi=0;
+   renderTask();
+ }
+
+ function taskBar(){
+   const pct=Math.round((qi/deck.length)*100);
+   return '<div class="task-bar"><div class="task-meta">Task <b>'+(qi+1)+'</b> of <b>'+deck.length+'</b></div><div class="prog" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div>';
+ }
+
+ function optsHtml(q, hide){
+   return '<div class="opts'+(hide?' hidden':'')+'" id="opt-list">'+q.opts.map(function(o,i){
+     return '<button type="button" class="opt" data-opt="'+i+'"><span class="letter">'+String.fromCharCode(65+i)+'.</span><span>'+o+'</span></button>';
+   }).join('')+'</div>';
+ }
+
+ function renderTask(){
+   if(qi>=deck.length){
+     practiceDone=true;
+     setCoach('success','Practice complete','You finished 10 logic tasks. Refresh the page for a new shuffle of the same bank.', 'win');
+     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and crossing out bad answers before you picked.</p><p class="note good">Refresh to run the 10 again in a new order.</p>';
+     setButtons('','',false,false);
+     return;
+   }
+   const q=deck[qi];
+   tPhase=0;
+   elimN=0;
+   practiceDone=false;
+   setButtons('','Next task',false,false);
+
+   if(q.task==='keyword'){
+     setCoach('','Find the key word', q.coachInit, 'point');
+     lessonWell.innerHTML=taskBar()+'<div class="hint-row">Click the flashing words in the question first</div><div class="q-text">'+q.q+'</div>'+optsHtml(q,true);
+     bindKeywords(q);
+   } else if(q.task==='trap'){
+     setCoach('','Find the trap first', q.coachInit, 'point');
+     lessonWell.innerHTML=taskBar()+'<div class="hint-row">Click the trap answer, not the final one yet</div><div class="q-text">'+q.q+'</div>'+optsHtml(q,false);
+     bindTrap(q);
+   } else {
+     setCoach('','Cross out the bad ones', q.coachInit, 'teach');
+     lessonWell.innerHTML=taskBar()+'<div class="hint-row">Click two answers that are clearly wrong</div><div class="q-text">'+q.q+'</div>'+optsHtml(q,false);
+     bindElim(q);
+   }
+ }
+
+ function bindKeywords(q){
+   lessonWell.querySelectorAll('.kw').forEach(function(el){
+     if(el.getAttribute('data-k')==='1') el.classList.add('ready');
+     el.addEventListener('click', function(){
+       if(tPhase>0) return;
+       if(el.getAttribute('data-k')==='1'){
+         el.classList.remove('ready');
+         el.classList.add('done');
+         tPhase=1;
+         const wrap=document.getElementById('opt-list');
+         if(wrap) wrap.classList.remove('hidden');
+         setCoach('success','Key word found', q.coachFound, 'happy');
+         const hint=lessonWell.querySelector('.hint-row');
+         if(hint){ hint.textContent='Now pick the answer'; hint.classList.add('ok'); }
+         bindAnswer(q);
+       } else {
+         el.classList.add('miss');
+         setCoach('error','Not that word', q.coachWrongWord, 'puzzled');
+       }
+     });
+   });
+ }
+
+ function bindTrap(q){
+   const needTrap=(typeof q.trapIdx==='number');
+   lessonWell.querySelectorAll('.opt').forEach(function(btn){
+     btn.addEventListener('click', function(){
+       const i=Number(btn.getAttribute('data-opt'));
+       if(btn.classList.contains('trap')||btn.classList.contains('good')) return;
+       if(tPhase===0 && needTrap){
+         if(i===q.trapIdx){
+           if(q.trapIdx===q.ans){
+             btn.classList.add('good');
+             finishTask(q);
+             return;
+           }
+           btn.classList.add('trap');
+           tPhase=1;
+           setCoach('success','That was the trap', q.coachTrap||'Now pick the real answer.', 'teach');
+           const hint=lessonWell.querySelector('.hint-row');
+           if(hint){ hint.textContent='Now pick the real answer'; hint.classList.add('ok'); }
+           return;
+         }
+         if(i===q.ans){
+           setCoach('error','Not yet', q.coachEarly||'Wait. We are looking for the trap right now, not the final answer.', 'wrong');
+           return;
+         }
+         btn.classList.add('trap');
+         setCoach('error','Not the main trap','That one is weak, but it is not the trap I asked for. Keep looking.', 'puzzled');
+         return;
+       }
+       if(i===q.ans){
+         btn.classList.add('good');
+         finishTask(q);
+       } else {
+         btn.classList.add('trap');
+         setCoach('error','Try again','Think about the trap you just marked. Pick the one that is left and actually fits.', 'puzzled');
+       }
+     });
+   });
+ }
+
+ function bindElim(q){
+   lessonWell.querySelectorAll('.opt').forEach(function(btn){
+     btn.addEventListener('click', function(){
+       const i=Number(btn.getAttribute('data-opt'));
+       if(btn.classList.contains('trap')||btn.classList.contains('good')) return;
+       if(tPhase===0){
+         if(i===q.ans){
+           setCoach('error','Do not cross that out','That looks like the one you will want. Cross out a different answer.', 'puzzled');
+           return;
+         }
+         btn.classList.add('trap');
+         elimN++;
+         if(elimN===1) setCoach('success','Good start', q.coachHalfway, 'happy');
+         if(elimN>=2){
+           tPhase=1;
+           setCoach('success','Ready to pick', q.coachElimDone, 'teach');
+           const hint=lessonWell.querySelector('.hint-row');
+           if(hint){ hint.textContent='Now pick the best answer'; hint.classList.add('ok'); }
+         }
+         return;
+       }
+       if(i===q.ans){
+         btn.classList.add('good');
+         finishTask(q);
+       } else {
+         btn.classList.add('trap');
+         setCoach('error','Not the best one','Look at what is left. Pick the one that matches the client or the key word.', 'puzzled');
+       }
+     });
+   });
+ }
+
+ function bindAnswer(q){
+   lessonWell.querySelectorAll('.opt').forEach(function(btn){
+     btn.addEventListener('click', function(){
+       const i=Number(btn.getAttribute('data-opt'));
+       if(btn.classList.contains('trap')||btn.classList.contains('good')) return;
+       if(i===q.ans){
+         btn.classList.add('good');
+         finishTask(q);
+       } else {
+         btn.classList.add('trap');
+         setCoach('error','Not that one','Use the key word you just found and try again.', 'puzzled');
+       }
+     });
+   });
+ }
+
+ function finishTask(q){
+   practiceDone=true;
+   setCoach('success','You got it', q.coachWin, 'happy');
+   setButtons('','Next task',false,true);
+   btnGo.innerHTML='Next task <b aria-hidden="true">&rsaquo;</b>';
+ }
+
+
+ render();
+
+document.addEventListener('keydown',function(e){
    if(e.key==='Escape'){
      if(menu&&menu.classList.contains('open'))window.toggleMenu(false);
      if(privacy&&privacy.classList.contains('open'))closeModal(privacy);
