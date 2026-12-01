@@ -38,7 +38,7 @@
 
 /* Inner page: condensed trainer column */
 .site{min-height:100vh;display:flex;flex-direction:column}
-.page{flex:1;width:min(720px,calc(100% - 40px));margin:28px auto 36px;position:relative;z-index:1}
+.page{flex:1;width:min(900px,calc(100% - 40px));margin:28px auto 36px;position:relative;z-index:1}
 .page-kicker{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
 .crumb{color:#c8cfda;font-size:15px;font-weight:600}
 .crumb a{color:var(--c)}
@@ -47,33 +47,52 @@
 .page-title{margin:0 0 6px;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(26px,4vw,36px);letter-spacing:-.05em;line-height:1.08}
 .page-title em{color:var(--p);font-style:italic}
 
-.coach-box{display:flex;align-items:center;gap:10px;margin:0 0 16px;padding:14px 16px;border:1px solid rgba(49,223,255,.4);border-radius:14px;background:rgba(49,223,255,.08);box-shadow:0 0 18px rgba(49,223,255,.08)}
-.coach-box.success{border-color:rgba(117,255,25,.5);background:rgba(117,255,25,.08)}
-.coach-box.error{border-color:rgba(251,113,133,.5);background:rgba(251,113,133,.08)}
-.coach-box.warn{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.08)}
-
-.teacher{flex:none;width:108px;height:132px;position:relative;margin:-6px 0 -10px -6px}
-.teacher-sprite{display:block;width:108px;height:132px;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.coach-stage{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:end;gap:0 4px;margin:4px 0 18px}
+.teacher{position:relative;z-index:2;width:220px;height:280px;margin:0 -18px -6px 0;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45))}
+.teacher-sprite{display:block;width:220px;height:280px;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .teacher-sprite.missing{opacity:.35;filter:grayscale(.3)}
-@media(max-width:520px){
-  .teacher{width:86px;height:108px;margin:-4px 0 -8px -4px}
-  .teacher-sprite{width:86px;height:108px}
-}
 
-.coach-copy{min-width:0;flex:1;padding-top:2px;min-height:48px}
-.coach-copy strong{display:block;color:var(--c);font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.coach-copy p{margin:0;color:#fff;font-size:17px;font-weight:600;line-height:1.4}
+.coach-box{position:relative;z-index:1;min-height:132px;margin:0 0 0 0;padding:18px 20px 18px 28px;border:1px solid rgba(49,223,255,.45);border-radius:16px;background:rgba(8,18,28,.92);box-shadow:0 0 22px rgba(49,223,255,.1)}
+.coach-box:before,.coach-box:after{content:"";position:absolute;left:-14px;bottom:54px;width:0;height:0;border-style:solid;border-width:12px 16px 12px 0}
+.coach-box:before{border-color:transparent rgba(49,223,255,.45) transparent transparent;left:-16px}
+.coach-box:after{border-color:transparent #08121c transparent transparent}
+.coach-box.success{border-color:rgba(117,255,25,.5);background:rgba(10,22,12,.94);box-shadow:0 0 22px rgba(117,255,25,.1)}
+.coach-box.success:before{border-right-color:rgba(117,255,25,.5)}
+.coach-box.success:after{border-right-color:#0a160c}
+.coach-box.error{border-color:rgba(251,113,133,.55);background:rgba(28,10,14,.94);box-shadow:0 0 22px rgba(251,113,133,.1)}
+.coach-box.error:before{border-right-color:rgba(251,113,133,.55)}
+.coach-box.error:after{border-right-color:#1c0a0e}
+.coach-box.warn{border-color:rgba(251,191,36,.5);background:rgba(28,22,8,.94);box-shadow:0 0 22px rgba(251,191,36,.1)}
+.coach-box.warn:before{border-right-color:rgba(251,191,36,.5)}
+.coach-box.warn:after{border-right-color:#1c1608}
 
-.lesson-well{min-height:240px;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(8,12,19,.72)}
-.action-row{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px}
+.coach-copy{min-width:0;padding-top:2px;min-height:72px}
+.coach-copy strong{display:block;color:var(--c);font-family:var(--display);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.coach-copy p{margin:0;color:#fff;font-size:18px;font-weight:600;line-height:1.45}
+
+.lesson-well{min-height:240px;padding:18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(8,12,19,.72);max-width:680px;margin-left:auto}
+.action-row{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin-top:18px;max-width:680px;margin-left:auto}
 .btn-skip{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:transparent;color:#dce2ec;font-family:var(--display);font-style:italic;font-weight:800;font-size:13px;cursor:pointer}
 .btn-skip:hover{border-color:var(--p);color:#fff}
 
 .menu-group a.current{border-color:rgba(117,255,25,.55);background:rgba(117,255,25,.1);color:#fff}
 
-@media(max-width:520px){
+@media(max-width:760px){
   .page{width:calc(100% - 28px);margin:18px auto 28px}
-  .coach-box{padding:12px}
+  .coach-stage{grid-template-columns:1fr;justify-items:center;gap:0}
+  .teacher{width:170px;height:220px;margin:0 0 -28px}
+  .teacher-sprite{width:170px;height:220px}
+  .coach-box{width:100%;padding:34px 16px 16px;min-height:110px}
+  .coach-box:before,.coach-box:after{left:50%;bottom:auto;top:-12px;transform:translateX(-50%);border-width:0 12px 14px 12px}
+  .coach-box:before{top:-14px;border-color:transparent transparent rgba(49,223,255,.45) transparent}
+  .coach-box:after{border-color:transparent transparent #08121c transparent}
+  .coach-box.success:before{border-bottom-color:rgba(117,255,25,.5);border-right-color:transparent}
+  .coach-box.success:after{border-bottom-color:#0a160c;border-right-color:transparent}
+  .coach-box.error:before{border-bottom-color:rgba(251,113,133,.55);border-right-color:transparent}
+  .coach-box.error:after{border-bottom-color:#1c0a0e;border-right-color:transparent}
+  .coach-box.warn:before{border-bottom-color:rgba(251,191,36,.5);border-right-color:transparent}
+  .coach-box.warn:after{border-bottom-color:#1c1608;border-right-color:transparent}
+  .lesson-well,.action-row{max-width:none;margin-left:0}
   .action-row{justify-content:stretch}
   .action-row .start,.action-row .btn-skip{flex:1}
 }
@@ -96,15 +115,17 @@
   </div>
   <h1 class="page-title">NCE <em>Exam Logic</em></h1>
 
-  <div class="coach-box" id="coach-box">
+  <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
       <img class="teacher-sprite" id="teacher-sprite"
            src="assets/teacher-teach.png"
            alt=""
-           width="108" height="132"
+           width="220" height="280"
            onerror="this.classList.add('missing')">
     </div>
-    <div class="coach-copy" id="coach-copy"></div>
+    <div class="coach-box" id="coach-box">
+      <div class="coach-copy" id="coach-copy"></div>
+    </div>
   </div>
 
   <div class="lesson-well" id="lesson-well"></div>
