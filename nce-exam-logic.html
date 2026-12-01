@@ -248,10 +248,10 @@
   <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
       <img class="teacher-sprite" id="teacher-sprite"
-           src="assets/teacher-teach.png"
-           alt=""
+           src="./assets/teacher-teach.png"
+           alt="Tutor"
            width="220" height="280"
-           onerror="this.classList.add('missing')">
+           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/teacher-teach.png';}else{this.classList.add('missing');}">
     </div>
     <div class="coach-box" id="coach-box">
       <div class="coach-copy" id="coach-copy"></div>
@@ -368,19 +368,19 @@
 <script>
 (function(){
  const TEACHER_SRC={
-   teach:'assets/teacher-teach.png',
-   happy:'assets/teacher-happy.png',
-   puzzled:'assets/teacher-puzzled.png',
-   wrong:'assets/teacher-wrong.png',
-   wave:'assets/teacher-wave.png',
-   point:'assets/teacher-point.png',
-   win:'assets/teacher-win.png'
+   teach:'./assets/teacher-teach.png',
+   happy:'./assets/teacher-happy.png',
+   puzzled:'./assets/teacher-puzzled.png',
+   wrong:'./assets/teacher-wrong.png'
  };
+ const TEACHER_ALIAS={ wave:'teach', point:'teach', win:'happy' };
  window.setTeacherMood=function(mood){
    const img=document.getElementById('teacher-sprite');
    if(!img)return;
-   const src=TEACHER_SRC[mood]||TEACHER_SRC.teach;
-   if(img.getAttribute('src')===src)return;
+   const key=TEACHER_SRC[mood]?mood:(TEACHER_ALIAS[mood]||'teach');
+   const src=TEACHER_SRC[key];
+   if(img.getAttribute('src')===src && !img.classList.contains('missing'))return;
+   img.dataset.fb='';
    img.classList.remove('missing');
    img.src=src;
  };
