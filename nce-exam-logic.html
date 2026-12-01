@@ -227,6 +227,54 @@
   .clue.ready,.kw.ready,.opt.ready,.lesson-well{animation:none}
 }
 
+
+/* Mobile coach keeps the tutor aimed at the lesson box */
+@media(max-width:760px){
+  .coach-stage{
+    grid-template-columns:clamp(104px,27vw,170px) minmax(0,1fr);
+    align-items:end;
+    justify-items:stretch;
+    gap:0 8px;
+  }
+  .teacher{
+    width:clamp(104px,27vw,170px);
+    height:clamp(150px,34vw,220px);
+    margin:0 -8px -4px 0;
+  }
+  .teacher-sprite{width:100%;height:100%}
+  .coach-box{
+    width:100%;
+    min-width:0;
+    min-height:120px;
+    padding:16px 12px;
+  }
+  .coach-box:before,.coach-box:after{
+    left:-14px;
+    right:auto;
+    top:auto;
+    bottom:42px;
+    transform:none;
+    border-width:12px 16px 12px 0;
+  }
+  .coach-box:before{left:-16px;border-color:transparent rgba(49,223,255,.45) transparent transparent}
+  .coach-box:after{border-color:transparent #08121c transparent transparent}
+  .coach-box.success:before{border-right-color:rgba(117,255,25,.5);border-bottom-color:transparent}
+  .coach-box.success:after{border-right-color:#0a160c;border-bottom-color:transparent}
+  .coach-box.error:before{border-right-color:rgba(251,113,133,.55);border-bottom-color:transparent}
+  .coach-box.error:after{border-right-color:#1c0a0e;border-bottom-color:transparent}
+  .coach-box.warn:before{border-right-color:rgba(251,191,36,.5);border-bottom-color:transparent}
+  .coach-box.warn:after{border-right-color:#1c1608;border-bottom-color:transparent}
+  .coach-copy p{font-size:clamp(14px,3.4vw,17px);line-height:1.4}
+}
+@media(max-width:380px){
+  .coach-stage{grid-template-columns:92px minmax(0,1fr);gap:0 6px}
+  .teacher{width:100px;height:140px;margin-right:-8px}
+  .coach-box{padding:13px 10px;min-height:112px}
+  .coach-box:before,.coach-box:after{bottom:34px}
+  .coach-copy strong{font-size:9px}
+  .coach-copy p{font-size:14px}
+}
+
 </style>
 </head>
 <body>
