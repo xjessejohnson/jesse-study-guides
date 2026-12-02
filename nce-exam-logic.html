@@ -312,6 +312,20 @@
 .fact-card .big { color:#fff; }
 .lesson-well .fact-card { background:rgba(20,31,46,.84); border-color:rgba(210,235,255,.22); }
 
+
+/* Keep all introductory text readable over frosted panels */
+.fact-card,.fact-card h3,.fact-card p,.fact-card p b,.fact-card .big,
+.coach-copy,.coach-copy strong,.coach-copy p,.lesson-p,.lesson-list li {
+  opacity:1!important;visibility:visible!important;
+  -webkit-text-fill-color:currentColor;
+}
+.fact-card { background:rgba(20,31,46,.90); }
+.fact-card h3 { color:var(--g)!important; }
+.fact-card p { color:#f2f6fb!important; }
+.fact-card p b,.fact-card .big { color:#fff!important; }
+.coach-copy strong { color:var(--c)!important; }
+.coach-copy p { color:#fff!important; }
+
 </style>
 </head>
 <body>
@@ -919,13 +933,14 @@
   {
     id:'suicide-pace',
     task:'trap',
-    q:"An adult client who is very depressed says: Honestly, sometimes I think it would be better if I just did not wake up tomorrow. You immediately start the paperwork to lock the client in a psychiatric hospital. Which trick did you just fall for?",
-    opts:["Breaking the client's right to make their own choices.","Acting too fast: skipping a proper suicide risk check.","Ignoring the client's childhood issues.","Failing to look up the exact diagnosis in the manual."],
-    trapIdx:1,
+    q:"An adult client says, “Sometimes I wish I would not wake up.” The counselor immediately assumes hospitalization is required without asking follow-up questions. First identify the flawed shortcut, then choose the best next clinical step.",
+    opts:["Assume the statement proves imminent danger and arrange hospitalization without further assessment.","Ask directly about suicidal thoughts, intent, plan, access to means, history, protective factors, and immediate safety.","Avoid asking about suicide because direct questions may create the idea.","Continue with the planned session and revisit the statement next month."],
+    trapIdx:0,
     ans:1,
-    coachInit:"The counselor jumped. Click the option that names that classic trap: acting too fast.",
-    coachWin:"Yes. A vague wish to not wake up is a risk flag. You ask more questions first. You do not hospitalize on a vague sentence alone.",
-    coachEarly:"That is not the main trap in this story. Find acting too fast."
+    coachInit:"First click the tempting but flawed shortcut: treating one statement as enough information to decide hospitalization.",
+    coachTrap:"Correct—that is the premature conclusion. A passive death wish must be taken seriously, but it does not replace a direct, individualized risk assessment. Now choose the best next step.",
+    coachEarly:"That is the assessment step. First identify the shortcut: deciding the level of care before gathering risk information.",
+    coachWin:"Correct. Ask directly about ideation, intent, plan, means, history, protective factors, and immediate safety. Use the full assessment and applicable emergency procedures to determine the level of care; do not minimize the statement or assume hospitalization from that sentence alone."
   },
   {
     id:'teen-pregnant',
@@ -952,13 +967,14 @@
   {
     id:'dual-date',
     task:'trap',
-    q:"A counselor ends counseling with an adult client. Two weeks later they start dating. The counselor says the counseling is over so it is fine. What is the trick here?",
-    opts:["The client never signed a new consent form.","The power imbalance does not vanish just because you closed the file.","They should have waited 24 hours.","Dating is always allowed after termination."],
-    trapIdx:1,
+    q:"A counselor ends therapy with an adult client. Two weeks later, the counselor begins dating the former client and argues that ending treatment removed the ethical concern. First identify the flawed rationale, then choose the sound ethical conclusion.",
+    opts:["The relationship is acceptable because the client is no longer on the counselor’s caseload.","Ending therapy does not automatically make a romantic relationship with a former client ethical; apply the relevant ethics code and seek supervision or consultation.","The only issue is whether the former client signs a new consent form.","The counselor only needs to wait 24 hours after termination."],
+    trapIdx:0,
     ans:1,
-    coachInit:"Click the answer that names the real ethics issue: power does not end on the last session date.",
-    coachWin:"Correct. Ending sessions does not make a romance ethical. The NCE is watching for dual relationships.",
-    coachEarly:"Not the heart of it. Find the power-imbalance answer."
+    coachInit:"First click the tempting but flawed rationale: that closing the file automatically makes dating acceptable.",
+    coachTrap:"Exactly. Termination does not erase the prior professional relationship or its power imbalance. Now choose the best ethical conclusion.",
+    coachEarly:"That is the ethical conclusion. First identify the flawed rationale that termination alone makes it acceptable.",
+    coachWin:"Correct. Ending counseling does not by itself make a romantic relationship ethical. Apply the relevant professional code and consult supervision; do not treat a closed file as permission."
   },
   {
     id:'first-crisis',
