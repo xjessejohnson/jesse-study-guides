@@ -296,6 +296,22 @@
 @media(max-width:760px){.coach-box{background:linear-gradient(135deg,rgba(19,49,66,.88),rgba(7,13,24,.86))}.lesson-well{background:linear-gradient(145deg,rgba(25,38,56,.88),rgba(7,12,22,.88))}}
 @media(prefers-reduced-transparency:reduce){.coach-box,.lesson-well,.task-bar,.opts .opt,.hint-row,.page-kicker .chip,.action-row .btn-skip,.action-row .start{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#101925}}
 
+
+/* Explicit text visibility for intro cards and teacher dialogue */
+.coach-box,.coach-copy,.coach-copy strong,.coach-copy p,
+.lesson-well,.fact-grid,.fact-card,.fact-card h3,.fact-card p,
+.fact-card p b,.fact-card .big,.lesson-p,.lesson-list li,.note,.hint-row,.q-text {
+  opacity:1;
+  visibility:visible;
+  -webkit-text-fill-color:currentColor;
+}
+.coach-copy strong { color:var(--c); }
+.coach-copy p { color:#fff; }
+.fact-card h3 { color:var(--g); }
+.fact-card p,.fact-card p b { color:#f2f6fb; }
+.fact-card .big { color:#fff; }
+.lesson-well .fact-card { background:rgba(20,31,46,.84); border-color:rgba(210,235,255,.22); }
+
 </style>
 </head>
 <body>
