@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020204">
-<title>NCE Exam Logic | Jesse's Study Guides</title>
-<meta name="description" content="Step-by-step NCE exam logic trainer from Jesse's Study Guides.">
+<title>CISSP Exam Logic | Jesse's Study Guides</title>
+<meta name="description" content="A guided CISSP exam reasoning trainer with original scenario-based practice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
@@ -337,20 +337,20 @@
 <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
 </header>
 
-<section class="page" aria-label="NCE Exam Logic">
+<section class="page" aria-label="CISSP Exam Logic">
   <div class="page-kicker">
-    <div class="crumb"><a href="nce.html">NCE</a> / Exam Logic</div>
+    <div class="crumb"><a href="cissp.html">CISSP</a><a class="current" href="cissp-exam-logic.html">CISSP Exam Logic</a> / Exam Logic</div>
     <span class="chip">Trainer</span>
   </div>
-  <h1 class="page-title">NCE <em>Exam Logic</em></h1>
+  <h1 class="page-title">CISSP <em>Exam Logic</em></h1>
 
   <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
       <img class="teacher-sprite" id="teacher-sprite"
-           src="./assets/teacher-teach.png"
+           src="./assets/cissp-teacher-teach.webp"
            alt="Tutor"
            width="220" height="280"
-           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/teacher-teach.png';}else{this.classList.add('missing');}">
+           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/cissp-teacher-teach.webp';}else{this.classList.add('missing');}">
     </div>
     <div class="coach-box" id="coach-box">
       <div class="coach-copy" id="coach-copy"></div>
@@ -396,11 +396,11 @@
 
         <h4>4. Certification names, trademarks, and vendor independence</h4>
         <p>Jesse's Study Guides is an independent educational resource. It is not affiliated with, authorized by, endorsed by, or sponsored by the organizations below. Their names and marks are used only to identify the exams, certifications, or subject areas discussed. All third-party marks and associated goodwill belong to their respective owners.</p>
-        <ul><li><strong>CISSP</strong> — ISC2</li><li><strong>CISM</strong> — ISACA</li><li><strong>Security+</strong> — CompTIA</li><li><strong>CEH</strong> — EC-Council</li><li><strong>NCE</strong> — National Board for Certified Counselors (NBCC)</li></ul>
+        <ul><li><strong>CISSP</strong> — ISC2</li><li><strong>CISM</strong> — ISACA</li><li><strong>Security+</strong> — CompTIA</li><li><strong>CEH</strong> — EC-Council</li><li><strong>CISSP</strong> — (ISC)²</li></ul>
         <p>Other certification, examination, licensing, organization, and product names may also be trademarks or registered trademarks of their respective owners. Use of a name does not imply a relationship with its owner. Unless a specific item is clearly identified otherwise, the site's practice questions and explanations are independently prepared study materials, not official examination questions, official study materials, or representations of actual exam content. Do not assume that completing this site's materials guarantees a passing score, certification, licensure, or eligibility.</p>
 
         <h4>5. Educational purpose; no professional advice</h4>
-        <p>Materials are provided for general educational and informational purposes. They are not legal, medical, mental-health, clinical, financial, cybersecurity incident-response, or other professional advice, and do not create a counselor-client, therapist-client, attorney-client, or other professional relationship. Do not use a study guide or game as a substitute for professional judgment, official requirements, applicable laws, ethical standards, or advice from a qualified professional. Counseling and licensure information may vary by jurisdiction and change over time; verify requirements with the appropriate licensing authority.</p>
+        <p>Materials are provided for general educational and informational purposes. They are not legal, medical, mental-health, clinical, financial, cybersecurity incident-response, or other professional advice, and do not create a security professional-organization, therapist-organization, attorney-organization, or other professional relationship. Do not use a study guide or game as a substitute for professional judgment, official requirements, applicable laws, ethical standards, or advice from a qualified professional. Counseling and licensure information may vary by jurisdiction and change over time; verify requirements with the appropriate licensing authority.</p>
 
         <h4>6. Accuracy and changes</h4>
         <p>Reasonable efforts may be made to improve the materials, but exams, standards, laws, ethical codes, and licensing rules can change. Content may contain errors, omissions, outdated information, or technical issues. The site may be revised, suspended, or discontinued at any time. You are responsible for checking current requirements and authoritative sources before relying on information.</p>
@@ -461,16 +461,16 @@
 <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
 <div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
 <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
-<div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a class="current" href="nce-exam-logic.html">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
+<div class="menu-group"><h3>Psychology</h3><a href="cissp.html">CISSP</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
 <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
 </nav>
 <script>
 (function(){
  const TEACHER_SRC={
-   teach:'./assets/teacher-teach.png',
-   happy:'./assets/teacher-happy.png',
-   puzzled:'./assets/teacher-puzzled.png',
-   wrong:'./assets/teacher-wrong.png'
+   teach:'./assets/cissp-teacher-teach.webp',
+   happy:'./assets/cissp-teacher-happy.webp',
+   puzzled:'./assets/cissp-teacher-puzzled.webp',
+   wrong:'./assets/cissp-teacher-wrong.webp'
  };
  const TEACHER_ALIAS={ wave:'teach', point:'teach', win:'happy' };
  window.setTeacherMood=function(mood){
@@ -551,12 +551,12 @@
    if(mood) window.setTeacherMood(mood);
  }
 
- const Q_HTML='A 27-year-old client with <span class="clue" data-clue="0">narcissistic personality disorder</span> is <span class="clue" data-clue="1">pregnant and has made plans to have an abortion</span>. <span class="clue" data-clue="2">Abortion is legal in the client\'s state</span>, but <span class="clue" data-clue="3">the counselor is opposed to abortion for religious reasons</span>. <span class="clue" data-clue="4">The counselor should do which of the following?</span>';
+ const Q_HTML='A financial services company plans to move <span class="clue" data-clue="0">regulated customer records</span> to a SaaS platform. The vendor says it secures the platform, but <span class="clue" data-clue="1">the customer remains responsible for data classification and user permissions</span>. The CISO wants to <span class="clue" data-clue="2">reduce risk before approving the migration</span>. The architect is asked what to do <span class="clue" data-clue="3">FIRST</span>. <span class="clue" data-clue="4">Which action is BEST?</span>';
  const OPTS=[
-   {letter:'A', text:'Inform the prospective father of the child.'},
-   {letter:'B', text:'Provide literature about adoption.'},
-   {letter:'C', text:'Advise the client that her decision is morally wrong.'},
-   {letter:'D', text:'Respect the client\'s decision.'}
+ {letter:'A',text:'Accept the vendor\'s SOC 2 report as proof that the migration is secure.'},
+ {letter:'B',text:'Classify the data and identify applicable regulatory and contractual requirements.'},
+ {letter:'C',text:'Configure single sign-on and enforce multifactor authentication immediately.'},
+ {letter:'D',text:'Schedule a penetration test of the SaaS platform before reviewing the data.'}
  ];
 
  const TOTAL_STEPS=8;
@@ -622,46 +622,31 @@
 
  function render(){
    if(step===0){
-     setCoach('','Meet the NCE','Hi. Before we practice, I want you to know what this exam is, who writes it, and how the clock works.', 'wave');
+     setCoach('','Meet the CISSP','Hi. Before we practice, I want you to know what this exam is, who writes it, and how the clock works.', 'wave');
      lessonWell.innerHTML=dotsHtml(0)+`
-       <div class="fact-grid">
-         <article class="fact-card">
-           <h3>What it is</h3>
-           <p>The <b>National Counselor Examination (NCE)</b> is a multiple-choice test used for national certification and, in many states, as part of counselor licensure.</p>
-         </article>
-         <article class="fact-card">
-           <h3>Who writes it</h3>
-           <p>It is written and scored by the <b>National Board for Certified Counselors (NBCC)</b>. You take it on a computer at a testing center.</p>
-         </article>
-         <article class="fact-card">
-           <h3>How long you have</h3>
-           <p><span class="big">3 hours 45 minutes</span>That is 225 minutes of testing time for 200 questions. (Check-in and a scheduled break make the appointment longer.)</p>
-         </article>
-         <article class="fact-card">
-           <h3>How you should pace it</h3>
-           <p><span class="big">About 1 minute per question</span>200 questions in 225 minutes is roughly a minute each, with a little leftover to mark hard items and come back.</p>
-         </article>
-         <article class="fact-card">
-           <h3>How it is graded</h3>
-           <p>You will see <b>200</b> questions. Only <b>160</b> count. The other 40 are try-out items mixed in — you will not be told which is which. Your score is how many of those 160 you get right. The passing line is set for each version of the test, so there is no single published “magic number.”</p>
-         </article>
-       </div>
-       <p class="note">Plain rule: do not spend 4 minutes arguing with one item. Flag it, guess if you must, and protect the easy points later in the exam.</p>`;
+<div class="fact-grid">
+<article class="fact-card"><h3>What it is</h3><p>The <b>CISSP</b> is an advanced information-security certification from <b>(ISC)²</b> for professionals who design, implement, and manage security programs.</p></article>
+<article class="fact-card"><h3>What it tests</h3><p>Eight domains spanning governance, risk, asset protection, architecture, networks, identity, testing, operations, and software security.</p></article>
+<article class="fact-card"><h3>How questions work</h3><p><span class="big">Choose the BEST answer</span>Several options may be technically possible. The exam rewards the answer that best fits the business context, risk, and security principles.</p></article>
+<article class="fact-card"><h3>Think like a manager</h3><p>Do not jump straight to a tool or configuration. Understand the objective, authority, business impact, and risk before selecting a control.</p></article>
+<article class="fact-card"><h3>Exam format reminder</h3><p><span class="big">Check current exam guidance</span>Question count and time limits can vary by exam delivery and current (ISC)² policy. Check your current exam confirmation and official candidate information.</p></article>
+</div>
+<p class="note">Plain rule: identify the business objective first, then choose the risk-based action that protects it. A technically impressive answer is not automatically the BEST answer.</p>`;
      setButtons('Skip Tutorial','Continue Tutorial',true,true);
      return;
    }
 
    if(step===1){
-     setCoach('','The hidden half of the test','The NCE is not only checking if you remember theories and codes. It is also checking if you slow down and catch the words that change the whole question.', 'teach');
+     setCoach('','The hidden half of the test','The CISSP is not only checking if you remember theories and codes. It is also checking if you slow down and catch the words that change the whole question.', 'teach');
      lessonWell.innerHTML=dotsHtml(1)+`
-       <p class="lesson-p">A lot of people who know the material still miss items because they rush. The test writers build answers for that.</p>
-       <ul class="lesson-list">
-         <li data-n="1">They hide the real issue in one or two words: <b>first, except, most, least, initial, next</b>.</li>
-         <li data-n="2">They add extra facts (a diagnosis, a religion, a family member) so you chase the wrong story.</li>
-         <li data-n="3">They plant an answer that matches <b>your</b> feelings, not the code of ethics.</li>
-         <li data-n="4">They plant an answer that is true in general, but not what the question asked.</li>
-       </ul>
-       <p class="note">Your job is not “pick the one that sounds counselor-ish.” Your job is: read the whole situation, find the key words, then pick.</p>`;
+<p class="lesson-p">CISSP questions often give you several answers that sound reasonable. The difference is usually the order of operations and the level of responsibility.</p>
+<ul class="lesson-list">
+<li data-n="1">Words such as <b>FIRST, NEXT, MOST, BEST, LEAST, and PRIMARY</b> tell you how to rank the choices.</li>
+<li data-n="2">Business impact, data classification, legal obligations, and risk appetite determine which controls make sense.</li>
+<li data-n="3">A control can be technically effective and still be wrong if it ignores policy, ownership, change management, or due process.</li>
+<li data-n="4">Security leaders reduce risk in a way that supports the organization’s mission—not by selecting the newest tool.</li>
+</ul>
+<p class="note">Identify the real decision, eliminate answers that skip governance or create unnecessary risk, and choose the strongest action for the stated objective.</p>`;
      setButtons('Skip Tutorial','Continue Tutorial',true,true);
      return;
    }
@@ -669,13 +654,13 @@
    if(step===2){
      setCoach('','We will go slow on purpose','I am going to show you a sample question. Do not pick an answer yet. Click each red box when I point to it, in order.', 'point');
      lessonWell.innerHTML=dotsHtml(2)+`
-       <p class="lesson-p">You will see a flashing red box on the words I want you to notice. Click that box. I will tell you why it matters, then we move to the next one.</p>
-       <ul class="lesson-list">
-         <li data-n="1">Read the whole situation once.</li>
-         <li data-n="2">Click the flashing words, one box at a time.</li>
-         <li data-n="3">Only then look at A, B, C, and D.</li>
-       </ul>
-       <p class="note warn">If you skip this walkthrough, you can still take the later practice. I recommend staying — this is the habit the exam rewards.</p>`;
+<p class="lesson-p">I will walk you through a realistic security scenario. Do not choose an answer yet. First, click the highlighted clues in the order I point them out.</p>
+<ul class="lesson-list">
+<li data-n="1">Read the final request and identify what decision is being asked.</li>
+<li data-n="2">Click each highlighted clue to separate business context from distracting details.</li>
+<li data-n="3">Then inspect A, B, C, and D. We will identify the tempting answer and explain why the BEST answer wins.</li>
+</ul>
+<p class="note warn">The goal is not memorizing a trick. It is building a repeatable decision process you can apply across all eight domains.</p>`;
      setButtons('Skip Tutorial','Show the question',true,true);
      return;
    }
@@ -687,16 +672,16 @@
    }
 
    if(step===4){
-     setCoach('success','You just used exam logic','That item is a values question, not a diagnosis question. Once you saw “the counselor is opposed,” the right move was already clear: do not push your beliefs on her.', 'happy');
+     setCoach('success','You just used exam logic','That item is a values question, not a diagnosis question. Once you saw “the security professional is opposed,” the right move was already clear: do not push your beliefs on her.', 'happy');
      lessonWell.innerHTML=dotsHtml(7)+`
-       <p class="lesson-p">Carry these four habits into every NCE item:</p>
-       <ul class="lesson-list">
-         <li data-n="1">Read the last sentence first so you know what they actually want.</li>
-         <li data-n="2">Circle (in your head) words like first, except, most, legal, and should.</li>
-         <li data-n="3">Ask: is this extra color, or is this the trap?</li>
-         <li data-n="4">Cross out answers that serve your values, a third party, or a rush to action.</li>
-       </ul>
-       <p class="note good">Tutorial complete. Next we will put you in the driver’s seat with practice tasks — keyword hunts, trap-finding, and crossing out bad answers before you pick.</p>`;
+<p class="lesson-p">Carry these four habits into every CISSP item:</p>
+<ul class="lesson-list">
+<li data-n="1">Read the final sentence first and identify the decision being requested.</li>
+<li data-n="2">Notice ranking words: FIRST, NEXT, MOST, BEST, LEAST, and PRIMARY.</li>
+<li data-n="3">Ask whether the answer addresses the root risk and the correct level of responsibility.</li>
+<li data-n="4">Eliminate choices that skip policy, ownership, risk assessment, or required process.</li>
+</ul>
+<p class="note good">Walkthrough complete. Now you will practice keyword hunts, trap-finding, and elimination across the CISSP domains.</p>`;
      setButtons('',"I'm ready",false,true);
      btnGo.innerHTML="I\'m ready <b aria-hidden=\"true\">›</b>";
      return;
@@ -716,76 +701,15 @@
  }
 
  const WALK=[
-   {
-     title:'Click the red box',
-     msg:'Start with the diagnosis. Click the flashing words <b>narcissistic personality disorder</b>.',
-     mood:'point', status:'',
-     hint:'Click the flashing words in the question',
-     clue:0
-   },
-   {
-     title:'Extra information',
-     msg:'That diagnosis is mostly noise. This question is not asking you to treat narcissism. Click the next red box: she is pregnant and already made a plan.',
-     mood:'teach', status:'success',
-     hint:'Next: the pregnancy and her plan',
-     clue:1
-   },
-   {
-     title:'Her decision is already made',
-     msg:'She is not asking you what to do. She has a plan. Click the next red box about the law in her state.',
-     mood:'teach', status:'',
-     hint:'Next: is this even a legal issue?',
-     clue:2
-   },
-   {
-     title:'Legal means not a crime report',
-     msg:'If it is legal where she lives, you are not calling the police and you are not blocking care. Click the next red box — this one is the trap.',
-     mood:'point', status:'success',
-     hint:'Next: the counselor’s religion',
-     clue:3
-   },
-   {
-     title:'Your values are not the client’s ethics',
-     msg:'The test put the counselor’s religion in here on purpose. You may disagree with her. You still do not get to run her life. Click the last red box: what should the counselor do?',
-     mood:'teach', status:'warn',
-     hint:'Next: what is this actually asking?',
-     clue:4
-   },
-   {
-     title:'Now look at the answers',
-     msg:'You know the real question. Click answer <b>A</b> — not because it is right, because I want you to see the first trap.',
-     mood:'point', status:'',
-     hint:'Click A. We are hunting traps, not finishing yet.',
-     opt:0
-   },
-   {
-     title:'Trap: a third party',
-     msg:'A is wrong. The father is not your client. Telling him breaks her privacy. Now click <b>B</b>.',
-     mood:'wrong', status:'error',
-     hint:'Click B — another values push',
-     opt:1
-   },
-   {
-     title:'Trap: steer her quietly',
-     msg:'B sounds “helpful,” but it is still you trying to change her plan. Now click <b>C</b>. This one is the blunt version of the same mistake.',
-     mood:'puzzled', status:'warn',
-     hint:'Click C',
-     opt:2
-   },
-   {
-     title:'Trap: lecture her',
-     msg:'C is openly unethical. You do not scold a client for a legal choice. The last one is the only move left that respects her. Click <b>D</b>.',
-     mood:'wrong', status:'error',
-     hint:'Click D — the one that follows the ethics code',
-     opt:3
-   },
-   {
-     title:'That is the answer',
-     msg:'D. Respect the client’s decision. You can still explore feelings, safety, and options if she wants that — but you do not override her. Click Continue.',
-     mood:'happy', status:'success',
-     hintOk:'Correct: D. Respect the client’s decision.',
-     done:true
-   }
+{title:'Find the business asset',msg:'Start with what the organization is moving: click <b>regulated customer records</b>. Data sensitivity drives the protection requirements.',mood:'point',status:'',hint:'Click the highlighted data clue',clue:0},
+{title:'Notice shared responsibility',msg:'The vendor does not own every risk. Click the clue showing what the customer still controls: classification and permissions.',mood:'teach',status:'success',hint:'Next: identify the customer-side responsibilities',clue:1},
+{title:'Understand the decision point',msg:'The CISO has not approved the migration yet. Click the timing clue: the risk must be understood <b>before approval</b>.',mood:'teach',status:'',hint:'Next: before approving the migration',clue:2},
+{title:'FIRST changes the order',msg:'This is an order-of-operations question. Click <b>FIRST</b>. Do not jump to a technical control before you know what must be protected.',mood:'point',status:'success',hint:'Next: the word FIRST',clue:3},
+{title:'Now define the requested decision',msg:'The question asks for the BEST first action. Click the final request, then we will inspect the tempting answers.',mood:'teach',status:'warn',hint:'Next: identify the BEST action',clue:4},
+{title:'Inspect the tempting report answer',msg:'Click <b>A</b>. A SOC 2 report is useful evidence, but it does not tell you the customer data classification or whether the service meets this organization\'s obligations.',mood:'point',status:'',hint:'Click A to inspect the vendor-report trap',opt:0},
+{title:'A technical control is not first',msg:'A is insufficient. Now click <b>C</b>. SSO and MFA are valuable, but you need to understand the data and requirements before selecting the complete control set.',mood:'wrong',status:'error',hint:'Click C — a useful control at the wrong stage',opt:2},
+{title:'Testing does not define the requirements',msg:'C is a good control, but it does not establish what the organization must protect. Click <b>D</b>. A penetration test also cannot replace classification and regulatory analysis.',mood:'puzzled',status:'warn',hint:'Click D — testing before scoping',opt:3},
+{title:'Choose the risk-informed first step',msg:'B is the strongest answer. Classify the data and identify legal, regulatory, and contractual requirements first. Those facts drive the shared-responsibility review and control selection.',mood:'happy',status:'success',hint:'Correct: B. Establish data classification and requirements first.',opt:1,done:true}
  ];
 
  function renderWalk(){
@@ -856,7 +780,7 @@
    lessonWell.innerHTML=`
      <p class="lesson-p">Quick recap of what you skipped:</p>
      <ul class="lesson-list">
-       <li data-n="1">NBCC writes the NCE. 200 questions. 160 count. 3 hours 45 minutes.</li>
+       <li data-n="1">(ISC)² develops the CISSP. 200 questions. 160 count. 3 hours 45 minutes.</li>
        <li data-n="2">Aim for about one minute a question.</li>
        <li data-n="3">The test hides traps in extra facts and in your own values.</li>
      </ul>
@@ -865,7 +789,7 @@
    step=4;
  });
 
- /* ===== Expanded NCE logic bank: unique tasks, shuffled without repeats per run ===== */
+ /* ===== Expanded CISSP logic bank: unique tasks, shuffled without repeats per run ===== */
  let practiceOn=false;
  let practiceDone=false;
  let deck=[];
@@ -947,7 +871,7 @@
    if(qi>=deck.length){
      practiceDone=true;
      setCoach('success','Practice complete','You finished every task in the bank. Each task appeared once. Start again for a fresh shuffle.', 'win');
-     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and crossing out bad answers before you picked.</p><p class="note good">Start again to run the full bank in a new order.</p>';
+     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and eliminating weak security decisions before choosing the BEST answer.</p><p class="note good">Start again to run the full bank in a new order.</p>';
      setButtons('','',false,false);
      return;
    }
@@ -1060,7 +984,7 @@
          finishTask(q);
        } else {
          btn.classList.add('trap');
-         setCoach('error','Not the best one','Look at what is left. Pick the one that matches the client or the key word.', 'puzzled');
+         setCoach('error','Not the best one','Look at what is left. Pick the one that matches the organization or the key word.', 'puzzled');
        }
      });
    });
