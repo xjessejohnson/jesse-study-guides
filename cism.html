@@ -3,340 +3,125 @@
   PROPRIETARY AND COPYRIGHTED SOURCE CODE
   Copyright © 2026 Jesse Johnson. All rights reserved.
   Any reuse, reproduction, adaptation, distribution, or incorporation of any
-  portion of this code requires prior written permission from the developer,
-  Jesse Johnson. Permission requests: xjessejohnson@gmail.com
+  portion of this code requires prior written permission from Jesse Johnson.
+  Permission requests: xjessejohnson@gmail.com
 -->
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#05070b">
-  <title>CISM Practice Exams, Flashcards &amp; Games | Jesse's Study Guides</title>
-  <meta name="description" content="Free, independent CISM study tools with a 145-question practice set, flashcards, and six interactive games aligned to ISACA's current four-domain exam outline.">
-  <meta name="author" content="Jesse Johnson">
-  <meta name="robots" content="index,follow,max-image-preview:large">
-  <link rel="canonical" href="https://jesse-study-guides.vercel.app/cism.html">
-
-  <!-- SOCIAL PREVIEW: Add an og:image later if you create a public CISM preview image. -->
-  <meta property="og:title" content="CISM Practice Exams, Flashcards &amp; Games | Jesse's Study Guides">
-  <meta property="og:description" content="Free, independent CISM study tools for management-focused exam preparation.">
-  <meta property="og:url" content="https://jesse-study-guides.vercel.app/cism.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Jesse's Study Guides">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CISM Practice Exams, Flashcards &amp; Games">
-  <meta name="twitter:description" content="Free, independent CISM study tools for management-focused exam preparation.">
-
-  <!-- PERFORMANCE: Establish early font connections and request only used weights. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
-
-  <!-- STRUCTURED DATA: Helps crawlers understand this page as an educational resource. -->
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"LearningResource",
-    "name":"CISM Practice Exams, Flashcards and Games",
-    "description":"Independent study tools for the Certified Information Security Manager exam.",
-    "url":"https://jesse-study-guides.vercel.app/cism.html",
-    "author":{"@type":"Person","name":"Jesse Johnson"},
-    "educationalLevel":"Professional certification preparation",
-    "learningResourceType":["Practice questions","Flashcards","Educational games"],
-    "isAccessibleForFree":true,
-    "inLanguage":"en"
-  }
-  </script>
-
-  <style>
-    /* DESIGN TOKENS: Shared neon-dark visual language used by the homepage and NCE trainer. */
-    :root{color-scheme:dark;--g:#75ff19;--p:#c45bff;--c:#31dfff;--ink:#05070b;--panel:#0b1018;--panel2:#111a27;--line:rgba(255,255,255,.14);--muted:#c8cfda;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif}
-    *{box-sizing:border-box}
-    html{min-width:320px;background:var(--ink);scroll-behavior:smooth}
-    body{margin:0;min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 8% 18%,rgba(117,255,25,.10),transparent 30rem),radial-gradient(ellipse at 92% 32%,rgba(49,223,255,.10),transparent 34rem),#030509;color:#f7f8fc;font-family:var(--body)}
-    body.locked{overflow:hidden}
-    a{color:inherit;text-decoration:none}
-    button,input{font:inherit}
-    button{touch-action:manipulation}
-    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b2ff5b;outline-offset:3px}
-    [hidden]{display:none!important}
-
-    /* SITE SHELL AND HEADER */
-    .site{width:100%;max-width:1500px;min-height:100vh;margin:0 auto;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#05070b,#080c14 58%,#05070b);box-shadow:0 0 90px #000}
-    .site:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 88%)}
-    .topbar{height:clamp(70px,7vw,94px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,68px);gap:18px;background:rgba(4,6,10,.94);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(14px)}
-    .brand{display:flex;align-items:center;gap:9px;min-width:0;height:100%;line-height:1}
-    .brand-wordmark{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.06em;line-height:.98}
-    .brand-wordmark span:first-child{color:var(--g);font-size:clamp(22px,3.3vw,36px)}
-    .brand-wordmark span:last-child{color:#fff;font-size:clamp(18px,2.8vw,30px);white-space:nowrap}
-    .version-tag{align-self:flex-end;margin:0 0 17px;padding:3px 6px;border:1px solid rgba(117,255,25,.48);border-radius:5px;color:#b9ff8c;background:rgba(117,255,25,.08);font-family:var(--display);font-size:9px;font-weight:800}
-    .header-actions{display:flex;align-items:center;gap:9px}
-    .icon-button{min-width:46px;height:44px;padding:0 13px;border:1px solid rgba(255,255,255,.2);border-radius:11px;background:linear-gradient(145deg,#151d29,#080b12);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-family:var(--display);font-size:10px;font-weight:800;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s;color .18s}
-    .icon-button:hover,.icon-button:focus-visible{border-color:var(--c);background:linear-gradient(145deg,#193345,#0b1823);box-shadow:0 0 20px rgba(49,223,255,.20)}
-    .hamburger{display:grid;gap:5px;padding:0 12px}
-    .hamburger span{display:block;width:21px;height:2px;border-radius:4px;background:#fff}
-
-    /* PAGE INTRODUCTION */
-    .page{width:min(1180px,calc(100% - 36px));margin:clamp(25px,4vw,54px) auto 48px}
-    .breadcrumb{margin-bottom:9px;color:var(--muted);font-size:15px;font-weight:600}
-    .breadcrumb a{color:var(--c)}
-    .hero-panel{position:relative;overflow:hidden;padding:clamp(24px,5vw,58px);border:1px solid rgba(49,223,255,.28);border-radius:22px;background:linear-gradient(120deg,rgba(5,13,20,.98),rgba(10,28,35,.91) 55%,rgba(20,8,29,.92));box-shadow:0 20px 48px rgba(0,0,0,.34)}
-    .hero-panel:before{content:"CISM";position:absolute;right:-.03em;bottom:-.23em;color:rgba(49,223,255,.05);font-family:var(--display);font-size:clamp(110px,24vw,310px);font-weight:900;line-height:1;pointer-events:none}
-    .eyebrow{display:inline-flex;margin-bottom:12px;padding:5px 10px;border:1px solid rgba(117,255,25,.38);border-radius:999px;background:rgba(117,255,25,.07);color:#caffaa;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    h1{position:relative;margin:0 0 12px;font-family:var(--display);font-size:clamp(42px,8vw,88px);font-style:italic;font-weight:900;letter-spacing:-.065em;line-height:.95}
-    h1 em{color:var(--c);font-style:italic;text-shadow:0 0 25px rgba(49,223,255,.3)}
-    .intro{position:relative;max-width:760px;margin:0;color:#edf3f7;font-size:clamp(17px,2vw,22px);font-weight:600;line-height:1.45}
-    .hero-actions{position:relative;display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-
-    /* BUTTONS: Resting states are subdued; hover remains inside the clickable box. */
-    .btn{min-height:46px;padding:10px 16px;border:1px solid rgba(255,255,255,.20);border-radius:10px;background:linear-gradient(145deg,rgba(23,34,49,.96),rgba(8,14,23,.98));color:#eef5fb;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-size:11px;font-weight:800;line-height:1.15;cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s,color .18s}
-    .btn:hover,.btn:focus-visible{border-color:var(--c);background:linear-gradient(145deg,rgba(28,64,80,.98),rgba(9,25,36,.98));box-shadow:0 0 20px rgba(49,223,255,.20);color:#fff}
-    .btn.primary{border-color:rgba(117,255,25,.55);background:linear-gradient(145deg,rgba(28,57,26,.96),rgba(8,22,13,.98));color:#edffe1}
-    .btn.primary:hover,.btn.primary:focus-visible{border-color:var(--g);background:linear-gradient(145deg,rgba(54,108,39,.98),rgba(13,43,23,.98));box-shadow:0 0 22px rgba(117,255,25,.24)}
-
-    /* QUICK FACTS AND CURRENT DOMAIN OUTLINE */
-    .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 0}
-    .fact{padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(12,19,29,.76);backdrop-filter:blur(12px)}
-    .fact b{display:block;color:#fff;font-family:var(--display);font-size:clamp(18px,2vw,24px)}
-    .fact span{display:block;margin-top:3px;color:var(--muted);font-size:14px}
-    .section{margin-top:clamp(28px,4vw,46px)}
-    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:16px}
-    .section-head h2{margin:0;font-family:var(--display);font-size:clamp(23px,3.5vw,36px);font-style:italic;letter-spacing:-.04em}
-    .section-head p{max-width:590px;margin:5px 0 0;color:var(--muted);font-size:16px;line-height:1.45}
-    .domain-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-    .domain{position:relative;overflow:hidden;min-height:155px;padding:17px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(17,28,42,.93),rgba(7,12,21,.97))}
-    .domain:after{content:attr(data-weight);position:absolute;right:9px;bottom:-12px;color:rgba(117,255,25,.08);font-family:var(--display);font-size:55px;font-weight:900}
-    .domain-number{color:var(--c);font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-    .domain h3{position:relative;margin:8px 0 8px;font-family:var(--display);font-size:14px;line-height:1.3}
-    .domain p{position:relative;margin:0;color:var(--muted);font-size:14px;line-height:1.4}
-    .weight{position:relative;display:inline-block;margin-top:12px;color:var(--g);font-family:var(--display);font-size:16px;font-weight:900}
-
-    /* STUDY MODULES */
-    .module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .module-card{position:relative;display:flex;flex-direction:column;min-height:295px;padding:22px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,rgba(18,29,44,.95),rgba(7,12,21,.98));box-shadow:0 15px 34px rgba(0,0,0,.28);transition:border-color .2s,box-shadow .2s}
-    .module-card:hover{border-color:rgba(49,223,255,.45);box-shadow:0 18px 42px rgba(0,0,0,.36),0 0 20px rgba(49,223,255,.08)}
-    .module-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .module-icon{width:46px;height:46px;border:1px solid rgba(49,223,255,.32);border-radius:12px;background:rgba(49,223,255,.07);display:grid;place-items:center;color:var(--c);font-family:var(--display);font-size:17px;font-weight:900}
-    .badge{padding:4px 8px;border:1px solid rgba(117,255,25,.35);border-radius:999px;background:rgba(117,255,25,.07);color:#caffaa;font-family:var(--display);font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    .module-card h3{margin:18px 0 8px;font-family:var(--display);font-size:20px;font-style:italic}
-    .module-card p{margin:0 0 20px;color:var(--muted);font-size:16px;line-height:1.5}
-    .module-card .btn{width:100%;margin-top:auto}
-    .study-note{margin-top:16px;padding:15px 17px;border-left:3px solid var(--c);border-radius:0 12px 12px 0;background:rgba(49,223,255,.07);color:#dcebf2;font-size:15px;line-height:1.45}
-
-    /* FOOTER */
-    .legal-footer{padding:22px clamp(20px,5vw,68px) 30px;border-top:1px solid rgba(255,255,255,.1);color:#bfc5d0;text-align:center;font-size:14px;line-height:1.45}
-    .legal-footer p{max-width:1050px;margin:7px auto}
-    .footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:10px}
-    .text-button{border:0;background:none;color:#d8dce5;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-    .text-button:hover{color:var(--g)}
-
-    /* DRAWER NAVIGATION */
-    .menu-panel{position:fixed;z-index:900;top:0;right:0;width:min(370px,90vw);height:100dvh;overflow:auto;padding:22px;background:rgba(7,10,16,.985);border-left:1px solid rgba(117,255,25,.35);box-shadow:-20px 0 60px rgba(0,0,0,.55);transform:translateX(105%);visibility:hidden;transition:transform .26s ease,visibility .26s}
-    .menu-panel.open{transform:translateX(0);visibility:visible}
-    .menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;font-family:var(--display);font-size:20px}
-    .menu-close{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:#151b25;color:#fff;font-size:21px;cursor:pointer}
-    .menu-close:hover{border-color:var(--g);background:#1b2c20}
-    .menu-group{display:grid;gap:8px;margin-bottom:22px}
-    .menu-group h3{margin:0 0 4px;color:var(--g);font-family:var(--display);font-size:12px;letter-spacing:.09em;text-transform:uppercase}
-    .menu-group a,.menu-action{display:block;width:100%;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:rgba(255,255,255,.035);color:#eef2f8;text-align:left;font-size:16px;cursor:pointer}
-    .menu-group a:hover,.menu-group a:focus-visible,.menu-action:hover,.menu-action:focus-visible{border-color:rgba(117,255,25,.55);background:rgba(117,255,25,.09);color:#fff}
-    .menu-group a.current{border-color:rgba(49,223,255,.5);background:rgba(49,223,255,.08);color:#fff}
-
-    /* MODALS AND SHARE DIALOG */
-    .modal-backdrop{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}
-    .modal-backdrop.open{display:flex}
-    .modal-box{width:min(700px,100%);max-height:min(84vh,790px);overflow:hidden;border:1px solid rgba(49,223,255,.38);border-radius:17px;background:#0b1018;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 30px rgba(49,223,255,.08)}
-    .modal-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 20px;border-bottom:1px solid var(--line)}
-    .modal-title{font-family:var(--display);font-size:18px;font-weight:800}
-    .modal-close{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:9px;background:#151b25;color:#fff;font-size:20px;cursor:pointer}
-    .modal-close:hover{border-color:var(--c);background:#173040}
-    .modal-body{padding:19px 22px;overflow:auto;max-height:calc(min(84vh,790px) - 73px);color:#d7dce5;font-size:16px;line-height:1.52}
-    .modal-body h3,.modal-body h4{color:#fff;margin:18px 0 6px}
-    .modal-body p{margin:8px 0}
-    .modal-body a{color:var(--c);text-decoration:underline;text-underline-offset:3px}
-    .domain-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
-    .domain-pill{padding:10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035)}
-    .domain-pill span{color:var(--g);font-family:var(--display);font-weight:900}
-    .share-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-    .social-share{min-height:74px;padding:10px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.035);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-family:var(--display);font-size:10px;font-weight:800}
-    .social-share span{font-size:21px;color:var(--c)}
-    .social-share:hover{border-color:var(--c);background:rgba(49,223,255,.09)}
-    .copy-share{margin-top:15px;padding:14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03)}
-    .copy-share label{display:block;margin-bottom:6px;color:#fff;font-family:var(--display);font-size:11px;font-weight:800}
-    .copy-row{display:flex;gap:8px}
-    .copy-row input{min-width:0;flex:1;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:#050913;color:#dce7ef}
-    .copy-feedback{margin:8px 0 0!important;color:var(--muted);font-size:14px}
-
-    /* RESPONSIVE LAYOUT */
-    @media(max-width:900px){.domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.module-grid{grid-template-columns:1fr}.module-card{min-height:0}.facts{grid-template-columns:1fr}}
-    @media(max-width:620px){.page{width:calc(100% - 26px);margin-top:18px}.header-actions .share-label{display:none}.hero-panel{padding:24px 19px}.domain-grid{grid-template-columns:1fr}.section-head{display:block}.domain-pills{grid-template-columns:1fr}.share-grid{grid-template-columns:repeat(2,1fr)}.copy-row{display:grid}.brand-wordmark span:first-child{font-size:22px}.brand-wordmark span:last-child{font-size:18px}.version-tag{display:none}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-panel,*{transition:none!important;animation:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#020604">
+<title>CISM Practice Exams &amp; Study Tools | Jesse's Study Guides</title>
+<meta name="description" content="Free CISM practice exams, flashcards, and interactive games for the ISACA Certified Information Security Manager exam.">
+<meta name="author" content="Jesse Johnson">
+<link rel="canonical" href="https://jesse-study-guides.vercel.app/cism.html">
+<meta property="og:title" content="CISM Practice Exams &amp; Study Tools | Jesse's Study Guides">
+<meta property="og:description" content="Free CISM practice exams, flashcards, and interactive games for the ISACA CISM exam.">
+<meta property="og:url" content="https://jesse-study-guides.vercel.app/cism.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jesse's Study Guides">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CISM Practice Exams &amp; Study Tools">
+<meta name="twitter:description" content="Free CISM mock exams, flashcards, and interactive games.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"CISM Study Hub","description":"Independent CISM practice exams, flashcards, and interactive study games.","url":"https://jesse-study-guides.vercel.app/cism.html","isPartOf":{"@type":"WebSite","name":"Jesse's Study Guides","url":"https://jesse-study-guides.vercel.app/"},"author":{"@type":"Person","name":"Jesse Johnson"}}
+</script>
+<style>
+/* THEME: Green security-hub design aligned with the CISSP page. */
+:root{color-scheme:dark;--g:#75ff19;--g2:#b8ff78;--c:#31dfff;--ink:#030705;--panel:#09120d;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif}
+*{box-sizing:border-box}html{min-width:320px;background:var(--ink);scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 12% 15%,rgba(117,255,25,.11),transparent 34rem),radial-gradient(ellipse at 88% 55%,rgba(27,180,93,.08),transparent 36rem),#030705;color:#f4f8f4;font-family:var(--body)}a{color:inherit;text-decoration:none}button,input{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #b2ff5b;outline-offset:4px}
+.site{max-width:1500px;min-height:100vh;margin:auto;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#05070b,#080c14 58%,#05070b);box-shadow:0 0 90px #000}.site:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000,transparent 85%)}
+/* HEADER: Brand, support link, hub return, and site menu. */
+.topbar{height:clamp(70px,7vw,94px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,68px);gap:16px;position:relative;background:rgba(4,6,10,.92);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:9px;min-width:0;height:100%;line-height:1}.version-tag{align-self:flex-end;margin:0 0 17px;padding:3px 6px;border:1px solid rgba(117,255,25,.48);border-radius:5px;color:#b9ff8c;background:rgba(117,255,25,.08);font-family:var(--display);font-size:9px;font-weight:800;line-height:1}.brand-wordmark{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.06em;line-height:.98}.brand-wordmark span:first-child{color:var(--g);font-size:clamp(22px,3.3vw,36px);transition:color .2s,text-shadow .2s}.brand-wordmark span:last-child{color:#fff;font-size:clamp(18px,2.8vw,30px);white-space:nowrap;text-shadow:0 0 12px rgba(255,255,255,.15);transition:color .2s,text-shadow .2s}.brand:hover .brand-wordmark span:first-child,.brand:focus-visible .brand-wordmark span:first-child{color:#c45bff;text-shadow:0 0 18px rgba(196,91,255,.7)}.brand:hover .brand-wordmark span:last-child,.brand:focus-visible .brand-wordmark span:last-child{color:#efd8ff;text-shadow:0 0 16px rgba(196,91,255,.4)}
+.header-actions{display:flex;align-items:center;gap:10px}.top-coffee,.back-home{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(117,255,25,.55);border-radius:9px;background:rgba(117,255,25,.07);color:#dfffd0;font-family:var(--display);font-size:9px;font-weight:800;white-space:nowrap;transition:border-color .2s,background .2s,box-shadow .2s}.top-coffee{border-color:rgba(117,255,25,.8);background:linear-gradient(110deg,rgba(117,255,25,.16),rgba(7,12,10,.92));color:#fff}.top-coffee:hover,.back-home:hover{border-color:var(--g);background:rgba(117,255,25,.16);box-shadow:0 0 20px rgba(117,255,25,.22)}
+.menu-button{width:48px;height:46px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:linear-gradient(145deg,#151d29,#080b12);box-shadow:0 6px 20px rgba(0,0,0,.3);display:grid;align-content:center;justify-items:center;gap:6px;cursor:pointer;transition:border-color .2s,box-shadow .2s}.menu-button:hover{border-color:var(--g);box-shadow:0 0 20px rgba(117,255,25,.2)}.menu-button span{display:block;width:22px;height:2px;background:#fff;border-radius:5px}
+/* INTRO: CISM identity, summary, about, and share actions. */
+.intro{padding:clamp(30px,4.5vw,54px) clamp(20px,7vw,100px) clamp(22px,3vw,36px);text-align:center;border-bottom:1px solid rgba(117,255,25,.14)}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--g2);font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:var(--g);box-shadow:0 0 8px var(--g)}.intro h1{margin:12px 0 8px;color:#fff;font-family:var(--display);font-style:italic;font-size:clamp(30px,4.6vw,54px);font-weight:900;letter-spacing:-.055em;line-height:1.08;text-shadow:0 0 22px rgba(117,255,25,.2)}.intro h1 span{color:var(--g);text-shadow:0 0 20px rgba(117,255,25,.45)}.intro p{max-width:720px;margin:0 auto 18px;color:#cbd5ce;font-size:clamp(15px,1.7vw,19px);line-height:1.48}.intro-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.about-exam-btn,.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 18px;border:1px solid rgba(117,255,25,.65);border-radius:9px;background:rgba(117,255,25,.09);color:#e6ffd9;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}.share-btn{border-color:rgba(49,223,255,.5);background:rgba(49,223,255,.07);color:#d8f9ff}.about-exam-btn:hover{background:rgba(117,255,25,.2);box-shadow:0 0 20px rgba(117,255,25,.25)}.share-btn:hover{border-color:var(--c);background:rgba(49,223,255,.16);box-shadow:0 0 20px rgba(49,223,255,.2)}
+/* MODULES: Primary CISM study destinations. */
+.hub-wrap{width:min(1160px,calc(100% - 44px));margin:0 auto;padding:clamp(26px,3.8vw,46px) 0 clamp(34px,4.5vw,52px)}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.2vw,26px)}
+.module-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(20px,2.4vw,28px);border:1px solid rgba(117,255,25,.22);border-radius:18px;background:linear-gradient(125deg,rgba(10,22,13,.92),rgba(5,10,7,.95));box-shadow:0 18px 44px rgba(0,0,0,.35);overflow:hidden;transition:border-color .22s,box-shadow .22s}.module-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(117,255,25,.08),transparent 45%,rgba(117,255,25,.025))}.module-card:after{content:"";position:absolute;left:0;top:16%;bottom:16%;width:3px;background:var(--g);box-shadow:0 0 14px var(--g)}.module-card:hover{border-color:rgba(117,255,25,.7);box-shadow:0 22px 50px rgba(0,0,0,.48),0 0 28px rgba(117,255,25,.16)}.module-body{position:relative;z-index:1}.module-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.module-card h2{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(19px,2.1vw,25px);font-weight:900;letter-spacing:-.04em;color:#fff}.module-badge{padding:4px 9px;border:1px solid rgba(117,255,25,.58);border-radius:6px;background:rgba(117,255,25,.12);color:var(--g2);font-family:var(--display);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.module-badge.games{border-color:rgba(49,223,255,.7);background:rgba(49,223,255,.12);color:#9ef0ff}.module-card p{margin:0;color:#cbd5ce;font-size:clamp(15px,1.5vw,18px);font-weight:500;line-height:1.52}.module-cta{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;align-self:flex-start;padding:12px 18px;border:1px solid rgba(117,255,25,.75);border-radius:9px;background:linear-gradient(110deg,rgba(117,255,25,.18),rgba(117,255,25,.05));color:#eaffdf;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;transition:background .2s,box-shadow .2s}.module-cta:hover{background:rgba(117,255,25,.26);box-shadow:0 0 22px rgba(117,255,25,.28)}
+.domain-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.domain-pill{padding:6px 10px;border-radius:7px;border:1px solid rgba(117,255,25,.35);background:rgba(117,255,25,.07);color:#dcf2dc;font-size:13px;font-weight:600}.domain-pill span{color:var(--g2);font-family:var(--display);font-size:11px;font-weight:800;margin-left:5px}.bottom-return{text-align:center;padding:0 20px 38px}.bottom-return a{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border:1px solid rgba(117,255,25,.5);border-radius:9px;color:#dfffd0;font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.04em;background:rgba(117,255,25,.06);transition:background .2s,box-shadow .2s}.bottom-return a:hover{background:rgba(117,255,25,.16);box-shadow:0 0 18px rgba(117,255,25,.2)}
+/* FOOTER AND DIALOGS. */
+.legal-footer{padding:12px 20px 28px;color:#bfc5d0;text-align:center;font-size:14px;line-height:1.45}.legal-footer p{max-width:1000px;margin:8px auto}.legal-footer p:first-child{color:#f1f3f7;font-weight:700}.footer-links{margin-top:12px}.privacy-link{border:0;background:none;color:#d8dce5;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.privacy-link:hover{color:var(--g)}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}.modal-backdrop.open{display:flex}.modal-box{width:min(680px,100%);max-height:min(82vh,760px);overflow:hidden;border:1px solid rgba(117,255,25,.4);border-radius:16px;background:#0b1018;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 30px rgba(117,255,25,.1)}.modal-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-bottom:1px solid rgba(255,255,255,.12)}.modal-title{font-family:var(--display);font-size:18px;font-weight:800}.modal-close{width:36px;height:36px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:#151b25;color:#fff;font-size:20px;cursor:pointer}.modal-close:hover{border-color:var(--g);box-shadow:0 0 16px rgba(117,255,25,.16)}.modal-body{padding:18px 22px;overflow:auto;max-height:calc(min(82vh,760px) - 72px);color:#d7dce5;font-size:15px;line-height:1.5}.modal-body h4{color:#fff;margin:16px 0 5px}.modal-body p{margin:7px 0}.modal-body ul{margin:7px 0 12px;padding-left:22px}.modal-body li{margin:4px 0}.modal-body a{color:var(--g);text-decoration:underline;text-underline-offset:3px}
+/* SHARE DIALOG: Explicit services plus a copyable URL. */
+.share-box{width:min(600px,100%)}.share-description{margin:4px 0 0;color:#aeb9c8;font-size:14px}.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.social-share,.copy-btn,.native-share-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:#111a26;color:#f5f8fc;font-family:var(--display);font-size:11px;font-weight:800;cursor:pointer;text-decoration:none!important;transition:border-color .2s,background .2s,box-shadow .2s}.social-share:hover,.copy-btn:hover,.native-share-btn:hover{border-color:var(--c);background:#162535;box-shadow:0 0 18px rgba(49,223,255,.15)}.copy-share{margin-top:16px}.copy-share label{display:block;margin-bottom:7px;color:#dbe5f0;font-weight:700}.copy-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.copy-row input{min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#070c13;color:#eaf3fc}.copy-feedback{margin:8px 0 0!important;color:#aeb9c8}.native-share-btn{width:100%;margin-top:12px;border-color:rgba(117,255,25,.35);color:#dfffd0}
+/* MENU DRAWER. */
+.menu-panel{position:fixed;z-index:900;top:0;right:0;width:min(360px,88vw);height:100dvh;overflow:auto;padding:22px;background:rgba(7,10,16,.98);border-left:1px solid rgba(117,255,25,.35);box-shadow:-20px 0 60px rgba(0,0,0,.55);transform:translateX(105%);transition:transform .28s ease;visibility:hidden}.menu-panel.open{transform:translateX(0);visibility:visible}.menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;font-family:var(--display);font-size:20px}.menu-head button{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#151b25;color:#fff;font-size:22px;cursor:pointer}.menu-group{display:grid;gap:8px;margin:0 0 22px}.menu-group h3{margin:0 0 4px;color:var(--g);font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase}.menu-group a,.menu-action{padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035);font-size:17px;color:#eef2f8;display:block;width:100%;text-align:left;transition:border-color .2s,background .2s}.menu-group a:hover,.menu-action:hover,.menu-group a.current{border-color:rgba(117,255,25,.5);background:rgba(117,255,25,.08)}.menu-action{font:inherit;cursor:pointer}
+/* No transforms on controls: painted buttons and clickable hitboxes remain aligned. */
+button,.top-coffee,.back-home,.about-exam-btn,.share-btn,.module-cta,.bottom-return a,.social-share,.copy-btn,.native-share-btn{transform:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:760px){.hub-wrap{width:calc(100% - 28px)}.module-grid{grid-template-columns:1fr;gap:14px}}
+@media(max-width:560px){.topbar{height:70px;padding:0 14px}.brand-wordmark span:first-child{font-size:21px}.brand-wordmark span:last-child{font-size:17px}.version-tag{margin-bottom:13px;font-size:8px}.header-actions{gap:6px}.top-coffee{padding:9px 8px;font-size:0}.top-coffee span{font-size:16px}.back-home{padding:9px 8px;font-size:8px}.menu-button{width:42px;height:42px}.intro{padding:26px 16px 22px}.intro h1{font-size:30px}.intro p{font-size:16px}.hub-wrap{width:calc(100% - 24px);padding:20px 0 30px}.module-card{padding:18px}.module-cta{width:100%}.legal-footer{font-size:13px}.share-grid{grid-template-columns:1fr}.copy-row{grid-template-columns:1fr}.copy-btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <!-- SITE SHELL: Consistent brand header, main content, footer, drawer, and dialogs. -->
-  <main class="site" id="main-content">
-    <!-- HEADER: Brand returns to index.html; Share and Menu expose secondary actions. -->
-    <header class="topbar">
-      <a class="brand" href="index.html" aria-label="Jesse's Study Guides home">
-        <span class="brand-wordmark" aria-label="Jesse's Study Guides"><span>Jesse’s</span><span>Study Guides</span></span>
-        <small class="version-tag">v2.0</small>
-      </a>
-      <div class="header-actions">
-        <button type="button" class="icon-button" id="open-share-btn" aria-haspopup="dialog"><span aria-hidden="true">↗</span><span class="share-label">Share</span></button>
-        <button type="button" class="icon-button hamburger" id="menu-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu"><span></span><span></span><span></span></button>
-      </div>
-    </header>
-
-    <div class="page">
-      <!-- INTRO: Clear page purpose for visitors and search engines. -->
-      <div class="breadcrumb"><a href="index.html">Home</a> / CISM</div>
-      <section class="hero-panel" aria-labelledby="page-title">
-        <span class="eyebrow">Management-focused cybersecurity preparation</span>
-        <h1 id="page-title">CISM <em>Study Hub</em></h1>
-        <p class="intro">Build the business-aligned judgment the CISM exam rewards with original practice questions, active-recall flashcards, and interactive games.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="cism-exam.html" data-analytics-event="launch-cism-practice">Start Practice <span aria-hidden="true">›</span></a>
-          <button type="button" class="btn" id="open-about-btn">About the CISM Exam</button>
-        </div>
-        <div class="facts" aria-label="Current CISM exam facts">
-          <div class="fact"><b>150 questions</b><span>Computer-based multiple-choice exam</span></div>
-          <div class="fact"><b>4 hours</b><span>Approximately 96 seconds per question</span></div>
-          <div class="fact"><b>450 / 800</b><span>Passing scaled score</span></div>
-        </div>
-      </section>
-
-      <!-- DOMAINS: Current outline effective November 3, 2026. -->
-      <section class="section" aria-labelledby="domains-title">
-        <div class="section-head"><div><h2 id="domains-title">Current Exam Domains</h2><p>The four domains emphasize governance, business risk, security-program leadership, and resilient incident management.</p></div></div>
-        <div class="domain-grid">
-          <article class="domain" data-weight="18%"><span class="domain-number">Domain 1</span><h3>Information Security Governance</h3><p>Align security strategy, architecture, policies, and oversight with enterprise objectives.</p><span class="weight">18%</span></article>
-          <article class="domain" data-weight="20%"><span class="domain-number">Domain 2</span><h3>Information Security Risk Management</h3><p>Identify, assess, communicate, and treat information risk within business appetite.</p><span class="weight">20%</span></article>
-          <article class="domain" data-weight="33%"><span class="domain-number">Domain 3</span><h3>Information Security Program</h3><p>Develop, implement, measure, and improve an enterprise information security program.</p><span class="weight">33%</span></article>
-          <article class="domain" data-weight="29%"><span class="domain-number">Domain 4</span><h3>Incident Management</h3><p>Establish readiness, response, recovery, communications, and lessons-learned processes.</p><span class="weight">29%</span></article>
-        </div>
-      </section>
-
-      <!-- MODULES: Direct, crawlable links to each CISM learning activity. -->
-      <section class="section" aria-labelledby="tools-title">
-        <div class="section-head"><div><h2 id="tools-title">Choose a Study Tool</h2><p>Use more than one format: answer questions for judgment, use flashcards for recall, and use games for repetition.</p></div></div>
-        <div class="module-grid">
-          <article class="module-card">
-            <div class="module-top"><div class="module-icon" aria-hidden="true">Q</div><span class="badge">Active</span></div>
-            <h3>Practice Set</h3>
-            <p>Work through 145 original CISM-style questions covering governance, risk management, security programs, and incident management.</p>
-            <a href="cism-exam.html" class="btn primary" data-analytics-event="launch-cism-practice">Launch Practice Set <span aria-hidden="true">›</span></a>
-          </article>
-          <article class="module-card">
-            <div class="module-top"><div class="module-icon" aria-hidden="true">A</div><span class="badge">100 cards</span></div>
-            <h3>Flashcards</h3>
-            <p>Strengthen active recall across essential CISM terms, governance concepts, risk strategies, metrics, and frameworks.</p>
-            <a href="cism-flashcards.html" class="btn primary" data-analytics-event="launch-cism-flashcards">Launch Flashcards <span aria-hidden="true">›</span></a>
-          </article>
-          <article class="module-card">
-            <div class="module-top"><div class="module-icon" aria-hidden="true">6</div><span class="badge">Six games</span></div>
-            <h3>CISM Arcade</h3>
-            <p>Reinforce management concepts through Concentration, Risk Invaders, Executive Hot Seat, Audit Hammer Smash, CISMnaire, and Logic Bomb Defusal.</p>
-            <a href="cism-games.html" class="btn primary" data-analytics-event="launch-cism-games">Launch Arcade <span aria-hidden="true">›</span></a>
-          </article>
-        </div>
-        <p class="study-note"><strong>Study mindset:</strong> CISM questions generally reward the answer that best supports business objectives, governance, risk ownership, repeatable process, and executive accountability—not the most technically aggressive action.</p>
-      </section>
-    </div>
-
-    <!-- FOOTER: Concise independence, copyright, privacy, and contact controls. -->
-    <footer class="legal-footer">
-      <p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p>
-      <p>Jesse's Study Guides is an independent educational resource and is not affiliated with, authorized by, endorsed by, or sponsored by ISACA or any other certification body. CISM® is a registered trademark of ISACA.</p>
-      <div class="footer-links"><button type="button" class="text-button" id="open-privacy-btn">Privacy Policy</button><button type="button" class="text-button" id="open-copyright-btn">Copyright &amp; Terms</button><a class="text-button" href="mailto:xjessejohnson@gmail.com">Contact</a></div>
-    </footer>
-  </main>
-
-  <!-- NAVIGATION DRAWER: One nonduplicated list of site destinations. -->
-  <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
-    <div class="menu-head"><strong>Menu</strong><button type="button" class="menu-close" id="menu-close" aria-label="Close menu">×</button></div>
-    <div class="menu-group"><h3>Navigation</h3><a href="index.html">Home</a></div>
-    <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a class="current" href="cism.html" aria-current="page">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
-    <div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a href="nce-exam-logic.html">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
-    <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-developer-btn">About Me</button><a href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
-  </nav>
-
-  <!-- ABOUT CISM DIALOG: Verified current exam facts; avoids unsupported salary estimates. -->
-  <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title" aria-hidden="true">
-    <div class="modal-box"><div class="modal-top"><div class="modal-title" id="about-title">About the CISM Exam</div><button type="button" class="modal-close" data-close="about-modal" aria-label="Close">✕</button></div>
-      <div class="modal-body">
-        <p>The <strong>Certified Information Security Manager (CISM)</strong> credential focuses on managing and governing enterprise information security. The exam measures management judgment and real-life job practices rather than only hands-on technical knowledge.</p>
-        <p>The current exam contains <strong>150 multiple-choice questions</strong>, allows <strong>four hours</strong>, and uses a 200–800 scaled score. A score of <strong>450 or higher</strong> is required to pass.</p>
-        <h3>Current outline</h3>
-        <div class="domain-pills"><div class="domain-pill">Governance <span>18%</span></div><div class="domain-pill">Risk Management <span>20%</span></div><div class="domain-pill">Security Program <span>33%</span></div><div class="domain-pill">Incident Management <span>29%</span></div></div>
-        <p>ISACA's updated outline took effect on <strong>November 3, 2026</strong>. It adds greater emphasis on security strategy and program development and includes enterprise architecture and information security architecture.</p>
-        <p>Passing the exam alone does not automatically award the certification. Candidates must also satisfy ISACA's current application, experience, ethics, and continuing-education requirements.</p>
-        <p><a href="https://www.isaca.org/credentialing/cism" target="_blank" rel="noopener noreferrer">Verify current requirements on ISACA's official CISM page</a>.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- DEVELOPER DIALOG -->
-  <div class="modal-backdrop" id="developer-modal" role="dialog" aria-modal="true" aria-labelledby="developer-title" aria-hidden="true">
-    <div class="modal-box"><div class="modal-top"><div class="modal-title" id="developer-title">About Me</div><button type="button" class="modal-close" data-close="developer-modal" aria-label="Close">✕</button></div>
-      <div class="modal-body"><p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army combat veteran and technology professional. I built this platform to keep my study materials structured and accessible and to help other learners prepare with confidence.</p><p>Suggestions and permission requests may be sent to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p></div>
-    </div>
-  </div>
-
-  <!-- PRIVACY DIALOG -->
-  <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-hidden="true">
-    <div class="modal-box"><div class="modal-top"><div class="modal-title" id="privacy-title">Privacy Policy</div><button type="button" class="modal-close" data-close="privacy-modal" aria-label="Close">✕</button></div>
-      <div class="modal-body"><p><strong>Effective date: December 3, 2026</strong></p><h4>Information and accounts</h4><p>This static educational page does not require registration, a user account, or payment information. If you send an email, the information you choose to provide is handled by your email provider and the recipient's email provider.</p><h4>Hosting and technical logs</h4><p>The website host may process routine request information, such as IP address, browser details, timestamps, and requested pages, to deliver and secure the service.</p><h4>Fonts, links, and analytics</h4><p>This page requests fonts from Google Fonts and includes links to third-party sites. Those providers apply their own privacy practices. This file contains no advertising trackers and no configured analytics provider. The module links include optional analytics-ready labels but do not transmit analytics by themselves.</p><h4>Questions</h4><p>Privacy questions may be sent to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p></div>
-    </div>
-  </div>
-
-  <!-- COPYRIGHT DIALOG -->
-  <div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title" aria-hidden="true">
-    <div class="modal-box"><div class="modal-top"><div class="modal-title" id="copyright-title">Copyright, Terms &amp; Disclaimers</div><button type="button" class="modal-close" data-close="copyright-modal" aria-label="Close">✕</button></div>
-      <div class="modal-body"><p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p><p>Unless otherwise identified, original writing, study materials, questions, games, code, layouts, graphics, and visual arrangements on Jesse's Study Guides are owned by Jesse Johnson or used with permission.</p><p>Personal, noncommercial study use does not grant permission to republish, sell, distribute, mirror, scrape, or incorporate substantial portions of the site's original material into another product, website, dataset, or service. Permission requests should identify the material and intended use and be sent to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p><p>Certification names and third-party marks belong to their respective owners. These materials are independently prepared, unofficial study resources—not official exam questions or a guarantee of certification.</p><p>Information can change and may contain errors. Verify current exam requirements with the applicable certification body before relying on this page.</p></div>
-    </div>
-  </div>
-
-  <!-- SHARE DIALOG: Explicit social choices plus a direct copyable URL. -->
-  <div class="modal-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-hidden="true">
-    <div class="modal-box"><div class="modal-top"><div><div class="modal-title" id="share-title">Share the CISM Study Hub</div><div style="color:var(--muted);font-size:14px;margin-top:3px">Send these free study tools to a colleague or classmate.</div></div><button type="button" class="modal-close" data-close="share-modal" aria-label="Close">✕</button></div>
-      <div class="modal-body">
-        <div class="share-grid"><a class="social-share" id="share-facebook" href="#" target="_blank" rel="noopener noreferrer"><span>f</span>Facebook</a><a class="social-share" id="share-x" href="#" target="_blank" rel="noopener noreferrer"><span>𝕏</span>X</a><a class="social-share" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer"><span>in</span>LinkedIn</a><a class="social-share" id="share-email" href="#"><span>✉</span>Email</a></div>
-        <div class="copy-share"><label for="share-url">Page link</label><div class="copy-row"><input id="share-url" type="url" readonly><button type="button" class="btn" id="copy-share-url">Copy Link</button></div><p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Choose a service above or copy the direct link.</p></div>
-        <button type="button" class="btn" id="native-share-btn" hidden style="margin-top:12px;width:100%">More Sharing Options</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- INTERACTION SCRIPT: Drawer, accessible dialogs, sharing, copy fallback, and keyboard support. -->
-  <script>
-  (function(){
-    'use strict';
-    const body=document.body,menu=document.getElementById('site-menu'),menuButton=document.getElementById('menu-button'),menuClose=document.getElementById('menu-close');
-    let lastFocus=null;
-    function setMenu(open){menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));menuButton.setAttribute('aria-expanded',String(open));body.classList.toggle('locked',open);if(open){lastFocus=document.activeElement;menuClose.focus();}else if(lastFocus){lastFocus.focus();}}
-    menuButton.addEventListener('click',function(){setMenu(!menu.classList.contains('open'));});
-    menuClose.addEventListener('click',function(){setMenu(false);});
-    menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){setMenu(false);});});
-
-    function openModal(id,trigger){const modal=document.getElementById(id);if(!modal)return;lastFocus=trigger||document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');body.classList.add('locked');const close=modal.querySelector('.modal-close');if(close)close.focus();}
-    function closeModal(modal){if(!modal)return;modal.classList.remove('open');modal.setAttribute('aria-hidden','true');body.classList.remove('locked');if(lastFocus&&typeof lastFocus.focus==='function')lastFocus.focus();}
-    document.querySelectorAll('[data-close]').forEach(function(button){button.addEventListener('click',function(){closeModal(document.getElementById(button.dataset.close));});});
-    document.querySelectorAll('.modal-backdrop').forEach(function(modal){modal.addEventListener('click',function(event){if(event.target===modal)closeModal(modal);});});
-    document.getElementById('open-about-btn').addEventListener('click',function(){openModal('about-modal',this);});
-    document.getElementById('open-developer-btn').addEventListener('click',function(){setMenu(false);openModal('developer-modal',this);});
-    document.getElementById('open-privacy-btn').addEventListener('click',function(){openModal('privacy-modal',this);});
-    document.getElementById('open-copyright-btn').addEventListener('click',function(){openModal('copyright-modal',this);});
-
-    const shareButton=document.getElementById('open-share-btn'),shareUrl=document.getElementById('share-url'),feedback=document.getElementById('copy-feedback'),nativeButton=document.getElementById('native-share-btn');
-    function pageUrl(){try{const u=new URL(window.location.href);u.hash='';return u.href;}catch(error){return window.location.href;}}
-    function prepareShare(){const url=pageUrl(),message="Explore free CISM practice tools from Jesse's Study Guides.";shareUrl.value=url;document.getElementById('share-facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);document.getElementById('share-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(message)+'&url='+encodeURIComponent(url);document.getElementById('share-linkedin').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);document.getElementById('share-email').href='mailto:?subject='+encodeURIComponent('CISM Study Hub')+'&body='+encodeURIComponent(message+'\n\n'+url);nativeButton.hidden=!navigator.share;feedback.textContent='Choose a service above or copy the direct link.';openModal('share-modal',shareButton);}
-    shareButton.addEventListener('click',prepareShare);
-    document.getElementById('copy-share-url').addEventListener('click',async function(){let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(shareUrl.value);ok=true;}}catch(error){}if(!ok){shareUrl.focus();shareUrl.select();try{ok=document.execCommand('copy');}catch(error){ok=false;}}feedback.textContent=ok?'Link copied. You can paste it anywhere.':'Select the link and copy it manually.';});
-    nativeButton.addEventListener('click',async function(){try{await navigator.share({title:'CISM Study Hub',text:"Explore free CISM practice tools from Jesse's Study Guides.",url:pageUrl()});feedback.textContent='Sharing options opened.';}catch(error){if(error.name!=='AbortError')feedback.textContent='Sharing is unavailable here. Use Copy Link instead.';}});
-
-    document.addEventListener('keydown',function(event){if(event.key!=='Escape')return;if(menu.classList.contains('open'))setMenu(false);const modal=document.querySelector('.modal-backdrop.open');if(modal)closeModal(modal);});
-  })();
-  </script>
+<main class="site">
+<!-- SITE HEADER -->
+<header class="topbar">
+<a class="brand" href="index.html" aria-label="Jesse's Study Guides home"><span class="brand-wordmark" aria-label="Jesse’s Study Guides"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small></a>
+<div class="header-actions"><a class="top-coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> BUY ME A COFFEE</a><a class="back-home" href="cybersecurity.html">← CYBERSECURITY</a><button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
+</header>
+<!-- INTRODUCTION -->
+<section class="intro" aria-labelledby="cism-title">
+<div class="eyebrow">ISACA Certification</div>
+<h1 id="cism-title">CISM <span>Study Hub</span></h1>
+<p>Management-focused mock exams, 100 active-recall flashcards, and 6 interactive games covering the four current CISM domains.</p>
+<div class="intro-actions"><button type="button" class="about-exam-btn" id="open-exam-about-btn">ⓘ About This Exam</button><button type="button" class="share-btn" id="open-share-btn">↗ Share This Hub</button></div>
+</section>
+<!-- STUDY MODULES -->
+<section class="hub-wrap" aria-label="CISM study modules">
+<div class="module-grid">
+<article class="module-card"><div class="module-body"><div class="module-head"><h2>Mock Exam</h2><span class="module-badge">Active</span></div><p>Complete a 145-question CISM practice exam covering governance, risk management, security program development, and incident management.</p></div><a href="cism-exam.html" class="module-cta" data-module="mock-exam">Launch Mock Exam →</a></article>
+<article class="module-card"><div class="module-body"><div class="module-head"><h2>Flash Cards</h2><span class="module-badge">Active</span></div><p>Use active recall to review 100 essential CISM terms, frameworks, metrics, governance concepts, and risk-response strategies.</p></div><a href="cism-flashcards.html" class="module-cta" data-module="flashcards">Launch Flash Cards →</a></article>
+<article class="module-card"><div class="module-body"><div class="module-head"><h2>Games</h2><span class="module-badge games">6 Games</span></div><p>Reinforce management-oriented decision making with Concentration, Risk Invaders, Executive Hot Seat, Audit Hammer Smash, CISMnaire, and Logic Bomb Defusal.</p></div><a href="cism-games.html" class="module-cta" data-module="games">Launch Arcade →</a></article>
+</div>
+</section>
+<div class="bottom-return"><a href="cybersecurity.html">← RETURN TO CYBERSECURITY HUB</a></div>
+<!-- FOOTER -->
+<footer class="legal-footer"><p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn">Copyright &amp; trademark information</button></p><div class="footer-links"><button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button></div></footer>
+<!-- ABOUT CISM DIALOG -->
+<div class="modal-backdrop" id="exam-about-modal" role="dialog" aria-modal="true" aria-labelledby="exam-about-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="exam-about-title">About CISM</div><button type="button" class="modal-close" id="exam-about-close-btn" aria-label="Close">✕</button></div><div class="modal-body"><p>The <strong>Certified Information Security Manager (CISM)</strong> is an ISACA credential focused on information security governance, risk management, security program leadership, and incident management.</p><p>The current exam has <strong>150 multiple-choice questions</strong>, allows <strong>4 hours</strong>, uses a 200–800 scaled score, and requires <strong>450 or higher</strong> to pass.</p><p>The current exam content outline, effective November 3, 2026, covers four domains:</p><div class="domain-pills"><div class="domain-pill">1. Information Security Governance <span>18%</span></div><div class="domain-pill">2. Information Security Risk Management <span>20%</span></div><div class="domain-pill">3. Information Security Program <span>33%</span></div><div class="domain-pill">4. Incident Management <span>29%</span></div></div><p>The updated outline places greater emphasis on information security strategy and program development and includes enterprise architecture and information security architecture. Verify current requirements and policies through ISACA before scheduling.</p></div></div></div>
+<!-- SHARE DIALOG -->
+<div class="modal-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title"><div class="modal-box share-box"><div class="modal-top"><div><div class="modal-title" id="share-title">Share the CISM Study Hub</div><p class="share-description">Send these free study tools to a colleague or study partner.</p></div><button type="button" class="modal-close" id="share-close-btn" aria-label="Close share options">✕</button></div><div class="modal-body"><div class="share-grid"><a class="social-share" id="share-facebook" href="#" target="_blank" rel="noopener noreferrer">Facebook</a><a class="social-share" id="share-x" href="#" target="_blank" rel="noopener noreferrer">X</a><a class="social-share" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="social-share" id="share-email" href="#">Email</a></div><div class="copy-share"><label for="share-url">Page link</label><div class="copy-row"><input id="share-url" type="url" readonly><button type="button" class="copy-btn" id="copy-share-url">Copy Link</button></div><p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Choose a service or copy the direct link.</p></div><button type="button" class="native-share-btn" id="native-share-btn" hidden>Open Device Share Menu</button></div></div></div>
+<!-- COPYRIGHT DIALOG -->
+<div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</div><button type="button" class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button></div><div class="modal-body"><p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p><p>Original text, explanations, practice questions, game code, page layouts, and other original contributions created for Jesse's Study Guides are owned by Jesse Johnson or used with permission.</p><h4>Personal use</h4><p>Materials may be used for personal, non-commercial learning and exam preparation. Reuse, republication, distribution, commercial exploitation, or incorporation of the code or content into another product requires prior written permission.</p><h4>Independent resource</h4><p>Jesse's Study Guides is independent and is not affiliated with, authorized by, endorsed by, or sponsored by ISACA or other certification bodies. CISM and related marks belong to their respective owners.</p><h4>Contact</h4><p>For permissions, corrections, or concerns, contact <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p></div></div></div>
+<!-- ABOUT DEVELOPER DIALOG -->
+<div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="about-title">About Me</div><button type="button" class="modal-close" id="about-close-btn" aria-label="Close">✕</button></div><div class="modal-body"><p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army Combat Veteran of Operation Iraqi Freedom with professional experience in technology and public service. I built this platform to keep my study materials structured and accessible, and I hope it helps you reach your goals.</p></div></div></div>
+<!-- PRIVACY DIALOG -->
+<div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="privacy-title">Privacy Policy</div><button type="button" class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button></div><div class="modal-body"><p><strong>Effective date: November 29, 2026</strong></p><h4>What this site collects</h4><p>The site does not require an account and has no visitor registration or payment form. If you email the site owner, your email provider processes the message and information you choose to share.</p><h4>Third-party resources</h4><p>This page loads fonts from Google Fonts. External links are governed by the destination providers' privacy practices.</p><h4>Questions</h4><p>Send privacy questions to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p></div></div></div>
+</main>
+<!-- SITE MENU -->
+<nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true"><div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div><div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a class="current" href="cism.html" aria-current="page">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div><div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div><div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div></nav>
+<script>
+/* INTERACTIONS: Menu, dialogs, focus return, sharing, and keyboard close behavior. */
+(function(){
+ const menu=document.getElementById('site-menu'),menuButton=document.querySelector('.menu-button');
+ let previousFocus=null,modalTrigger=null;
+ function setScrollLock(locked){document.body.style.overflow=locked?'hidden':'';}
+ window.toggleMenu=function(open){if(!menu||!menuButton)return;menu.classList.toggle('open',open);menu.setAttribute('aria-hidden',String(!open));menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');setScrollLock(open);if(open){previousFocus=document.activeElement;const first=menu.querySelector('button,a');if(first)first.focus();}else if(previousFocus&&previousFocus.focus)previousFocus.focus();};
+ function openModal(modal,trigger,closeButton){if(!modal)return;modalTrigger=trigger||document.activeElement;modal.classList.add('open');setScrollLock(true);if(closeButton)closeButton.focus();}
+ function closeModal(modal){if(!modal)return;modal.classList.remove('open');setScrollLock(false);if(modalTrigger&&modalTrigger.focus)modalTrigger.focus();}
+ function wireModal(id,openId,closeId){const modal=document.getElementById(id),open=document.getElementById(openId),close=document.getElementById(closeId);if(open)open.addEventListener('click',function(){openModal(modal,open,close);});if(close)close.addEventListener('click',function(){closeModal(modal);});if(modal)modal.addEventListener('click',function(e){if(e.target===modal)closeModal(modal);});return modal;}
+ const examAbout=wireModal('exam-about-modal','open-exam-about-btn','exam-about-close-btn');
+ const share=wireModal('share-modal','open-share-btn','share-close-btn');
+ const privacy=wireModal('privacy-modal','open-privacy-btn','privacy-close-btn');
+ const copyright=wireModal('copyright-modal','open-copyright-btn','copyright-close-btn');
+ const about=wireModal('about-modal','open-about-btn','about-close-btn');
+ if(menu)menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){window.toggleMenu(false);});});
+ const shareUrl=document.getElementById('share-url'),feedback=document.getElementById('copy-feedback'),nativeBtn=document.getElementById('native-share-btn');
+ function pageUrl(){try{const u=new URL(window.location.href);u.hash='';return u.href;}catch(e){return window.location.href;}}
+ function prepareShare(){const url=pageUrl(),text="Try this free CISM study hub from Jesse's Study Guides.";shareUrl.value=url;document.getElementById('share-facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);document.getElementById('share-x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);document.getElementById('share-linkedin').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);document.getElementById('share-email').href='mailto:?subject='+encodeURIComponent('CISM Study Hub')+'&body='+encodeURIComponent(text+'\n\n'+url);nativeBtn.hidden=!navigator.share;feedback.textContent='Choose a service or copy the direct link.';}
+ document.getElementById('open-share-btn').addEventListener('click',prepareShare);
+ document.getElementById('copy-share-url').addEventListener('click',async function(){let copied=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(pageUrl());copied=true;}}catch(e){}if(!copied){shareUrl.focus();shareUrl.select();try{copied=document.execCommand('copy');}catch(e){}}feedback.textContent=copied?'Link copied. You can paste it anywhere.':'Select the link and copy it manually.';});
+ nativeBtn.addEventListener('click',async function(){if(!navigator.share)return;try{await navigator.share({title:'CISM Study Hub',text:"Try this free CISM study hub from Jesse's Study Guides.",url:pageUrl()});feedback.textContent='Share menu opened.';}catch(e){if(e.name!=='AbortError')feedback.textContent='Device sharing was not available.';}});
+ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(menu&&menu.classList.contains('open'))window.toggleMenu(false);[examAbout,share,privacy,copyright,about].forEach(function(modal){if(modal&&modal.classList.contains('open'))closeModal(modal);});});
+})();
+</script>
 </body>
 </html>
