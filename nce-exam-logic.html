@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/teacher-teach.png" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/teacher-teach.png" fetchpriority="high">
 <style>
 /* PAGE STYLES: Shared visual system plus styles specific to the NCE logic trainer. */
 
@@ -353,96 +353,66 @@
 
 
 
-/* INTERACTION TARGET FIX:
-   Keep the painted button and its actual clickable rectangle in the same place.
-   Earlier hover transforms moved the artwork away from the browser hit target,
-   which made the pointer appear to activate slightly below some buttons. */
-button,.start,.btn-skip,.opt,.trainer-nav a{
-  position:relative;
-  z-index:2;
-  pointer-events:auto;
-  touch-action:manipulation;
-  transform:none;
+/* SHARE, NAVIGATION, AND FEEDBACK: Lightweight controls for orientation and sharing. */
+.kicker-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.share-btn,.trainer-nav-btn,.result-btn{
+  appearance:none;-webkit-appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:42px;padding:9px 13px;border:1px solid rgba(49,223,255,.34);border-radius:10px;
+  background:linear-gradient(145deg,rgba(22,35,51,.94),rgba(8,14,24,.96));color:#eef8ff;
+  font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.15;
+  text-decoration:none;cursor:pointer;transform:none!important;transition:border-color .18s,background-color .18s,box-shadow .18s,color .18s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
 }
-.start:hover,.start:focus-visible,
-.btn-skip:hover,.btn-skip:focus-visible,
-.opt:hover,.opt:focus-visible,
-.menu-button:hover,.menu-button:focus-visible,
-.menu-head button:hover,.menu-head button:focus-visible,
-.modal-close:hover,.modal-close:focus-visible{
-  transform:none;
+.share-btn:hover,.share-btn:focus-visible,.trainer-nav-btn:hover,.trainer-nav-btn:focus-visible,.result-btn:hover,.result-btn:focus-visible{
+  transform:none!important;border-color:var(--c);color:#fff;box-shadow:0 0 18px rgba(49,223,255,.16)
 }
-.start:hover,.start:focus-visible{
-  border-color:var(--g);
-  background:rgba(117,255,25,.18);
-  box-shadow:0 0 24px rgba(117,255,25,.32);
-}
-.btn-skip:hover,.btn-skip:focus-visible{
-  border-color:var(--p);
-  color:#fff;
-  background:rgba(196,91,255,.1);
-  box-shadow:0 0 18px rgba(196,91,255,.14);
-}
-.opt:hover,.opt:focus-visible{
-  transform:none;
-}
+.share-btn:active,.trainer-nav-btn:active,.result-btn:active{transform:none!important;background:#132235}
+.share-btn span{font-size:16px;line-height:0;margin-right:2px}
+.trainer-nav{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.trainer-nav-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.trainer-nav-link{margin-left:auto;border-color:rgba(117,255,25,.34);color:#dfffc8}
+.trainer-nav-link:hover,.trainer-nav-link:focus-visible{border-color:var(--g);box-shadow:0 0 18px rgba(117,255,25,.14)}
+.share-status{position:fixed;z-index:1200;left:50%;bottom:22px;max-width:min(420px,calc(100% - 28px));padding:10px 14px;
+  border:1px solid rgba(117,255,25,.42);border-radius:10px;background:rgba(7,16,12,.96);color:#eaffdc;
+  font:700 14px/1.35 var(--body);box-shadow:0 12px 35px rgba(0,0,0,.45);opacity:0;visibility:hidden;
+  transform:translate(-50%,8px);transition:opacity .2s,visibility .2s,transform .2s;pointer-events:none;text-align:center}
+.share-status.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
-/* TRAINER NAVIGATION:
-   Persistent controls let learners step backward, restart the guided lesson,
-   or return to the NCE hub without opening the site menu. */
-.trainer-nav{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  margin:8px 0 10px;
+/* BUTTON HITBOX FIX: Hover effects stay inside the actual clickable rectangle. */
+.start,.btn-skip,.opt,.menu-button,.menu-head button,.modal-close,.menu-action,.menu-group a{
+  transform:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent
 }
-.trainer-nav button,.trainer-nav a{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:40px;
-  padding:8px 12px;
-  border:1px solid rgba(255,255,255,.18);
-  border-radius:9px;
-  background:linear-gradient(145deg,rgba(23,34,49,.92),rgba(9,14,23,.92));
-  color:#eaf0f8;
-  font-family:var(--display);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.02em;
-  cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.2);
-  transition:border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease;
+.start:hover,.start:focus-visible,.start:active,.btn-skip:hover,.btn-skip:focus-visible,.btn-skip:active,
+.opt:hover,.opt:focus-visible,.opt:active,.menu-button:hover,.menu-button:focus-visible,.menu-button:active,
+.menu-head button:hover,.menu-head button:focus-visible,.modal-close:hover,.modal-close:focus-visible{
+  transform:none!important
 }
-.trainer-nav button:hover,.trainer-nav button:focus-visible,
-.trainer-nav a:hover,.trainer-nav a:focus-visible{
-  border-color:rgba(49,223,255,.7);
-  background:rgba(49,223,255,.1);
-  color:#fff;
-  box-shadow:0 0 16px rgba(49,223,255,.14);
+.start,.btn-skip{position:relative;z-index:2}
+.action-row{position:relative;z-index:5;isolation:isolate}
+.action-row::before,.action-row::after{pointer-events:none}
+
+/* FRIENDLY RESULTS: A short summary focused on encouragement and one next step. */
+.result-panel{display:grid;gap:14px}
+.result-hero{padding:18px;border:1px solid rgba(117,255,25,.32);border-radius:14px;background:linear-gradient(135deg,rgba(20,49,29,.72),rgba(8,18,16,.78))}
+.result-hero h2{margin:0 0 6px;color:#fff;font-family:var(--display);font-size:clamp(20px,3vw,28px);font-style:italic}
+.result-hero p{margin:0;color:#dfffcf;font-size:16px;line-height:1.5}
+.result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.result-stat{padding:13px 10px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.045);text-align:center}
+.result-stat b{display:block;color:#fff;font-family:var(--display);font-size:clamp(20px,3vw,28px);line-height:1.1}
+.result-stat span{display:block;margin-top:4px;color:#bac7d8;font-size:13px}
+.result-focus{padding:14px 16px;border-left:3px solid var(--c);border-radius:0 12px 12px 0;background:rgba(49,223,255,.08);color:#e9f8ff;line-height:1.5}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap}
+.result-btn.primary{border-color:rgba(117,255,25,.6);background:linear-gradient(110deg,rgba(117,255,25,.16),rgba(7,18,12,.94));color:#fff}
+.resume-card{margin-top:14px;padding:14px 16px;border:1px solid rgba(49,223,255,.25);border-radius:12px;background:rgba(49,223,255,.06)}
+.resume-card p{margin:0 0 10px;color:#d9edf5;line-height:1.45}
+
+@media(max-width:600px){
+  .page-kicker{align-items:flex-start}.kicker-actions{gap:6px}.share-btn{min-height:40px;padding:8px 11px}
+  .trainer-nav{display:grid;grid-template-columns:1fr 1fr;margin-top:9px}.trainer-nav-link{grid-column:1/-1;margin-left:0}
+  .trainer-nav-btn{width:100%;min-height:44px}.result-stats{grid-template-columns:1fr}.result-stat{text-align:left;display:flex;align-items:center;gap:10px}
+  .result-stat b{min-width:54px}.result-stat span{margin-top:0}.result-actions{display:grid}.result-btn{width:100%;min-height:46px}
 }
-.trainer-nav .restart-control:hover,.trainer-nav .restart-control:focus-visible{
-  border-color:rgba(196,91,255,.7);
-  background:rgba(196,91,255,.1);
-}
-.trainer-nav .hub-control{
-  margin-left:auto;
-  border-color:rgba(117,255,25,.38);
-  color:#dfffc7;
-}
-.trainer-nav button:disabled{
-  opacity:.42;
-  cursor:not-allowed;
-  border-color:rgba(255,255,255,.12);
-  background:rgba(255,255,255,.03);
-  box-shadow:none;
-}
-@media(max-width:560px){
-  .trainer-nav{display:grid;grid-template-columns:1fr 1fr;margin-top:7px}
-  .trainer-nav .hub-control{grid-column:1/-1;margin-left:0}
-  .trainer-nav button,.trainer-nav a{width:100%;min-height:44px}
-}
+@media(prefers-reduced-motion:reduce){.share-status{transition:none}}
 
 </style>
 </head>
@@ -461,15 +431,22 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
 <section class="page" aria-labelledby="page-title">
   <div class="page-kicker">
     <div class="crumb"><a href="nce.html">NCE</a> / Exam Logic</div>
-    <span class="chip">Trainer</span>
+    <div class="kicker-actions">
+      <span class="chip" id="mode-chip" aria-live="polite">Tutorial</span>
+      <button type="button" class="share-btn" id="share-btn" aria-describedby="share-status">
+        <span aria-hidden="true">↗</span> Share
+      </button>
+    </div>
   </div>
   <h1 class="page-title" id="page-title">NCE <em>Exam Logic</em></h1>
 
-  <!-- TRAINER NAVIGATION: State-aware back control plus direct tutorial and hub exits. -->
-  <nav class="trainer-nav" aria-label="NCE Exam Logic navigation">
-    <button type="button" id="btn-back" aria-label="Go to the previous trainer step">&lsaquo; Back</button>
-    <button type="button" id="btn-restart-tutorial" class="restart-control">&#8635; Restart Tutorial</button>
-    <a class="hub-control" href="nce.html">NCE Hub</a>
+  <!-- TRAINER NAVIGATION: Simple escape routes without interrupting the lesson. -->
+  <nav class="trainer-nav" aria-label="NCE Exam Logic controls">
+    <button type="button" class="trainer-nav-btn" id="btn-back" disabled>
+      <span aria-hidden="true">‹</span> Previous
+    </button>
+    <button type="button" class="trainer-nav-btn" id="btn-restart-tutorial">Restart Tutorial</button>
+    <a class="trainer-nav-btn trainer-nav-link" href="nce.html">NCE Hub</a>
   </nav>
 
   <!-- COACH: Teacher artwork and an accessible, dynamically updated speech bubble. -->
@@ -479,9 +456,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
            src="./assets/teacher-teach.png"
            alt="Tutor"
            width="220" height="280"
-           fetchpriority="high"
-           decoding="async"
-           onerror="this.onerror=null;this.hidden=true;">
+           onerror="this.onerror=null;this.classList.add('missing');">
     </div>
     <div class="coach-box" id="coach-box">
       <div class="coach-copy" id="coach-copy" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -497,6 +472,9 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
     <button type="button" class="start" id="btn-continue">Continue Tutorial <b aria-hidden="true">›</b></button>
   </div>
 </section>
+
+<!-- SHARE STATUS: Brief confirmation for native sharing or copied links. -->
+<div class="share-status" id="share-status" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- PAGE FOOTER: Legal and privacy information shared with the rest of the site. -->
 <div class="bottom-line" aria-hidden="true"><span class="chevrons">⌃<br>⌃</span></div>
@@ -598,6 +576,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
 <!-- NAVIGATION DRAWER: Links to the homepage and all study sections. -->
 <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
 <div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
+<div class="menu-group"><h3>Navigation</h3><a href="index.html">Home</a><a href="nce.html">NCE Hub</a></div>
 <div class="menu-group"><h3>Site</h3><a href="index.html">Home</a></div>
 <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
 <div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a class="current" href="nce-exam-logic.html">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
@@ -682,7 +661,89 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
  const btnSkip=document.getElementById('btn-skip');
  const btnGo=document.getElementById('btn-continue');
  const btnBack=document.getElementById('btn-back');
- const btnRestartTutorial=document.getElementById('btn-restart-tutorial');
+ const btnRestart=document.getElementById('btn-restart-tutorial');
+ const shareBtn=document.getElementById('share-btn');
+ const shareStatus=document.getElementById('share-status');
+ const modeChip=document.getElementById('mode-chip');
+ const STORAGE_KEY='nceExamLogicProgressV3';
+ let shareTimer=null;
+ let activeQuestion=null;
+ let reviewMode=false;
+ let sessionStats=createStats();
+
+ function createStats(){return {completed:0,firstTry:0,completedIds:[],mistakes:{},missedIds:[],categories:{}};}
+ function setMode(label){if(modeChip)modeChip.textContent=label;}
+ function announce(message){
+   if(!shareStatus)return;
+   shareStatus.textContent=message;
+   shareStatus.classList.add('show');
+   window.clearTimeout(shareTimer);
+   shareTimer=window.setTimeout(function(){shareStatus.classList.remove('show');},2600);
+ }
+ function currentShareUrl(){
+   try{const url=new URL(window.location.href);url.hash='';return url.href;}catch(e){return window.location.href;}
+ }
+ async function sharePage(){
+   const data={title:'NCE Exam Logic',text:"Try this guided NCE exam-logic trainer from Jesse's Study Guides.",url:currentShareUrl()};
+   try{
+     if(navigator.share){await navigator.share(data);announce('Thanks for sharing the trainer!');return;}
+     if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(data.url);announce('Link copied — ready to share!');return;}
+     window.prompt('Copy this link to share:',data.url);
+   }catch(error){if(error&&error.name!=='AbortError')announce('Sharing was not available. You can copy the page address instead.');}
+ }
+ if(shareBtn)shareBtn.addEventListener('click',sharePage);
+
+ function categoryFor(item){
+   const text=(item.id+' '+String(item.q||'')).toLowerCase();
+   if(/ethical|confidential|consent|boundary|suicid|safety|abuse|supervision|competence|gift|values|disclos/.test(text))return 'Ethics & safety';
+   if(/test-|valid|reliab|cronbach|random|variable|norm-|research|score|assessment/.test(text))return 'Assessment & research';
+   if(/career|group|work|transferable/.test(text))return 'Career & group counseling';
+   if(/piaget|bandura|person-centered|desensit|change-|motivational|attachment|theor|therapy/.test(text))return 'Theories & helping skills';
+   return 'Counseling judgment';
+ }
+ function recordMistake(item){
+   if(!item)return;
+   sessionStats.mistakes[item.id]=(sessionStats.mistakes[item.id]||0)+1;
+   if(sessionStats.missedIds.indexOf(item.id)===-1)sessionStats.missedIds.push(item.id);
+ }
+ function recordCompletion(item){
+   if(!item)return;
+   if(!Array.isArray(sessionStats.completedIds))sessionStats.completedIds=[];
+   if(sessionStats.completedIds.indexOf(item.id)!==-1)return;
+   sessionStats.completedIds.push(item.id);
+   sessionStats.completed++;
+   if(!sessionStats.mistakes[item.id])sessionStats.firstTry++;
+   const category=categoryFor(item);
+   if(!sessionStats.categories[category])sessionStats.categories[category]={done:0,missed:0};
+   sessionStats.categories[category].done++;
+   if(sessionStats.mistakes[item.id])sessionStats.categories[category].missed++;
+ }
+ function saveProgress(){
+   if(!practiceOn||!deck.length||qi>=deck.length)return;
+   try{localStorage.setItem(STORAGE_KEY,JSON.stringify({deckIds:deck.map(function(q){return q.id;}),qi:qi,stats:sessionStats,reviewMode:reviewMode}));}catch(e){}
+ }
+ function readProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){return null;}}
+ function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
+
+ function updateNav(){
+   if(!btnBack)return;
+   btnBack.disabled=!practiceOn && step===0;
+   btnBack.innerHTML=practiceOn ? '<span aria-hidden="true">‹</span> Previous Task' : '<span aria-hidden="true">‹</span> Previous';
+ }
+ function restartTutorial(){
+   practiceOn=false;practiceDone=false;reviewMode=false;deck=[];qi=0;tPhase=0;elimN=0;step=0;walkPhase=0;sessionStats=createStats();clearProgress();
+   setMode('Tutorial');render();window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function goBack(){
+   if(practiceOn){
+     if(qi>0){qi--;practiceDone=false;renderTask();saveProgress();}
+     else{practiceOn=false;step=4;render();}
+   }else if(step===3 && walkPhase>0){walkPhase--;renderWalk();}
+   else if(step>0){step--;render();}
+   updateNav();
+ }
+ if(btnBack)btnBack.addEventListener('click',goBack);
+ if(btnRestart)btnRestart.addEventListener('click',restartTutorial);
 
  function setCoach(status,title,message,mood){
    coachBox.className='coach-box'+(status?' '+status:'');
@@ -728,25 +789,6 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
    actionRow.classList.toggle('is-hidden', showSkip===false && showGo===false);
  }
 
-
- /* NAVIGATION STATE: A disabled Back button is clearer than a control that does nothing. */
- function updateTrainerNavigation(){
-   if(!btnBack) return;
-   const atBeginning=!practiceOn && step===0 && walkPhase===0;
-   btnBack.disabled=atBeginning;
-   btnBack.setAttribute('aria-disabled',String(atBeginning));
-   if(practiceOn){
-     btnBack.innerHTML=qi>0?'&lsaquo; Previous Task':'&lsaquo; Tutorial Summary';
-     btnBack.setAttribute('aria-label',qi>0?'Return to the previous practice task':'Return to the tutorial summary');
-   }else if(step===3 && walkPhase>0){
-     btnBack.innerHTML='&lsaquo; Previous Step';
-     btnBack.setAttribute('aria-label','Return to the previous walkthrough step');
-   }else{
-     btnBack.innerHTML='&lsaquo; Back';
-     btnBack.setAttribute('aria-label','Go to the previous tutorial step');
-   }
- }
-
  function markClues(doneCount, readyIndex){
    lessonWell.querySelectorAll('.clue').forEach(function(el){
      const i=Number(el.getAttribute('data-clue'));
@@ -781,7 +823,9 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
  }
 
  function render(){
-   updateTrainerNavigation();
+   practiceOn=false;
+   setMode(step===3?'Guided Walkthrough':'Tutorial');
+   updateNav();
    if(step===0){
      setCoach('','Meet the NCE','Hi. Before we practice, I want you to know what this exam is, who writes it, and how the clock works.', 'wave');
      lessonWell.innerHTML=dotsHtml(0)+`
@@ -813,6 +857,12 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
        </div>
        <p class="note">Plain rule: do not spend 4 minutes arguing with one item. Answer every question because there is no penalty for guessing, flag difficult items when the testing format permits review, and protect the easier points later in the exam.</p>
        <p class="note warn"><b>Format notice:</b> These details reflect the current 200-question NCE. NBCC has announced a revised NCE specification for summer 2027. Before testing, verify the format and content outline in the current official NBCC candidate handbook.</p>`;
+     const saved=readProgress();
+     if(saved&&Array.isArray(saved.deckIds)&&saved.deckIds.length&&saved.qi<saved.deckIds.length){
+       lessonWell.insertAdjacentHTML('beforeend','<div class="resume-card"><p><b>Welcome back.</b> You have a saved practice session if you would like to continue where you stopped.</p><button type="button" class="result-btn primary" id="resume-practice">Resume Practice</button></div>');
+       const resume=document.getElementById('resume-practice');
+       if(resume)resume.addEventListener('click',function(){resumePractice(saved);});
+     }
      setButtons('Skip Tutorial','Continue Tutorial',true,true);
      return;
    }
@@ -955,7 +1005,6 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
  ];
 
  function renderWalk(){
-   updateTrainerNavigation();
    const w=WALK[walkPhase];
    setCoach(w.status||'', w.title, w.msg, w.mood);
    const showOpts=walkPhase>=5;
@@ -1009,65 +1058,9 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
    }
  }
 
- /* PERSISTENT NAVIGATION EVENTS:
-    Back moves within the active learning flow. Restart returns to lesson one. */
- if(btnBack) btnBack.addEventListener('click',function(){
-   if(btnBack.disabled) return;
-   if(practiceOn){
-     if(qi>0){
-       qi--;
-       practiceDone=false;
-       renderTask();
-     }else{
-       practiceOn=false;
-       practiceDone=false;
-       step=4;
-       render();
-     }
-     return;
-   }
-   if(step===3){
-     if(walkPhase>0){
-       walkPhase--;
-       renderWalk();
-     }else{
-       step=2;
-       render();
-     }
-     return;
-   }
-   if(step===4){
-     step=3;
-     walkPhase=WALK.length-1;
-     renderWalk();
-     return;
-   }
-   if(step>0){
-     step--;
-     render();
-   }
- });
-
- if(btnRestartTutorial) btnRestartTutorial.addEventListener('click',function(){
-   practiceOn=false;
-   practiceDone=false;
-   deck=[];
-   qi=0;
-   tPhase=0;
-   elimN=0;
-   step=0;
-   walkPhase=0;
-   optionsUnlocked=false;
-   render();
-   window.scrollTo({top:0,behavior:'smooth'});
- });
-
  btnGo.addEventListener('click', function(){
    if(practiceOn){
-     if(practiceDone){
-       if(qi>=deck.length) startPractice();
-       else { qi++; renderTask(); }
-     }
+     if(practiceDone){qi++;practiceDone=false;saveProgress();renderTask();}
      return;
    }
    if(step===0 || step===1 || step===2){ step++; render(); return; }
@@ -1293,12 +1286,30 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
    return copy;
  }
 
- function startPractice(){
+ function startPractice(onlyIds){
    practiceOn=true;
    practiceDone=false;
-   deck=shuffle(BANK).map(randomizeItemOptions);
+   reviewMode=Array.isArray(onlyIds)&&onlyIds.length>0;
+   const source=reviewMode?BANK.filter(function(item){return onlyIds.indexOf(item.id)!==-1;}):BANK;
+   deck=shuffle(source).map(randomizeItemOptions);
    qi=0;
+   sessionStats=createStats();
+   setMode(reviewMode?'Focused Review':'Practice');
+   updateNav();
+   saveProgress();
    renderTask();
+ }
+ function resumePractice(saved){
+   const byId={};BANK.forEach(function(item){byId[item.id]=item;});
+   deck=saved.deckIds.map(function(id){return byId[id];}).filter(Boolean).map(randomizeItemOptions);
+   if(!deck.length){clearProgress();startPractice();return;}
+   practiceOn=true;practiceDone=false;reviewMode=!!saved.reviewMode;qi=Math.min(Math.max(0,Number(saved.qi)||0),deck.length-1);
+   sessionStats=saved.stats&&typeof saved.stats==='object'?saved.stats:createStats();
+   if(!Array.isArray(sessionStats.completedIds))sessionStats.completedIds=[];
+   if(!Array.isArray(sessionStats.missedIds))sessionStats.missedIds=[];
+   if(!sessionStats.mistakes)sessionStats.mistakes={};
+   if(!sessionStats.categories)sessionStats.categories={};
+   setMode(reviewMode?'Focused Review':'Practice');updateNav();renderTask();
  }
 
  function taskBar(){
@@ -1313,16 +1324,35 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
  }
 
  function renderTask(){
-   updateTrainerNavigation();
    if(qi>=deck.length){
-     practiceDone=true;
-     setCoach('success','Practice complete','You finished every task in the bank. Each task appeared once. Start again for a fresh shuffle and newly randomized answer positions.', 'win');
-     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and crossing out bad answers before you picked.</p><p class="note good">Use Start again to run the full bank in a new order with the answer choices reshuffled.</p>';
-     setButtons('','Start again',false,true);
-     btnGo.innerHTML='Start again <b aria-hidden="true">&rsaquo;</b>';
+     practiceDone=true;clearProgress();setMode('Session Complete');updateNav();
+     const total=Math.max(1,sessionStats.completed);
+     const accuracy=Math.round((sessionStats.firstTry/total)*100);
+     const categories=Object.keys(sessionStats.categories);
+     categories.sort(function(a,b){
+       const ar=sessionStats.categories[a],br=sessionStats.categories[b];
+       return (ar.missed/ar.done)-(br.missed/br.done);
+     });
+     const strongest=categories[0]||'Careful reasoning';
+     const focus=categories[categories.length-1]||'Keep practicing';
+     const missed=sessionStats.missedIds.length;
+     setCoach('success','Nice work','You finished this session. Here is a short, friendly look at what went well and what to practice next.', 'win');
+     lessonWell.innerHTML='<div class="result-panel">'+
+       '<div class="result-hero"><h2>Session complete</h2><p>You worked through the reasoning instead of simply guessing. That is the skill this trainer is built to strengthen.</p></div>'+
+       '<div class="result-stats"><div class="result-stat"><b>'+sessionStats.completed+'</b><span>Tasks completed</span></div><div class="result-stat"><b>'+accuracy+'%</b><span>First-try success</span></div><div class="result-stat"><b>'+missed+'</b><span>Worth another look</span></div></div>'+
+       '<div class="result-focus"><b>Strong area:</b> '+strongest+'<br><b>Good next step:</b> '+(missed?'Review '+focus+' with the missed items below.':'Run another mixed session to reinforce your progress.')+'</div>'+
+       '<div class="result-actions">'+(missed?'<button type="button" class="result-btn primary" id="review-missed">Practice Missed Items</button>':'')+'<button type="button" class="result-btn" id="restart-full">Start a Fresh Session</button><a class="result-btn" href="nce.html">Return to NCE Hub</a></div></div>';
+     const review=document.getElementById('review-missed');
+     if(review)review.addEventListener('click',function(){startPractice(sessionStats.missedIds.slice());});
+     const restart=document.getElementById('restart-full');
+     if(restart)restart.addEventListener('click',function(){startPractice();});
+     setButtons('','',false,false);
      return;
    }
    const q=deck[qi];
+   activeQuestion=q;
+   setMode(reviewMode?'Focused Review':'Practice');
+   updateNav();
    tPhase=0;
    elimN=0;
    practiceDone=false;
@@ -1359,6 +1389,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
          if(hint){ hint.textContent='Now pick the answer'; hint.classList.add('ok'); }
          bindAnswer(q);
        } else {
+         recordMistake(q);
          el.classList.add('miss');
          setCoach('error','Not that word', q.coachWrongWord, 'puzzled');
        }
@@ -1387,9 +1418,11 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
            return;
          }
          if(i===q.ans){
+           recordMistake(q);
            setCoach('error','Not yet', q.coachEarly||'Wait. We are looking for the trap right now, not the final answer.', 'wrong');
            return;
          }
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Not the main trap','That one is weak, but it is not the trap I asked for. Keep looking.', 'puzzled');
          return;
@@ -1398,6 +1431,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
          btn.classList.add('good');
          finishTask(q);
        } else {
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Try again','Think about the trap you just marked. Pick the one that is left and actually fits.', 'puzzled');
        }
@@ -1412,6 +1446,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
        if(btn.classList.contains('trap')||btn.classList.contains('good')) return;
        if(tPhase===0){
          if(i===q.ans){
+           recordMistake(q);
            setCoach('error','Do not cross that out','That looks like the one you will want. Cross out a different answer.', 'puzzled');
            return;
          }
@@ -1430,6 +1465,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
          btn.classList.add('good');
          finishTask(q);
        } else {
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Not the best one','Look at what is left. Pick the one that matches the client or the key word.', 'puzzled');
        }
@@ -1446,6 +1482,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
          btn.classList.add('good');
          finishTask(q);
        } else {
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Not that one','Use the key word you just found and try again.', 'puzzled');
        }
@@ -1454,7 +1491,9 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
  }
 
  function finishTask(q){
+   if(!practiceDone)recordCompletion(q);
    practiceDone=true;
+   saveProgress();
    setCoach('success','You got it', q.coachWin, 'happy');
    setButtons('','Next task',false,true);
    btnGo.innerHTML='Next task <b aria-hidden="true">&rsaquo;</b>';
@@ -1462,6 +1501,7 @@ button,.start,.btn-skip,.opt,.trainer-nav a{
 
 
  /* INITIALIZE THE TUTORIAL AFTER ALL functions and task data are available. */
+ updateNav();
  render();
 
 document.addEventListener('keydown',function(e){
