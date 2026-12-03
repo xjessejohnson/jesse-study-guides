@@ -414,6 +414,121 @@
 }
 @media(prefers-reduced-motion:reduce){.share-status{transition:none}}
 
+
+
+/* FINAL INTERACTION POLISH:
+   Buttons are calm at rest and brighten only when the pointer is actually
+   inside the clickable element. No transforms are used, so visual and hit boxes match. */
+.start,.btn-skip,.trainer-nav-btn,.share-btn,.result-btn,.copy-btn,.native-share-btn,
+.menu-button,.menu-head button,.modal-close,.menu-action,.menu-group a,.opt {
+  transform:none!important;
+  filter:none!important;
+  text-shadow:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.start,.btn-skip,.trainer-nav-btn,.share-btn,.result-btn,.copy-btn,.native-share-btn {
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.22)!important;
+}
+.start {
+  border-color:rgba(117,255,25,.52)!important;
+  background:linear-gradient(145deg,rgba(22,42,25,.94),rgba(8,16,14,.97))!important;
+  color:#f4ffed!important;
+}
+.btn-skip,.trainer-nav-btn,.share-btn,.result-btn,.copy-btn,.native-share-btn {
+  border-color:rgba(176,205,226,.28)!important;
+  background:linear-gradient(145deg,rgba(24,35,50,.96),rgba(8,14,24,.98))!important;
+  color:#eef5fb!important;
+}
+.trainer-nav-link {
+  border-color:rgba(117,255,25,.35)!important;
+  color:#dfffc8!important;
+}
+.opt:not(.ready):not(.good):not(.trap):not(.dim) {
+  border-color:rgba(205,230,247,.22)!important;
+  background:linear-gradient(135deg,rgba(28,42,59,.94),rgba(9,16,28,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.2)!important;
+}
+.menu-button,.menu-head button,.modal-close,.menu-action,.menu-group a {
+  box-shadow:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  .start:hover {
+    border-color:#9dff5f!important;
+    background:linear-gradient(145deg,rgba(52,105,37,.98),rgba(15,43,24,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px rgba(117,255,25,.18),0 0 24px rgba(117,255,25,.38)!important;
+    color:#fff!important;
+  }
+  .btn-skip:hover,.trainer-nav-btn:hover,.share-btn:hover,.result-btn:hover,.copy-btn:hover,.native-share-btn:hover {
+    border-color:#74eaff!important;
+    background:linear-gradient(145deg,rgba(27,73,92,.98),rgba(10,30,46,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 0 0 2px rgba(49,223,255,.14),0 0 22px rgba(49,223,255,.3)!important;
+    color:#fff!important;
+  }
+  .trainer-nav-link:hover {
+    border-color:#9dff5f!important;
+    background:linear-gradient(145deg,rgba(38,76,31,.98),rgba(10,28,18,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(117,255,25,.13),0 0 20px rgba(117,255,25,.25)!important;
+  }
+  .opt:not(.ready):not(.good):not(.trap):not(.dim):hover {
+    border-color:#74eaff!important;
+    background:linear-gradient(135deg,rgba(33,82,101,.98),rgba(10,28,43,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(49,223,255,.12),0 0 20px rgba(49,223,255,.25)!important;
+  }
+  .menu-button:hover,.menu-head button:hover,.modal-close:hover,.menu-action:hover,.menu-group a:hover {
+    border-color:var(--c)!important;
+    background-color:rgba(49,223,255,.12)!important;
+    box-shadow:0 0 16px rgba(49,223,255,.2)!important;
+    color:#fff!important;
+  }
+}
+.start:focus-visible,.btn-skip:focus-visible,.trainer-nav-btn:focus-visible,.share-btn:focus-visible,
+.result-btn:focus-visible,.copy-btn:focus-visible,.native-share-btn:focus-visible,.opt:focus-visible {
+  outline:3px solid #b2ff5b!important;
+  outline-offset:3px!important;
+}
+.start:active,.btn-skip:active,.trainer-nav-btn:active,.share-btn:active,.result-btn:active,
+.copy-btn:active,.native-share-btn:active,.opt:active {
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.42)!important;
+}
+.trainer-nav-btn:disabled,.trainer-nav-btn:disabled:hover {
+  border-color:rgba(255,255,255,.12)!important;
+  background:rgba(15,22,32,.72)!important;
+  color:#8793a3!important;
+  box-shadow:none!important;
+  cursor:not-allowed;
+}
+
+/* SHARE DIALOG: Direct social links plus a visible URL copy field. */
+.share-backdrop{z-index:1300}
+.share-box{width:min(620px,100%);border-color:rgba(49,223,255,.46)}
+.share-description{margin:4px 0 0;color:#aebdcd;font:500 14px/1.35 var(--body)}
+.share-body{display:grid;gap:18px}
+.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.social-share{
+  display:flex;align-items:center;gap:10px;min-height:52px;padding:11px 14px;border:1px solid rgba(255,255,255,.16);
+  border-radius:11px;background:linear-gradient(145deg,rgba(25,37,53,.96),rgba(9,15,25,.98));color:#f3f7fb;
+  font-family:var(--display);font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.22);
+  transition:border-color .18s,background-color .18s,box-shadow .18s;color:#f3f7fb
+}
+.social-share span{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);font-size:15px}
+@media (hover:hover) and (pointer:fine){
+  .social-share:hover{border-color:#74eaff;background:linear-gradient(145deg,rgba(29,76,95,.98),rgba(10,28,43,.98));box-shadow:0 0 20px rgba(49,223,255,.23)}
+  .facebook:hover{border-color:#75a7ff}.linkedin:hover{border-color:#69bfff}.x-share:hover{border-color:#fff}.email-share:hover{border-color:#9dff5f}
+}
+.copy-share{padding:14px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.035)}
+.copy-share label{display:block;margin-bottom:8px;color:#eaf1f8;font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.copy-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.copy-row input{min-width:0;height:44px;padding:9px 11px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#080d16;color:#dce8f2;font:500 14px/1.2 Arial,sans-serif}
+.copy-row input:focus{outline:3px solid rgba(49,223,255,.35);outline-offset:1px;border-color:var(--c)}
+.copy-btn,.native-share-btn{min-height:44px;padding:9px 14px;border-radius:9px;font-family:var(--display);font-size:11px;font-weight:800;cursor:pointer}
+.copy-feedback{min-height:20px;margin:8px 0 0;color:#aebdcd;font-size:14px;line-height:1.4}
+.copy-feedback.success{color:#bfff98}
+.native-share-btn{justify-self:start}
+@media(max-width:520px){
+  .share-grid{grid-template-columns:1fr}.copy-row{grid-template-columns:1fr}.copy-btn{width:100%}.share-description{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -433,7 +548,7 @@
     <div class="crumb"><a href="nce.html">NCE</a> / Exam Logic</div>
     <div class="kicker-actions">
       <span class="chip" id="mode-chip" aria-live="polite">Tutorial</span>
-      <button type="button" class="share-btn" id="share-btn" aria-describedby="share-status">
+      <button type="button" class="share-btn" id="share-btn" aria-haspopup="dialog" aria-controls="share-modal">
         <span aria-hidden="true">↗</span> Share
       </button>
     </div>
@@ -473,8 +588,35 @@
   </div>
 </section>
 
-<!-- SHARE STATUS: Brief confirmation for native sharing or copied links. -->
-<div class="share-status" id="share-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<!-- SHARE DIALOG: Explicit social options and a copyable page URL. -->
+<div class="modal-backdrop share-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-describedby="share-description">
+  <div class="modal-box share-box">
+    <div class="modal-top">
+      <div>
+        <div class="modal-title" id="share-title">Share NCE Exam Logic</div>
+        <p class="share-description" id="share-description">Send this free reasoning trainer to a classmate or study partner.</p>
+      </div>
+      <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share options">✕</button>
+    </div>
+    <div class="modal-body share-body">
+      <div class="share-grid" aria-label="Social sharing options">
+        <a class="social-share facebook" id="share-facebook" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">f</span>Facebook</a>
+        <a class="social-share x-share" id="share-x" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span>X</a>
+        <a class="social-share linkedin" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span>LinkedIn</a>
+        <a class="social-share email-share" id="share-email" href="#"><span aria-hidden="true">✉</span>Email</a>
+      </div>
+      <div class="copy-share">
+        <label for="share-url">Page link</label>
+        <div class="copy-row">
+          <input id="share-url" type="url" readonly aria-describedby="copy-feedback">
+          <button type="button" class="copy-btn" id="copy-share-url">Copy link</button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Choose a service above or copy the direct link.</p>
+      </div>
+      <button type="button" class="native-share-btn" id="native-share-btn" hidden>More sharing options</button>
+    </div>
+  </div>
+</div>
 
 <!-- PAGE FOOTER: Legal and privacy information shared with the rest of the site. -->
 <div class="bottom-line" aria-hidden="true"><span class="chevrons">⌃<br>⌃</span></div>
@@ -563,7 +705,7 @@
         <h4>Third-party resources</h4>
         <p>The page may load fonts from Google Fonts. When your browser requests those files, Google may receive technical information such as your IP address and browser details. External links and embedded resources, if added, may also be subject to the privacy practices of their respective providers.</p>
         <h4>Cookies, analytics, and third parties</h4>
-        <p>The homepage code currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
+        <p>This page currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
         <h4>Children and sensitive information</h4>
         <p>This is general educational content, not a service designed to collect children's personal information. Please do not send sensitive personal information by ordinary email.</p>
         <h4>Questions or updates</h4>
@@ -577,7 +719,6 @@
 <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
 <div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
 <div class="menu-group"><h3>Navigation</h3><a href="index.html">Home</a><a href="nce.html">NCE Hub</a></div>
-<div class="menu-group"><h3>Site</h3><a href="index.html">Home</a></div>
 <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
 <div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a class="current" href="nce-exam-logic.html">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
 <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
@@ -615,6 +756,16 @@
  const about=document.getElementById('about-modal');
  const aboutOpen=document.getElementById('open-about-btn');
  const aboutClose=document.getElementById('about-close-btn');
+ const shareModal=document.getElementById('share-modal');
+ const shareClose=document.getElementById('share-close-btn');
+ const shareUrlInput=document.getElementById('share-url');
+ const copyShareUrl=document.getElementById('copy-share-url');
+ const copyFeedback=document.getElementById('copy-feedback');
+ const nativeShareBtn=document.getElementById('native-share-btn');
+ const shareFacebook=document.getElementById('share-facebook');
+ const shareX=document.getElementById('share-x');
+ const shareLinkedIn=document.getElementById('share-linkedin');
+ const shareEmail=document.getElementById('share-email');
  let previousFocus=null;
  let modalTrigger=null;
  function setScrollLock(locked){document.body.style.overflow=locked?'hidden':'';}
@@ -650,6 +801,8 @@
  if(aboutOpen)aboutOpen.addEventListener('click',function(){window.toggleMenu(false);openModal(about,menuButton,aboutClose);});
  if(aboutClose)aboutClose.addEventListener('click',function(){closeModal(about);});
  if(about)about.addEventListener('click',function(e){if(e.target===about)closeModal(about);});
+ if(shareClose)shareClose.addEventListener('click',function(){closeModal(shareModal);});
+ if(shareModal)shareModal.addEventListener('click',function(e){if(e.target===shareModal)closeModal(shareModal);});
  if(menu)menu.addEventListener('click',function(e){if(e.target===menu)window.toggleMenu(false);});
  if(menu)menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){window.toggleMenu(false);});});
  
@@ -673,25 +826,50 @@
 
  function createStats(){return {completed:0,firstTry:0,completedIds:[],mistakes:{},missedIds:[],categories:{}};}
  function setMode(label){if(modeChip)modeChip.textContent=label;}
- function announce(message){
-   if(!shareStatus)return;
-   shareStatus.textContent=message;
-   shareStatus.classList.add('show');
-   window.clearTimeout(shareTimer);
-   shareTimer=window.setTimeout(function(){shareStatus.classList.remove('show');},2600);
+ function announce(message,isSuccess){
+   if(!copyFeedback)return;
+   copyFeedback.textContent=message;
+   copyFeedback.classList.toggle('success',!!isSuccess);
  }
  function currentShareUrl(){
    try{const url=new URL(window.location.href);url.hash='';return url.href;}catch(e){return window.location.href;}
  }
- async function sharePage(){
-   const data={title:'NCE Exam Logic',text:"Try this guided NCE exam-logic trainer from Jesse's Study Guides.",url:currentShareUrl()};
-   try{
-     if(navigator.share){await navigator.share(data);announce('Thanks for sharing the trainer!');return;}
-     if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(data.url);announce('Link copied — ready to share!');return;}
-     window.prompt('Copy this link to share:',data.url);
-   }catch(error){if(error&&error.name!=='AbortError')announce('Sharing was not available. You can copy the page address instead.');}
+ function prepareShareDialog(){
+   const url=currentShareUrl();
+   const title='NCE Exam Logic';
+   const message="Try this guided NCE exam-logic trainer from Jesse's Study Guides.";
+   if(shareUrlInput)shareUrlInput.value=url;
+   if(shareFacebook)shareFacebook.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+   if(shareX)shareX.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(message)+'&url='+encodeURIComponent(url);
+   if(shareLinkedIn)shareLinkedIn.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+   if(shareEmail)shareEmail.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(message+'\n\n'+url);
+   if(nativeShareBtn)nativeShareBtn.hidden=!navigator.share;
+   announce('Choose a service above or copy the direct link.',false);
+   openModal(shareModal,shareBtn,shareClose);
  }
- if(shareBtn)shareBtn.addEventListener('click',sharePage);
+ async function copyPageLink(){
+   const url=currentShareUrl();
+   let copied=false;
+   try{
+     if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);copied=true;}
+   }catch(error){copied=false;}
+   if(!copied&&shareUrlInput){
+     shareUrlInput.focus();shareUrlInput.select();shareUrlInput.setSelectionRange(0,shareUrlInput.value.length);
+     try{copied=document.execCommand('copy');}catch(error){copied=false;}
+   }
+   announce(copied?'Link copied. You can paste it anywhere.':'Select the link above and copy it manually.',copied);
+ }
+ async function openNativeShare(){
+   if(!navigator.share)return;
+   try{
+     await navigator.share({title:'NCE Exam Logic',text:"Try this guided NCE exam-logic trainer from Jesse's Study Guides.",url:currentShareUrl()});
+     announce('Share options opened successfully.',true);
+   }catch(error){if(error&&error.name!=='AbortError')announce('The device share menu was unavailable. Use an option above instead.',false);}
+ }
+ if(shareBtn)shareBtn.addEventListener('click',prepareShareDialog);
+ if(copyShareUrl)copyShareUrl.addEventListener('click',copyPageLink);
+ if(shareUrlInput)shareUrlInput.addEventListener('click',function(){this.select();});
+ if(nativeShareBtn)nativeShareBtn.addEventListener('click',openNativeShare);
 
  function categoryFor(item){
    const text=(item.id+' '+String(item.q||'')).toLowerCase();
@@ -1510,6 +1688,7 @@ document.addEventListener('keydown',function(e){
      if(privacy&&privacy.classList.contains('open'))closeModal(privacy);
      if(copyright&&copyright.classList.contains('open'))closeModal(copyright);
      if(about&&about.classList.contains('open'))closeModal(about);
+     if(shareModal&&shareModal.classList.contains('open'))closeModal(shareModal);
    }
    if(e.key==='Tab'&&menu&&menu.classList.contains('open')){
      const items=Array.from(menu.querySelectorAll('button,a')).filter(el=>!el.hasAttribute('disabled'));
