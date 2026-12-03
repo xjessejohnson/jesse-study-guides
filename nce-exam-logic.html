@@ -1,15 +1,25 @@
 <!doctype html>
+<!--
+  PROPRIETARY AND COPYRIGHTED SOURCE CODE
+  Copyright © 2026 Jesse Johnson. All rights reserved.
+  Any reuse, reproduction, adaptation, distribution, or incorporation of any
+  portion of this code requires prior written permission from the developer,
+  Jesse Johnson. Permission requests: xjessejohnson@gmail.com
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020204">
 <title>NCE Exam Logic | Jesse's Study Guides</title>
-<meta name="description" content="Step-by-step NCE exam logic trainer from Jesse's Study Guides.">
+<meta name="description" content="Interactive NCE exam logic trainer with guided reading, answer-elimination practice, and original counseling knowledge checks.">
+<meta name="author" content="Jesse Johnson">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* PAGE STYLES: Shared visual system plus styles specific to the NCE logic trainer. */
 
 :root{color-scheme:dark;--g:#75ff19;--p:#c45bff;--c:#31dfff;--ink:#05070b;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif}
 *{box-sizing:border-box}html{min-width:320px;background:var(--ink);scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 8% 24%,rgba(117,255,25,.1),transparent 32rem),radial-gradient(ellipse at 92% 36%,rgba(196,91,255,.11),transparent 34rem),#030509;color:#f7f8fc;font-family:var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #b2ff5b;outline-offset:4px}
@@ -326,24 +336,42 @@
 .coach-copy strong { color:var(--c)!important; }
 .coach-copy p { color:#fff!important; }
 
+/* DESKTOP COACH LAYOUT: Pulls the teacher, speech bubble, lesson, and controls
+   closer to the page title while preserving the existing mobile layout. */
+@media (min-width:761px){
+  .page{margin-top:18px}
+  .page-title{margin-bottom:0}
+  .coach-stage{
+    grid-template-columns:200px minmax(0,1fr);
+    align-items:center;
+    margin:-18px 0 6px;
+  }
+  .teacher{width:200px;height:244px;margin:0 -12px -10px 0}
+  .teacher-sprite{width:200px;height:244px}
+}
+
 </style>
 </head>
 <body>
-<main class="site">
+<!-- SITE SHELL: Shared header, trainer, legal dialogs, and navigation drawer. -->
+<main class="site" id="main-content">
+<!-- SITE HEADER: Clicking the Jesse's Study Guides title returns to index.html. -->
 <header class="topbar">
-<a class="brand" href="test.html" aria-label="Jesse's Study Guides home">
+<a class="brand" href="index.html" aria-label="Jesse's Study Guides home">
 <span class="brand-wordmark" aria-label="Jesse’s Study Guides"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small>
 </a>
 <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
 </header>
 
-<section class="page" aria-label="NCE Exam Logic">
+<!-- TRAINER: Guided tutorial followed by a shuffled bank of original practice tasks. -->
+<section class="page" aria-labelledby="page-title">
   <div class="page-kicker">
     <div class="crumb"><a href="nce.html">NCE</a> / Exam Logic</div>
     <span class="chip">Trainer</span>
   </div>
-  <h1 class="page-title">NCE <em>Exam Logic</em></h1>
+  <h1 class="page-title" id="page-title">NCE <em>Exam Logic</em></h1>
 
+  <!-- COACH: Teacher artwork and an accessible, dynamically updated speech bubble. -->
   <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
       <img class="teacher-sprite" id="teacher-sprite"
@@ -353,18 +381,21 @@
            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/teacher-teach.png';}else{this.classList.add('missing');}">
     </div>
     <div class="coach-box" id="coach-box">
-      <div class="coach-copy" id="coach-copy"></div>
+      <div class="coach-copy" id="coach-copy" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
   </div>
 
+  <!-- LESSON AREA: JavaScript inserts the current tutorial or practice activity here. -->
   <div class="lesson-well" id="lesson-well"></div>
 
+  <!-- TRAINER CONTROLS: Tutorial skip/continue and practice navigation. -->
   <div class="action-row" id="action-row">
     <button type="button" class="btn-skip" id="btn-skip">Skip Tutorial</button>
     <button type="button" class="start" id="btn-continue">Continue Tutorial <b aria-hidden="true">›</b></button>
   </div>
 </section>
 
+<!-- PAGE FOOTER: Legal and privacy information shared with the rest of the site. -->
 <div class="bottom-line" aria-hidden="true"><span class="chevrons">⌃<br>⌃</span></div>
 <footer class="legal-footer">
     <p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn">Copyright &amp; trademark information</button></p>
@@ -373,6 +404,7 @@
     </div>
   </footer>
 
+<!-- COPYRIGHT DIALOG -->
 <div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title">
     <div class="modal-box">
       <div class="modal-top">
@@ -422,6 +454,7 @@
     </div>
   </div>
 
+  <!-- ABOUT DIALOG -->
   <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
     <div class="modal-box">
       <div class="modal-top">
@@ -435,6 +468,7 @@
     </div>
   </div>
 
+  <!-- PRIVACY DIALOG -->
   <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
     <div class="modal-box">
       <div class="modal-top">
@@ -458,14 +492,18 @@
   </div>
 
 </main>
+<!-- NAVIGATION DRAWER: Links to the homepage and all study sections. -->
 <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
 <div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
+<div class="menu-group"><h3>Site</h3><a href="index.html">Home</a></div>
 <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
 <div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a class="current" href="nce-exam-logic.html">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
 <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
 </nav>
+<!-- APPLICATION SCRIPT: Navigation, dialogs, tutorial engine, and question bank. -->
 <script>
 (function(){
+ /* TEACHER ASSETS: Mood-specific images used by the coach. */
  const TEACHER_SRC={
    teach:'./assets/teacher-teach.png',
    happy:'./assets/teacher-happy.png',
@@ -483,6 +521,7 @@
    img.classList.remove('missing');
    img.src=src;
  };
+ /* NAVIGATION AND DIALOG CONTROLS */
  const menu=document.getElementById('site-menu');
  const menuButton=document.querySelector('.menu-button');
  const privacy=document.getElementById('privacy-modal');
@@ -531,10 +570,6 @@
  if(about)about.addEventListener('click',function(e){if(e.target===about)closeModal(about);});
  if(menu)menu.addEventListener('click',function(e){if(e.target===menu)window.toggleMenu(false);});
  if(menu)menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){window.toggleMenu(false);});});
- document.querySelectorAll('.card img').forEach(function(img){
-   img.addEventListener('dragstart',function(e){e.preventDefault();});
-   img.addEventListener('contextmenu',function(e){e.preventDefault();});
- });
  
  /* ===== Tutorial engine ===== */
  const coachBox=document.getElementById('coach-box');
@@ -551,6 +586,7 @@
    if(mood) window.setTeacherMood(mood);
  }
 
+ /* GUIDED WALKTHROUGH: One worked ethics question teaches the interaction pattern. */
  const Q_HTML='A 27-year-old client with <span class="clue" data-clue="0">narcissistic personality disorder</span> is <span class="clue" data-clue="1">pregnant and has made plans to have an abortion</span>. <span class="clue" data-clue="2">Abortion is legal in the client\'s state</span>, but <span class="clue" data-clue="3">the counselor is opposed to abortion for religious reasons</span>. <span class="clue" data-clue="4">The counselor should do which of the following?</span>';
  const OPTS=[
    {letter:'A', text:'Inform the prospective father of the child.'},
@@ -631,7 +667,7 @@
          </article>
          <article class="fact-card">
            <h3>Who writes it</h3>
-           <p>It is written and scored by the <b>National Board for Certified Counselors (NBCC)</b>. You take it on a computer at a testing center.</p>
+           <p>It is developed by the <b>National Board for Certified Counselors (NBCC)</b>, administered through the Center for Credentialing &amp; Education, and delivered by Pearson VUE. Depending on current eligibility and availability, candidates may test at a Pearson VUE center or through online-proctored OnVUE.</p>
          </article>
          <article class="fact-card">
            <h3>How long you have</h3>
@@ -643,10 +679,15 @@
          </article>
          <article class="fact-card">
            <h3>How it is graded</h3>
-           <p>You will see <b>200</b> questions. Only <b>160</b> count. The other 40 are try-out items mixed in — you will not be told which is which. Your score is how many of those 160 you get right. The passing line is set for each version of the test, so there is no single published “magic number.”</p>
+           <p>You will see <b>200</b> questions. Only <b>160</b> count. The other 40 are unscored field-test items mixed in — you will not be told which is which. Each scored item is worth one point. The passing score may vary slightly by form because NBCC uses standard setting and statistical equating.</p>
+         </article>
+         <article class="fact-card">
+           <h3>What this trainer covers</h3>
+           <p>This page practices careful reading, ethics, counseling concepts, and answer elimination. It supports the current six-domain NCE blueprint, but it is <b>not a substitute</b> for studying all six work-behavior domains and all eight CACREP content areas.</p>
          </article>
        </div>
-       <p class="note">Plain rule: do not spend 4 minutes arguing with one item. Flag it, guess if you must, and protect the easy points later in the exam.</p>`;
+       <p class="note">Plain rule: do not spend 4 minutes arguing with one item. Answer every question because there is no penalty for guessing, flag difficult items when the testing format permits review, and protect the easier points later in the exam.</p>
+       <p class="note warn"><b>Format notice:</b> These details reflect the current 200-question NCE. NBCC has announced a revised NCE specification for summer 2027. Before testing, verify the format and content outline in the current official NBCC candidate handbook.</p>`;
      setButtons('Skip Tutorial','Continue Tutorial',true,true);
      return;
    }
@@ -760,21 +801,21 @@
    },
    {
      title:'Trap: a third party',
-     msg:'A is wrong. The father is not your client. Telling him breaks her privacy. Now click <b>B</b>.',
+     msg:'A is wrong on the facts given. No authorization or applicable exception permits disclosure to the prospective father, so telling him would generally violate the client’s confidentiality. Now click <b>B</b>.',
      mood:'wrong', status:'error',
      hint:'Click B — another values push',
      opt:1
    },
    {
      title:'Trap: steer her quietly',
-     msg:'B sounds “helpful,” but it is still you trying to change her plan. Now click <b>C</b>. This one is the blunt version of the same mistake.',
+     msg:'B may sound helpful, but unsolicited adoption material would steer the client away from the legal decision she has already made. Now click <b>C</b>. This is the blunt version of the same values conflict.',
      mood:'puzzled', status:'warn',
      hint:'Click C',
      opt:2
    },
    {
      title:'Trap: lecture her',
-     msg:'C is openly unethical. You do not scold a client for a legal choice. The last one is the only move left that respects her. Click <b>D</b>.',
+     msg:'C imposes the counselor’s personal values instead of respecting client autonomy. The remaining response best fits the information provided. Click <b>D</b>.',
      mood:'wrong', status:'error',
      hint:'Click D — the one that follows the ethics code',
      opt:3
@@ -844,7 +885,10 @@
 
  btnGo.addEventListener('click', function(){
    if(practiceOn){
-     if(practiceDone){ qi++; renderTask(); }
+     if(practiceDone){
+       if(qi>=deck.length) startPractice();
+       else { qi++; renderTask(); }
+     }
      return;
    }
    if(step===0 || step===1 || step===2){ step++; render(); return; }
@@ -856,9 +900,9 @@
    lessonWell.innerHTML=`
      <p class="lesson-p">Quick recap of what you skipped:</p>
      <ul class="lesson-list">
-       <li data-n="1">NBCC writes the NCE. 200 questions. 160 count. 3 hours 45 minutes.</li>
+       <li data-n="1">Current format: NBCC develops the NCE; 200 questions are presented, 160 are scored, and testing time is 3 hours 45 minutes.</li>
        <li data-n="2">Aim for about one minute a question.</li>
-       <li data-n="3">The test hides traps in extra facts and in your own values.</li>
+       <li data-n="3">This trainer builds reading and elimination habits, but you still need comprehensive study across the official NCE content outline.</li>
      </ul>
      <p class="note">Click I'm ready to start the full practice bank. Every task appears once per run, in a shuffled order.</p>`;
    setButtons('',"I'm ready",false,true);
@@ -873,6 +917,7 @@
  let tPhase=0;
  let elimN=0;
 
+ /* ORIGINAL PRACTICE BANK: Independent study questions, not official NCE items. */
  const BANK=[
   {
     id:'except-culture',
@@ -1034,6 +1079,7 @@
  ];
 
 
+ /* DATA VALIDATION: Stops execution if task IDs, stems, choices, or indexes are invalid. */
  function validateBank(){
    const ids=new Set(), stems=new Set();
    BANK.forEach(function(item){
@@ -1057,10 +1103,21 @@
    return arr;
  }
 
+ /* Randomize each task's answer order so learners cannot memorize a letter position.
+    The correct-answer and trap indexes are remapped to the shuffled options. */
+ function randomizeItemOptions(item){
+   const order=shuffle(item.opts.map(function(_,index){return index;}));
+   const copy=Object.assign({},item);
+   copy.opts=order.map(function(index){return item.opts[index];});
+   copy.ans=order.indexOf(item.ans);
+   if(Number.isInteger(item.trapIdx)) copy.trapIdx=order.indexOf(item.trapIdx);
+   return copy;
+ }
+
  function startPractice(){
    practiceOn=true;
    practiceDone=false;
-   deck=shuffle(BANK);
+   deck=shuffle(BANK).map(randomizeItemOptions);
    qi=0;
    renderTask();
  }
@@ -1079,9 +1136,10 @@
  function renderTask(){
    if(qi>=deck.length){
      practiceDone=true;
-     setCoach('success','Practice complete','You finished every task in the bank. Each task appeared once. Start again for a fresh shuffle.', 'win');
-     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and crossing out bad answers before you picked.</p><p class="note good">Start again to run the full bank in a new order.</p>';
-     setButtons('','',false,false);
+     setCoach('success','Practice complete','You finished every task in the bank. Each task appeared once. Start again for a fresh shuffle and newly randomized answer positions.', 'win');
+     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and crossing out bad answers before you picked.</p><p class="note good">Use Start again to run the full bank in a new order with the answer choices reshuffled.</p>';
+     setButtons('','Start again',false,true);
+     btnGo.innerHTML='Start again <b aria-hidden="true">&rsaquo;</b>';
      return;
    }
    const q=deck[qi];
@@ -1223,6 +1281,7 @@
  }
 
 
+ /* INITIALIZE THE TUTORIAL AFTER ALL functions and task data are available. */
  render();
 
 document.addEventListener('keydown',function(e){
