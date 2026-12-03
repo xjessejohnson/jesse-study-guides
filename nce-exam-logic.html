@@ -18,6 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/teacher-teach.png" fetchpriority="high">
 <style>
 /* PAGE STYLES: Shared visual system plus styles specific to the NCE logic trainer. */
 
@@ -350,6 +351,99 @@
   .teacher-sprite{width:200px;height:244px}
 }
 
+
+
+/* INTERACTION TARGET FIX:
+   Keep the painted button and its actual clickable rectangle in the same place.
+   Earlier hover transforms moved the artwork away from the browser hit target,
+   which made the pointer appear to activate slightly below some buttons. */
+button,.start,.btn-skip,.opt,.trainer-nav a{
+  position:relative;
+  z-index:2;
+  pointer-events:auto;
+  touch-action:manipulation;
+  transform:none;
+}
+.start:hover,.start:focus-visible,
+.btn-skip:hover,.btn-skip:focus-visible,
+.opt:hover,.opt:focus-visible,
+.menu-button:hover,.menu-button:focus-visible,
+.menu-head button:hover,.menu-head button:focus-visible,
+.modal-close:hover,.modal-close:focus-visible{
+  transform:none;
+}
+.start:hover,.start:focus-visible{
+  border-color:var(--g);
+  background:rgba(117,255,25,.18);
+  box-shadow:0 0 24px rgba(117,255,25,.32);
+}
+.btn-skip:hover,.btn-skip:focus-visible{
+  border-color:var(--p);
+  color:#fff;
+  background:rgba(196,91,255,.1);
+  box-shadow:0 0 18px rgba(196,91,255,.14);
+}
+.opt:hover,.opt:focus-visible{
+  transform:none;
+}
+
+/* TRAINER NAVIGATION:
+   Persistent controls let learners step backward, restart the guided lesson,
+   or return to the NCE hub without opening the site menu. */
+.trainer-nav{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:8px 0 10px;
+}
+.trainer-nav button,.trainer-nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:8px 12px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(23,34,49,.92),rgba(9,14,23,.92));
+  color:#eaf0f8;
+  font-family:var(--display);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.02em;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 16px rgba(0,0,0,.2);
+  transition:border-color .18s ease,background-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+.trainer-nav button:hover,.trainer-nav button:focus-visible,
+.trainer-nav a:hover,.trainer-nav a:focus-visible{
+  border-color:rgba(49,223,255,.7);
+  background:rgba(49,223,255,.1);
+  color:#fff;
+  box-shadow:0 0 16px rgba(49,223,255,.14);
+}
+.trainer-nav .restart-control:hover,.trainer-nav .restart-control:focus-visible{
+  border-color:rgba(196,91,255,.7);
+  background:rgba(196,91,255,.1);
+}
+.trainer-nav .hub-control{
+  margin-left:auto;
+  border-color:rgba(117,255,25,.38);
+  color:#dfffc7;
+}
+.trainer-nav button:disabled{
+  opacity:.42;
+  cursor:not-allowed;
+  border-color:rgba(255,255,255,.12);
+  background:rgba(255,255,255,.03);
+  box-shadow:none;
+}
+@media(max-width:560px){
+  .trainer-nav{display:grid;grid-template-columns:1fr 1fr;margin-top:7px}
+  .trainer-nav .hub-control{grid-column:1/-1;margin-left:0}
+  .trainer-nav button,.trainer-nav a{width:100%;min-height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -371,6 +465,13 @@
   </div>
   <h1 class="page-title" id="page-title">NCE <em>Exam Logic</em></h1>
 
+  <!-- TRAINER NAVIGATION: State-aware back control plus direct tutorial and hub exits. -->
+  <nav class="trainer-nav" aria-label="NCE Exam Logic navigation">
+    <button type="button" id="btn-back" aria-label="Go to the previous trainer step">&lsaquo; Back</button>
+    <button type="button" id="btn-restart-tutorial" class="restart-control">&#8635; Restart Tutorial</button>
+    <a class="hub-control" href="nce.html">NCE Hub</a>
+  </nav>
+
   <!-- COACH: Teacher artwork and an accessible, dynamically updated speech bubble. -->
   <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
@@ -378,7 +479,9 @@
            src="./assets/teacher-teach.png"
            alt="Tutor"
            width="220" height="280"
-           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/teacher-teach.png';}else{this.classList.add('missing');}">
+           fetchpriority="high"
+           decoding="async"
+           onerror="this.onerror=null;this.hidden=true;">
     </div>
     <div class="coach-box" id="coach-box">
       <div class="coach-copy" id="coach-copy" role="status" aria-live="polite" aria-atomic="true"></div>
@@ -409,7 +512,7 @@
     <div class="modal-box">
       <div class="modal-top">
         <div class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</div>
-        <button class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p>
@@ -459,7 +562,7 @@
     <div class="modal-box">
       <div class="modal-top">
         <div class="modal-title" id="about-title">About Me</div>
-        <button class="modal-close" id="about-close-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="about-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army Combat Veteran of Operation Iraqi Freedom (2008 to 2009) with 19 years of professional experience in technology. I have served and currently work for the U.S. Department of War and hold the CompTIA Security+ certification.</p>
@@ -473,7 +576,7 @@
     <div class="modal-box">
       <div class="modal-top">
         <div class="modal-title" id="privacy-title">Privacy Policy</div>
-        <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p><strong>Effective date: November 29, 2026</strong></p>
@@ -578,6 +681,8 @@
  const actionRow=document.getElementById('action-row');
  const btnSkip=document.getElementById('btn-skip');
  const btnGo=document.getElementById('btn-continue');
+ const btnBack=document.getElementById('btn-back');
+ const btnRestartTutorial=document.getElementById('btn-restart-tutorial');
 
  function setCoach(status,title,message,mood){
    coachBox.className='coach-box'+(status?' '+status:'');
@@ -623,6 +728,25 @@
    actionRow.classList.toggle('is-hidden', showSkip===false && showGo===false);
  }
 
+
+ /* NAVIGATION STATE: A disabled Back button is clearer than a control that does nothing. */
+ function updateTrainerNavigation(){
+   if(!btnBack) return;
+   const atBeginning=!practiceOn && step===0 && walkPhase===0;
+   btnBack.disabled=atBeginning;
+   btnBack.setAttribute('aria-disabled',String(atBeginning));
+   if(practiceOn){
+     btnBack.innerHTML=qi>0?'&lsaquo; Previous Task':'&lsaquo; Tutorial Summary';
+     btnBack.setAttribute('aria-label',qi>0?'Return to the previous practice task':'Return to the tutorial summary');
+   }else if(step===3 && walkPhase>0){
+     btnBack.innerHTML='&lsaquo; Previous Step';
+     btnBack.setAttribute('aria-label','Return to the previous walkthrough step');
+   }else{
+     btnBack.innerHTML='&lsaquo; Back';
+     btnBack.setAttribute('aria-label','Go to the previous tutorial step');
+   }
+ }
+
  function markClues(doneCount, readyIndex){
    lessonWell.querySelectorAll('.clue').forEach(function(el){
      const i=Number(el.getAttribute('data-clue'));
@@ -657,6 +781,7 @@
  }
 
  function render(){
+   updateTrainerNavigation();
    if(step===0){
      setCoach('','Meet the NCE','Hi. Before we practice, I want you to know what this exam is, who writes it, and how the clock works.', 'wave');
      lessonWell.innerHTML=dotsHtml(0)+`
@@ -830,6 +955,7 @@
  ];
 
  function renderWalk(){
+   updateTrainerNavigation();
    const w=WALK[walkPhase];
    setCoach(w.status||'', w.title, w.msg, w.mood);
    const showOpts=walkPhase>=5;
@@ -882,6 +1008,59 @@
      });
    }
  }
+
+ /* PERSISTENT NAVIGATION EVENTS:
+    Back moves within the active learning flow. Restart returns to lesson one. */
+ if(btnBack) btnBack.addEventListener('click',function(){
+   if(btnBack.disabled) return;
+   if(practiceOn){
+     if(qi>0){
+       qi--;
+       practiceDone=false;
+       renderTask();
+     }else{
+       practiceOn=false;
+       practiceDone=false;
+       step=4;
+       render();
+     }
+     return;
+   }
+   if(step===3){
+     if(walkPhase>0){
+       walkPhase--;
+       renderWalk();
+     }else{
+       step=2;
+       render();
+     }
+     return;
+   }
+   if(step===4){
+     step=3;
+     walkPhase=WALK.length-1;
+     renderWalk();
+     return;
+   }
+   if(step>0){
+     step--;
+     render();
+   }
+ });
+
+ if(btnRestartTutorial) btnRestartTutorial.addEventListener('click',function(){
+   practiceOn=false;
+   practiceDone=false;
+   deck=[];
+   qi=0;
+   tPhase=0;
+   elimN=0;
+   step=0;
+   walkPhase=0;
+   optionsUnlocked=false;
+   render();
+   window.scrollTo({top:0,behavior:'smooth'});
+ });
 
  btnGo.addEventListener('click', function(){
    if(practiceOn){
@@ -1134,6 +1313,7 @@
  }
 
  function renderTask(){
+   updateTrainerNavigation();
    if(qi>=deck.length){
      practiceDone=true;
      setCoach('success','Practice complete','You finished every task in the bank. Each task appeared once. Start again for a fresh shuffle and newly randomized answer positions.', 'win');
