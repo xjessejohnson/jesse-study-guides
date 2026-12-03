@@ -1,15 +1,26 @@
 <!doctype html>
+<!--
+  PROPRIETARY AND COPYRIGHTED SOURCE CODE
+  Copyright © 2026 Jesse Johnson. All rights reserved.
+  Any reuse, reproduction, adaptation, distribution, or incorporation of any
+  portion of this code requires prior written permission from the developer,
+  Jesse Johnson. Permission requests: xjessejohnson@gmail.com
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020204">
 <title>CISSP Exam Logic | Jesse's Study Guides</title>
-<meta name="description" content="A guided CISSP exam reasoning trainer with original scenario-based practice.">
+<meta name="description" content="Interactive CISSP exam logic trainer with guided reading, risk-based decision practice, answer elimination, and original cybersecurity knowledge checks.">
+<meta name="author" content="Jesse Johnson">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="./assets/teacher-teach.png" fetchpriority="high">
 <style>
+/* PAGE STYLES: Shared visual system plus styles specific to the CISSP logic trainer. */
 
 :root{color-scheme:dark;--g:#75ff19;--p:#c45bff;--c:#31dfff;--ink:#05070b;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif}
 *{box-sizing:border-box}html{min-width:320px;background:var(--ink);scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 8% 24%,rgba(117,255,25,.1),transparent 32rem),radial-gradient(ellipse at 92% 36%,rgba(196,91,255,.11),transparent 34rem),#030509;color:#f7f8fc;font-family:var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #b2ff5b;outline-offset:4px}
@@ -326,45 +337,288 @@
 .coach-copy strong { color:var(--c)!important; }
 .coach-copy p { color:#fff!important; }
 
+/* DESKTOP COACH LAYOUT: Pulls the teacher, speech bubble, lesson, and controls
+   closer to the page title while preserving the existing mobile layout. */
+@media (min-width:761px){
+  .page{margin-top:18px}
+  .page-title{margin-bottom:0}
+  .coach-stage{
+    grid-template-columns:200px minmax(0,1fr);
+    align-items:center;
+    margin:-18px 0 6px;
+  }
+  .teacher{width:200px;height:244px;margin:0 -12px -10px 0}
+  .teacher-sprite{width:200px;height:244px}
+}
+
+
+
+/* SHARE, NAVIGATION, AND FEEDBACK: Lightweight controls for orientation and sharing. */
+.kicker-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.share-btn,.trainer-nav-btn,.result-btn{
+  appearance:none;-webkit-appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  min-height:42px;padding:9px 13px;border:1px solid rgba(49,223,255,.34);border-radius:10px;
+  background:linear-gradient(145deg,rgba(22,35,51,.94),rgba(8,14,24,.96));color:#eef8ff;
+  font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.15;
+  text-decoration:none;cursor:pointer;transform:none!important;transition:border-color .18s,background-color .18s,box-shadow .18s,color .18s;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+.share-btn:hover,.share-btn:focus-visible,.trainer-nav-btn:hover,.trainer-nav-btn:focus-visible,.result-btn:hover,.result-btn:focus-visible{
+  transform:none!important;border-color:var(--c);color:#fff;box-shadow:0 0 18px rgba(49,223,255,.16)
+}
+.share-btn:active,.trainer-nav-btn:active,.result-btn:active{transform:none!important;background:#132235}
+.share-btn span{font-size:16px;line-height:0;margin-right:2px}
+.trainer-nav{display:flex;align-items:center;gap:8px;margin:10px 0 2px;flex-wrap:wrap}
+.trainer-nav-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.trainer-nav-link{margin-left:auto;border-color:rgba(117,255,25,.34);color:#dfffc8}
+.trainer-nav-link:hover,.trainer-nav-link:focus-visible{border-color:var(--g);box-shadow:0 0 18px rgba(117,255,25,.14)}
+.share-status{position:fixed;z-index:1200;left:50%;bottom:22px;max-width:min(420px,calc(100% - 28px));padding:10px 14px;
+  border:1px solid rgba(117,255,25,.42);border-radius:10px;background:rgba(7,16,12,.96);color:#eaffdc;
+  font:700 14px/1.35 var(--body);box-shadow:0 12px 35px rgba(0,0,0,.45);opacity:0;visibility:hidden;
+  transform:translate(-50%,8px);transition:opacity .2s,visibility .2s,transform .2s;pointer-events:none;text-align:center}
+.share-status.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* BUTTON HITBOX FIX: Hover effects stay inside the actual clickable rectangle. */
+.start,.btn-skip,.opt,.menu-button,.menu-head button,.modal-close,.menu-action,.menu-group a{
+  transform:none!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+.start:hover,.start:focus-visible,.start:active,.btn-skip:hover,.btn-skip:focus-visible,.btn-skip:active,
+.opt:hover,.opt:focus-visible,.opt:active,.menu-button:hover,.menu-button:focus-visible,.menu-button:active,
+.menu-head button:hover,.menu-head button:focus-visible,.modal-close:hover,.modal-close:focus-visible{
+  transform:none!important
+}
+.start,.btn-skip{position:relative;z-index:2}
+.action-row{position:relative;z-index:5;isolation:isolate}
+.action-row::before,.action-row::after{pointer-events:none}
+
+/* FRIENDLY RESULTS: A short summary focused on encouragement and one next step. */
+.result-panel{display:grid;gap:14px}
+.result-hero{padding:18px;border:1px solid rgba(117,255,25,.32);border-radius:14px;background:linear-gradient(135deg,rgba(20,49,29,.72),rgba(8,18,16,.78))}
+.result-hero h2{margin:0 0 6px;color:#fff;font-family:var(--display);font-size:clamp(20px,3vw,28px);font-style:italic}
+.result-hero p{margin:0;color:#dfffcf;font-size:16px;line-height:1.5}
+.result-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.result-stat{padding:13px 10px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.045);text-align:center}
+.result-stat b{display:block;color:#fff;font-family:var(--display);font-size:clamp(20px,3vw,28px);line-height:1.1}
+.result-stat span{display:block;margin-top:4px;color:#bac7d8;font-size:13px}
+.result-focus{padding:14px 16px;border-left:3px solid var(--c);border-radius:0 12px 12px 0;background:rgba(49,223,255,.08);color:#e9f8ff;line-height:1.5}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap}
+.result-btn.primary{border-color:rgba(117,255,25,.6);background:linear-gradient(110deg,rgba(117,255,25,.16),rgba(7,18,12,.94));color:#fff}
+.resume-card{margin-top:14px;padding:14px 16px;border:1px solid rgba(49,223,255,.25);border-radius:12px;background:rgba(49,223,255,.06)}
+.resume-card p{margin:0 0 10px;color:#d9edf5;line-height:1.45}
+
+@media(max-width:600px){
+  .page-kicker{align-items:flex-start}.kicker-actions{gap:6px}.share-btn{min-height:40px;padding:8px 11px}
+  .trainer-nav{display:grid;grid-template-columns:1fr 1fr;margin-top:9px}.trainer-nav-link{grid-column:1/-1;margin-left:0}
+  .trainer-nav-btn{width:100%;min-height:44px}.result-stats{grid-template-columns:1fr}.result-stat{text-align:left;display:flex;align-items:center;gap:10px}
+  .result-stat b{min-width:54px}.result-stat span{margin-top:0}.result-actions{display:grid}.result-btn{width:100%;min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){.share-status{transition:none}}
+
+
+
+/* FINAL INTERACTION POLISH:
+   Buttons are calm at rest and brighten only when the pointer is actually
+   inside the clickable element. No transforms are used, so visual and hit boxes match. */
+.start,.btn-skip,.trainer-nav-btn,.share-btn,.result-btn,.copy-btn,.native-share-btn,
+.menu-button,.menu-head button,.modal-close,.menu-action,.menu-group a,.opt {
+  transform:none!important;
+  filter:none!important;
+  text-shadow:none;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.start,.btn-skip,.trainer-nav-btn,.share-btn,.result-btn,.copy-btn,.native-share-btn {
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 5px 14px rgba(0,0,0,.22)!important;
+}
+.start {
+  border-color:rgba(117,255,25,.52)!important;
+  background:linear-gradient(145deg,rgba(22,42,25,.94),rgba(8,16,14,.97))!important;
+  color:#f4ffed!important;
+}
+.btn-skip,.trainer-nav-btn,.share-btn,.result-btn,.copy-btn,.native-share-btn {
+  border-color:rgba(176,205,226,.28)!important;
+  background:linear-gradient(145deg,rgba(24,35,50,.96),rgba(8,14,24,.98))!important;
+  color:#eef5fb!important;
+}
+.trainer-nav-link {
+  border-color:rgba(117,255,25,.35)!important;
+  color:#dfffc8!important;
+}
+.opt:not(.ready):not(.good):not(.trap):not(.dim) {
+  border-color:rgba(205,230,247,.22)!important;
+  background:linear-gradient(135deg,rgba(28,42,59,.94),rgba(9,16,28,.96))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 14px rgba(0,0,0,.2)!important;
+}
+.menu-button,.menu-head button,.modal-close,.menu-action,.menu-group a {
+  box-shadow:none!important;
+}
+@media (hover:hover) and (pointer:fine) {
+  .start:hover {
+    border-color:#9dff5f!important;
+    background:linear-gradient(145deg,rgba(52,105,37,.98),rgba(15,43,24,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 2px rgba(117,255,25,.18),0 0 24px rgba(117,255,25,.38)!important;
+    color:#fff!important;
+  }
+  .btn-skip:hover,.trainer-nav-btn:hover,.share-btn:hover,.result-btn:hover,.copy-btn:hover,.native-share-btn:hover {
+    border-color:#74eaff!important;
+    background:linear-gradient(145deg,rgba(27,73,92,.98),rgba(10,30,46,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.17),0 0 0 2px rgba(49,223,255,.14),0 0 22px rgba(49,223,255,.3)!important;
+    color:#fff!important;
+  }
+  .trainer-nav-link:hover {
+    border-color:#9dff5f!important;
+    background:linear-gradient(145deg,rgba(38,76,31,.98),rgba(10,28,18,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(117,255,25,.13),0 0 20px rgba(117,255,25,.25)!important;
+  }
+  .opt:not(.ready):not(.good):not(.trap):not(.dim):hover {
+    border-color:#74eaff!important;
+    background:linear-gradient(135deg,rgba(33,82,101,.98),rgba(10,28,43,.98))!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 2px rgba(49,223,255,.12),0 0 20px rgba(49,223,255,.25)!important;
+  }
+  .menu-button:hover,.menu-head button:hover,.modal-close:hover,.menu-action:hover,.menu-group a:hover {
+    border-color:var(--c)!important;
+    background-color:rgba(49,223,255,.12)!important;
+    box-shadow:0 0 16px rgba(49,223,255,.2)!important;
+    color:#fff!important;
+  }
+}
+.start:focus-visible,.btn-skip:focus-visible,.trainer-nav-btn:focus-visible,.share-btn:focus-visible,
+.result-btn:focus-visible,.copy-btn:focus-visible,.native-share-btn:focus-visible,.opt:focus-visible {
+  outline:3px solid #b2ff5b!important;
+  outline-offset:3px!important;
+}
+.start:active,.btn-skip:active,.trainer-nav-btn:active,.share-btn:active,.result-btn:active,
+.copy-btn:active,.native-share-btn:active,.opt:active {
+  box-shadow:inset 0 2px 7px rgba(0,0,0,.42)!important;
+}
+.trainer-nav-btn:disabled,.trainer-nav-btn:disabled:hover {
+  border-color:rgba(255,255,255,.12)!important;
+  background:rgba(15,22,32,.72)!important;
+  color:#8793a3!important;
+  box-shadow:none!important;
+  cursor:not-allowed;
+}
+
+/* SHARE DIALOG: Direct social links plus a visible URL copy field. */
+.share-backdrop{z-index:1300}
+.share-box{width:min(620px,100%);border-color:rgba(49,223,255,.46)}
+.share-description{margin:4px 0 0;color:#aebdcd;font:500 14px/1.35 var(--body)}
+.share-body{display:grid;gap:18px}
+.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.social-share{
+  display:flex;align-items:center;gap:10px;min-height:52px;padding:11px 14px;border:1px solid rgba(255,255,255,.16);
+  border-radius:11px;background:linear-gradient(145deg,rgba(25,37,53,.96),rgba(9,15,25,.98));color:#f3f7fb;
+  font-family:var(--display);font-size:12px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.22);
+  transition:border-color .18s,background-color .18s,box-shadow .18s;color:#f3f7fb
+}
+.social-share span{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.1);font-size:15px}
+@media (hover:hover) and (pointer:fine){
+  .social-share:hover{border-color:#74eaff;background:linear-gradient(145deg,rgba(29,76,95,.98),rgba(10,28,43,.98));box-shadow:0 0 20px rgba(49,223,255,.23)}
+  .facebook:hover{border-color:#75a7ff}.linkedin:hover{border-color:#69bfff}.x-share:hover{border-color:#fff}.email-share:hover{border-color:#9dff5f}
+}
+.copy-share{padding:14px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.035)}
+.copy-share label{display:block;margin-bottom:8px;color:#eaf1f8;font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.copy-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.copy-row input{min-width:0;height:44px;padding:9px 11px;border:1px solid rgba(255,255,255,.18);border-radius:9px;background:#080d16;color:#dce8f2;font:500 14px/1.2 Arial,sans-serif}
+.copy-row input:focus{outline:3px solid rgba(49,223,255,.35);outline-offset:1px;border-color:var(--c)}
+.copy-btn,.native-share-btn{min-height:44px;padding:9px 14px;border-radius:9px;font-family:var(--display);font-size:11px;font-weight:800;cursor:pointer}
+.copy-feedback{min-height:20px;margin:8px 0 0;color:#aebdcd;font-size:14px;line-height:1.4}
+.copy-feedback.success{color:#bfff98}
+.native-share-btn{justify-self:start}
+@media(max-width:520px){
+  .share-grid{grid-template-columns:1fr}.copy-row{grid-template-columns:1fr}.copy-btn{width:100%}.share-description{font-size:13px}
+}
+
 </style>
 </head>
 <body>
-<main class="site">
+<!-- SITE SHELL: Shared header, trainer, legal dialogs, and navigation drawer. -->
+<main class="site" id="main-content">
+<!-- SITE HEADER: Clicking the Jesse's Study Guides title returns to index.html. -->
 <header class="topbar">
-<a class="brand" href="test.html" aria-label="Jesse's Study Guides home">
+<a class="brand" href="index.html" aria-label="Jesse's Study Guides home">
 <span class="brand-wordmark" aria-label="Jesse’s Study Guides"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small>
 </a>
 <button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button>
 </header>
 
-<section class="page" aria-label="CISSP Exam Logic">
+<!-- TRAINER: Guided tutorial followed by a shuffled bank of original practice tasks. -->
+<section class="page" aria-labelledby="page-title">
   <div class="page-kicker">
-    <div class="crumb"><a href="cissp.html">CISSP</a><a class="current" href="cissp-exam-logic.html">CISSP Exam Logic</a> / Exam Logic</div>
-    <span class="chip">Trainer</span>
+    <div class="crumb"><a href="cissp.html">CISSP</a> / Exam Logic</div>
+    <div class="kicker-actions">
+      <span class="chip" id="mode-chip" aria-live="polite">Tutorial</span>
+      <button type="button" class="share-btn" id="share-btn" aria-haspopup="dialog" aria-controls="share-modal">
+        <span aria-hidden="true">↗</span> Share
+      </button>
+    </div>
   </div>
-  <h1 class="page-title">CISSP <em>Exam Logic</em></h1>
+  <h1 class="page-title" id="page-title">CISSP <em>Exam Logic</em></h1>
 
+  <!-- TRAINER NAVIGATION: Simple escape routes without interrupting the lesson. -->
+  <nav class="trainer-nav" aria-label="CISSP Exam Logic controls">
+    <button type="button" class="trainer-nav-btn" id="btn-back" disabled>
+      <span aria-hidden="true">‹</span> Previous
+    </button>
+    <button type="button" class="trainer-nav-btn" id="btn-restart-tutorial">Restart Tutorial</button>
+    <a class="trainer-nav-btn trainer-nav-link" href="cissp.html">CISSP Hub</a>
+  </nav>
+
+  <!-- COACH: Teacher artwork and an accessible, dynamically updated speech bubble. -->
   <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
       <img class="teacher-sprite" id="teacher-sprite"
-           src="./assets/cissp-teacher-teach.webp"
+           src="./assets/teacher-teach.png"
            alt="Tutor"
            width="220" height="280"
-           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./assets/cissp-teacher-teach.webp';}else{this.classList.add('missing');}">
+           onerror="this.onerror=null;this.classList.add('missing');">
     </div>
     <div class="coach-box" id="coach-box">
-      <div class="coach-copy" id="coach-copy"></div>
+      <div class="coach-copy" id="coach-copy" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
   </div>
 
+  <!-- LESSON AREA: JavaScript inserts the current tutorial or practice activity here. -->
   <div class="lesson-well" id="lesson-well"></div>
 
+  <!-- TRAINER CONTROLS: Tutorial skip/continue and practice navigation. -->
   <div class="action-row" id="action-row">
     <button type="button" class="btn-skip" id="btn-skip">Skip Tutorial</button>
     <button type="button" class="start" id="btn-continue">Continue Tutorial <b aria-hidden="true">›</b></button>
   </div>
 </section>
 
+<!-- SHARE DIALOG: Explicit social options and a copyable page URL. -->
+<div class="modal-backdrop share-backdrop" id="share-modal" role="dialog" aria-modal="true" aria-labelledby="share-title" aria-describedby="share-description">
+  <div class="modal-box share-box">
+    <div class="modal-top">
+      <div>
+        <div class="modal-title" id="share-title">Share CISSP Exam Logic</div>
+        <p class="share-description" id="share-description">Send this free CISSP reasoning trainer to a colleague or study partner.</p>
+      </div>
+      <button type="button" class="modal-close" id="share-close-btn" aria-label="Close share options">✕</button>
+    </div>
+    <div class="modal-body share-body">
+      <div class="share-grid" aria-label="Social sharing options">
+        <a class="social-share facebook" id="share-facebook" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">f</span>Facebook</a>
+        <a class="social-share x-share" id="share-x" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">𝕏</span>X</a>
+        <a class="social-share linkedin" id="share-linkedin" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">in</span>LinkedIn</a>
+        <a class="social-share email-share" id="share-email" href="#"><span aria-hidden="true">✉</span>Email</a>
+      </div>
+      <div class="copy-share">
+        <label for="share-url">Page link</label>
+        <div class="copy-row">
+          <input id="share-url" type="url" readonly aria-describedby="copy-feedback">
+          <button type="button" class="copy-btn" id="copy-share-url">Copy link</button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite">Choose a service above or copy the direct link.</p>
+      </div>
+      <button type="button" class="native-share-btn" id="native-share-btn" hidden>More sharing options</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE FOOTER: Legal and privacy information shared with the rest of the site. -->
 <div class="bottom-line" aria-hidden="true"><span class="chevrons">⌃<br>⌃</span></div>
 <footer class="legal-footer">
     <p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn">Copyright &amp; trademark information</button></p>
@@ -373,11 +627,12 @@
     </div>
   </footer>
 
+<!-- COPYRIGHT DIALOG -->
 <div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title">
     <div class="modal-box">
       <div class="modal-top">
         <div class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</div>
-        <button class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p>
@@ -396,11 +651,11 @@
 
         <h4>4. Certification names, trademarks, and vendor independence</h4>
         <p>Jesse's Study Guides is an independent educational resource. It is not affiliated with, authorized by, endorsed by, or sponsored by the organizations below. Their names and marks are used only to identify the exams, certifications, or subject areas discussed. All third-party marks and associated goodwill belong to their respective owners.</p>
-        <ul><li><strong>CISSP</strong> — ISC2</li><li><strong>CISM</strong> — ISACA</li><li><strong>Security+</strong> — CompTIA</li><li><strong>CEH</strong> — EC-Council</li><li><strong>CISSP</strong> — (ISC)²</li></ul>
+        <ul><li><strong>CISSP</strong> — ISC2</li><li><strong>CISM</strong> — ISACA</li><li><strong>Security+</strong> — CompTIA</li><li><strong>CEH</strong> — EC-Council</li><li><strong>NCE</strong> — National Board for Certified Counselors (NBCC)</li></ul>
         <p>Other certification, examination, licensing, organization, and product names may also be trademarks or registered trademarks of their respective owners. Use of a name does not imply a relationship with its owner. Unless a specific item is clearly identified otherwise, the site's practice questions and explanations are independently prepared study materials, not official examination questions, official study materials, or representations of actual exam content. Do not assume that completing this site's materials guarantees a passing score, certification, licensure, or eligibility.</p>
 
         <h4>5. Educational purpose; no professional advice</h4>
-        <p>Materials are provided for general educational and informational purposes. They are not legal, medical, mental-health, clinical, financial, cybersecurity incident-response, or other professional advice, and do not create a security professional-organization, therapist-organization, attorney-organization, or other professional relationship. Do not use a study guide or game as a substitute for professional judgment, official requirements, applicable laws, ethical standards, or advice from a qualified professional. Counseling and licensure information may vary by jurisdiction and change over time; verify requirements with the appropriate licensing authority.</p>
+        <p>Materials are provided for general educational and informational purposes. They are not legal, medical, mental-health, clinical, financial, cybersecurity incident-response, or other professional advice, and do not create a consultant-client, attorney-client, or other professional relationship. Do not use a study guide or game as a substitute for professional judgment, official requirements, applicable laws, ethical standards, or advice from a qualified professional. Certification, security, legal, and technical requirements may change over time; verify current requirements with the appropriate authoritative source.</p>
 
         <h4>6. Accuracy and changes</h4>
         <p>Reasonable efforts may be made to improve the materials, but exams, standards, laws, ethical codes, and licensing rules can change. Content may contain errors, omissions, outdated information, or technical issues. The site may be revised, suspended, or discontinued at any time. You are responsible for checking current requirements and authoritative sources before relying on information.</p>
@@ -422,11 +677,12 @@
     </div>
   </div>
 
+  <!-- ABOUT DIALOG -->
   <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
     <div class="modal-box">
       <div class="modal-top">
         <div class="modal-title" id="about-title">About Me</div>
-        <button class="modal-close" id="about-close-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="about-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army Combat Veteran of Operation Iraqi Freedom (2008 to 2009) with 19 years of professional experience in technology. I have served and currently work for the U.S. Department of War and hold the CompTIA Security+ certification.</p>
@@ -435,11 +691,12 @@
     </div>
   </div>
 
+  <!-- PRIVACY DIALOG -->
   <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
     <div class="modal-box">
       <div class="modal-top">
         <div class="modal-title" id="privacy-title">Privacy Policy</div>
-        <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
+        <button type="button" class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
         <p><strong>Effective date: November 29, 2026</strong></p>
@@ -448,7 +705,7 @@
         <h4>Third-party resources</h4>
         <p>The page may load fonts from Google Fonts. When your browser requests those files, Google may receive technical information such as your IP address and browser details. External links and embedded resources, if added, may also be subject to the privacy practices of their respective providers.</p>
         <h4>Cookies, analytics, and third parties</h4>
-        <p>The homepage code currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
+        <p>This page currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
         <h4>Children and sensitive information</h4>
         <p>This is general educational content, not a service designed to collect children's personal information. Please do not send sensitive personal information by ordinary email.</p>
         <h4>Questions or updates</h4>
@@ -458,19 +715,23 @@
   </div>
 
 </main>
+<!-- NAVIGATION DRAWER: Links to the homepage and all study sections. -->
 <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
 <div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
+<div class="menu-group"><h3>Navigation</h3><a href="index.html">Home</a><a href="cissp.html">CISSP Hub</a></div>
 <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a class="current" href="cissp-exam-logic.html">CISSP Exam Logic</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
 <div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a href="nce-exam-logic.html">NCE Exam Logic</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
 <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
 </nav>
+<!-- APPLICATION SCRIPT: Navigation, dialogs, tutorial engine, and question bank. -->
 <script>
 (function(){
+ /* TEACHER ASSETS: Mood-specific images used by the coach. */
  const TEACHER_SRC={
-   teach:'./assets/cissp-teacher-teach.webp',
-   happy:'./assets/cissp-teacher-happy.webp',
-   puzzled:'./assets/cissp-teacher-puzzled.webp',
-   wrong:'./assets/cissp-teacher-wrong.webp'
+   teach:'./assets/teacher-teach.png',
+   happy:'./assets/teacher-happy.png',
+   puzzled:'./assets/teacher-puzzled.png',
+   wrong:'./assets/teacher-wrong.png'
  };
  const TEACHER_ALIAS={ wave:'teach', point:'teach', win:'happy' };
  window.setTeacherMood=function(mood){
@@ -483,6 +744,7 @@
    img.classList.remove('missing');
    img.src=src;
  };
+ /* NAVIGATION AND DIALOG CONTROLS */
  const menu=document.getElementById('site-menu');
  const menuButton=document.querySelector('.menu-button');
  const privacy=document.getElementById('privacy-modal');
@@ -494,6 +756,16 @@
  const about=document.getElementById('about-modal');
  const aboutOpen=document.getElementById('open-about-btn');
  const aboutClose=document.getElementById('about-close-btn');
+ const shareModal=document.getElementById('share-modal');
+ const shareClose=document.getElementById('share-close-btn');
+ const shareUrlInput=document.getElementById('share-url');
+ const copyShareUrl=document.getElementById('copy-share-url');
+ const copyFeedback=document.getElementById('copy-feedback');
+ const nativeShareBtn=document.getElementById('native-share-btn');
+ const shareFacebook=document.getElementById('share-facebook');
+ const shareX=document.getElementById('share-x');
+ const shareLinkedIn=document.getElementById('share-linkedin');
+ const shareEmail=document.getElementById('share-email');
  let previousFocus=null;
  let modalTrigger=null;
  function setScrollLock(locked){document.body.style.overflow=locked?'hidden':'';}
@@ -529,12 +801,10 @@
  if(aboutOpen)aboutOpen.addEventListener('click',function(){window.toggleMenu(false);openModal(about,menuButton,aboutClose);});
  if(aboutClose)aboutClose.addEventListener('click',function(){closeModal(about);});
  if(about)about.addEventListener('click',function(e){if(e.target===about)closeModal(about);});
+ if(shareClose)shareClose.addEventListener('click',function(){closeModal(shareModal);});
+ if(shareModal)shareModal.addEventListener('click',function(e){if(e.target===shareModal)closeModal(shareModal);});
  if(menu)menu.addEventListener('click',function(e){if(e.target===menu)window.toggleMenu(false);});
  if(menu)menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){window.toggleMenu(false);});});
- document.querySelectorAll('.card img').forEach(function(img){
-   img.addEventListener('dragstart',function(e){e.preventDefault();});
-   img.addEventListener('contextmenu',function(e){e.preventDefault();});
- });
  
  /* ===== Tutorial engine ===== */
  const coachBox=document.getElementById('coach-box');
@@ -543,6 +813,116 @@
  const actionRow=document.getElementById('action-row');
  const btnSkip=document.getElementById('btn-skip');
  const btnGo=document.getElementById('btn-continue');
+ const btnBack=document.getElementById('btn-back');
+ const btnRestart=document.getElementById('btn-restart-tutorial');
+ const shareBtn=document.getElementById('share-btn');
+ const shareStatus=document.getElementById('share-status');
+ const modeChip=document.getElementById('mode-chip');
+ const STORAGE_KEY='nceExamLogicProgressV3';
+ let shareTimer=null;
+ let activeQuestion=null;
+ let reviewMode=false;
+ let sessionStats=createStats();
+
+ function createStats(){return {completed:0,firstTry:0,completedIds:[],mistakes:{},missedIds:[],categories:{}};}
+ function setMode(label){if(modeChip)modeChip.textContent=label;}
+ function announce(message,isSuccess){
+   if(!copyFeedback)return;
+   copyFeedback.textContent=message;
+   copyFeedback.classList.toggle('success',!!isSuccess);
+ }
+ function currentShareUrl(){
+   try{const url=new URL(window.location.href);url.hash='';return url.href;}catch(e){return window.location.href;}
+ }
+ function prepareShareDialog(){
+   const url=currentShareUrl();
+   const title='CISSP Exam Logic';
+   const message="Try this guided CISSP exam-logic trainer from Jesse's Study Guides.";
+   if(shareUrlInput)shareUrlInput.value=url;
+   if(shareFacebook)shareFacebook.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url);
+   if(shareX)shareX.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(message)+'&url='+encodeURIComponent(url);
+   if(shareLinkedIn)shareLinkedIn.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+   if(shareEmail)shareEmail.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(message+'\n\n'+url);
+   if(nativeShareBtn)nativeShareBtn.hidden=!navigator.share;
+   announce('Choose a service above or copy the direct link.',false);
+   openModal(shareModal,shareBtn,shareClose);
+ }
+ async function copyPageLink(){
+   const url=currentShareUrl();
+   let copied=false;
+   try{
+     if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);copied=true;}
+   }catch(error){copied=false;}
+   if(!copied&&shareUrlInput){
+     shareUrlInput.focus();shareUrlInput.select();shareUrlInput.setSelectionRange(0,shareUrlInput.value.length);
+     try{copied=document.execCommand('copy');}catch(error){copied=false;}
+   }
+   announce(copied?'Link copied. You can paste it anywhere.':'Select the link above and copy it manually.',copied);
+ }
+ async function openNativeShare(){
+   if(!navigator.share)return;
+   try{
+     await navigator.share({title:'CISSP Exam Logic',text:"Try this guided CISSP exam-logic trainer from Jesse's Study Guides.",url:currentShareUrl()});
+     announce('Share options opened successfully.',true);
+   }catch(error){if(error&&error.name!=='AbortError')announce('The device share menu was unavailable. Use an option above instead.',false);}
+ }
+ if(shareBtn)shareBtn.addEventListener('click',prepareShareDialog);
+ if(copyShareUrl)copyShareUrl.addEventListener('click',copyPageLink);
+ if(shareUrlInput)shareUrlInput.addEventListener('click',function(){this.select();});
+ if(nativeShareBtn)nativeShareBtn.addEventListener('click',openNativeShare);
+
+ function categoryFor(item){
+   const text=(item.id+' '+String(item.q||'')).toLowerCase();
+   if(/govern|policy|risk|owner|business|legal|privacy|ethic|compliance/.test(text))return 'Governance & risk';
+   if(/identity|access|auth|account|privilege|federat|oauth|saml|kerberos/.test(text))return 'Identity & access';
+   if(/network|firewall|wireless|protocol|segment|encrypt|architecture|cloud/.test(text))return 'Architecture & networks';
+   if(/incident|forensic|recovery|continuity|backup|operation|malware/.test(text))return 'Operations & response';
+   if(/test|audit|assess|vulnerab|software|development|code/.test(text))return 'Assessment & software';
+   return 'Security judgment';
+ }
+ function recordMistake(item){
+   if(!item)return;
+   sessionStats.mistakes[item.id]=(sessionStats.mistakes[item.id]||0)+1;
+   if(sessionStats.missedIds.indexOf(item.id)===-1)sessionStats.missedIds.push(item.id);
+ }
+ function recordCompletion(item){
+   if(!item)return;
+   if(!Array.isArray(sessionStats.completedIds))sessionStats.completedIds=[];
+   if(sessionStats.completedIds.indexOf(item.id)!==-1)return;
+   sessionStats.completedIds.push(item.id);
+   sessionStats.completed++;
+   if(!sessionStats.mistakes[item.id])sessionStats.firstTry++;
+   const category=categoryFor(item);
+   if(!sessionStats.categories[category])sessionStats.categories[category]={done:0,missed:0};
+   sessionStats.categories[category].done++;
+   if(sessionStats.mistakes[item.id])sessionStats.categories[category].missed++;
+ }
+ function saveProgress(){
+   if(!practiceOn||!deck.length||qi>=deck.length)return;
+   try{localStorage.setItem(STORAGE_KEY,JSON.stringify({deckIds:deck.map(function(q){return q.id;}),qi:qi,stats:sessionStats,reviewMode:reviewMode}));}catch(e){}
+ }
+ function readProgress(){try{return JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');}catch(e){return null;}}
+ function clearProgress(){try{localStorage.removeItem(STORAGE_KEY);}catch(e){}}
+
+ function updateNav(){
+   if(!btnBack)return;
+   btnBack.disabled=!practiceOn && step===0;
+   btnBack.innerHTML=practiceOn ? '<span aria-hidden="true">‹</span> Previous Task' : '<span aria-hidden="true">‹</span> Previous';
+ }
+ function restartTutorial(){
+   practiceOn=false;practiceDone=false;reviewMode=false;deck=[];qi=0;tPhase=0;elimN=0;step=0;walkPhase=0;sessionStats=createStats();clearProgress();
+   setMode('Tutorial');render();window.scrollTo({top:0,behavior:'smooth'});
+ }
+ function goBack(){
+   if(practiceOn){
+     if(qi>0){qi--;practiceDone=false;renderTask();saveProgress();}
+     else{practiceOn=false;step=4;render();}
+   }else if(step===3 && walkPhase>0){walkPhase--;renderWalk();}
+   else if(step>0){step--;render();}
+   updateNav();
+ }
+ if(btnBack)btnBack.addEventListener('click',goBack);
+ if(btnRestart)btnRestart.addEventListener('click',restartTutorial);
 
  function setCoach(status,title,message,mood){
    coachBox.className='coach-box'+(status?' '+status:'');
@@ -551,6 +931,7 @@
    if(mood) window.setTeacherMood(mood);
  }
 
+ /* GUIDED WALKTHROUGH: One worked ethics question teaches the interaction pattern. */
  const Q_HTML='A financial services company plans to move <span class="clue" data-clue="0">regulated customer records</span> to a SaaS platform. The vendor says it secures the platform, but <span class="clue" data-clue="1">the customer remains responsible for data classification and user permissions</span>. The CISO wants to <span class="clue" data-clue="2">reduce risk before approving the migration</span>. The architect is asked what to do <span class="clue" data-clue="3">FIRST</span>. <span class="clue" data-clue="4">Which action is BEST?</span>';
  const OPTS=[
  {letter:'A',text:'Accept the vendor\'s SOC 2 report as proof that the migration is secure.'},
@@ -621,6 +1002,9 @@
  }
 
  function render(){
+   practiceOn=false;
+   setMode(step===3?'Guided Walkthrough':'Tutorial');
+   updateNav();
    if(step===0){
      setCoach('','Meet the CISSP','Hi. Before we practice, I want you to know what this exam is, who writes it, and how the clock works.', 'wave');
      lessonWell.innerHTML=dotsHtml(0)+`
@@ -632,6 +1016,12 @@
 <article class="fact-card"><h3>Exam format reminder</h3><p><span class="big">Check current exam guidance</span>Question count and time limits can vary by exam delivery and current (ISC)² policy. Check your current exam confirmation and official candidate information.</p></article>
 </div>
 <p class="note">Plain rule: identify the business objective first, then choose the risk-based action that protects it. A technically impressive answer is not automatically the BEST answer.</p>`;
+     const saved=readProgress();
+     if(saved&&Array.isArray(saved.deckIds)&&saved.deckIds.length&&saved.qi<saved.deckIds.length){
+       lessonWell.insertAdjacentHTML('beforeend','<div class="resume-card"><p><b>Welcome back.</b> You have a saved CISSP reasoning-practice session.</p><button type="button" class="result-btn primary" id="resume-practice">Resume Practice</button></div>');
+       const resume=document.getElementById('resume-practice');
+       if(resume)resume.addEventListener('click',function(){resumePractice(saved);});
+     }
      setButtons('Skip Tutorial','Continue Tutorial',true,true);
      return;
    }
@@ -768,7 +1158,7 @@
 
  btnGo.addEventListener('click', function(){
    if(practiceOn){
-     if(practiceDone){ qi++; renderTask(); }
+     if(practiceDone){qi++;practiceDone=false;saveProgress();renderTask();}
      return;
    }
    if(step===0 || step===1 || step===2){ step++; render(); return; }
@@ -780,9 +1170,9 @@
    lessonWell.innerHTML=`
      <p class="lesson-p">Quick recap of what you skipped:</p>
      <ul class="lesson-list">
-       <li data-n="1">(ISC)² develops the CISSP. 200 questions. 160 count. 3 hours 45 minutes.</li>
-       <li data-n="2">Aim for about one minute a question.</li>
-       <li data-n="3">The test hides traps in extra facts and in your own values.</li>
+       <li data-n="1">CISSP questions often require choosing the BEST management-level response when several answers are technically possible.</li>
+       <li data-n="2">Read the final sentence carefully, identify the decision-maker, and rank answers by business risk and process order.</li>
+       <li data-n="3">This trainer builds reading and elimination habits, but it does not replace comprehensive study across all eight CISSP domains.</li>
      </ul>
      <p class="note">Click I'm ready to start the full practice bank. Every task appears once per run, in a shuffled order.</p>`;
    setButtons('',"I'm ready",false,true);
@@ -797,6 +1187,7 @@
  let tPhase=0;
  let elimN=0;
 
+ /* ORIGINAL PRACTICE BANK: Independent study questions, not official CISSP items. */
  const BANK=[
   {"id":"risk-except","task":"keyword","q":"A security manager is reviewing a risk treatment plan. The organization may mitigate, transfer, avoid, or accept a risk. Which action is <span class='kw' data-k='1'>NOT</span> a valid risk response?","opts":["Reduce likelihood with a control.","Transfer part of the financial impact through insurance.","Eliminate the activity creating the exposure.","Ignore the risk without an authorized decision or documented rationale."],"ans":3,"coachInit":"Find the word that reverses the request. Are we choosing a valid response, or identifying what is NOT valid?","coachFound":"Three options are recognized risk responses. One is unmanaged neglect.","coachWrongWord":"Look for the word that tells you to select the exception.","coachWin":"Correct. Risk acceptance is a conscious, authorized, documented decision—not silently ignoring exposure."},
   {"id":"first-classify","task":"keyword","q":"Before a company moves customer information to a cloud service, the architect should identify its <span class='kw' data-k='1'>classification</span> and take the <span class='kw' data-k='0'>FIRST</span> action that follows.","opts":["Select the provider with the largest security team.","Identify the data owner and applicable handling requirements.","Deploy endpoint detection on administrator workstations.","Purchase cyber insurance for the migration."],"ans":1,"coachInit":"The ranking word is FIRST. Find it, then think about what must be understood before choosing safeguards.","coachFound":"Data classification and ownership establish the protection requirements that later controls must meet.","coachWrongWord":"Locate the ranking word that determines sequence.","coachWin":"Right. Identify the data owner, classification, and handling obligations before selecting controls."},
@@ -825,6 +1216,7 @@
  ];
 
 
+ /* DATA VALIDATION: Stops execution if task IDs, stems, choices, or indexes are invalid. */
  function validateBank(){
    const ids=new Set(), stems=new Set();
    BANK.forEach(function(item){
@@ -848,12 +1240,41 @@
    return arr;
  }
 
- function startPractice(){
+ /* Randomize each task's answer order so learners cannot memorize a letter position.
+    The correct-answer and trap indexes are remapped to the shuffled options. */
+ function randomizeItemOptions(item){
+   const order=shuffle(item.opts.map(function(_,index){return index;}));
+   const copy=Object.assign({},item);
+   copy.opts=order.map(function(index){return item.opts[index];});
+   copy.ans=order.indexOf(item.ans);
+   if(Number.isInteger(item.trapIdx)) copy.trapIdx=order.indexOf(item.trapIdx);
+   return copy;
+ }
+
+ function startPractice(onlyIds){
    practiceOn=true;
    practiceDone=false;
-   deck=shuffle(BANK);
+   reviewMode=Array.isArray(onlyIds)&&onlyIds.length>0;
+   const source=reviewMode?BANK.filter(function(item){return onlyIds.indexOf(item.id)!==-1;}):BANK;
+   deck=shuffle(source).map(randomizeItemOptions);
    qi=0;
+   sessionStats=createStats();
+   setMode(reviewMode?'Focused Review':'Practice');
+   updateNav();
+   saveProgress();
    renderTask();
+ }
+ function resumePractice(saved){
+   const byId={};BANK.forEach(function(item){byId[item.id]=item;});
+   deck=saved.deckIds.map(function(id){return byId[id];}).filter(Boolean).map(randomizeItemOptions);
+   if(!deck.length){clearProgress();startPractice();return;}
+   practiceOn=true;practiceDone=false;reviewMode=!!saved.reviewMode;qi=Math.min(Math.max(0,Number(saved.qi)||0),deck.length-1);
+   sessionStats=saved.stats&&typeof saved.stats==='object'?saved.stats:createStats();
+   if(!Array.isArray(sessionStats.completedIds))sessionStats.completedIds=[];
+   if(!Array.isArray(sessionStats.missedIds))sessionStats.missedIds=[];
+   if(!sessionStats.mistakes)sessionStats.mistakes={};
+   if(!sessionStats.categories)sessionStats.categories={};
+   setMode(reviewMode?'Focused Review':'Practice');updateNav();renderTask();
  }
 
  function taskBar(){
@@ -869,13 +1290,34 @@
 
  function renderTask(){
    if(qi>=deck.length){
-     practiceDone=true;
-     setCoach('success','Practice complete','You finished every task in the bank. Each task appeared once. Start again for a fresh shuffle.', 'win');
-     lessonWell.innerHTML='<p class="lesson-p">You practiced keyword hunts, trap-finding, and eliminating weak security decisions before choosing the BEST answer.</p><p class="note good">Start again to run the full bank in a new order.</p>';
+     practiceDone=true;clearProgress();setMode('Session Complete');updateNav();
+     const total=Math.max(1,sessionStats.completed);
+     const accuracy=Math.round((sessionStats.firstTry/total)*100);
+     const categories=Object.keys(sessionStats.categories);
+     categories.sort(function(a,b){
+       const ar=sessionStats.categories[a],br=sessionStats.categories[b];
+       return (ar.missed/ar.done)-(br.missed/br.done);
+     });
+     const strongest=categories[0]||'Careful reasoning';
+     const focus=categories[categories.length-1]||'Keep practicing';
+     const missed=sessionStats.missedIds.length;
+     setCoach('success','Nice work','You finished this session. Here is a short, friendly look at what went well and what to practice next.', 'win');
+     lessonWell.innerHTML='<div class="result-panel">'+
+       '<div class="result-hero"><h2>Session complete</h2><p>You worked through the reasoning instead of simply guessing. That is the skill this trainer is built to strengthen.</p></div>'+
+       '<div class="result-stats"><div class="result-stat"><b>'+sessionStats.completed+'</b><span>Tasks completed</span></div><div class="result-stat"><b>'+accuracy+'%</b><span>First-try success</span></div><div class="result-stat"><b>'+missed+'</b><span>Worth another look</span></div></div>'+
+       '<div class="result-focus"><b>Strong area:</b> '+strongest+'<br><b>Good next step:</b> '+(missed?'Review '+focus+' with the missed items below.':'Run another mixed session to reinforce your progress.')+'</div>'+
+       '<div class="result-actions">'+(missed?'<button type="button" class="result-btn primary" id="review-missed">Practice Missed Items</button>':'')+'<button type="button" class="result-btn" id="restart-full">Start a Fresh Session</button><a class="result-btn" href="cissp.html">Return to CISSP Hub</a></div></div>';
+     const review=document.getElementById('review-missed');
+     if(review)review.addEventListener('click',function(){startPractice(sessionStats.missedIds.slice());});
+     const restart=document.getElementById('restart-full');
+     if(restart)restart.addEventListener('click',function(){startPractice();});
      setButtons('','',false,false);
      return;
    }
    const q=deck[qi];
+   activeQuestion=q;
+   setMode(reviewMode?'Focused Review':'Practice');
+   updateNav();
    tPhase=0;
    elimN=0;
    practiceDone=false;
@@ -912,6 +1354,7 @@
          if(hint){ hint.textContent='Now pick the answer'; hint.classList.add('ok'); }
          bindAnswer(q);
        } else {
+         recordMistake(q);
          el.classList.add('miss');
          setCoach('error','Not that word', q.coachWrongWord, 'puzzled');
        }
@@ -940,9 +1383,11 @@
            return;
          }
          if(i===q.ans){
+           recordMistake(q);
            setCoach('error','Not yet', q.coachEarly||'Wait. We are looking for the trap right now, not the final answer.', 'wrong');
            return;
          }
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Not the main trap','That one is weak, but it is not the trap I asked for. Keep looking.', 'puzzled');
          return;
@@ -951,6 +1396,7 @@
          btn.classList.add('good');
          finishTask(q);
        } else {
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Try again','Think about the trap you just marked. Pick the one that is left and actually fits.', 'puzzled');
        }
@@ -965,6 +1411,7 @@
        if(btn.classList.contains('trap')||btn.classList.contains('good')) return;
        if(tPhase===0){
          if(i===q.ans){
+           recordMistake(q);
            setCoach('error','Do not cross that out','That looks like the one you will want. Cross out a different answer.', 'puzzled');
            return;
          }
@@ -983,8 +1430,9 @@
          btn.classList.add('good');
          finishTask(q);
        } else {
+         recordMistake(q);
          btn.classList.add('trap');
-         setCoach('error','Not the best one','Look at what is left. Pick the one that matches the organization or the key word.', 'puzzled');
+         setCoach('error','Not the best one','Look at what is left. Pick the one that matches the client or the key word.', 'puzzled');
        }
      });
    });
@@ -999,6 +1447,7 @@
          btn.classList.add('good');
          finishTask(q);
        } else {
+         recordMistake(q);
          btn.classList.add('trap');
          setCoach('error','Not that one','Use the key word you just found and try again.', 'puzzled');
        }
@@ -1007,13 +1456,17 @@
  }
 
  function finishTask(q){
+   if(!practiceDone)recordCompletion(q);
    practiceDone=true;
+   saveProgress();
    setCoach('success','You got it', q.coachWin, 'happy');
    setButtons('','Next task',false,true);
    btnGo.innerHTML='Next task <b aria-hidden="true">&rsaquo;</b>';
  }
 
 
+ /* INITIALIZE THE TUTORIAL AFTER ALL functions and task data are available. */
+ updateNav();
  render();
 
 document.addEventListener('keydown',function(e){
@@ -1022,6 +1475,7 @@ document.addEventListener('keydown',function(e){
      if(privacy&&privacy.classList.contains('open'))closeModal(privacy);
      if(copyright&&copyright.classList.contains('open'))closeModal(copyright);
      if(about&&about.classList.contains('open'))closeModal(about);
+     if(shareModal&&shareModal.classList.contains('open'))closeModal(shareModal);
    }
    if(e.key==='Tab'&&menu&&menu.classList.contains('open')){
      const items=Array.from(menu.querySelectorAll('button,a')).filter(el=>!el.hasAttribute('disabled'));
