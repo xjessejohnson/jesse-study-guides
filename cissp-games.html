@@ -185,6 +185,7 @@ function tr(){
     x-=0.72;enemy.style.left=x+'%';
     if(x<=18){
       cloudLocked=true;clearInterval(cloudMarchTimer);cloudMarchTimer=null;
+      log(cur[0],'Too slow',cur[1],false);
       impactCity('Too slow');
     }
   },70);
