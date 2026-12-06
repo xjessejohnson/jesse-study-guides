@@ -2232,6 +2232,12 @@ function nqOpenChestChallenge(){
 }
 
 let nqCombatTimer=null;
+function nqAsk(index,name){
+ if(!nqState||nqState.won)return;
+ nqState.question={type:'foe',index:Number.isInteger(index)?index:0};
+ if(name)nqState.foeName=name;
+ nqStartCombat(false);
+}
 function nqBattle(){nqStartCombat(false);}
 function nqStartCombat(boss){
  clearInterval(nqCombatTimer);
@@ -2422,7 +2428,7 @@ function nqAnswer(i){
  }
 }
 function nqCloseEvent(){clearInterval(nqCombatTimer);nqCombatTimer=null;const event=document.getElementById('nq-event');if(event)event.innerHTML='';nqState.question=null;nqState.combat=null;nqRender();nqLog('Encounter complete. The used object has been cleared from the map. Keep exploring.');}
-function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=4;nqState.y=13;nqState.foePositions=NQ_FOES.map(p=>p.slice());nqState.question=null;nqState.foeHp=null;nqState.dashReadyAt=0;nqRender();nqLog('The village healer restored your hearts and returned you to the trailhead. The creatures have regrouped.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk((nqState.question.index+nqState.level)%NQ_LEVELS[nqState.level].questions.length,nqState.foeName);else nqBoss();}
+function nqRetry(){if(!nqState||!nqState.question)return;if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=4;nqState.y=13;nqState.foePositions=NQ_FOES.map(p=>p.slice());nqState.question=null;nqState.combat=null;nqState.foeHp=null;nqState.dashReadyAt=0;nqRender();nqLog('The village healer restored your hearts and returned you to the trailhead. The creatures have regrouped.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk(nqState.question.index,nqState.foeName);else nqBoss();}
 function nqPotion(){
  if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}
  nqState.potions--;const restored=Math.min(2,nqState.maxHp-nqState.hp);nqState.hp+=restored;
