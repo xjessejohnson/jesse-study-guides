@@ -1740,7 +1740,7 @@ function nqAnswer(i){
  }
 }
 function nqCloseEvent(){nqState.question=null;document.getElementById('nq-event').innerHTML='';nqRender();}
-function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=1;nqState.y=5;nqState.question=null;nqRender();nqLog('The village healer restored your hearts. The challenge remains—use the explanation and try again.');return;}if(nqState.question.type==='chest')nqChest();else nqBattle();}
+function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=1;nqState.y=5;nqState.question=null;nqState.foeHp=null;nqRender();nqLog('The village healer restored your hearts. The challenge remains—use the explanation and try again.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk((nqState.question.index+nqState.level)%NQ_LEVELS[nqState.level].questions.length,nqState.foeName);else nqBoss();}
 function nqPotion(){if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}nqState.potions--;nqState.hp=Math.min(nqState.maxHp,nqState.hp+2);nqRender();nqLog('You used a healing potion and restored two hearts.');}
 function nqBoss(){
  const L=NQ_LEVELS[nqState.level];nqState.question={type:'boss',index:0};const q=L.questions[(nqState.level+2)%L.questions.length];
