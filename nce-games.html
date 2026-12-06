@@ -1203,63 +1203,76 @@ const PHARM_CASES=[
 {tag:"STIMULANT / MANIA WARNING",level:"SAME-DAY REVIEW",patient:"A client taking a prescribed stimulant",story:"After a recent dose change, the client has slept very little for several nights, feels unusually energized, speaks rapidly, and has begun risky spending. They are currently oriented and deny immediate danger.",vitals:["Reduced need for sleep","Elevated / irritable mood","Risk-taking","Recent dose change"],dx:["Possible medication-associated activation / manic symptoms","Lithium toxicity","Tardive dyskinesia","MAOI hypertensive crisis"],d:0,urg:["Same-day prescriber contact; emergency if safety or severe impairment develops","Routine check-in in three months","No action because energy is positive","Counselor independently lowers the dose"],u:0,act:["Document symptoms and timeline; coordinate same-day prescriber review and assess safety","Tell client to take extra stimulant","Diagnose and change medication yourself","Ignore the sleep change"],a:0,why:"A marked change in sleep, mood, speech, and risk-taking after a stimulant dose change needs prompt prescriber assessment and safety evaluation. Emergency escalation depends on severity, psychosis, dangerous behavior, or inability to maintain safety."},
 {tag:"SSRI DISCONTINUATION",level:"PRESCRIBER COORDINATION",patient:"A client who abruptly stopped an SSRI",story:"After stopping an antidepressant suddenly, the client reports dizziness, nausea, vivid dreams, irritability, and brief electric-shock sensations. They are medically stable and deny suicidal thoughts.",vitals:["Abrupt discontinuation","Dizziness","Electric-shock sensations","Stable at present"],dx:["Antidepressant discontinuation symptoms","Neuroleptic malignant syndrome","Lithium toxicity","Hypertensive crisis"],d:0,urg:["Prompt prescriber coordination; emergency only if severe symptoms or safety concerns","Emergency services for every mild symptom","Tell client to restart at any dose they choose","No follow-up needed"],u:0,act:["Encourage prompt prescriber contact; document timing and symptoms without directing dose changes","Tell client to double a dose","Recommend stopping all medications","Assure them symptoms cannot be medication-related"],a:0,why:"Abrupt SSRI discontinuation can produce dizziness, nausea, vivid dreams, irritability, and sensory disturbances. Coordinate with the prescriber; do not independently instruct a restart or dose change."}
 ];
-/* NCE CLINICAL JUDGMENT LAB — case-linked learning engine */
-let pgDeck=[],pgIndex=0,pgScore=0,pgLives=3,pgStreak=0,pgBest=0,pgStage=0,pgTimer=240,pgClock=null,pgLocked=false,pgPauseFlag=false,pgWrongThisStage=false;
-const pgStageMeta=[
- {name:"RECOGNIZE",tag:"CLINICAL SIGNAL",prompt:"Which concern best explains the pattern in this case?",field:"dx",answer:"d",skill:"Recognize a medication-related red flag without overdiagnosing."},
- {name:"PRIORITIZE",tag:"LEVEL OF CARE",prompt:"What is the safest level of response right now?",field:"urg",answer:"u",skill:"Match urgency to the client's current symptoms and immediate safety."},
- {name:"RESPOND",tag:"COUNSELOR'S NEXT STEP",prompt:"What is the best action for the counselor?",field:"act",answer:"a",skill:"Stay within counseling scope while coordinating appropriate care."}
+/* NCE RED-FLAG RESCUE — interactive match-and-stabilize puzzle */
+let pgDeck=[],pgIndex=0,pgScore=0,pgLives=3,pgStreak=0,pgBest=0,pgStage=0,pgTimer=240,pgClock=null,pgLocked=false,pgSelected=null,pgPaused=false,pgErrors=0;
+const pgStations=[
+ {name:"SIGNAL SCAN",short:"MATCH THE CLINICAL PATTERN",field:"dx",key:"d",sub:"Route the correct hazard into the scanner."},
+ {name:"URGENCY GATE",short:"SET THE RESPONSE LEVEL",field:"urg",key:"u",sub:"Choose the response level that protects the client."},
+ {name:"RESCUE PROTOCOL",short:"DEPLOY THE COUNSELOR ACTION",field:"act",key:"a",sub:"Choose an action within the counselor's role."}
 ];
 function pgShuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);}
-function pgEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function pgEsc(v){return String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function pgStopClock(){if(pgClock){clearInterval(pgClock);pgClock=null;}}
-function pgStartClock(){pgStopClock();pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("TIME EXPIRED");}},1000);}
-function pgStart(){pgStopClock();pgDeck=pgShuffle(PHARM_CASES).slice(0,8);pgIndex=0;pgScore=0;pgLives=3;pgStreak=0;pgBest=0;pgStage=0;pgTimer=300;pgLocked=false;pgPauseFlag=false;pgWrongThisStage=false;pgRender();pgStartClock();}
-function pgHud(){const t=document.getElementById("pg-time");if(t)t.textContent=Math.floor(pgTimer/60)+":"+String(pgTimer%60).padStart(2,"0");const sc=document.getElementById("pg-score");if(sc)sc.textContent=pgScore;const st=document.getElementById("pg-streak");if(st)st.textContent="x"+pgStreak;const lv=document.getElementById("pg-lives");if(lv)lv.textContent="♥".repeat(pgLives)+"♡".repeat(3-pgLives);const mt=document.getElementById("pg-case");if(mt)mt.textContent=Math.min(pgIndex+1,pgDeck.length)+"/"+pgDeck.length;const pr=document.getElementById("pg-progress");if(pr)pr.style.width=((pgIndex+(pgStage/3))/pgDeck.length*100)+"%";}
+function pgClockStart(){pgStopClock();pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("SHIFT TIME EXPIRED");}},1000);}
+function pgStart(){pgStopClock();pgDeck=pgShuffle(PHARM_CASES).slice(0,8);pgIndex=0;pgScore=0;pgLives=3;pgStreak=0;pgBest=0;pgStage=0;pgTimer=240;pgLocked=false;pgSelected=null;pgPaused=false;pgErrors=0;pgRender();pgClockStart();}
+function pgHud(){const t=document.getElementById("pg-time");if(t)t.textContent=Math.floor(pgTimer/60)+":"+String(pgTimer%60).padStart(2,"0");const sc=document.getElementById("pg-score");if(sc)sc.textContent=pgScore;const st=document.getElementById("pg-streak");if(st)st.textContent="x"+pgStreak;const lv=document.getElementById("pg-lives");if(lv)lv.textContent="♥".repeat(pgLives)+"♡".repeat(3-pgLives);const ca=document.getElementById("pg-case");if(ca)ca.textContent=(pgIndex+1)+"/"+pgDeck.length;const pr=document.getElementById("pg-progress");if(pr)pr.style.width=((pgIndex+pgStage/3)/pgDeck.length*100)+"%";}
 function pgRender(){
  const root=document.getElementById("mini-play");if(!root)return;
- if(pgIndex>=pgDeck.length){pgFinish("ALL CASES CLEARED");return;}
- pgLocked=false;pgWrongThisStage=false;
- const c=pgDeck[pgIndex],m=pgStageMeta[pgStage],opts=pgShuffle(c[m.field].map((v,i)=>({v,i})));
- root.innerHTML='<section class="pharm-game pg-lab"><header class="pg-arcade-head"><div class="pharm-eyebrow">Jesse’s Study Guides · NCE clinical reasoning arcade</div><div class="pg-arcade-title">CLINICAL <em>JUDGMENT LAB</em></div><div class="pg-arcade-hint">Read the evidence. Make the safest clinical decision. Learn why.</div><div class="pg-lab-meter"><span>CASE '+String(pgIndex+1).padStart(2,"0")+' / '+pgDeck.length+'</span><span>DECISION '+(pgStage+1)+' / 3</span><span>'+m.name+'</span></div></header><div class="pharm-hud"><div class="pharm-stat"><small>🏆 SCORE</small><strong class="lime" id="pg-score">'+pgScore+'</strong></div><div class="pharm-stat"><small>CASES</small><strong id="pg-case">'+(pgIndex+1)+'/'+pgDeck.length+'</strong></div><div class="pharm-stat"><small>⏱ TIME</small><strong id="pg-time">5:00</strong></div><div class="pharm-stat"><small>STREAK / LIVES</small><strong id="pg-streak">x'+pgStreak+'</strong><small id="pg-lives">♥♥♥</small></div></div><div class="pharm-progress"><span id="pg-progress"></span></div><div class="pg-lab-layout"><section class="pg-evidence"><div class="pg-section-label">PATIENT FILE · '+pgEsc(c.tag)+'</div><div class="pg-patient-name">'+pgEsc(c.patient)+'</div><p class="pg-story-text">'+pgEsc(c.story)+'</p><div class="pg-clue-grid">'+c.vitals.map((v,i)=>'<div class="pg-clue"><span>0'+(i+1)+'</span>'+pgEsc(v)+'</div>').join("")+'</div><div class="pg-nce-note"><b>YOUR ROLE</b><span>Identify the concern, assess urgency, and coordinate care. Do not diagnose beyond your role or direct medication changes.</span></div></section><section class="pg-decision"><div class="pg-stage-row"><span class="pg-stage-number">0'+(pgStage+1)+'</span><div><div class="pg-section-label">'+m.tag+'</div><div class="pg-stage-title">'+m.name+'</div></div></div><p class="pg-question">'+m.prompt+'</p><div class="pg-choice-grid">'+opts.map((o,k)=>'<button type="button" class="pg-choice" data-choice="'+o.i+'" onclick="pgAnswer('+o.i+')"><span class="pg-choice-letter">'+String.fromCharCode(65+k)+'</span><span>'+pgEsc(o.v)+'</span><span class="pg-choice-arrow">›</span></button>').join("")+'</div><div class="pg-learning" id="pg-learning"><b>REASONING TIP</b><span>'+m.skill+'</span></div><div class="pg-feedback" id="pg-feedback" aria-live="polite">Choose the best answer. You can review the reasoning after each decision.</div><div class="pg-control-row"><button class="pg-control" onclick="pgPause()">Ⅱ PAUSE</button><button class="pg-control" onclick="pgRestart()">↻ RESTART</button><button class="pg-control pg-primary" id="pg-next" onclick="pgNext()" disabled>CONTINUE →</button></div></section></div></section>';
+ if(pgIndex>=pgDeck.length){pgFinish("ALL PATIENTS STABILIZED");return;}
+ pgLocked=false;pgSelected=null;
+ const c=pgDeck[pgIndex],station=pgStations[pgStage],items=pgShuffle(c[station.field].map((label,index)=>({label,index})));
+ root.innerHTML='<section class="pharm-game pg-rescue"><header class="pg-rescue-head"><div class="pharm-eyebrow">JESSE’S STUDY GUIDES · NCE ARCADE SIMULATION</div><div class="pg-rescue-title">RED FLAG <em>RESCUE</em></div><div class="pg-rescue-sub">Match the clinical signals. Route the safest response. Stabilize the case.</div><div class="pg-rescue-metrics"><span>CASE <b id="pg-case">'+(pgIndex+1)+'/'+pgDeck.length+'</b></span><span>SCORE <b id="pg-score">'+pgScore+'</b></span><span>TIME <b id="pg-time">4:00</b></span><span>STREAK <b id="pg-streak">x'+pgStreak+'</b></span><span class="pg-hearts" id="pg-lives">'+("♥".repeat(pgLives))+'</span></div><div class="pharm-progress"><span id="pg-progress" style="width:'+((pgIndex+pgStage/3)/pgDeck.length*100)+'%"></span></div></header><div class="pg-case-banner"><div class="pg-patient-icon">✚</div><div class="pg-patient-data"><small>LIVE PATIENT FEED · '+pgEsc(c.tag)+'</small><strong>'+pgEsc(c.patient)+'</strong><p>'+pgEsc(c.story)+'</p><div class="pg-vital-pills">'+c.vitals.map(v=>'<span>'+pgEsc(v)+'</span>').join("")+'</div></div><div class="pg-alert-light"><i></i><b>ALERT</b></div></div><div class="pg-rescue-main"><div class="pg-board-side"><div class="pg-board-label">CLINICAL RESPONSE BOARD</div><div class="pg-stage-track">'+pgStations.map((st,i)=>'<div class="pg-stage-node '+(i<pgStage?'cleared':i===pgStage?'active':'')+'"><span>'+(i<pgStage?'✓':'0'+(i+1))+'</span><small>'+st.name+'</small></div>').join("")+'</div><div class="pg-reactor"><div class="pg-reactor-caption">ACTIVE STATION</div><div class="pg-reactor-name">'+station.name+'</div><div class="pg-reactor-ring"><div class="pg-reactor-core"><span>'+["⌁","⚡","✚"][pgStage]+'</span><b>'+["SCAN","TRIAGE","DEPLOY"][pgStage]+'</b></div></div><div class="pg-reactor-instruction">'+station.sub+'</div><div class="pg-insert-slot" id="pg-slot" onclick="pgInsert()">DROP / TAP TO INSERT<div>＋</div></div></div></div><div class="pg-tile-side"><div class="pg-board-label">RESPONSE CAPSULES <span>· SELECT ONE</span></div><div class="pg-station-copy"><small>STATION '+(pgStage+1)+' / 3</small><strong>'+station.short+'</strong><p>'+["Find the clinical pattern that best fits the patient evidence.","Choose the level of care that matches the current risk.","Select a safe, in-scope counselor response."][pgStage]+'</p></div><div class="pg-capsule-tray">'+items.map((it,k)=>'<button type="button" class="pg-capsule cap-'+k+'" data-index="'+it.index+'" onclick="pgSelect('+it.index+')"><span class="pg-capsule-gem">'+["◆","⬢","✦","●"][k]+'</span><span>'+pgEsc(it.label)+'</span><small>CAPSULE 0'+(k+1)+'</small></button>').join("")+'</div><div class="pg-insert-controls"><button type="button" class="pg-insert-btn" id="pg-insert-btn" onclick="pgInsert()" disabled>INSERT CAPSULE ↗</button><button type="button" class="pg-help-btn" onclick="pgHint()">FIELD TIP</button></div><div class="pg-message" id="pg-message">Select a capsule, then route it into the active station.</div></div></div><footer class="pg-rescue-footer"><span>SAFETY MARGIN <b>'+pgLives+' / 3</b></span><span>BEST STREAK <b>'+pgBest+'</b></span><button onclick="pgPause()">Ⅱ '+(pgPaused?'RESUME':'PAUSE')+'</button><button onclick="pgRestart()">↻ RESTART</button></footer></section>';
  pgHud();
 }
-function pgAnswer(choice){
- if(pgLocked)return;
- const c=pgDeck[pgIndex],m=pgStageMeta[pgStage],key=c[m.answer];
- const chosen=document.querySelector('.pg-choice[data-choice="'+choice+'"]');
- const buttons=Array.from(document.querySelectorAll(".pg-choice"));
- if(choice===key){
-  pgLocked=true;const earned=pgWrongThisStage?50:120+Math.min(pgStreak,5)*20;pgScore+=earned;pgStreak++;pgBest=Math.max(pgBest,pgStreak);
-  buttons.forEach(b=>{b.disabled=true;if(Number(b.dataset.choice)===key)b.classList.add("is-correct");});
-  const f=document.getElementById("pg-feedback");if(f)f.innerHTML='<b class="pg-good">✓ CORRECT · +'+earned+' POINTS</b><span>'+pgEsc(c.why)+'</span><small>Exam takeaway: '+pgEsc(m.skill)+'</small>';
-  const n=document.getElementById("pg-next");if(n){n.disabled=false;n.textContent=pgStage<2?"NEXT DECISION →":"CASE COMPLETE →";}
-  const l=document.getElementById("pg-learning");if(l)l.innerHTML='<b>WHY THIS IS THE BEST ANSWER</b><span>'+pgEsc(c.why)+'</span>';
+function pgSelect(index){
+ if(pgLocked||pgPaused)return;
+ pgSelected=index;
+ document.querySelectorAll(".pg-capsule").forEach(el=>el.classList.toggle("selected",Number(el.dataset.index)===index));
+ const slot=document.getElementById("pg-slot");if(slot){slot.classList.add("armed");slot.innerHTML="CAPSULE SELECTED<div>↗</div>";}
+ const btn=document.getElementById("pg-insert-btn");if(btn)btn.disabled=false;
+ const msg=document.getElementById("pg-message");if(msg)msg.textContent="Capsule locked. Insert it into the active station.";
+}
+function pgInsert(){
+ if(pgLocked||pgSelected===null||pgPaused)return;
+ const c=pgDeck[pgIndex],station=pgStations[pgStage],correct=c[station.key],selected=pgSelected;
+ const tile=document.querySelector('.pg-capsule[data-index="'+selected+'"]');
+ if(selected===correct){
+  pgLocked=true;pgScore+=150+Math.min(pgStreak,5)*25;pgStreak++;pgBest=Math.max(pgBest,pgStreak);
+  if(tile)tile.classList.add("solved");
+  const slot=document.getElementById("pg-slot");if(slot){slot.classList.add("success");slot.innerHTML="MATCH CONFIRMED<div>✓</div>";}
+  const msg=document.getElementById("pg-message");if(msg)msg.innerHTML='<b class="pg-good">SIGNAL ROUTED · +'+(150+Math.min(pgStreak-1,5)*25)+' POINTS</b><span>'+pgEsc(c.why)+'</span>';
+  document.querySelectorAll(".pg-capsule").forEach(el=>el.disabled=true);
+  pgHud();
+  const btn=document.getElementById("pg-insert-btn");if(btn){btn.disabled=false;btn.textContent=pgStage<2?"ADVANCE TO NEXT STATION →":"STABILIZE PATIENT →";btn.onclick=pgAdvance;}
  }else{
-  pgWrongThisStage=true;pgLives=Math.max(0,pgLives-1);pgStreak=0;pgTimer=Math.max(0,pgTimer-10);
-  if(chosen){chosen.classList.add("is-wrong");chosen.disabled=true;}
-  const f=document.getElementById("pg-feedback");if(f)f.innerHTML='<b class="pg-bad">NOT THE BEST NCE RESPONSE · −10 SECONDS</b><span>Re-read the patient clues and try another option. The safest answer is not always the most dramatic intervention.</span>';
-  const l=document.getElementById("pg-learning");if(l)l.innerHTML='<b>RETHINK THE CLUES</b><span>'+pgEsc(m.skill)+' Look for timing, severity, immediate danger, and counselor scope.</span>';
-  if(pgLives<=0){pgLocked=true;buttons.forEach(b=>{b.disabled=true;if(Number(b.dataset.choice)===key)b.classList.add("is-correct");});const n=document.getElementById("pg-next");if(n){n.disabled=false;n.textContent="REVIEW DEBRIEF";}if(f)f.innerHTML='<b class="pg-bad">SHIFT OVER · SAFEST ANSWER REVEALED</b><span>'+pgEsc(c.why)+'</span>';}
+  pgLives=Math.max(0,pgLives-1);pgTimer=Math.max(0,pgTimer-12);pgStreak=0;pgErrors++;
+  if(tile){tile.classList.add("rejected");tile.disabled=true;}
+  pgSelected=null;
+  const slot=document.getElementById("pg-slot");if(slot){slot.classList.remove("armed");slot.innerHTML="ROUTE REJECTED<div>×</div>";}
+  const btn=document.getElementById("pg-insert-btn");if(btn)btn.disabled=true;
+  const msg=document.getElementById("pg-message");if(msg)msg.innerHTML='<b class="pg-bad">INCORRECT ROUTE · −12 SEC · LIFE LOST</b><span>Recheck the patient feed. Look at symptom pattern, severity, and the counselor’s scope.</span>';
+  pgHud();
+  if(pgLives<=0){const b=document.getElementById("pg-insert-btn");if(b){b.disabled=false;b.textContent="END SHIFT / DEBRIEF";b.onclick=()=>pgFinish("SAFETY MARGIN EXHAUSTED");}}
  }
- pgHud();
 }
-function pgNext(){
+function pgAdvance(){
  if(!pgLocked)return;
- if(pgLives<=0){pgFinish("SHIFT ENDED · REVIEW YOUR MISSES");return;}
- if(pgStage<2){pgStage++;pgRender();return;}
- pgIndex++;pgStage=0;if(pgIndex>=pgDeck.length)pgFinish("ALL CASES CLEARED");else pgRender();
+ if(pgStage<2){pgStage++;pgRender();}
+ else{pgIndex++;pgStage=0;if(pgIndex>=pgDeck.length)pgFinish("ALL PATIENTS STABILIZED");else pgRender();}
+}
+function pgHint(){
+ const tips=["Compare the timing of the medication change with the symptom cluster. Look for the most discriminating clue.","Match the response to the severity and speed of deterioration. Do not under-triage an emergency.","A counselor coordinates safety and medical evaluation; prescribing and medication changes belong to the prescriber."];
+ const m=document.getElementById("pg-message");if(m)m.innerHTML='<b class="pg-tip">FIELD TIP</b><span>'+tips[pgStage]+'</span>';
 }
 function pgPause(){
- if(pgPauseFlag){pgPauseFlag=false;pgStartClock();pgRender();return;}
- if(!pgClock)return;pgStopClock();pgPauseFlag=true;
- const root=document.getElementById("mini-play");if(!root)return;
- const veil=document.createElement("div");veil.className="pg-pause-veil";veil.innerHTML='<div><b>SHIFT PAUSED</b><p>Your case and score are saved.</p><button type="button" onclick="pgPause()">RESUME SHIFT</button></div>';root.querySelector(".pg-lab").appendChild(veil);
+ if(pgPaused){pgPaused=false;pgClockStart();pgRender();return;}
+ if(!pgClock)return;pgPaused=true;pgStopClock();
+ const root=document.querySelector(".pg-rescue");if(!root)return;
+ const veil=document.createElement("div");veil.className="pg-pause-overlay";veil.innerHTML='<div><b>SIMULATION PAUSED</b><p>Patient feed and timer on hold.</p><button onclick="pgPause()">RESUME RESPONSE</button></div>';root.appendChild(veil);
 }
 function pgFinish(label){
  pgStopClock();const root=document.getElementById("mini-play");if(!root)return;
- const total=pgDeck.length,cleared=Math.min(pgIndex, total),pct=Math.round((pgScore/(total*3*220))*100);
- root.innerHTML='<div class="pharm-game pg-result"><div class="pg-result-inner"><div class="pharm-eyebrow">'+pgEsc(label)+'</div><h2>CLINICAL DEBRIEF</h2><div class="pg-final-score">'+pgScore+'</div><p class="pg-result-sub">POINTS EARNED · '+cleared+' / '+total+' CASES COMPLETED</p><div class="pg-result-stats"><div><b>'+pgBest+'</b><span>BEST STREAK</span></div><div><b>'+pgLives+'/3</b><span>LIVES LEFT</span></div><div><b>'+Math.floor(pgTimer/60)+':'+String(pgTimer%60).padStart(2,"0")+'</b><span>TIME LEFT</span></div></div><p>Strong NCE reasoning follows a sequence: recognize the clinical pattern, match the response to the level of risk, and choose an action that respects professional scope. Review each case explanation before your next shift.</p><div class="pg-control-row pg-result-controls"><button class="pg-control pg-primary" onclick="pgRestart()">RUN NEW CASES ↻</button><button class="pg-control" onclick="closeMini()">ARCADE MENU</button></div></div></div>';
+ root.innerHTML='<section class="pharm-game pg-rescue-result"><div class="pg-result-card"><div class="pharm-eyebrow">'+pgEsc(label)+'</div><h2>SHIFT DEBRIEF</h2><div class="pg-result-score">'+pgScore+'</div><p>POINTS · '+pgIndex+' / '+pgDeck.length+' PATIENTS STABILIZED</p><div class="pg-result-metrics"><div><b>'+pgBest+'</b><span>BEST STREAK</span></div><div><b>'+pgLives+'/3</b><span>SAFETY MARGIN</span></div><div><b>'+Math.floor(pgTimer/60)+':'+String(pgTimer%60).padStart(2,"0")+'</b><span>TIME LEFT</span></div></div><p class="pg-debrief-copy">NCE takeaway: recognize the clinical pattern, match urgency to the actual risk, and act within the counselor’s scope. The correct response is not to diagnose or change medication, but to support safety and coordinate appropriate medical care.</p><button class="pg-insert-btn" onclick="pgRestart()">RUN ANOTHER SHIFT ↻</button><button class="pg-help-btn" onclick="closeMini()">ARCADE MENU</button></div></section>';
 }
 function pgRestart(){pgStart();}
 
