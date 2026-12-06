@@ -703,6 +703,18 @@
 @keyframes nqDiscoveryPulse{50%{box-shadow:inset 0 0 22px #e6c46b77,0 0 17px #e8ca7288}}
 
 .nq-feature.secret-claimed{background:linear-gradient(145deg,#344039,#202a25)!important;border-color:#718879!important;opacity:.7}
+
+.nq-secret-room{width:min(100%,540px);max-height:calc(100% - 10px);overflow:auto;padding:clamp(13px,3vw,20px);border:1px solid #d0b06d;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#3a3d2a,#131b17 72%);color:#f7eed7;box-shadow:0 22px 70px #000e}
+.nq-secret-room h3{margin:7px 0;color:#f2d28d;font-size:clamp(19px,5vw,25px)}
+.nq-secret-scene{display:grid;grid-template-columns:100px 1fr;align-items:center;gap:12px;padding:10px;border-radius:12px;background:#080f0d;border:1px solid #66734b}
+.nq-secret-room-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;aspect-ratio:1}
+.nq-secret-room-grid i{display:grid;place-items:center;border:1px solid #b7a16b66;border-radius:5px;background:linear-gradient(145deg,#48513b,#1d2c25);color:#e5d095;font-size:17px;font-style:normal}
+.nq-secret-room-grid .treasure{background:radial-gradient(circle,#e9c86e,#72552b);color:#201b10;font-size:25px}
+.nq-secret-scene p,.nq-secret-room>p{font-size:12px;line-height:1.5}
+.nq-secret-choices{display:grid;grid-template-columns:1fr;gap:7px}
+.nq-secret-choice{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 11px;text-align:left;border:1px solid #78855c;border-radius:9px;background:#253329;color:#f6eed9;font-size:13px;touch-action:manipulation}
+.nq-secret-choice span{font-size:20px;color:#f2d28d}.nq-secret-choice.correct{border-color:#8acb78;background:#29472d}.nq-secret-choice.wrong{border-color:#cf7467;background:#4a2928}
+@media(max-width:430px){.nq-secret-scene{grid-template-columns:82px 1fr;gap:8px}.nq-secret-room-grid i{font-size:14px}}
 </style>
 </head>
 <body>
@@ -2058,7 +2070,7 @@ function nqMove(dx,dy){
  if(x===expedition.puzzle[0]&&y===expedition.puzzle[1]&&!ex.puzzleSolved){nqShowExpeditionPuzzle();return;}
  if(x===expedition.trap[0]&&y===expedition.trap[1]&&!ex.trapSprung){ex.trapSprung=true;nqState.hp=Math.max(1,nqState.hp-1);nqRender();nqLog(expedition.hazard+' Look for environmental clues before crossing unfamiliar ground.');return;}
  if(x===expedition.cache[0]&&y===expedition.cache[1]&&!ex.cacheFound){ex.cacheFound=true;nqState.xp+=35;if(nqState.level===1||nqState.level===3)nqState.hp=Math.min(nqState.maxHp,nqState.hp+1);else nqState.potions++;if(nqState.level===4)nqState.stamina=nqState.maxStamina;nqRender();nqLog(expedition.reward);return;}
- if(x===expedition.secret[0]&&y===expedition.secret[1]&&ex.secretOpen){nqState.xp+=20;ex.secretOpen=false;ex.secretClaimed=true;nqState.potions++;nqRender();nqLog('SECRET CHAMBER FOUND! '+expedition.treasure+' · +20 XP · +1 potion.');return;}
+ if(x===expedition.secret[0]&&y===expedition.secret[1]&&ex.secretOpen){nqOpenSecretRoom();return;}
  if(x===expedition.shortcut[0]&&y===expedition.shortcut[1]&&!ex.shortcutFound){ex.shortcutFound=true;nqState.x=4;nqState.y=3;nqState.xp+=10;nqRender();nqLog('SHORTCUT UNLOCKED! An old passage carries you toward the guardian road. +10 XP.');return;}
 
  if(x===NQ_CHEST[0]&&y===NQ_CHEST[1]&&!nqState.chests.includes(nqState.level)){nqState.question={type:'chest',index:0};nqChest();return;}
@@ -2067,6 +2079,26 @@ function nqMove(dx,dy){
  nqRender();
 }
 
+
+function nqOpenSecretRoom(){
+ const e=NQ_EXPEDITIONS[nqState.level],root=document.getElementById('nq-event');if(!root)return;nqState.question={type:'secretroom'};
+ const rooms=[
+  {scene:"A moonlit grove, roots twisting around a forgotten shrine",items:["A silver acorn","A thorn-covered urn","A cracked bird statue"],correct:0,why:"The silver acorn holds the forest's protective charm."},
+  {scene:"A submerged observatory with three mirrored pedestals",items:["A cracked mirror","A pearl in a glass shell","A rusted compass"],correct:1,why:"The pearl refracts the marsh light and reveals a safe route."},
+  {scene:"A volcanic vault, warm air pulsing through black stone",items:["A cooled fireglass core","A smoking fissure","A scorched helmet"],correct:0,why:"The cooled fireglass core stores the mountain's stable energy."},
+  {scene:"A forgotten reading chamber lined with sealed manuscripts",items:["A blank scroll","A sealed inkstone","The annotated field journal"],correct:2,why:"The annotated journal preserves the archive's evidence and clinical wisdom."},
+  {scene:"A royal reliquary beneath the Shadow King's throne",items:["A false crown","The princess's signet","A shadow-forged chain"],correct:1,why:"The signet carries the royal seal and breaks the citadel's final ward."}
+ ][nqState.level];
+ root.innerHTML='<section class="nq-secret-room"><div class="nq-kicker">HIDDEN CHAMBER · DISCOVERY</div><h3>'+nqEsc(e.title)+' — Secret Room</h3><div class="nq-secret-scene"><div class="nq-secret-room-grid"><i>✦</i><i>◈</i><i>✦</i><i>◇</i><i class="treasure">♜</i><i>◇</i><i>✧</i><i>◈</i><i>✧</i></div><p>'+nqEsc(rooms.scene)+'</p></div><p>Three relics rest here. Search the chamber and choose one to take.</p><div class="nq-secret-choices">'+rooms.items.map((v,i)=>'<button class="nq-secret-choice" onclick="nqClaimSecret('+i+')"><span>'+(i===0?'◇':i===1?'◈':'✧')+'</span>'+nqEsc(v)+'</button>').join('')+'</div><div id="nq-secret-feedback"></div></section>';
+ nqState.secretRoomData=rooms;
+}
+function nqClaimSecret(i){
+ const room=nqState.secretRoomData,ex=nqState.expedition,root=document.getElementById('nq-secret-feedback');
+ document.querySelectorAll('.nq-secret-choice').forEach((b,j)=>{b.disabled=true;if(j===room.correct)b.classList.add('correct');if(j===i&&j!==room.correct)b.classList.add('wrong');});
+ if(i===room.correct){ex.secretOpen=false;ex.secretClaimed=true;nqState.xp+=30;nqState.potions++;if(nqState.level===4)nqState.stamina=nqState.maxStamina;if(root)root.innerHTML='<div class="nq-feedback">A hidden cache! '+nqEsc(room.why)+'<br><strong>+30 XP · +1 healing potion · secret room completed.</strong></div>';}
+ else{nqState.hp=Math.max(1,nqState.hp-0.5);if(root)root.innerHTML='<div class="nq-feedback bad">That relic is trapped. '+nqEsc(room.why)+'<br><strong>One half-heart lost. The chamber’s treasure remains yours to claim.</strong></div>';}
+ const b=document.createElement('button');b.className='nq-action';b.textContent='RETURN TO THE MAP';b.onclick=()=>{nqState.question=null;nqState.secretRoomData=null;nqRender();nqLog(i===room.correct?'Secret chamber cleared. You found '+NQ_EXPEDITIONS[nqState.level].treasure+'.':'The chamber settles. You may search again.');};root.appendChild(b);
+}
 function nqShowExpeditionPuzzle(){
  const e=NQ_EXPEDITIONS[nqState.level],root=document.getElementById('nq-event');if(!root)return;nqState.question={type:'expedition'};
  root.innerHTML='<section class="nq-panel nq-expedition-panel"><div class="nq-kicker">WORLD DISCOVERY · '+e.theme.toUpperCase()+'</div><h3>'+e.glyph+' '+nqEsc(e.title)+'</h3><p>'+nqEsc(e.clue)+'</p><div class="nq-expedition-answers">'+e.answers.map((v,i)=>'<button class="nq-answer" onclick="nqSolveExpedition('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-expedition-feedback"></div></section>';
