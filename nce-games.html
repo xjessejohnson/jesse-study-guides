@@ -648,17 +648,17 @@
 
 /* NCE QUEST EVOLUTION — floating controls and roaming creatures */
 .nq-map-viewport{position:relative!important;isolation:isolate}
-.nq-touch-pad{position:absolute;z-index:20;right:12px;bottom:12px;display:grid;grid-template-columns:44px 44px;grid-template-rows:44px 44px;gap:5px;padding:7px;border:1px solid #ffffff55;border-radius:16px;background:rgba(8,12,17,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 8px 24px #0008;opacity:.78;transition:opacity .18s ease}
+.nq-touch-pad{position:absolute;z-index:20;right:12px;bottom:12px;display:grid;grid-template-columns:44px 44px 44px;grid-template-rows:44px 44px;gap:5px;padding:7px;border:1px solid #ffffff55;border-radius:16px;background:rgba(8,12,17,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);box-shadow:0 8px 24px #0008;opacity:.78;transition:opacity .18s ease}
 .nq-touch-pad:active,.nq-touch-pad:focus-within{opacity:1}
 .nq-touch-pad button{display:grid;place-items:center;min-width:0;min-height:0;border:1px solid #ffffff65;border-radius:11px;background:rgba(21,27,34,.48);color:#fff;text-shadow:0 2px 5px #000;font-size:18px;font-weight:900;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 1px 0 #ffffff35,0 3px 9px #0007}
 .nq-touch-pad button:active{background:rgba(117,255,25,.42);border-color:#baff8a;transform:scale(.94)}
-.nq-touch-pad button:nth-child(1){grid-column:2;grid-row:1}.nq-touch-pad button:nth-child(2){grid-column:1;grid-row:2}.nq-touch-pad button:nth-child(3){grid-column:2;grid-row:2}.nq-touch-pad button:nth-child(4){grid-column:1;grid-row:1}
+.nq-touch-pad button:nth-child(1){grid-column:2;grid-row:1}.nq-touch-pad button:nth-child(2){grid-column:1;grid-row:2}.nq-touch-pad button:nth-child(3){grid-column:2;grid-row:2}.nq-touch-pad button:nth-child(4){grid-column:3;grid-row:2}
 .nq-tile.foe{z-index:4;animation:nqRoamPulse 1.35s ease-in-out infinite,nqMonsterBob 2.4s ease-in-out infinite;filter:drop-shadow(0 3px 4px #000b)}
 .nq-tile.foe .nq-tile-glyph{transform:translateY(-3px) scale(1.08);filter:drop-shadow(0 3px 2px #000) drop-shadow(0 0 7px #ff9b63aa)}
 .nq-tile.player{z-index:5;filter:drop-shadow(0 0 8px #fff2a8)}
 @keyframes nqRoamPulse{0%,100%{box-shadow:inset 0 0 10px #ffb16b22,0 0 5px #ff865544}50%{box-shadow:inset 0 0 18px #ffb16b66,0 0 13px #ff865599}}
 @keyframes nqMonsterBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@media(max-width:700px){.nq-touch-pad{right:8px;bottom:8px;grid-template-columns:40px 40px;grid-template-rows:40px 40px;gap:4px;padding:6px}.nq-touch-pad button{font-size:16px}}
+@media(max-width:700px){.nq-touch-pad{right:8px;bottom:8px;grid-template-columns:40px 40px 40px;grid-template-rows:40px 40px;gap:4px;padding:6px}.nq-touch-pad button{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.nq-tile.foe{animation:none}}
 </style>
 </head>
