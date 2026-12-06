@@ -1960,6 +1960,7 @@ function nqAdvanceMonsters(){
  for(let i=0;i<positions.length;i++){
   if(nqState.defeated.includes(nqState.level+'-'+i))continue;
   const p=positions[i],distance=Math.abs(p[0]-nqState.x)+Math.abs(p[1]-nqState.y);occupied.delete(p.join(','));
+  if(distance<=1)return i;
   let choices=[[0,1],[1,0],[0,-1],[-1,0]].sort(()=>Math.random()-.5);
   if(distance<=5)choices.sort((a,b)=>{const da=Math.abs(p[0]+a[0]-nqState.x)+Math.abs(p[1]+a[1]-nqState.y),db=Math.abs(p[0]+b[0]-nqState.x)+Math.abs(p[1]+b[1]-nqState.y);return da-db+(Math.random()-.5)*1.5;});
   for(const d of choices){const nx=p[0]+d[0],ny=p[1]+d[1],k=nx+','+ny;
