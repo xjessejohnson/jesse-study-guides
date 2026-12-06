@@ -360,9 +360,10 @@
 
 /* ===== NCE QUEST: STORY RPG ===== */
 #mini-modal.quest-mode{width:min(1080px,98vw);max-width:1080px;height:min(94dvh,900px);max-height:94dvh;border-color:#b78a45;background:#100e16}
-#mini-modal.quest-mode .modal-top{background:linear-gradient(90deg,#211b16,#17131c);border-color:#6f542d}
-#mini-modal.quest-mode .modal-title{color:#f6d58c}
-#mini-modal.quest-mode .modal-body{padding:0;max-height:calc(94dvh - 65px);overflow:auto}
+#mini-modal.quest-mode>div{width:min(1080px,98vw)!important;height:min(94dvh,900px)!important;max-height:94dvh!important;border-color:#8b6a38!important;background:#100e16!important}
+#mini-modal.quest-mode .arcade-game-title{color:#f6d58c;font-family:Georgia,serif;font-weight:700}
+#mini-modal.quest-mode #mini-play{padding:0!important;max-height:calc(94dvh - 65px);overflow:auto;background:#100e16}
+#mini-modal.quest-mode .btn-hud-icon{border-color:#8b6a38;color:#f6d58c}
 .nq-game{--gold:#e9bd68;--leaf:#8fbd78;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#35412d 0,#151c19 45%,#100e16 100%);color:#f7f0df;font-family:Arial,sans-serif}
 .nq-intro{min-height:570px;padding:clamp(22px,5vw,54px);display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;background:linear-gradient(115deg,rgba(12,20,16,.96),rgba(25,23,22,.83)),repeating-linear-gradient(45deg,transparent 0 28px,rgba(233,189,104,.05) 29px 30px)}
 .nq-kicker{color:#e9bd68;font-size:12px;letter-spacing:.22em;font-weight:800}
@@ -400,7 +401,7 @@
 .nq-panel .nq-action{padding:10px 16px;font-size:14px;margin-top:10px}
 .nq-boss{border-color:#b45a4e;background:linear-gradient(145deg,#351c1b,#171311)}
 .nq-ending{text-align:center;padding:36px 20px}.nq-ending h2{font:700 clamp(32px,6vw,54px) Georgia,serif;color:#f5d68f}
-@media(max-width:700px){#mini-modal.quest-mode{width:100%;height:100dvh;max-height:100dvh;border-radius:0}#mini-modal.quest-mode .modal-body{max-height:calc(100dvh - 60px)}.nq-intro{grid-template-columns:1fr;min-height:0}.nq-story-art{min-height:170px;max-height:190px}.nq-world{grid-template-columns:1fr;padding:8px}.nq-side{order:2}.nq-map{gap:2px;padding:4px}.nq-tile{font-size:clamp(12px,4vw,22px)}.nq-hud{position:relative}.nq-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-side h3{grid-column:1/-1}}
+@media(max-width:700px){#mini-modal.quest-mode>div{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}#mini-modal.quest-mode #mini-play{max-height:calc(100dvh - 60px)}.nq-intro{grid-template-columns:1fr;min-height:0}.nq-story-art{min-height:170px;max-height:190px}.nq-world{grid-template-columns:1fr;padding:8px}.nq-side{order:2}.nq-map{gap:2px;padding:4px}.nq-tile{font-size:clamp(12px,4vw,22px)}.nq-hud{position:relative}.nq-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-side h3{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1087,7 +1088,8 @@ const MINI = {
     { q: "Agitation, clonus, fever after two serotonergic drugs. Think:", opts: ["NMS", "Serotonin syndrome", "Akathisia only", "Withdrawal"], c: 1 },
     { q: "Counselor role with meds is mainly:", opts: ["Prescribe", "Coordinate and monitor side effects", "Stop all meds", "Ignore them"], c: 1 }
   ]},
-  ncc: { name: "Who Wants to Be an NCC", items: [
+  quest: { name: "NCE Quest", items: [] },
+  ncc: { name: "NCE Quest", items: [
     { q: "Tarasoff established a duty to:", opts: ["Warn an identifiable victim", "Never break confidentiality", "Report all crimes", "Record every session"], c: 0 },
     { q: "Informed consent should cover:", opts: ["Fees and limits", "Only the fee", "Nothing written", "Only diagnosis"], c: 0 },
     { q: "A dual relationship is:", opts: ["Always illegal", "A second role that can impair judgment", "Required in rural areas", "The same as referral"], c: 1 },
@@ -1630,7 +1632,7 @@ const NQ_LEVELS = [
 let nqState=null,nqKeyHandler=null;
 function nqEsc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function startNceQuest(){
- const modal=document.getElementById('mini-modal'),body=modal&&modal.querySelector('.modal-body'),title=document.getElementById('mini-title');
+ const modal=document.getElementById('mini-modal'),body=document.getElementById('mini-play'),title=document.getElementById('mini-title');
  if(!modal||!body) return;
  modal.classList.add('quest-mode');title.textContent='NCE Quest · A Counselor’s Journey';
  nqState={level:0,x:1,y:5,hp:5,maxHp:5,xp:0,weapon:0,shield:false,potions:1,defeated:[],chests:[],question:null,feedback:null,locked:false,won:false};
