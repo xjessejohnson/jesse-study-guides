@@ -684,6 +684,23 @@
 .nq-combat-tip{font-size:10px;line-height:1.45;color:#c8d0bc;margin:9px 2px 0}.nq-learning{width:min(100%,620px);max-height:calc(100% - 8px);overflow:auto}.nq-learning .nq-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-learning .nq-answer{min-height:46px;text-align:left;padding:9px;border-radius:8px;background:#202c20;color:#f8efd9;border:1px solid #647a51;font-size:12px}
 @keyframes nqAlarm{to{transform:scale(1.015);filter:brightness(1.3)}}@keyframes nqWind{to{transform:translateX(9px) rotate(7deg);filter:drop-shadow(0 0 12px #ff432d)}}
 @media(max-width:520px){.nq-action-battle{padding:9px}.nq-arena{height:190px}.nq-fighter-art{height:78px}.nq-action-controls{gap:6px}.nq-act{min-height:58px;padding:7px}.nq-combat-readout{font-size:10px}.nq-learning .nq-answers{grid-template-columns:1fr}}
+
+/* World-specific exploration discoveries */
+.nq-feature{position:relative;border:1px solid #f4d18b99!important;box-shadow:inset 0 0 13px #e6c46b33,0 0 8px #e8ca7244!important}
+.nq-feature.puzzle-feature{background:radial-gradient(circle,#d8c07899,#564528 65%,#25251c)!important;animation:nqDiscoveryPulse 2s ease-in-out infinite}
+.nq-feature.secret-hint{color:#f4df9a;background:linear-gradient(145deg,#324b3b,#18251e)!important;border-style:dashed!important}
+.nq-feature.secret-feature{background:radial-gradient(circle,#8be2bd88,#254c40 70%,#14241f)!important}
+.nq-feature.trap-feature{background:radial-gradient(circle,#e66b4c88,#523027 70%,#251d1a)!important}
+.nq-feature.cache-feature{background:radial-gradient(circle,#f5d78a,#78602c 60%,#30271a)!important}
+.nq-feature.shortcut-feature{background:radial-gradient(circle,#a9d9e8,#365f70 60%,#1a2b35)!important}
+.nq-expedition-panel{width:min(100%,560px);max-height:calc(100% - 12px);overflow:auto;border:1px solid #bba06a;background:linear-gradient(145deg,#202b22,#101712);color:#f8f0dc;border-radius:16px;padding:clamp(13px,3vw,20px);box-shadow:0 20px 60px #000d}
+.nq-expedition-panel h3{color:#f1d18d;font-size:clamp(18px,5vw,24px);margin:8px 0}
+.nq-expedition-panel p{font-size:13px;line-height:1.5}
+.nq-expedition-answers{display:grid;grid-template-columns:1fr;gap:7px}
+.nq-expedition-answers .nq-answer{min-height:46px;padding:10px;text-align:left;border:1px solid #71835c;border-radius:9px;background:#263627;color:#fff4da;font-size:13px;touch-action:manipulation}
+.nq-expedition-answers .nq-answer.is-right{border-color:#8fca78;background:#29472c}
+.nq-expedition-answers .nq-answer.is-wrong{border-color:#d36f63;background:#482b29}
+@keyframes nqDiscoveryPulse{50%{box-shadow:inset 0 0 22px #e6c46b77,0 0 17px #e8ca7288}}
 </style>
 </head>
 <body>
@@ -1920,7 +1937,7 @@ function startNceQuest(){
  const modal=document.getElementById('mini-modal'),body=document.getElementById('mini-play'),title=document.getElementById('mini-title');
  if(!modal||!body) return;
  modal.classList.add('quest-mode');title.textContent='NCE Quest · A Counselor’s Journey';
- nqState={level:0,x:4,y:13,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,stamina:100,maxStamina:100,defeated:[],chests:[],relics:[],discovered:{},foePositions:NQ_FOES.map(p=>p.slice()),lastMove:[0,-1],dashReadyAt:0,roamTick:0,question:null,feedback:null,locked:false,won:false};
+ nqState={level:0,x:4,y:13,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,stamina:100,maxStamina:100,expedition:{puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false},defeated:[],chests:[],relics:[],discovered:{},foePositions:NQ_FOES.map(p=>p.slice()),lastMove:[0,-1],dashReadyAt:0,roamTick:0,question:null,feedback:null,locked:false,won:false};
  body.innerHTML='<div class="nq-game" id="nq-root"><section class="nq-intro"><div><div class="nq-kicker">A STORY-DRIVEN NCE LEARNING ADVENTURE</div><h2>NCE<br>QUEST</h2><p>The Shadow King has stolen the Princess of Evervale and sealed the five roads to her castle. You are a young guardian chosen to bring her home. Your sword can defeat monsters—but only your counseling knowledge can break the seals.</p><p>Explore each world, find helpful gear, face creatures, and solve real-world NCE-style challenges. Every answer teaches you why a choice is best.</p><button class="nq-start" onclick="nqBegin()">BEGIN THE QUEST</button></div><div class="nq-story-art" aria-label="A brave adventurer setting out to rescue a princess">🛡️⚔️</div></section></div>';
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
@@ -1931,6 +1948,14 @@ const NQ_WORLD_MAPS = [
  {blocked:[[2,3],[2,4],[2,5],[6,9],[6,10],[6,11],[1,7],[7,7],[1,11],[7,11]],scenery:[[1,2,"⛰️","Rock spire"],[7,2,"🌋","Volcanic vent"],[1,5,"🪨","Basalt rock"],[7,5,"🔥","Warm vent"],[2,12,"🪨","Loose boulders"],[6,12,"🌋","Lava vent"]],water:[]},
  {blocked:[[2,3],[2,4],[2,5],[6,9],[6,10],[6,11],[1,7],[7,7],[1,11],[7,11]],scenery:[[1,2,"🏛️","Broken arch"],[7,2,"🏛️","Broken arch"],[1,5,"📚","Lost books"],[7,5,"🗿","Stone scholar"],[2,12,"🕯️","Old lantern"],[6,12,"📜","Ancient scrolls"]],water:[]},
  {blocked:[[2,3],[2,4],[2,5],[6,9],[6,10],[6,11],[1,7],[7,7],[1,11],[7,11]],scenery:[[1,2,"🗼","Citadel tower"],[7,2,"🗼","Citadel tower"],[1,5,"🛡️","Fallen shield"],[7,5,"⚔️","Broken sword"],[2,12,"🔥","Braziers"],[6,12,"👑","Royal crest"]],water:[]}
+];
+
+const NQ_EXPEDITIONS=[
+ {theme:"Briarwood",puzzle:[5,7],secret:[5,6],trap:[3,8],cache:[5,11],shortcut:[5,2],glyph:"🪵",secretGlyph:"🌿",trapGlyph:"🕸️",cacheGlyph:"🌰",shortcutGlyph:"🌀",title:"The Whispering Root",clue:"Three old roots guard a hidden path. Which action respects a client's autonomy?",answers:["Choose for the client to prevent mistakes","Offer clear options and support an informed choice","Ask the village to decide"],correct:1,lesson:"Supporting informed choice respects autonomy while allowing the counselor to provide guidance.",hazard:"A thorn snare catches your boot. You lose one heart.",treasure:"A seed of resolve",reward:"You find a seed charm. +35 XP and one healing potion."},
+ {theme:"Glassfen",puzzle:[5,8],secret:[5,7],trap:[3,8],cache:[5,11],shortcut:[5,2],glyph:"🪞",secretGlyph:"🌫️",trapGlyph:"🫧",cacheGlyph:"🪷",shortcutGlyph:"🛶",title:"The Three Reflections",clue:"Three reflections shimmer on the water. Which assessment quality means a tool measures what it claims to measure?",answers:["Reliability","Validity","Norming"],correct:1,lesson:"Validity concerns whether an assessment measures the construct it is intended to measure.",hazard:"A hidden sinkhole pulls you under. You lose one heart.",treasure:"A moonlit lily",reward:"You recover a marsh pearl. +35 XP and restore one heart."},
+ {theme:"Ashen Crown",puzzle:[5,8],secret:[5,7],trap:[3,8],cache:[5,11],shortcut:[5,2],glyph:"🔥",secretGlyph:"🌋",trapGlyph:"♨️",cacheGlyph:"💠",shortcutGlyph:"⛏️",title:"The Ember Lock",clue:"The forge has three pressure marks. Which developmental principle recognizes that growth continues across the lifespan?",answers:["Development ends after adolescence","Development is lifelong and multidimensional","All people develop at exactly the same pace"],correct:1,lesson:"Development is lifelong, multidimensional, and shaped by interacting biological, psychological, and social influences.",hazard:"A steam vent erupts beneath you. You lose one heart.",treasure:"A heart of cooled magma",reward:"You claim a fireglass shard. +35 XP and gain a healing potion."},
+ {theme:"Drowned Archive",puzzle:[5,8],secret:[5,7],trap:[3,8],cache:[5,11],shortcut:[5,2],glyph:"📚",secretGlyph:"📖",trapGlyph:"🕯️",cacheGlyph:"📜",shortcutGlyph:"🗝️",title:"The Scribe's Cipher",clue:"An inscription asks how counselors should choose an intervention. Which is the strongest approach?",answers:["Use the same method with every client","Match interventions to client needs and relevant evidence","Choose whichever theory is easiest"],correct:1,lesson:"Evidence-informed practice integrates research, clinical expertise, and the client's characteristics, culture, and preferences.",hazard:"A collapsing shelf drops debris. You lose one heart.",treasure:"A page of lost wisdom",reward:"You discover an annotated manuscript. +35 XP and restore one heart."},
+ {theme:"Night Citadel",puzzle:[5,8],secret:[5,7],trap:[3,8],cache:[5,11],shortcut:[5,2],glyph:"🛡️",secretGlyph:"🚪",trapGlyph:"⚡",cacheGlyph:"👑",shortcutGlyph:"✨",title:"The King's Last Ward",clue:"The final ward presents a complex case. What is the best first step when several diagnoses may fit?",answers:["Choose the first diagnosis that comes to mind","Gather more information and compare diagnostic criteria and alternatives","Ignore symptoms that do not fit"],correct:1,lesson:"Careful differential diagnosis requires adequate assessment, comparison with criteria, and consideration of alternative explanations.",hazard:"A ward of shadow energy strikes you. You lose one heart.",treasure:"The princess's signet",reward:"You recover the royal signet. +50 XP and fully restore stamina."}
 ];
 const NQ_CHEST=[2,10],NQ_RELIC=[6,7],NQ_FOES=[[3,4],[6,5],[4,9]],NQ_GATE=[4,1];
 function nqRender(){
@@ -1947,9 +1972,15 @@ function nqRender(){
  for(let y=0;y<15;y++){for(let x=0;x<9;x++){
   const key=x+','+y,seen=discovered.includes(key)||(x===0||x===8||y===0||y===14);let cls='grass',glyph='',label='Open trail';
   if(x===0||x===8||y===0||y===14){cls='wall';glyph='🪨';label='Rocky boundary';}
-  else if(blocked.has(key)){cls='wall';glyph=nqState.level===2?'🪨':nqState.level===3?'🧱':'🌳';label='Blocked terrain';}
+  else if(blocked.has(key)&&!(nqState.expedition&&nqState.expedition.secretOpen&&x===NQ_EXPEDITIONS[nqState.level].secret[0]&&y===NQ_EXPEDITIONS[nqState.level].secret[1])){cls='wall';glyph=nqState.level===2?'🪨':nqState.level===3?'🧱':'🌳';label='Blocked terrain';}
   else if(water.has(key)){cls='water';glyph='';label='Shallow water';}
   else if((x===4&&y>=2&&y<=13)||(y===4&&x>=2&&x<=6)||(y===7&&x>=3&&x<=6)||(y===9&&x>=3&&x<=5)||(y===10&&x>=2&&x<=4)){cls='path';label='Worn stone path';}
+  const expedition=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition||(nqState.expedition={puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false});
+  if(x===expedition.puzzle[0]&&y===expedition.puzzle[1]&&!ex.puzzleSolved){cls='nq-feature puzzle-feature';glyph=expedition.glyph;label=expedition.title+' · ancient mechanism';}
+  if(x===expedition.secret[0]&&y===expedition.secret[1]){if(ex.secretOpen){cls='nq-feature secret-feature';glyph=expedition.secretGlyph;label='Hidden passage · secret chamber';}else if(seen){cls='nq-feature secret-hint';glyph='✧';label='A faint draft comes from the stone';}}
+  if(x===expedition.trap[0]&&y===expedition.trap[1]&&!ex.trapSprung){cls='nq-feature trap-feature';glyph=expedition.trapGlyph;label='Environmental hazard';}
+  if(x===expedition.cache[0]&&y===expedition.cache[1]&&!ex.cacheFound){cls='nq-feature cache-feature';glyph=expedition.cacheGlyph;label=expedition.treasure+' · hidden cache';}
+  if(x===expedition.shortcut[0]&&y===expedition.shortcut[1]&&!ex.shortcutFound){cls='nq-feature shortcut-feature';glyph=expedition.shortcutGlyph;label='Ancient shortcut';}
   const landmark=scenery.get(key);
   if(landmark&&!blocked.has(key)){cls='landmark';glyph=landmark[2];label=landmark[3];}
   if(x===NQ_CHEST[0]&&y===NQ_CHEST[1]&&!nqState.chests.includes(nqState.level)){cls='treasure';glyph='🧰';label='Treasure chest';}
@@ -2021,10 +2052,29 @@ function nqMove(dx,dy){
  const positions=nqFoePositions();let idx=positions.findIndex((p,i)=>p[0]===x&&p[1]===y&&!nqState.defeated.includes(nqState.level+'-'+i));
  if(idx<0)idx=nqAdvanceMonsters();
  if(idx>=0){nqState.question={type:'foe',index:idx};nqBattle();return;}
+ const expedition=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition||(nqState.expedition={puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false});
+ if(x===expedition.puzzle[0]&&y===expedition.puzzle[1]&&!ex.puzzleSolved){nqShowExpeditionPuzzle();return;}
+ if(x===expedition.trap[0]&&y===expedition.trap[1]&&!ex.trapSprung){ex.trapSprung=true;nqState.hp=Math.max(1,nqState.hp-1);nqRender();nqLog(expedition.hazard+' Look for environmental clues before crossing unfamiliar ground.');return;}
+ if(x===expedition.cache[0]&&y===expedition.cache[1]&&!ex.cacheFound){ex.cacheFound=true;nqState.xp+=35;if(nqState.level===1||nqState.level===3)nqState.hp=Math.min(nqState.maxHp,nqState.hp+1);else nqState.potions++;if(nqState.level===4)nqState.stamina=nqState.maxStamina;nqRender();nqLog(expedition.reward);return;}
+ if(x===expedition.secret[0]&&y===expedition.secret[1]&&ex.secretOpen){nqState.xp+=20;ex.secretOpen=false;ex.secretClaimed=true;nqState.potions++;nqRender();nqLog('SECRET CHAMBER FOUND! '+expedition.treasure+' · +20 XP · +1 potion.');return;}
+ if(x===expedition.shortcut[0]&&y===expedition.shortcut[1]&&!ex.shortcutFound){ex.shortcutFound=true;nqState.x=4;nqState.y=3;nqState.xp+=10;nqRender();nqLog('SHORTCUT UNLOCKED! An old passage carries you toward the guardian road. +10 XP.');return;}
+
  if(x===NQ_CHEST[0]&&y===NQ_CHEST[1]&&!nqState.chests.includes(nqState.level)){nqState.question={type:'chest',index:0};nqChest();return;}
  if(x===NQ_RELIC[0]&&y===NQ_RELIC[1]&&!nqState.relics.includes(nqState.level)){nqState.relics.push(nqState.level);nqState.xp+=10;nqRender();nqLog('You recovered the realm relic. +10 XP.');return;}
  if(x===NQ_GATE[0]&&y===NQ_GATE[1]){if(nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length<3)nqLog('The guardian seal remains. Defeat all three roaming creatures first.');else nqBoss();return;}
  nqRender();
+}
+
+function nqShowExpeditionPuzzle(){
+ const e=NQ_EXPEDITIONS[nqState.level],root=document.getElementById('nq-event');if(!root)return;
+ root.innerHTML='<section class="nq-panel nq-expedition-panel"><div class="nq-kicker">WORLD DISCOVERY · '+e.theme.toUpperCase()+'</div><h3>'+e.glyph+' '+nqEsc(e.title)+'</h3><p>'+nqEsc(e.clue)+'</p><div class="nq-expedition-answers">'+e.answers.map((v,i)=>'<button class="nq-answer" onclick="nqSolveExpedition('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-expedition-feedback"></div></section>';
+}
+function nqSolveExpedition(i){
+ const e=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition,root=document.getElementById('nq-expedition-feedback'),ok=i===e.correct;
+ document.querySelectorAll('.nq-expedition-answers .nq-answer').forEach((b,j)=>{b.disabled=true;if(j===e.correct)b.classList.add('is-right');if(j===i&&!ok)b.classList.add('is-wrong');});
+ if(ok){ex.puzzleSolved=true;ex.secretOpen=true;nqState.xp+=25;if(root)root.innerHTML='<div class="nq-feedback">The mechanism clicks open. '+nqEsc(e.lesson)+'<br><strong>+25 XP · A hidden passage has opened on your map.</strong></div>';}
+ else if(root)root.innerHTML='<div class="nq-feedback bad">The mechanism remains sealed. '+nqEsc(e.lesson)+'<br><strong>Study the clue and try again.</strong></div>';
+ const btn=document.createElement('button');btn.className='nq-action';btn.textContent='RETURN TO EXPLORATION';btn.onclick=()=>{nqState.question=null;nqRender();nqLog(ok?'You hear stone grind beneath the floor. A secret passage is now open.':'The mechanism waits for a better answer.');};root.appendChild(btn);
 }
 function nqLog(t){const el=document.getElementById('nq-log');if(el)el.textContent=t;}
 function nqChest(){
@@ -2140,7 +2190,7 @@ function nqBossRetry(){if(nqState.hp<=0)nqState.hp=nqState.maxHp;nqState.questio
 function nqNextLevel(){
  const completedWorld=nqState.level;nqState.level++;nqState.question=null;nqState.foeHp=null;nqState.foeName=null;nqState.battleStep=0;
  if(nqState.level>=NQ_LEVELS.length){nqVictory();return;}
- nqState.x=4;nqState.y=13;nqState.foePositions=NQ_FOES.map(p=>p.slice());nqState.defeated=nqState.defeated.filter(k=>!k.startsWith(completedWorld+'-'));nqState.relics=nqState.relics.filter(k=>k!==completedWorld);nqRender();nqLog('WORLD '+(completedWorld+1)+' COMPLETE! '+NQ_LEVELS[nqState.level].intro);
+ nqState.x=4;nqState.y=13;nqState.expedition={puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false};nqState.foePositions=NQ_FOES.map(p=>p.slice());nqState.defeated=nqState.defeated.filter(k=>!k.startsWith(completedWorld+'-'));nqState.relics=nqState.relics.filter(k=>k!==completedWorld);nqRender();nqLog('WORLD '+(completedWorld+1)+' COMPLETE! '+NQ_LEVELS[nqState.level].intro);
 }
 function nqVictory(){
  const root=document.getElementById('nq-root');if(!root)return;
