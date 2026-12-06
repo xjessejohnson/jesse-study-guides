@@ -2077,7 +2077,7 @@ function nqPotion(){
  nqState.potions--;const restored=Math.min(2,nqState.maxHp-nqState.hp);nqState.hp+=restored;
  const hud=document.querySelector('.nq-hud .nq-stat');if(hud)hud.textContent='❤️ '+nqState.hp+'/'+nqState.maxHp;
  const pack=document.querySelector('.nq-inventory');if(pack){const items=pack.querySelectorAll('.nq-item');if(items[2])items[2].textContent='🧪 Healing potion × '+nqState.potions;}
- const hero=document.querySelector('.nq-combatant.hero');if(hero){const bar=hero.querySelector('.nq-hp span'),small=hero.querySelector('small');if(bar)bar.style.width=(nqState.hp/nqState.maxHp*100)+'%';if(small)small.textContent=nqState.hp+' / '+nqState.maxHp+' hearts;'}
+ const hero=document.querySelector('.nq-combatant.hero');if(hero){const bar=hero.querySelector('.nq-hp span'),small=hero.querySelector('small');if(bar)bar.style.width=(nqState.hp/nqState.maxHp*100)+'%';if(small)small.textContent=nqState.hp+' / '+nqState.maxHp+' hearts'}
  nqLog('You used a healing potion and restored '+restored+' heart'+(restored===1?'':'s')+'.');
 }
 function nqBoss(){
