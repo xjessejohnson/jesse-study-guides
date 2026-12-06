@@ -402,6 +402,16 @@
 .nq-boss{border-color:#b45a4e;background:linear-gradient(145deg,#351c1b,#171311)}
 .nq-ending{text-align:center;padding:36px 20px}.nq-ending h2{font:700 clamp(32px,6vw,54px) Georgia,serif;color:#f5d68f}
 @media(max-width:700px){#mini-modal.quest-mode>div{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}#mini-modal.quest-mode #mini-play{max-height:calc(100dvh - 60px)}.nq-intro{grid-template-columns:1fr;min-height:0}.nq-story-art{min-height:170px;max-height:190px}.nq-world{grid-template-columns:1fr;padding:8px}.nq-side{order:2}.nq-map{gap:2px;padding:4px}.nq-tile{font-size:clamp(12px,4vw,22px)}.nq-hud{position:relative}.nq-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-side h3{grid-column:1/-1}}
+
+/* NCE QUEST: animated monster-duel encounter screen */
+.nq-battle{margin:10px;padding:12px;border:1px solid #b58a4d;border-radius:16px;background:linear-gradient(145deg,#1b241b,#11151a);box-shadow:0 16px 38px #000b;overflow:hidden}
+.nq-battle-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#f2d28b;font:900 9px monospace;letter-spacing:.12em;padding-bottom:9px;border-bottom:1px solid #b58a4d66}
+.nq-duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:18px 6px 14px;background:radial-gradient(ellipse at 50% 70%,#65713b44,transparent 60%)}
+.nq-combatant{text-align:center;min-width:0}.nq-combatant>b{display:block;font:900 10px Arial,sans-serif;color:#f7e8c5;margin:7px 0 5px}.nq-combatant small{display:block;color:#c9cbb8;font-size:10px;margin-top:4px}.nq-sprite{height:100px;display:grid;place-items:center;font-size:48px;position:relative;filter:drop-shadow(0 9px 8px #0009)}.hero-sprite{font-size:58px;animation:nqHeroIdle 1.8s ease-in-out infinite}.hero-sprite i{position:absolute;font-style:normal;font-size:25px;right:18%;top:12%;transform:rotate(28deg)}.enemy-sprite{font-size:23px;font-weight:900;color:#ffc77a;text-shadow:0 0 14px #ff6b35;animation:nqMonsterIdle 1.15s ease-in-out infinite;overflow-wrap:anywhere;padding:5px}.nq-versus{font:1000 12px Georgia,serif;color:#f5c76c;text-shadow:0 0 12px #f5a623}.nq-hp{height:8px;border-radius:20px;background:#080b09;border:1px solid #65734c;overflow:hidden}.nq-hp span{display:block;height:100%;background:linear-gradient(90deg,#9be45d,#e6e86b);transition:width .35s}.enemy-hp span{background:linear-gradient(90deg,#f1b24f,#e54e45)}
+.nq-battle-status{padding:9px 10px;border:1px solid #8c784b;border-radius:9px;background:#0d120e;color:#f4dfad;font-size:12px;line-height:1.45;text-align:center;min-height:38px}
+.nq-battle-question{margin-top:11px;padding:12px;border:1px solid #76623c;border-radius:12px;background:#111711}.nq-battle-question>p{font-size:15px;line-height:1.45;font-weight:800;color:#fff5dc;margin:8px 0 11px}.nq-battle .nq-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-battle .nq-answer{display:flex;align-items:flex-start;gap:8px;text-align:left;min-height:52px;padding:10px;border:1px solid #65764d;border-radius:9px;background:linear-gradient(145deg,#253222,#171e18);color:#f6f1df;font-size:12px;line-height:1.35;cursor:pointer}.nq-battle .nq-answer span{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#d2b46b;color:#172012;font-weight:900}.nq-battle .nq-answer:disabled{opacity:.8}.nq-battle .nq-answer.is-right{border-color:#a9ed6e;background:#263f20}.nq-battle .nq-answer.is-wrong{border-color:#f07a6e;background:#482322}.nq-battle .nq-feedback{margin-top:10px;padding:10px;border-radius:9px;background:#0b120d;border:1px solid #8a9b63;color:#e5edcf;font-size:12px;line-height:1.5}.nq-battle .nq-feedback.bad{border-color:#b75d57;background:#271313}
+@keyframes nqHeroIdle{50%{transform:translateY(-5px) rotate(-3deg)}}@keyframes nqMonsterIdle{50%{transform:translateY(-7px) scale(1.06);filter:drop-shadow(0 0 13px #ff693d)}}
+@media(max-width:560px){.nq-battle{margin:7px;padding:9px}.nq-duel{gap:4px;padding:12px 2px}.nq-sprite{height:78px}.nq-battle .nq-answers{grid-template-columns:1fr}.nq-battle-question{padding:9px}.nq-battle-question>p{font-size:14px}}
 </style>
 </head>
 <body>
@@ -1687,31 +1697,46 @@ function nqChest(){
 }
 function nqBattle(){
  const L=NQ_LEVELS[nqState.level],foe=['Moss Goblin','Fog Bat','Thorn Wolf'][nqState.question.index];
+ nqState.foeName=foe;nqState.foeHp=2+(nqState.level>2?1:0);nqState.battleStep=1;
  nqAsk((nqState.question.index+nqState.level)%L.questions.length,foe);
 }
 function nqAsk(qi,foe){
  const L=NQ_LEVELS[nqState.level],q=L.questions[qi];nqState.question.q=q;
  const root=document.getElementById('nq-event');if(!root)return;
- root.innerHTML='<section class="nq-panel"><div class="nq-kicker">'+(foe?'MONSTER ENCOUNTER':'TREASURE CHALLENGE')+'</div><h3>'+(foe?'⚔️ '+nqEsc(foe)+' blocks your path':'📜 A riddle guards the chest')+'</h3><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
+ const isFight=!!foe;
+ if(isFight&&!nqState.foeHp)nqState.foeHp=2+(nqState.level>2?1:0);
+ const enemyHp=isFight?nqState.foeHp:1,enemyMax=2+(nqState.level>2?1:0);
+ const heroPct=Math.max(0,nqState.hp/nqState.maxHp*100),enemyPct=Math.max(0,enemyHp/enemyMax*100);
+ root.innerHTML=isFight
+ ? '<section class="nq-battle"><div class="nq-battle-top"><span>⚔️ LIVE ENCOUNTER</span><span>WORLD '+(nqState.level+1)+' · '+nqEsc(L.skill)+'</span></div><div class="nq-duel"><div class="nq-combatant hero"><div class="nq-sprite hero-sprite">🛡️<i>⚔️</i></div><b>YOU · GUARDIAN</b><div class="nq-hp"><span style="width:'+heroPct+'%"></span></div><small>'+nqState.hp+' / '+nqState.maxHp+' hearts</small></div><div class="nq-versus">VS</div><div class="nq-combatant enemy"><div class="nq-sprite enemy-sprite">'+nqEsc(foe)+'</div><b>'+nqEsc(foe)+'</b><div class="nq-hp enemy-hp"><span style="width:'+enemyPct+'%"></span></div><small>'+enemyHp+' / '+enemyMax+' monster strength</small></div></div><div class="nq-battle-status" id="nq-battle-status">The creature lunges! Choose the strongest counseling response to strike.</div><div class="nq-battle-question"><div class="nq-kicker">KNOWLEDGE IS YOUR WEAPON · QUESTION '+(nqState.battleStep||1)+'</div><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqAnswer('+i+')"><span>'+String.fromCharCode(65+i)+'</span>'+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></div></section>'
+ : '<section class="nq-panel"><div class="nq-kicker">TREASURE CHALLENGE</div><h3>📜 A riddle guards the chest</h3><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
 }
 function nqQuestionPanel(){}
 function nqAnswer(i){
  if(!nqState||!nqState.question)return;
  const q=nqState.question.q,correct=i===q.a,feedback=document.getElementById('nq-feedback');
- document.querySelectorAll('.nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor='#8fbd78';if(j===i&&!correct)b.style.borderColor='#d98272';});
+ document.querySelectorAll('.nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('is-right');if(j===i&&!correct)b.classList.add('is-wrong');});
  if(correct){
   nqState.xp+=20;
   if(nqState.question.type==='chest'){
    nqState.chests.push(nqState.level);if(!nqState.weapon)nqState.weapon=1;else if(!nqState.shield)nqState.shield=true;else nqState.potions++;
    feedback.innerHTML='<div class="nq-feedback">Correct! '+nqEsc(q.why)+'<br><strong>Treasure found:</strong> '+nqEsc(NQ_LEVELS[nqState.level].loot)+'. Your gear has improved.</div><button class="nq-action" onclick="nqCloseEvent()">CONTINUE</button>';
   }else{
-   const key=nqState.level+'-'+nqState.question.index;nqState.defeated.push(key);
-   if(nqState.weapon)nqState.xp+=10;
-   feedback.innerHTML='<div class="nq-feedback">Monster defeated! '+nqEsc(q.why)+'<br><strong>+'+(nqState.weapon?'30':'20')+' XP</strong></div><button class="nq-action" onclick="nqCloseEvent()">CONTINUE</button>';
+   const damage=nqState.weapon?2:1;nqState.foeHp=Math.max(0,nqState.foeHp-damage);
+   const status=document.getElementById('nq-battle-status');if(status)status.textContent='Direct hit! Your '+(nqState.weapon?'Iron Sword':'Wooden Sword')+' deals '+damage+' damage. '+nqEsc(q.why);
+   if(nqState.foeHp<=0){
+    const key=nqState.level+'-'+nqState.question.index;nqState.defeated.push(key);nqState.xp+=nqState.weapon?20:0;
+    feedback.innerHTML='<div class="nq-feedback">VICTORY! '+nqEsc(q.why)+'<br><strong>Monster defeated · +'+(nqState.weapon?40:20)+' XP</strong></div><button class="nq-action" onclick="nqCloseEvent()">CLAIM VICTORY</button>';
+   }else{
+    nqState.battleStep++;const next=(nqState.question.index+nqState.level+nqState.battleStep-1)%NQ_LEVELS[nqState.level].questions.length;
+    nqState.question.q=NQ_LEVELS[nqState.level].questions[next];
+    feedback.innerHTML='<div class="nq-feedback">Strong strike! '+nqEsc(q.why)+'<br><strong>The monster is wounded but still standing.</strong> It swings back and you must answer another NCE challenge.</div><button class="nq-action" onclick="nqAsk('+next+',nqState.foeName)">CONTINUE THE FIGHT</button>';
+   }
   }
  }else{
   const blocked=nqState.shield&&!nqState.shieldUsed;if(blocked)nqState.shieldUsed=true;else nqState.hp--;
-  feedback.innerHTML='<div class="nq-feedback bad">Not quite. '+nqEsc(q.why)+'<br><strong>'+(blocked?'Your Oak Shield absorbed the hit.':'One heart lost.')+'</strong> Study the explanation, then try again when you are ready.</div><button class="nq-action" onclick="nqRetry()">TRY AGAIN</button>';
+  const status=document.getElementById('nq-battle-status');if(status)status.textContent='The monster lands a counterattack! '+(blocked?'Your shield absorbs it.':'You lose one heart.');
+  feedback.innerHTML='<div class="nq-feedback bad">Not quite. '+nqEsc(q.why)+'<br><strong>'+(blocked?'Your Oak Shield absorbed the hit.':'One heart lost.')+'</strong> Study the explanation, then try again.</div><button class="nq-action" onclick="nqRetry()">RECOVER & RETRY</button>';
  }
 }
 function nqCloseEvent(){nqState.question=null;document.getElementById('nq-event').innerHTML='';nqRender();}
