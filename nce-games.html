@@ -412,6 +412,19 @@
 .nq-battle-question{margin-top:11px;padding:12px;border:1px solid #76623c;border-radius:12px;background:#111711}.nq-battle-question>p{font-size:15px;line-height:1.45;font-weight:800;color:#fff5dc;margin:8px 0 11px}.nq-battle .nq-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-battle .nq-answer{display:flex;align-items:flex-start;gap:8px;text-align:left;min-height:52px;padding:10px;border:1px solid #65764d;border-radius:9px;background:linear-gradient(145deg,#253222,#171e18);color:#f6f1df;font-size:12px;line-height:1.35;cursor:pointer}.nq-battle .nq-answer span{flex:0 0 22px;height:22px;display:grid;place-items:center;border-radius:6px;background:#d2b46b;color:#172012;font-weight:900}.nq-battle .nq-answer:disabled{opacity:.8}.nq-battle .nq-answer.is-right{border-color:#a9ed6e;background:#263f20}.nq-battle .nq-answer.is-wrong{border-color:#f07a6e;background:#482322}.nq-battle .nq-feedback{margin-top:10px;padding:10px;border-radius:9px;background:#0b120d;border:1px solid #8a9b63;color:#e5edcf;font-size:12px;line-height:1.5}.nq-battle .nq-feedback.bad{border-color:#b75d57;background:#271313}
 @keyframes nqHeroIdle{50%{transform:translateY(-5px) rotate(-3deg)}}@keyframes nqMonsterIdle{50%{transform:translateY(-7px) scale(1.06);filter:drop-shadow(0 0 13px #ff693d)}}
 @media(max-width:560px){.nq-battle{margin:7px;padding:9px}.nq-duel{gap:4px;padding:12px 2px}.nq-sprite{height:78px}.nq-battle .nq-answers{grid-template-columns:1fr}.nq-battle-question{padding:9px}.nq-battle-question>p{font-size:14px}}
+
+/* NCE QUEST: encounters float above the live exploration map */
+.nq-game{position:relative;isolation:isolate}
+#nq-event{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:clamp(8px,2vw,20px);background:rgba(4,8,6,.78);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+#nq-event:empty{display:none}
+#nq-event .nq-battle,#nq-event .nq-panel{width:min(100%,680px);max-height:calc(100% - 12px);overflow-y:auto;margin:0;border-width:2px;box-shadow:0 22px 70px #000e}
+#nq-event .nq-battle{background:linear-gradient(145deg,#202d20,#11151a)}
+#nq-event .nq-panel{background:linear-gradient(145deg,#30291b,#141a14)}
+#nq-event .nq-battle-question{padding:12px;border-radius:12px;background:rgba(7,11,9,.78);border:1px solid #8b754d66}
+#nq-event .nq-battle-question>p{font-size:clamp(14px,2.5vw,17px);line-height:1.45}
+#nq-event .nq-answers{grid-template-columns:1fr 1fr}
+#nq-event .nq-answer{font-size:clamp(12px,2vw,15px);line-height:1.35}
+@media(max-width:520px){#nq-event{padding:7px}#nq-event .nq-battle,#nq-event .nq-panel{padding:10px}#nq-event .nq-duel{padding:8px 2px;gap:4px}#nq-event .nq-sprite{height:72px;font-size:38px}#nq-event .hero-sprite{font-size:46px}#nq-event .nq-answers{grid-template-columns:1fr}#nq-event .nq-answer{padding:9px}}
 </style>
 </head>
 <body>
@@ -1648,7 +1661,7 @@ function startNceQuest(){
  const modal=document.getElementById('mini-modal'),body=document.getElementById('mini-play'),title=document.getElementById('mini-title');
  if(!modal||!body) return;
  modal.classList.add('quest-mode');title.textContent='NCE Quest · A Counselor’s Journey';
- nqState={level:0,x:1,y:5,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,defeated:[],chests:[],question:null,feedback:null,locked:false,won:false};
+ nqState={level:0,x:1,y:5,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,defeated:[],chests:[],relics:[],question:null,feedback:null,locked:false,won:false};
  body.innerHTML='<div class="nq-game" id="nq-root"><section class="nq-intro"><div><div class="nq-kicker">A STORY-DRIVEN NCE LEARNING ADVENTURE</div><h2>NCE<br>QUEST</h2><p>The Shadow King has stolen the Princess of Evervale and sealed the five roads to her castle. You are a young guardian chosen to bring her home. Your sword can defeat monsters—but only your counseling knowledge can break the seals.</p><p>Explore each world, find helpful gear, face creatures, and solve real-world NCE-style challenges. Every answer teaches you why a choice is best.</p><button class="nq-start" onclick="nqBegin()">BEGIN THE QUEST</button></div><div class="nq-story-art" aria-label="A brave adventurer setting out to rescue a princess">🛡️⚔️</div></section></div>';
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
@@ -1661,7 +1674,7 @@ function nqRender(){
   else if((x===3&&y<4)||(x===6&&y>2)){cls='wall';glyph='🌲';}
   else if(x===7&&y===5){cls='exit';glyph='🚪';}
   else if(x===2&&y===4){cls='path';glyph='🧰';}
-  else if(x===4&&y===2){cls='path';glyph='🪙';}
+  else if(x===4&&y===2&&!nqState.relics.includes(nqState.level)){cls='path';glyph='🪙';}
   const foePositions=[[4,1],[5,4],[2,2]],foeIndex=foePositions.findIndex(p=>p[0]===x&&p[1]===y);
   const foeKey=nqState.level+'-'+foeIndex;
   if(foeIndex>=0&&!nqState.defeated.includes(foeKey)){glyph=['👹','🦇','🐺'][foeIndex];cls='path';}
@@ -1671,7 +1684,7 @@ function nqRender(){
  }}
  const defeatedCount=nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length;
  const allFoes=defeatedCount>=3;
- root.innerHTML='<div class="nq-hud"><strong>🗡️ NCE QUEST</strong><span class="nq-stat">❤️ '+nqState.hp+'/'+nqState.maxHp+'</span><span class="nq-stat">⭐ XP '+nqState.xp+'</span><span class="nq-stat">⚔️ '+(nqState.weapon? 'Iron Sword':'Wooden Sword')+'</span><span class="nq-stat">🧪 '+nqState.potions+'</span></div><div class="nq-world"><main class="nq-main"><div class="nq-level-title"><span>WORLD '+(nqState.level+1)+' / 5 · '+L.name+'</span><span>'+defeatedCount+'/3 creatures</span></div><div class="nq-map" role="img" aria-label="Top-down adventure map">'+map.join('')+'</div><div class="nq-controls"><span class="empty"></span><button onclick="nqMove(0,-1)" aria-label="Move up">▲</button><span class="empty"></span><button onclick="nqMove(-1,0)" aria-label="Move left">◀</button><button onclick="nqMove(0,1)" aria-label="Move down">▼</button><button onclick="nqMove(1,0)" aria-label="Move right">▶</button></div><div class="nq-hint">Move with arrow keys / WASD or the controls. Walk into a creature to battle.</div><div class="nq-log" id="nq-log">'+nqEsc(L.intro)+'</div><div id="nq-event"></div></main><aside class="nq-side"><h3>Hero’s Pack</h3><div class="nq-inventory"><div class="nq-item">🗡️ '+(nqState.weapon?'Iron Sword · +1 strength':'Wooden Sword · starter gear')+'</div><div class="nq-item">🛡️ '+(nqState.shield?(nqState.shieldUsed?'Oak Shield · used':'Oak Shield · blocks one hit'):'No shield yet')+'</div><div class="nq-item">🧪 Healing potion × '+nqState.potions+'</div><div class="nq-item">📜 '+nqEsc(L.loot)+(nqState.chests.includes(nqState.level)?' · found':' · hidden')+'</div></div><h3 style="margin-top:16px">NCE skill</h3><p>'+nqEsc(L.skill)+'</p><p>Defeat all three creatures, then challenge the guardian at the golden gate. A wrong answer costs a heart; the explanation teaches the concept.</p><button class="nq-action" onclick="nqPotion()" style="width:100%">USE HEALING POTION</button></aside></div>';
+ root.innerHTML='<div class="nq-hud"><strong>🗡️ NCE QUEST</strong><span class="nq-stat">❤️ '+nqState.hp+'/'+nqState.maxHp+'</span><span class="nq-stat">⭐ XP '+nqState.xp+'</span><span class="nq-stat">⚔️ '+(nqState.weapon? 'Iron Sword':'Wooden Sword')+'</span><span class="nq-stat">🧪 '+nqState.potions+'</span></div><div class="nq-world"><main class="nq-main"><div class="nq-level-title"><span>WORLD '+(nqState.level+1)+' / 5 · '+L.name+'</span><span>'+defeatedCount+'/3 creatures</span></div><div class="nq-map" role="img" aria-label="Top-down adventure map">'+map.join('')+'</div><div class="nq-controls"><span class="empty"></span><button onclick="nqMove(0,-1)" aria-label="Move up">▲</button><span class="empty"></span><button onclick="nqMove(-1,0)" aria-label="Move left">◀</button><button onclick="nqMove(0,1)" aria-label="Move down">▼</button><button onclick="nqMove(1,0)" aria-label="Move right">▶</button></div><div class="nq-hint">Move with arrow keys / WASD or the controls. Walk into a creature to battle.</div><div class="nq-log" id="nq-log">'+nqEsc(L.intro)+'</div></main><aside class="nq-side"><h3>Hero’s Pack</h3><div class="nq-inventory"><div class="nq-item">🗡️ '+(nqState.weapon?'Iron Sword · +1 strength':'Wooden Sword · starter gear')+'</div><div class="nq-item">🛡️ '+(nqState.shield?(nqState.shieldUsed?'Oak Shield · used':'Oak Shield · blocks one hit'):'No shield yet')+'</div><div class="nq-item">🧪 Healing potion × '+nqState.potions+'</div><div class="nq-item">📜 '+nqEsc(L.loot)+(nqState.chests.includes(nqState.level)?' · found':' · hidden')+'</div></div><h3 style="margin-top:16px">NCE skill</h3><p>'+nqEsc(L.skill)+'</p><p>Defeat all three creatures, then challenge the guardian at the golden gate. A wrong answer costs a heart; the explanation teaches the concept.</p><button class="nq-action" onclick="nqPotion()" style="width:100%">USE HEALING POTION</button></aside></div><div id="nq-event" aria-live="polite"></div>';
  if(nqState.question)nqQuestionPanel();
  if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);
  nqKeyHandler=e=>{if(!document.getElementById('nq-root')||nqState.question)return;const k=e.key.toLowerCase();const m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(m){e.preventDefault();nqMove(m[0],m[1]);}};
@@ -1683,6 +1696,7 @@ function nqMove(dx,dy){
  if((x===3&&y<4)||(x===6&&y>2))return;
  nqState.x=x;nqState.y=y;
  if(x===2&&y===4&&!nqState.chests.includes(nqState.level)){nqState.question={type:'chest',index:0};nqChest();}
+ else if(x===4&&y===2&&!nqState.relics.includes(nqState.level)){nqState.relics.push(nqState.level);nqState.xp+=10;nqRender();nqLog('You collected the woodland relic. +10 XP. The coin has been added to your journey and removed from the map.');}
  else{
  const foes=[[4,1],[5,4],[2,2]],idx=foes.findIndex(p=>p[0]===x&&p[1]===y),key=nqState.level+'-'+idx;
  if(idx>=0&&!nqState.defeated.includes(key)){nqState.question={type:'foe',index:idx};nqBattle();}
@@ -1750,13 +1764,13 @@ function nqBossAnswer(i){
  const q=nqState.question.q,feedback=document.getElementById('nq-feedback'),ok=i===q.a;
  document.querySelectorAll('.nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor='#8fbd78';});
  if(!ok){const blocked=nqState.shield&&!nqState.shieldUsed;if(blocked)nqState.shieldUsed=true;else nqState.hp--;feedback.innerHTML='<div class="nq-feedback bad">The guardian blocks your strike. '+nqEsc(q.why)+' '+(blocked?'Your Oak Shield absorbed the hit.':'One heart lost.')+'</div><button class="nq-action" onclick="nqBossRetry()">FACE THE GUARDIAN AGAIN</button>';return;}
- nqState.xp+=50;feedback.innerHTML='<div class="nq-feedback">The guardian falls! '+nqEsc(q.why)+'<br><strong>+50 XP · '+nqEsc(L.loot)+' earned</strong></div><button class="nq-action" onclick="nqNextLevel()">ENTER THE NEXT WORLD</button>';
+ nqState.xp+=50;const worldLoot=NQ_LEVELS[nqState.level].loot;feedback.innerHTML='<div class="nq-feedback">The guardian falls! '+nqEsc(q.why)+'<br><strong>+50 XP · '+nqEsc(worldLoot)+' earned</strong></div><button class="nq-action" onclick="nqNextLevel()">'+(nqState.level===NQ_LEVELS.length-1?'RESCUE THE PRINCESS':'ENTER THE NEXT WORLD')+'</button>';
 }
 function nqBossRetry(){if(nqState.hp<=0)nqState.hp=nqState.maxHp;nqState.question=null;nqRender();nqBoss();}
 function nqNextLevel(){
- nqState.level++;nqState.question=null;
+ const completedWorld=nqState.level;nqState.level++;nqState.question=null;nqState.foeHp=null;nqState.foeName=null;nqState.battleStep=0;
  if(nqState.level>=NQ_LEVELS.length){nqVictory();return;}
- nqState.x=1;nqState.y=5;nqRender();nqLog(NQ_LEVELS[nqState.level].intro);
+ nqState.x=1;nqState.y=5;nqState.defeated=nqState.defeated.filter(k=>!k.startsWith(completedWorld+'-'));nqState.relics=nqState.relics.filter(k=>k!==completedWorld);nqRender();nqLog('WORLD '+(completedWorld+1)+' COMPLETE! '+NQ_LEVELS[nqState.level].intro);
 }
 function nqVictory(){
  const root=document.getElementById('nq-root');if(!root)return;
