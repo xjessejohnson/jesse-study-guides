@@ -669,6 +669,21 @@
 .nq-pad-right{grid-column:3;grid-row:2}.nq-pad-down{grid-column:2;grid-row:3}.nq-pad-dash{grid-column:2;grid-row:2;border-radius:50%!important;font-size:20px!important;color:#d8ff9a!important;background:radial-gradient(circle,rgba(159,255,100,.28),rgba(13,31,22,.5))!important}.nq-pad-dash:active{box-shadow:0 0 18px #9bff5b99!important}
 
 @media(max-width:700px){.nq-touch-pad{width:126px;height:126px;right:max(10px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;gap:3px;padding:8px}.nq-touch-pad button{font-size:23px}.nq-pad-dash{font-size:18px!important}}
+
+/* NCE QUEST ACTION RPG COMBAT */
+.nq-action-battle{width:min(100%,650px);max-height:calc(100% - 8px);overflow:auto;padding:clamp(10px,2.5vw,18px);border:1px solid #b99557;border-radius:18px;background:linear-gradient(145deg,#1d2b21,#101712 72%);box-shadow:0 24px 70px #000e;color:#f7efd9}
+.nq-action-battle>header{display:flex;justify-content:space-between;gap:8px;font:900 10px monospace;letter-spacing:.1em;color:#f1ce80;border-bottom:1px solid #b9955755;padding-bottom:9px}
+.nq-arena{height:clamp(180px,30vh,245px);position:relative;display:flex;align-items:center;justify-content:space-around;overflow:hidden;margin:10px 0;border-radius:13px;background:radial-gradient(ellipse at 50% 90%,#687d3d66,transparent 55%),linear-gradient(180deg,#18251d,#283a2b 62%,#614a2e 63%,#302719);border:1px solid #64764a}
+.nq-arena-ground{position:absolute;left:5%;right:5%;bottom:15%;height:20%;border-radius:50%;background:#0a100b77;filter:blur(7px)}
+.nq-fighter{position:relative;z-index:1;width:38%;text-align:center;transition:transform .18s}.nq-fighter-art{height:95px;display:grid;place-items:center;font-size:clamp(52px,12vw,78px);filter:drop-shadow(0 10px 8px #0009)}.nq-fighter-art i{font-style:normal;font-size:25px;position:absolute;transform:translate(25px,-15px)}.nq-fighter>b{font-size:11px;color:#fff1c7}.nq-bar{height:8px;background:#080d09;border:1px solid #76865c;border-radius:10px;overflow:hidden;margin-top:5px}.nq-bar i{display:block;height:100%;background:linear-gradient(90deg,#83dc59,#d7e66b);transition:width .15s}.nq-bar.enemy i{background:linear-gradient(90deg,#e7a34c,#e44d42)}.nq-arena-vs{z-index:1;color:#f6cf75;font:900 13px Georgia}
+.nq-warning{position:absolute;z-index:4;left:5%;right:5%;bottom:5px;text-align:center;padding:7px;border-radius:8px;background:#101b14dd;color:#d7e6c6;font-size:11px;font-weight:900}.nq-warning.is-danger{background:#7e1c19ee;color:#fff2df;box-shadow:0 0 22px #ff3b22;animation:nqAlarm .22s infinite alternate}
+.nq-enemy-fighter.is-winding{animation:nqWind .38s infinite alternate}.nq-enemy-fighter.is-striking{transform:translateX(-28px) scale(1.12)}.nq-enemy-fighter.is-stunned{filter:grayscale(1);opacity:.55}.nq-player-fighter.is-dodging{transform:translate(-22px,-12px) rotate(-12deg);filter:drop-shadow(0 0 12px #a9eaff)}.nq-player-fighter.is-blocking{transform:translateY(-4px);filter:drop-shadow(0 0 12px #9be8ff)}.nq-player-fighter.is-swinging{transform:translateX(18px) rotate(8deg)}
+.nq-combat-readout{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:#0c130f;border:1px solid #526744;border-radius:9px;font-size:11px}.nq-combat-readout span:first-child{flex:1}.nq-combat-readout span:last-child{color:#f2ce7b;font-weight:900;white-space:nowrap}
+.nq-resource{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:10px 2px;font-size:10px;color:#e8d8b4}.nq-resource-track{height:9px;border-radius:10px;background:#070b08;border:1px solid #69764e;overflow:hidden}.nq-resource-track i{display:block;height:100%;background:linear-gradient(90deg,#48b7a1,#c2ed74);transition:width .15s}
+.nq-action-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-act{min-height:62px;border-radius:10px;border:1px solid #927c51;background:linear-gradient(145deg,#29382a,#151d17);color:#fff2d2;text-align:left;padding:8px 10px;cursor:pointer;touch-action:manipulation}.nq-act:active{transform:scale(.97);filter:brightness(1.3)}.nq-act strong,.nq-act small{display:block}.nq-act strong{font-size:12px}.nq-act small{font-size:10px;color:#c9c6ac;margin-top:4px}.nq-act.attack{border-color:#b77c4d}.nq-act.dodge{border-color:#5d9ba7}.nq-act.block{border-color:#829b68}.nq-act.special{border-color:#a68bd0;background:linear-gradient(145deg,#44345b,#211b30)}
+.nq-combat-tip{font-size:10px;line-height:1.45;color:#c8d0bc;margin:9px 2px 0}.nq-learning{width:min(100%,620px);max-height:calc(100% - 8px);overflow:auto}.nq-learning .nq-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-learning .nq-answer{min-height:46px;text-align:left;padding:9px;border-radius:8px;background:#202c20;color:#f8efd9;border:1px solid #647a51;font-size:12px}
+@keyframes nqAlarm{to{transform:scale(1.015);filter:brightness(1.3)}}@keyframes nqWind{to{transform:translateX(9px) rotate(7deg);filter:drop-shadow(0 0 12px #ff432d)}}
+@media(max-width:520px){.nq-action-battle{padding:9px}.nq-arena{height:190px}.nq-fighter-art{height:78px}.nq-action-controls{gap:6px}.nq-act{min-height:58px;padding:7px}.nq-combat-readout{font-size:10px}.nq-learning .nq-answers{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1905,7 +1920,7 @@ function startNceQuest(){
  const modal=document.getElementById('mini-modal'),body=document.getElementById('mini-play'),title=document.getElementById('mini-title');
  if(!modal||!body) return;
  modal.classList.add('quest-mode');title.textContent='NCE Quest · A Counselor’s Journey';
- nqState={level:0,x:4,y:13,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,defeated:[],chests:[],relics:[],discovered:{},foePositions:NQ_FOES.map(p=>p.slice()),lastMove:[0,-1],dashReadyAt:0,roamTick:0,question:null,feedback:null,locked:false,won:false};
+ nqState={level:0,x:4,y:13,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,stamina:100,maxStamina:100,defeated:[],chests:[],relics:[],discovered:{},foePositions:NQ_FOES.map(p=>p.slice()),lastMove:[0,-1],dashReadyAt:0,roamTick:0,question:null,feedback:null,locked:false,won:false};
  body.innerHTML='<div class="nq-game" id="nq-root"><section class="nq-intro"><div><div class="nq-kicker">A STORY-DRIVEN NCE LEARNING ADVENTURE</div><h2>NCE<br>QUEST</h2><p>The Shadow King has stolen the Princess of Evervale and sealed the five roads to her castle. You are a young guardian chosen to bring her home. Your sword can defeat monsters—but only your counseling knowledge can break the seals.</p><p>Explore each world, find helpful gear, face creatures, and solve real-world NCE-style challenges. Every answer teaches you why a choice is best.</p><button class="nq-start" onclick="nqBegin()">BEGIN THE QUEST</button></div><div class="nq-story-art" aria-label="A brave adventurer setting out to rescue a princess">🛡️⚔️</div></section></div>';
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
@@ -1997,17 +2012,7 @@ function nqStartMonsterRoam(){
   nqRender();
  },1150);
 }
-function nqDash(){
- if(!nqState||nqState.question||nqState.won)return;
- if(Date.now()<(nqState.dashReadyAt||0)){nqLog('Dash is recharging. Keep moving while your energy returns.');return;}
- const [dx,dy]=nqState.lastMove||[0,-1];
- if(!dx&&!dy){nqLog('Choose a direction first, then dash.');return;}
- nqState.dashReadyAt=Date.now()+3500;
- const dashHud=document.querySelector('.nq-dash-status');if(dashHud)dashHud.textContent='✦ DASH RECHARGING';
- nqLog('DASH! You surge two spaces through the realm.');
- nqMove(dx,dy);
- if(nqState&&!nqState.question)nqMove(dx,dy);
-}
+function nqDash(){if(!nqState||nqState.question||nqState.won)return;if(Date.now()<(nqState.dashReadyAt||0))return;if(nqState.stamina<25){nqLog('Not enough stamina to dash.');return;}const [dx,dy]=nqState.lastMove||[0,-1];nqState.stamina-=25;nqState.dashReadyAt=Date.now()+2200;nqLog('DASH! Two quick steps.');nqMove(dx,dy);if(nqState&&!nqState.question)nqMove(dx,dy);}
 function nqMove(dx,dy){
  if(!nqState||nqState.question||nqState.won)return;
  const x=nqState.x+dx,y=nqState.y+dy;if(x<1||x>7||y<1||y>13)return;
@@ -2026,21 +2031,65 @@ function nqChest(){
  const root=document.getElementById('nq-event');if(!root)return;
  root.innerHTML='<section class="nq-panel"><h3>🧰 A traveler’s chest!</h3><p>A small chest bears an inscription: “Wisdom is the key that opens every lock.” Answer this NCE question to claim the treasure.</p><button class="nq-action" onclick="nqAsk(0)">OPEN THE CHEST</button></section>';
 }
-function nqBattle(){
- const L=NQ_LEVELS[nqState.level],foe=L.foes[nqState.question.index]||['Moss Goblin','Fog Bat','Thorn Wolf'][nqState.question.index];
- nqState.foeName=foe;nqState.foeHp=2+(nqState.level>2?1:0);nqState.battleStep=1;
- nqAsk((nqState.question.index+nqState.level)%L.questions.length,foe);
+
+let nqCombatTimer=null;
+function nqBattle(){nqStartCombat(false);}
+function nqStartCombat(boss){
+ clearInterval(nqCombatTimer);const L=NQ_LEVELS[nqState.level],idx=nqState.question&&nqState.question.index||0;
+ nqState.question={type:boss?'bosscombat':'combat',index:idx};
+ nqState.combat={boss,enemy:boss?L.boss:(L.foes[idx]||'Creature'),enemyMax:boss?9:2+(nqState.level>2?1:0),enemyHp:boss?9:2+(nqState.level>2?1:0),phase:'approach',phaseAt:Date.now()+900,attackReady:0,invulnerableUntil:0,blockUntil:0,playerSwingUntil:0,pattern:0,stunUntil:0};
+ nqRenderCombat();nqCombatTimer=setInterval(nqCombatTick,100);
 }
-function nqAsk(qi,foe){
- const L=NQ_LEVELS[nqState.level],q=L.questions[qi];nqState.question.q=q;
- const root=document.getElementById('nq-event');if(!root)return;
- const isFight=!!foe;
- if(isFight&&!nqState.foeHp)nqState.foeHp=2+(nqState.level>2?1:0);
- const enemyHp=isFight?nqState.foeHp:1,enemyMax=2+(nqState.level>2?1:0);
- const heroPct=Math.max(0,nqState.hp/nqState.maxHp*100),enemyPct=Math.max(0,enemyHp/enemyMax*100);
- root.innerHTML=isFight
- ? '<section class="nq-battle"><div class="nq-battle-top"><span>⚔️ LIVE ENCOUNTER</span><span>WORLD '+(nqState.level+1)+' · '+nqEsc(L.skill)+'</span></div><div class="nq-duel"><div class="nq-combatant hero"><div class="nq-sprite hero-sprite">🛡️<i>⚔️</i></div><b>YOU · GUARDIAN</b><div class="nq-hp"><span style="width:'+heroPct+'%"></span></div><small>'+nqState.hp+' / '+nqState.maxHp+' hearts</small></div><div class="nq-versus">VS</div><div class="nq-combatant enemy"><div class="nq-sprite enemy-sprite">'+nqEsc(foe)+'</div><b>'+nqEsc(foe)+'</b><div class="nq-hp enemy-hp"><span style="width:'+enemyPct+'%"></span></div><small>'+enemyHp+' / '+enemyMax+' monster strength</small></div></div><div class="nq-battle-status" id="nq-battle-status">The creature lunges! Choose the strongest counseling response to strike.</div><div class="nq-battle-question"><div class="nq-kicker">KNOWLEDGE IS YOUR WEAPON · QUESTION '+(nqState.battleStep||1)+'</div><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqAnswer('+i+')"><span>'+String.fromCharCode(65+i)+'</span>'+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></div></section>'
- : '<section class="nq-panel"><div class="nq-kicker">TREASURE CHALLENGE</div><h3>📜 A riddle guards the chest</h3><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
+function nqRenderCombat(){
+ const c=nqState.combat,root=document.getElementById('nq-event');if(!c||!root)return;
+ const boss=c.boss;
+ root.innerHTML='<section class="nq-action-battle '+(boss?'is-boss':'')+'"><header><span>⚔ '+(boss?'WORLD GUARDIAN':'REAL-TIME ENCOUNTER')+'</span><b>'+nqEsc(NQ_LEVELS[nqState.level].name)+'</b></header><div class="nq-arena"><div class="nq-arena-ground"></div><div class="nq-fighter nq-player-fighter" id="nq-player-fighter"><div class="nq-fighter-art">🛡️<i>⚔️</i></div><b>YOU</b><div class="nq-bar"><i id="nq-player-hp" style="width:100%"></i></div></div><div class="nq-arena-vs">VS</div><div class="nq-fighter nq-enemy-fighter" id="nq-enemy-fighter"><div class="nq-fighter-art">'+(boss?'👑':'👹')+'</div><b>'+nqEsc(c.enemy)+'</b><div class="nq-bar enemy"><i id="nq-enemy-hp" style="width:100%"></i></div></div><div class="nq-warning" id="nq-warning">The enemy is watching your movement…</div></div><div class="nq-combat-readout"><span id="nq-combat-message">Strike between enemy swings. Watch the warning.</span><span id="nq-combat-phase">READY</span></div><div class="nq-resource"><label>❤️ '+nqState.hp+'/'+nqState.maxHp+'</label><div class="nq-resource-track"><i id="nq-stamina-bar" style="width:'+nqState.stamina+'%"></i></div><label>STAMINA <b id="nq-stamina-value">'+Math.round(nqState.stamina)+'</b></label></div><div class="nq-action-controls"><button onclick="nqPlayerAction('+"'attack'"+')" class="nq-act attack"><strong>⚔ ATTACK</strong><small>Quick strike · 12 stamina</small></button><button onclick="nqPlayerAction('+"'dodge'"+')" class="nq-act dodge"><strong>↗ DODGE</strong><small>Evade · 20 stamina</small></button><button onclick="nqPlayerAction('+"'block'"+')" class="nq-act block"><strong>🛡 BLOCK</strong><small>Reduce damage · 8 stamina</small></button><button onclick="nqPlayerAction('+"'special'"+')" class="nq-act special"><strong>✦ FOCUS STRIKE</strong><small>Heavy hit · 40 stamina</small></button></div><p class="nq-combat-tip">Attack during recovery. Dodge during the red warning, or block to reduce damage. Focus strike costs more energy but deals heavy damage.</p></section>';
+ nqCombatUI();
+}
+function nqCombatUI(message){
+ const c=nqState.combat;if(!c)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},bar=(id,v)=>{const e=document.getElementById(id);if(e)e.style.width=Math.max(0,v)+'%';};
+ bar('nq-player-hp',nqState.hp/nqState.maxHp*100);bar('nq-enemy-hp',c.enemyHp/c.enemyMax*100);bar('nq-stamina-bar',nqState.stamina/nqState.maxStamina*100);set('nq-stamina-value',Math.floor(nqState.stamina));
+ set('nq-combat-message',message||'Choose your next move.');set('nq-combat-phase',c.phase==='warning'?'⚠ INCOMING':c.phase==='attack'?'ENEMY STRIKE':c.phase==='recover'?'OPENING':'YOUR TURN');
+ const w=document.getElementById('nq-warning');if(w){w.textContent=c.phase==='warning'?'⚠ '+c.enemy+' is winding up — DODGE or BLOCK!':c.phase==='attack'?'💥 IMPACT!':c.phase==='recover'?'Enemy exposed — strike now!':'Watch the enemy and prepare.';w.classList.toggle('is-danger',c.phase==='warning');}
+ const p=document.getElementById('nq-player-fighter'),e=document.getElementById('nq-enemy-fighter');if(p){p.classList.toggle('is-dodging',Date.now()<c.invulnerableUntil);p.classList.toggle('is-blocking',Date.now()<c.blockUntil);p.classList.toggle('is-swinging',Date.now()<c.playerSwingUntil);}if(e){e.classList.toggle('is-winding',c.phase==='warning');e.classList.toggle('is-striking',c.phase==='attack');e.classList.toggle('is-stunned',Date.now()<c.stunUntil);}
+}
+function nqPlayerAction(action){
+ const c=nqState&&nqState.combat,now=Date.now();if(!c||!nqState.question||!['combat','bosscombat'].includes(nqState.question.type))return;
+ const cost={attack:12,dodge:20,block:8,special:40}[action];if(nqState.stamina<cost){nqCombatUI('You are winded. Wait briefly for stamina to recover.');return;}
+ if(action==='attack'||action==='special'){
+  if(now<c.attackReady){nqCombatUI('Your weapon is still recovering.');return;}if(c.phase==='attack'){nqCombatUI('The enemy is striking — dodge or block!');return;}
+  nqState.stamina-=cost;c.attackReady=now+(action==='special'?1000:550);c.playerSwingUntil=now+260;
+  let dmg=action==='special'?3+(nqState.weapon?1:0):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;}
+  c.enemyHp=Math.max(0,c.enemyHp-dmg);nqCombatUI((action==='special'?'FOCUS STRIKE! ':'Hit! ')+dmg+' damage.');
+  if(c.enemyHp<=0)nqFinishCombat();
+ }else if(action==='dodge'){nqState.stamina-=cost;c.invulnerableUntil=now+900;c.phase='recover';c.phaseAt=now+900;nqCombatUI('Perfect dodge! You escaped the attack lane.');}
+ else{nqState.stamina-=cost;c.blockUntil=now+1100;nqCombatUI('Guard raised. Hold your defense through impact.');}
+}
+function nqCombatTick(){
+ const c=nqState&&nqState.combat;if(!c||!nqState.question){clearInterval(nqCombatTimer);nqCombatTimer=null;return;}
+ const now=Date.now();nqState.stamina=Math.min(nqState.maxStamina,nqState.stamina+(c.phase==='warning'?0.7:1.7));
+ if(c.phase==='approach'&&now>=c.phaseAt){c.phase='warning';c.phaseAt=now+850;nqCombatUI('Enemy winds up — react now!');}
+ else if(c.phase==='warning'&&now>=c.phaseAt){c.phase='attack';c.phaseAt=now+380;if(now>=c.invulnerableUntil){const blocked=now<c.blockUntil;nqState.hp=Math.max(0,nqState.hp-(blocked?0.5:(c.boss?1.5:1)));nqCombatUI(blocked?'Your guard absorbs most of the blow.':'You are hit!');}else nqCombatUI('Your dodge makes the attack miss!');}
+ else if(c.phase==='attack'&&now>=c.phaseAt){c.phase='recover';c.phaseAt=now+(c.boss?700:1050);c.pattern++;nqCombatUI('Enemy exposed — this is your opening!');}
+ else if(c.phase==='recover'&&now>=c.phaseAt){c.phase='approach';c.phaseAt=now+(c.boss?650:950);nqCombatUI('The enemy circles. Prepare for the next pattern.');}
+ nqCombatUI();if(nqState.hp<=0){clearInterval(nqCombatTimer);nqCombatTimer=null;nqState.combat=null;nqState.question=null;nqRender();nqLog('You were knocked down. Recover at the trailhead and try a new timing strategy.');}
+}
+function nqFinishCombat(){
+ clearInterval(nqCombatTimer);nqCombatTimer=null;const c=nqState.combat,boss=c.boss,idx=nqState.question.index;
+ if(!boss){const key=nqState.level+'-'+idx;if(!nqState.defeated.includes(key))nqState.defeated.push(key);}
+ nqState.xp+=boss?50:30;nqState.combat=null;nqState.question={type:'reward',index:idx,challengeBoss:boss};
+ nqShowLearningChallenge(boss);
+}
+function nqShowLearningChallenge(boss){
+ const L=NQ_LEVELS[nqState.level],q=L.questions[(nqState.level+(boss?2:(nqState.question.index||0)))%L.questions.length],root=document.getElementById('nq-event');nqState.question.q=q;
+ root.innerHTML='<section class="nq-panel nq-learning"><div class="nq-kicker">FIELD NOTES · KNOWLEDGE REWARD</div><h3>'+(boss?'The guardian’s seal':'A lesson from the encounter')+'</h3><p>You won through timing and skill. Apply your counseling knowledge for a bonus reward.</p><p><strong>'+nqEsc(q.q)+'</strong></p><div class="nq-answers">'+q.o.map((v,i)=>'<button class="nq-answer" onclick="nqLearningAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
+}
+function nqLearningAnswer(i){
+ const q=nqState.question.q,ok=i===q.a,boss=nqState.question.challengeBoss,root=document.getElementById('nq-feedback');
+ document.querySelectorAll('#nq-event .nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('is-right');if(j===i&&!ok)b.classList.add('is-wrong');});
+ if(ok){nqState.xp+=boss?100:25;nqState.stamina=nqState.maxStamina;nqState.abilityRank=(nqState.abilityRank||0)+1;if(root)root.innerHTML='<div class="nq-feedback">Excellent judgment. '+nqEsc(q.why)+'<br><strong>+'+(boss?100:25)+' bonus XP · Focus strike upgraded · stamina restored.</strong></div>';}
+ else{nqState.xp+=boss?35:5;if(root)root.innerHTML='<div class="nq-feedback bad">Review this principle: '+nqEsc(q.why)+'<br><strong>Base victory reward retained. +'+(boss?35:5)+' XP.</strong></div>';}
+ const btn=document.createElement('button');btn.className='nq-action';btn.textContent=boss?(nqState.level===4?'RESCUE THE PRINCESS':'ENTER THE NEXT WORLD'):'RETURN TO THE ADVENTURE';btn.onclick=()=>boss?nqNextLevel():nqCloseEvent();root.appendChild(btn);
 }
 function nqQuestionPanel(){}
 function nqAnswer(i){
@@ -2070,7 +2119,7 @@ function nqAnswer(i){
   feedback.innerHTML='<div class="nq-feedback bad">Not quite. '+nqEsc(q.why)+'<br><strong>'+(blocked?'Your Oak Shield absorbed the hit.':'One heart lost.')+'</strong> Study the explanation, then try again.</div><button class="nq-action" onclick="nqRetry()">RECOVER & RETRY</button>';
  }
 }
-function nqCloseEvent(){const event=document.getElementById('nq-event');if(event)event.innerHTML='';nqState.question=null;nqRender();nqLog('Encounter complete. The used object has been cleared from the map. Keep exploring.');}
+function nqCloseEvent(){clearInterval(nqCombatTimer);nqCombatTimer=null;const event=document.getElementById('nq-event');if(event)event.innerHTML='';nqState.question=null;nqState.combat=null;nqRender();nqLog('Encounter complete. The used object has been cleared from the map. Keep exploring.');}
 function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=4;nqState.y=13;nqState.foePositions=NQ_FOES.map(p=>p.slice());nqState.question=null;nqState.foeHp=null;nqState.dashReadyAt=0;nqRender();nqLog('The village healer restored your hearts and returned you to the trailhead. The creatures have regrouped.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk((nqState.question.index+nqState.level)%NQ_LEVELS[nqState.level].questions.length,nqState.foeName);else nqBoss();}
 function nqPotion(){
  if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}
@@ -2080,17 +2129,14 @@ function nqPotion(){
  const hero=document.querySelector('.nq-combatant.hero');if(hero){const bar=hero.querySelector('.nq-hp span'),small=hero.querySelector('small');if(bar)bar.style.width=(nqState.hp/nqState.maxHp*100)+'%';if(small)small.textContent=nqState.hp+' / '+nqState.maxHp+' hearts'}
  nqLog('You used a healing potion and restored '+restored+' heart'+(restored===1?'':'s')+'.');
 }
-function nqBoss(){
- const L=NQ_LEVELS[nqState.level];nqState.question={type:'boss',index:0};const q=L.questions[(nqState.level+2)%L.questions.length];
- nqState.question.q=q;const root=document.getElementById('nq-event');root.innerHTML='<section class="nq-panel nq-boss"><div class="nq-kicker">WORLD GUARDIAN</div><h3>👑 '+nqEsc(L.boss)+'</h3><p>The guardian roars: “Show me that you understand '+nqEsc(L.skill)+'!”</p><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqBossAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
-}
+function nqBoss(){nqState.question={type:'bosscombat',index:0};nqStartCombat(true);}
 function nqBossAnswer(i){
  const q=nqState.question.q,feedback=document.getElementById('nq-feedback'),ok=i===q.a;
  document.querySelectorAll('.nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor='#8fbd78';});
  if(!ok){const blocked=nqState.shield&&!nqState.shieldUsed;if(blocked)nqState.shieldUsed=true;else nqState.hp--;feedback.innerHTML='<div class="nq-feedback bad">The guardian blocks your strike. '+nqEsc(q.why)+' '+(blocked?'Your Oak Shield absorbed the hit.':'One heart lost.')+'</div><button class="nq-action" onclick="nqBossRetry()">FACE THE GUARDIAN AGAIN</button>';return;}
  nqState.xp+=50;const worldLoot=NQ_LEVELS[nqState.level].loot;feedback.innerHTML='<div class="nq-feedback">The guardian falls! '+nqEsc(q.why)+'<br><strong>+50 XP · '+nqEsc(worldLoot)+' earned</strong></div><button class="nq-action" onclick="nqNextLevel()">'+(nqState.level===NQ_LEVELS.length-1?'RESCUE THE PRINCESS':'ENTER THE NEXT WORLD')+'</button>';
 }
-function nqBossRetry(){if(nqState.hp<=0)nqState.hp=nqState.maxHp;nqState.question=null;nqRender();nqBoss();}
+function nqBossRetry(){if(nqState.hp<=0)nqState.hp=nqState.maxHp;nqState.question=null;nqState.combat=null;nqRender();nqBoss();}
 function nqNextLevel(){
  const completedWorld=nqState.level;nqState.level++;nqState.question=null;nqState.foeHp=null;nqState.foeName=null;nqState.battleStep=0;
  if(nqState.level>=NQ_LEVELS.length){nqVictory();return;}
