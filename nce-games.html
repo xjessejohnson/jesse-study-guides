@@ -413,7 +413,7 @@
 
 <section class="intro" aria-labelledby="arcade-title">
 <div class="eyebrow">Remember Key Exam Details Through Gaming</div>
-<h1 id="arcade-title">NCE <span>Adventure Games</span></h1>
+<h1 id="arcade-title">NCE <span>Games</span></h1>
 <p>Interactive NCE clinical games developed by Jesse—practice ethics, differential diagnosis, counseling theorists, psychopharmacology, and psychometrics until you master them all.</p>
 <div class="intro-actions">
   <button type="button" class="share-btn" onclick="shareGame()">↗ Share NCE Games</button>
@@ -1496,13 +1496,15 @@ function openMini(id) {
   }
 }
 function closeMini() {
-  if (miniId === 'pharm') pgStopClock();\n  if (miniId === 'quest') stopNceQuest();
+  if (miniId === 'pharm') pgStopClock();
+  if (miniId === 'quest') stopNceQuest();
   const modal = document.getElementById('mini-modal');
   if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
   document.body.style.overflow = '';
 }
 function restartMini() {
-  if (miniId === 'quest') { startNceQuest(); return; }\n  if (miniId === 'pharm') { pgRestart(); return; }
+  if (miniId === 'quest') { startNceQuest(); return; }
+  if (miniId === 'pharm') { pgRestart(); return; }
   if (miniId === 'theorist') { tgStart(); return; }
   if (miniId === 'dsm') { restartDsmDetective(); return; }
   miniIdx = 0; miniScore = 0; miniLives = 3; renderMini();
