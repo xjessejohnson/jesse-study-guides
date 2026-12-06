@@ -425,6 +425,91 @@
 #nq-event .nq-answers{grid-template-columns:1fr 1fr}
 #nq-event .nq-answer{font-size:clamp(12px,2vw,15px);line-height:1.35}
 @media(max-width:520px){#nq-event{padding:7px}#nq-event .nq-battle,#nq-event .nq-panel{padding:10px}#nq-event .nq-duel{padding:8px 2px;gap:4px}#nq-event .nq-sprite{height:72px;font-size:38px}#nq-event .hero-sprite{font-size:46px}#nq-event .nq-answers{grid-template-columns:1fr}#nq-event .nq-answer{padding:9px}}
+
+/* NCE QUEST — compact console-style exploration and full-screen encounters */
+#mini-modal.quest-mode{overflow:hidden}
+#mini-modal.quest-mode>div{overflow:hidden!important;display:flex!important;flex-direction:column!important}
+#mini-modal.quest-mode #mini-play{height:calc(94dvh - 65px);max-height:calc(94dvh - 65px);min-height:0;overflow:hidden!important;flex:1 1 auto}
+.nq-game{height:100%;min-height:0;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% -15%,#526b45 0,#1c3025 32%,#111a1a 70%,#0b1016 100%)}
+.nq-hud{flex:0 0 auto;position:relative;z-index:2;min-height:48px;padding:6px 10px;gap:5px;background:linear-gradient(90deg,#101b19f5,#24251cf5,#101b19f5);border-bottom:1px solid #d3aa5c;box-shadow:0 4px 18px #0008}
+.nq-stat{padding:4px 7px;font-size:11px;border-color:#8d784b;background:linear-gradient(145deg,#343326,#171d1a)}
+.nq-world{height:calc(100% - 48px);min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;padding:10px;overflow:hidden}
+.nq-main{min-height:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.nq-level-title{padding:2px 3px;font-size:12px;text-shadow:0 1px 5px #000}
+.nq-map{flex:0 1 auto;width:min(100%,min(64vh,600px));max-height:calc(100% - 128px);margin:0 auto;aspect-ratio:9/7;gap:4px;padding:8px;border:2px solid #d2ad67;border-radius:15px;background:linear-gradient(145deg,#14221b,#0a100e);box-shadow:0 0 0 4px #1d2a20,0 0 0 6px #927044,0 18px 35px #000b,inset 0 0 30px #000}
+.nq-tile{border-radius:6px;background:linear-gradient(145deg,#668052,#354c37);box-shadow:inset 0 1px 0 #ffffff20, inset 0 -4px 0 #14271b66;font-size:clamp(17px,3.2vw,30px);text-shadow:0 3px 4px #0009}
+.nq-tile.wall{background:linear-gradient(145deg,#756b57,#39352e);box-shadow:inset 0 2px 0 #ffffff2b,inset 0 -5px 0 #171511}
+.nq-tile.path{background:linear-gradient(145deg,#a17c4e,#65482d);box-shadow:inset 0 1px 0 #fff3,inset 0 -4px 0 #2b1e13}
+.nq-tile.exit{background:radial-gradient(circle,#ffe6a2 0,#b7863d 55%,#55381e 100%);box-shadow:0 0 12px #f5c76899,inset 0 0 0 2px #ffdf8b}
+.nq-tile.player{outline:3px solid #fff0a6;box-shadow:0 0 16px #ffe28c;z-index:1}
+.nq-controls{margin:4px auto;gap:4px;grid-template-columns:repeat(3,42px)}
+.nq-controls button{min-height:36px;border-radius:10px;background:linear-gradient(145deg,#4b5239,#20281f);border-color:#c6a15c;box-shadow:0 3px 0 #10150f;font-size:16px}
+.nq-hint{font-size:10px;opacity:.8}
+.nq-log{min-height:0;max-height:38px;overflow:hidden;padding:6px 9px;margin:0;font-size:11px;line-height:1.25;text-overflow:ellipsis}
+.nq-side{height:fit-content;max-height:100%;overflow:auto;border:1px solid #a9874f;background:linear-gradient(160deg,#24291f,#101612);box-shadow:0 10px 24px #0008}
+.nq-side h3{font-size:15px}
+.nq-item{font-size:11px;background:linear-gradient(120deg,#343323,#1b211a);border-color:#675632}
+#nq-event{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:clamp(8px,2vw,20px);background:rgba(3,7,8,.76);backdrop-filter:blur(8px) saturate(.8);-webkit-backdrop-filter:blur(8px) saturate(.8)}
+#nq-event:empty{display:none}
+#nq-event .nq-battle,#nq-event .nq-panel{width:min(100%,680px);max-height:100%;overflow:hidden;margin:0;padding:clamp(10px,2vw,18px);border:1px solid #e6bd72;border-radius:20px;background:linear-gradient(145deg,#273b2e 0%,#151d1e 52%,#17151b 100%);box-shadow:0 0 0 1px #fff2,0 22px 70px #000e,inset 0 1px 0 #fff3}
+#nq-event .nq-battle-top{font-size:10px}
+#nq-event .nq-duel{padding:8px 10px 10px;background:radial-gradient(ellipse at 50% 65%,#b58b4b33,transparent 66%);border-bottom:1px solid #c49a5a55}
+#nq-event .nq-sprite{height:clamp(55px,10vh,100px);font-size:clamp(36px,7vw,60px)}
+#nq-event .enemy-sprite{font-size:clamp(18px,3vw,26px)}
+#nq-event .nq-battle-question{padding:8px 10px;background:linear-gradient(145deg,#10191a,#14151a);border:1px solid #a9874f88;border-radius:12px}
+#nq-event .nq-battle-question>p{font-size:clamp(12px,2.2vw,16px);line-height:1.35;margin:6px 0 9px}
+#nq-event .nq-answers{grid-template-columns:1fr 1fr;gap:6px}
+#nq-event .nq-answer{padding:8px 9px;border-radius:9px;font-size:clamp(11px,1.8vw,14px);line-height:1.25;background:linear-gradient(145deg,#30372a,#1a2420);border-color:#786441}
+#nq-event .nq-answer span{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:6px;border-radius:6px;background:#b38a4e;color:#17130d;font-weight:900}
+#nq-event .nq-panel p{font-size:13px;line-height:1.4;margin:7px 0}
+#nq-event .nq-panel h3{font-size:19px}
+#nq-event .nq-feedback{font-size:12px;padding:7px;margin-top:7px}
+#nq-event .nq-action{min-height:34px;padding:7px 12px;font-size:12px}
+@media(max-width:700px){
+ #mini-modal.quest-mode{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}
+ #mini-modal.quest-mode>div{width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important}
+ #mini-modal.quest-mode #mini-play{height:calc(100dvh - 58px);max-height:calc(100dvh - 58px);padding:0!important;overflow:hidden!important}
+ .nq-game{height:100%;min-height:0;display:flex;flex-direction:column}
+ .nq-intro{min-height:0;flex:1;grid-template-columns:1fr;padding:18px;gap:10px;overflow:auto}
+ .nq-intro p{font-size:14px;line-height:1.4;margin:7px 0}
+ .nq-intro h2{font-size:42px;margin:8px 0}
+ .nq-story-art{min-height:90px;max-height:90px;font-size:64px}
+ .nq-world{height:auto;flex:1;min-height:0;display:flex;flex-direction:column;padding:5px;gap:4px}
+ .nq-main{flex:1;min-height:0;justify-content:space-evenly}
+ .nq-level-title{font-size:10px;padding:1px 3px}
+ .nq-map{width:min(100%,min(56vh,440px));max-height:calc(100% - 110px);gap:3px;padding:5px;border-radius:12px}
+ .nq-tile{font-size:clamp(15px,4.8vw,25px);border-radius:4px}
+ .nq-controls{grid-template-columns:repeat(3,36px);gap:3px;margin:2px auto}
+ .nq-controls button{min-height:30px;font-size:14px;border-radius:8px}
+ .nq-hint{font-size:9px;line-height:1}
+ .nq-log{max-height:30px;font-size:10px;padding:5px 7px}
+ .nq-side{display:none}
+ #nq-event{position:absolute;inset:0;padding:8px;overflow:hidden}
+ #nq-event .nq-battle,#nq-event .nq-panel{width:100%;max-height:100%;padding:9px;border-radius:16px;overflow:hidden}
+ #nq-event .nq-battle-top{font-size:8px;padding-bottom:5px}
+ #nq-event .nq-duel{padding:5px 3px;gap:4px}
+ #nq-event .nq-sprite{height:55px;font-size:38px}
+ #nq-event .hero-sprite{font-size:42px}
+ #nq-event .nq-combatant>b{font-size:8px;margin:3px 0}
+ #nq-event .nq-combatant small{font-size:8px;margin-top:2px}
+ #nq-event .nq-hp{height:6px}
+ #nq-event .nq-versus{font-size:10px}
+ #nq-event .nq-battle-status{padding:5px 7px;margin:5px 0;font-size:10px;line-height:1.2}
+ #nq-event .nq-battle-question{padding:7px}
+ #nq-event .nq-battle-question .nq-kicker{font-size:8px;letter-spacing:.1em}
+ #nq-event .nq-battle-question>p{font-size:12px;line-height:1.25;margin:5px 0 7px}
+ #nq-event .nq-answers{grid-template-columns:1fr 1fr;gap:5px}
+ #nq-event .nq-answer{padding:7px 6px;font-size:10px;line-height:1.18;min-height:44px}
+ #nq-event .nq-answer span{width:17px;height:17px;margin-right:4px}
+ #nq-event .nq-feedback{font-size:10px;padding:6px;margin-top:5px;line-height:1.25}
+ #nq-event .nq-action{min-height:30px;padding:6px 10px;font-size:10px;margin-top:5px}
+}
+@media(max-height:650px) and (max-width:700px){
+ .nq-map{width:min(100%,min(48vh,360px));max-height:calc(100% - 100px)}
+ #nq-event .nq-sprite{height:42px}
+ #nq-event .nq-battle-question>p{font-size:11px}
+ #nq-event .nq-answer{min-height:38px;padding:5px;font-size:9px}
+}
 </style>
 </head>
 <body>
@@ -1672,8 +1757,8 @@ function nqRender(){
  for(let y=0;y<7;y++){for(let x=0;x<9;x++){
   let cls='grass',glyph='';if(x===0||x===8||y===0||y===6){cls='wall';glyph='🪨';}
   else if((x===3&&y<4)||(x===6&&y>2)){cls='wall';glyph='🌲';}
-  else if(x===7&&y===5){cls='exit';glyph='🚪';}
-  else if(x===2&&y===4){cls='path';glyph='🧰';}
+  else if(x===7&&y===5){cls='exit';glyph=nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length>=3?'🌀':'🔒';}
+  else if(x===2&&y===4&&!nqState.chests.includes(nqState.level)){cls='path';glyph='🧰';}
   else if(x===4&&y===2&&!nqState.relics.includes(nqState.level)){cls='path';glyph='🪙';}
   const foePositions=[[4,1],[5,4],[2,2]],foeIndex=foePositions.findIndex(p=>p[0]===x&&p[1]===y);
   const foeKey=nqState.level+'-'+foeIndex;
@@ -1739,7 +1824,7 @@ function nqAnswer(i){
    const damage=nqState.weapon?2:1;nqState.foeHp=Math.max(0,nqState.foeHp-damage);
    const status=document.getElementById('nq-battle-status');if(status)status.textContent='Direct hit! Your '+(nqState.weapon?'Iron Sword':'Wooden Sword')+' deals '+damage+' damage. '+nqEsc(q.why);
    if(nqState.foeHp<=0){
-    const key=nqState.level+'-'+nqState.question.index;nqState.defeated.push(key);nqState.xp+=nqState.weapon?20:0;
+    const key=nqState.level+'-'+nqState.question.index;if(!nqState.defeated.includes(key))nqState.defeated.push(key);nqState.xp+=nqState.weapon?20:0;
     feedback.innerHTML='<div class="nq-feedback">VICTORY! '+nqEsc(q.why)+'<br><strong>Monster defeated · +'+(nqState.weapon?40:20)+' XP</strong></div><button class="nq-action" onclick="nqCloseEvent()">CLAIM VICTORY</button>';
    }else{
     nqState.battleStep++;const next=(nqState.question.index+nqState.level+nqState.battleStep-1)%NQ_LEVELS[nqState.level].questions.length;
@@ -1753,7 +1838,7 @@ function nqAnswer(i){
   feedback.innerHTML='<div class="nq-feedback bad">Not quite. '+nqEsc(q.why)+'<br><strong>'+(blocked?'Your Oak Shield absorbed the hit.':'One heart lost.')+'</strong> Study the explanation, then try again.</div><button class="nq-action" onclick="nqRetry()">RECOVER & RETRY</button>';
  }
 }
-function nqCloseEvent(){nqState.question=null;document.getElementById('nq-event').innerHTML='';nqRender();}
+function nqCloseEvent(){const event=document.getElementById('nq-event');if(event)event.innerHTML='';nqState.question=null;nqRender();nqLog('Encounter complete. The used object has been cleared from the map. Keep exploring.');}
 function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=1;nqState.y=5;nqState.question=null;nqState.foeHp=null;nqRender();nqLog('The village healer restored your hearts. The challenge remains—use the explanation and try again.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk((nqState.question.index+nqState.level)%NQ_LEVELS[nqState.level].questions.length,nqState.foeName);else nqBoss();}
 function nqPotion(){if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}nqState.potions--;nqState.hp=Math.min(nqState.maxHp,nqState.hp+2);nqRender();nqLog('You used a healing potion and restored two hearts.');}
 function nqBoss(){
