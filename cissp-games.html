@@ -220,7 +220,7 @@ function blasterHud(){
 function br(){
  stop();
  if(!queue.length||blasterState.lives<=0){$('debrief').click();return}
- cur=queue.pop();const s=blasterState;s.round=20-queue.length;
+ cur=queue.pop();const s=blasterState;s.empUntil=0;s.round=20-queue.length;
  const count=s.round>=12?5:4;
  const choices=sh([cur,...sh(P.filter(x=>x.n!==cur.n)).slice(0,count-1)]);
  body.innerHTML=`<div class="stage blaster-stage">
@@ -255,7 +255,7 @@ function shot(el,v){
  const r=$('radar'),t=el.getBoundingClientRect(),rr=r.getBoundingClientRect(),ox=rr.width/2,oy=rr.height-34,tx=t.left-rr.left+t.width/2,ty=t.top-rr.top+t.height/2,dx=tx-ox,dy=ty-oy,d=Math.hypot(dx,dy),a=Math.atan2(dx,-dy)*180/Math.PI;
  $('turret').style.transform=`translateX(-50%) rotate(${a}deg)`;$('beam').style.display='block';$('beam').style.height=d+'px';$('beam').style.transform=`translateX(-50%) rotate(${a}deg)`;
  const ok=v===cur.n;s.shots++;
- if(ok){s.hits++;s.combo++;s.best=Math.max(s.best,s.combo);const multiplier=Math.min(5,Math.floor((s.combo-1)/3)+1);const speedBonus=left>=12?35:left>=7?20:0;const points=100*multiplier+speedBonus;score+=points;el.classList.add('hit');}
+ if(ok){s.hits++;s.combo++;s.best=Math.max(s.best,s.combo);const multiplier=Math.min(5,Math.floor(s.combo/3)+1);const speedBonus=left>=12?35:left>=7?20:0;const points=100*multiplier+speedBonus;score+=points;el.classList.add('hit');}
  else{s.combo=0;s.lives=Math.max(0,s.lives-1);el.classList.add('miss')}
  hud();blasterHud();log(cur.u,'Port '+v,'Port '+cur.n,ok);
  const detail=ok?`Direct hit! <b>+${Math.min(5,Math.floor((s.combo-1)/3)+1)*100+(left>=12?35:left>=7?20:0)} points</b>. ${s.combo>=3?'Combo streak building!':''}`:`Wrong node. Shield integrity reduced. The correct port is <b>${cur.n}</b> (${e(cur.u)}).`;
