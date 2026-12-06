@@ -357,6 +357,50 @@
 @media(max-width:680px){.pg-rescue-main{grid-template-columns:1fr}.pg-board-side{padding:10px}.pg-reactor{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px 10px}.pg-reactor-caption,.pg-reactor-name{grid-column:1/-1}.pg-reactor-ring{grid-row:3/5;width:min(100%,135px);margin:5px auto}.pg-reactor-instruction{grid-column:2;align-self:end}.pg-insert-slot{grid-column:2;align-self:start;width:100%}.pg-stage-track{margin-bottom:8px}.pg-capsule{min-height:68px}}
 @media(max-width:380px){.pg-rescue-metrics span{font-size:8px;padding:6px}.pg-patient-data strong{font-size:13px}.pg-capsule{padding:6px;grid-template-columns:22px 1fr}.pg-capsule>span:nth-child(2){font-size:9px}.pg-capsule-gem{width:21px;height:21px}}
 
+
+/* ===== NCE QUEST: STORY RPG ===== */
+#mini-modal.quest-mode{width:min(1080px,98vw);max-width:1080px;height:min(94dvh,900px);max-height:94dvh;border-color:#b78a45;background:#100e16}
+#mini-modal.quest-mode .modal-top{background:linear-gradient(90deg,#211b16,#17131c);border-color:#6f542d}
+#mini-modal.quest-mode .modal-title{color:#f6d58c}
+#mini-modal.quest-mode .modal-body{padding:0;max-height:calc(94dvh - 65px);overflow:auto}
+.nq-game{--gold:#e9bd68;--leaf:#8fbd78;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#35412d 0,#151c19 45%,#100e16 100%);color:#f7f0df;font-family:Arial,sans-serif}
+.nq-intro{min-height:570px;padding:clamp(22px,5vw,54px);display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;background:linear-gradient(115deg,rgba(12,20,16,.96),rgba(25,23,22,.83)),repeating-linear-gradient(45deg,transparent 0 28px,rgba(233,189,104,.05) 29px 30px)}
+.nq-kicker{color:#e9bd68;font-size:12px;letter-spacing:.22em;font-weight:800}
+.nq-intro h2{font-family:Georgia,serif;font-size:clamp(38px,7vw,76px);line-height:.98;margin:14px 0;color:#fff0c9;text-shadow:0 4px 24px #000}
+.nq-intro p{font-size:18px;line-height:1.6;color:#e1ddcf;max-width:620px}
+.nq-story-art{min-height:300px;border:2px solid #8b6a38;border-radius:48% 48% 18px 18px;background:radial-gradient(circle at 50% 28%,#d4b46d 0 5%,transparent 6%),linear-gradient(160deg,#344c3d 0 35%,#1d2b25 36% 62%,#493923 63%);display:flex;align-items:center;justify-content:center;font-size:clamp(90px,15vw,160px);filter:drop-shadow(0 18px 20px #000);box-shadow:inset 0 0 50px #000}
+.nq-start{background:linear-gradient(#f0d18b,#b47b35);border:2px solid #f6dfa7;border-radius:10px;color:#20170c;padding:14px 22px;font-weight:900;font-size:15px;letter-spacing:.08em;cursor:pointer;box-shadow:0 5px 0 #67451f}
+.nq-start:active{transform:translateY(3px);box-shadow:0 2px 0 #67451f}
+.nq-hud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;background:#191711;border-bottom:1px solid #70552d;position:sticky;top:0;z-index:5}
+.nq-hud strong{color:#f3d38f}.nq-stat{border:1px solid #6e5833;border-radius:8px;padding:6px 9px;background:#282218;font-size:13px}
+.nq-world{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:12px;padding:12px;max-width:1000px;margin:auto}
+.nq-main{min-width:0}.nq-level-title{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 2px;color:#f3d38f;font-weight:800}
+.nq-map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding:7px;border:2px solid #76572f;border-radius:12px;background:#0b100d;box-shadow:0 10px 25px #0008;aspect-ratio:9/7}
+.nq-tile{display:flex;align-items:center;justify-content:center;min-width:0;border-radius:4px;background:linear-gradient(145deg,#536b45,#314532);font-size:clamp(14px,3vw,26px);position:relative}
+.nq-tile.wall{background:linear-gradient(135deg,#554b3c,#2b2824);box-shadow:inset 0 0 0 2px #776348}
+.nq-tile.path{background:linear-gradient(135deg,#8c7045,#5a432b)}
+.nq-tile.exit{background:linear-gradient(135deg,#d2ae5b,#745020);box-shadow:inset 0 0 0 2px #f3d68e}
+.nq-tile.player{outline:2px solid #fff0ad;z-index:1}
+.nq-side{border:1px solid #6b542f;border-radius:12px;background:#1b1a14;padding:12px;align-self:start}
+.nq-side h3{font:700 17px Georgia,serif;color:#f3d38f;margin:0 0 8px}
+.nq-side p{font-size:13px;line-height:1.45;color:#ded8c8}
+.nq-inventory{display:grid;gap:7px}.nq-item{padding:7px;border-radius:7px;background:#2c281d;border:1px solid #62502e;font-size:13px}
+.nq-controls{display:grid;grid-template-columns:repeat(3,48px);gap:5px;justify-content:center;margin:12px auto}
+.nq-controls button,.nq-action{border:1px solid #96713c;background:linear-gradient(#413723,#262116);color:#ffe6ae;border-radius:8px;min-height:42px;font-size:18px;font-weight:800;cursor:pointer}
+.nq-controls button:active,.nq-action:active{background:#69512b}
+.nq-controls .empty{visibility:hidden}
+.nq-hint{color:#d6c8a7;font-size:12px;text-align:center}
+.nq-log{min-height:42px;padding:10px 12px;border-radius:8px;background:#101711;border:1px solid #3d5940;color:#d9e7ce;font-size:14px;line-height:1.4;margin-top:8px}
+.nq-panel{margin:12px;padding:16px;border:1px solid #a17b43;border-radius:12px;background:linear-gradient(145deg,#262318,#151812);box-shadow:0 12px 35px #0009}
+.nq-panel h3{font:700 22px Georgia,serif;color:#f6d58c;margin:0 0 8px}
+.nq-panel p{line-height:1.5;color:#e7e0cf}
+.nq-answers{display:grid;gap:8px}.nq-answer{padding:11px;text-align:left;border:1px solid #76603a;border-radius:9px;background:#24271d;color:#fff4d9;font-size:15px;cursor:pointer}.nq-answer:hover{border-color:#f3d38f;background:#383421}
+.nq-feedback{padding:10px;border-left:4px solid #91bd75;background:#18251b;margin-top:10px;line-height:1.5;color:#e7f1dc}
+.nq-feedback.bad{border-color:#d98272;background:#2b1b1a}
+.nq-panel .nq-action{padding:10px 16px;font-size:14px;margin-top:10px}
+.nq-boss{border-color:#b45a4e;background:linear-gradient(145deg,#351c1b,#171311)}
+.nq-ending{text-align:center;padding:36px 20px}.nq-ending h2{font:700 clamp(32px,6vw,54px) Georgia,serif;color:#f5d68f}
+@media(max-width:700px){#mini-modal.quest-mode{width:100%;height:100dvh;max-height:100dvh;border-radius:0}#mini-modal.quest-mode .modal-body{max-height:calc(100dvh - 60px)}.nq-intro{grid-template-columns:1fr;min-height:0}.nq-story-art{min-height:170px;max-height:190px}.nq-world{grid-template-columns:1fr;padding:8px}.nq-side{order:2}.nq-map{gap:2px;padding:4px}.nq-tile{font-size:clamp(12px,4vw,22px)}.nq-hud{position:relative}.nq-side{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-side h3{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -368,10 +412,10 @@
 
 <section class="intro" aria-labelledby="arcade-title">
 <div class="eyebrow">Remember Key Exam Details Through Gaming</div>
-<h1 id="arcade-title">NCE Tactical <span>Arcade</span></h1>
+<h1 id="arcade-title">NCE <span>Adventure Games</span></h1>
 <p>Interactive NCE clinical games developed by Jesse—practice ethics, differential diagnosis, counseling theorists, psychopharmacology, and psychometrics until you master them all.</p>
 <div class="intro-actions">
-  <button type="button" class="share-btn" onclick="shareGame()">↗ Share Arcade</button>
+  <button type="button" class="share-btn" onclick="shareGame()">↗ Share NCE Games</button>
 </div>
 </section>
 
@@ -421,14 +465,14 @@
     </div>
   </button>
 
-  <button type="button" class="game-selector-card" onclick="openMini('ncc')">
+  <button type="button" class="game-selector-card" onclick="openMini('quest')">
     <div>
       <div class="game-card-top">
-        <div class="game-icon-badge" aria-hidden="true">🏆</div>
+        <div class="game-icon-badge" aria-hidden="true">🗡️</div>
         <span class="game-play-pill">Play →</span>
       </div>
-      <div class="game-title">Who Wants to Be an NCC</div>
-      <div class="game-desc"><strong>All CACREP Areas.</strong> Climb the National Certified Counselor ladder across core exam domains.</div>
+      <div class="game-title">NCE Quest</div>
+      <div class="game-desc"><strong>Five story-driven worlds.</strong> Explore, collect gear, battle monsters, and use NCE knowledge to rescue the princess.</div>
     </div>
   </button>
 
@@ -1426,7 +1470,7 @@ function openMini(id) {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    if (id === 'theorist') { tgStart(); return; }
+    if (id === 'quest') { startNceQuest(); return; }\n    if (id === 'theorist') { tgStart(); return; }
     if (id === 'pharm') { pgStart(); return; }
     if (id === 'dsm') {
       restartDsmDetective();
@@ -1449,13 +1493,13 @@ function openMini(id) {
   }
 }
 function closeMini() {
-  if (miniId === 'pharm') pgStopClock();
+  if (miniId === 'pharm') pgStopClock();\n  if (miniId === 'quest') stopNceQuest();
   const modal = document.getElementById('mini-modal');
   if (modal) { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
   document.body.style.overflow = '';
 }
 function restartMini() {
-  if (miniId === 'pharm') { pgRestart(); return; }
+  if (miniId === 'quest') { startNceQuest(); return; }\n  if (miniId === 'pharm') { pgRestart(); return; }
   if (miniId === 'theorist') { tgStart(); return; }
   if (miniId === 'dsm') { restartDsmDetective(); return; }
   miniIdx = 0; miniScore = 0; miniLives = 3; renderMini();
@@ -1554,6 +1598,139 @@ function renderMini() {
     }
   });
 })();
+
+/* ===== NCE QUEST RPG ENGINE ===== */
+const NQ_LEVELS = [
+ {name:"The Whispering Woods",skill:"Ethics & Professional Practice",intro:"A village counselor has been cursed by the Briar Wraith. Learn how to protect clients, respect confidentiality, and act when safety is at risk.",boss:"Briar Wraith",foes:["Moss Goblin","Rumor Sprite","Thorn Wolf"],loot:"Counselor's Compass",questions:[
+ {q:"A client says they have a specific plan to seriously hurt an identifiable person. What should the counselor do FIRST?",o:["Promise to keep it secret","Assess the immediacy of the threat and follow safety law and policy","End the session and wait","Call the client's employer"],a:1,why:"A specific threat calls for prompt risk assessment and protective action. Confidentiality has legal and ethical limits when serious danger is present; exact duties vary by jurisdiction."},
+ {q:"What is the main purpose of informed consent?",o:["Explain the counseling process, risks, fees, and limits of confidentiality","Guarantee the client will improve","Get permission to share every detail with family","Replace clinical documentation"],a:0,why:"Informed consent helps clients make an informed choice. Explain services, risks and benefits, fees, records, and confidentiality limits in language they understand."},
+ {q:"A counselor realizes a personal relationship with a client could affect professional judgment. What is the best response?",o:["Ignore it","Explore the risk, seek supervision, set boundaries, and consider referral if needed","Ask the client to manage the boundary","Post about it online"],a:1,why:"The counselor is responsible for managing boundaries. Consultation, documentation, clear limits, and referral when the client's welfare cannot be protected are appropriate."},
+ {q:"A client asks the counselor to keep records secret from the client forever. What should the counselor explain?",o:["Clients can never access records","Record access and exceptions are governed by applicable law and professional rules","The counselor may destroy records anytime","Only insurance companies decide"],a:1,why:"Access rights and exceptions depend on law and professional standards. Explain the policy accurately; do not promise absolute secrecy."}]},
+ {name:"The Mirror Marsh",skill:"Assessment & Career Development",intro:"The Mirror Marsh changes shape around every traveler. Use sound assessment principles and career-development knowledge to find the safe path.",boss:"The Reflection Keeper",foes:["Mirror Mite","Fog Stalker","Marsh Siren"],loot:"Lens of Evidence",questions:[
+ {q:"A test gives very similar results when repeated under similar conditions. This is evidence of:",o:["Reliability","Validity","Cultural fairness by itself","A diagnosis"],a:0,why:"Reliability is consistency. A reliable test is not automatically valid; validity asks whether evidence supports the intended interpretation and use."},
+ {q:"A counselor wants to know whether an assessment measures what it claims to measure. Which concept matters most?",o:["Test length","Validity","Popularity","The client's age alone"],a:1,why:"Validity concerns evidence supporting the meaning and use of scores. Consider the purpose, population, and limits of the assessment."},
+ {q:"A client is exploring careers by trying short work experiences and comparing them with personal interests. This is an example of:",o:["Career exploration","A fixed trait diagnosis","A projective test","Crisis intervention"],a:0,why:"Career exploration gathers real-world information about interests, skills, values, and work environments before making decisions."},
+ {q:"A score is 1 standard deviation above the mean. On a standard normal curve, its z-score is:",o:["-1","0","+1","+2"],a:2,why:"A z-score tells how many standard deviations a score is from the mean. Positive one means one standard deviation above the mean."}]},
+ {name:"The Ember Mountains",skill:"Human Growth & Development",intro:"The mountain clans are divided by age-old misunderstandings. Recognize developmental tasks, attachment, and the influence of culture and context.",boss:"The Stone Colossus",foes:["Ash Imp","Cinder Drake","Ridge Troll"],loot:"Chronicle of Growth",questions:[
+ {q:"A toddler repeatedly checks that a caregiver is nearby while exploring a room. This most closely reflects:",o:["Attachment behavior","Formal operations","Career maturity","Moral injury"],a:0,why:"Attachment describes the emotional bond that supports safety and exploration. A secure base allows a child to explore and return for reassurance."},
+ {q:"Piaget's formal operational stage is most associated with the ability to:",o:["Use only reflexes","Think abstractly and consider hypothetical possibilities","Learn object permanence only","Develop basic trust"],a:1,why:"Formal operational thinking includes abstract reasoning, hypotheses, and systematic consideration of possibilities."},
+ {q:"A lifespan perspective emphasizes that development:",o:["Stops after adolescence","Is shaped by biological, psychological, social, and cultural influences across life","Is identical for every person","Depends only on parenting"],a:1,why:"Development is lifelong and multidimensional. Context, culture, relationships, biology, and life events all matter."},
+ {q:"A counselor should understand a client's behavior in the context of:",o:["One theory only","The client's developmental stage, culture, environment, and individual history","A stereotype about their age group","A single test score"],a:1,why:"Avoid reducing people to a stage or stereotype. Integrate developmental knowledge with the client's unique context."}]},
+ {name:"The Sunken Archive",skill:"Counseling & Group Work",intro:"Ancient halls contain the teachings of counseling pioneers. Match the client's needs with sound theory, group leadership, and evidence-informed practice.",boss:"The Archivist of Doubt",foes:["Theory Wisp","Silence Golem","Echo Bat"],loot:"Sage's Staff",questions:[
+ {q:"A counselor helps a client identify and challenge an unhelpful thought, then practice a more balanced one. Which approach is this?",o:["Cognitive behavioral therapy","Psychoanalysis only","Reality therapy only","Person-centered reflection only"],a:0,why:"CBT connects thoughts, feelings, and behaviors. Clients learn to notice and evaluate unhelpful thinking and practice new behaviors."},
+ {q:"In person-centered counseling, the counselor's accurate empathy, genuineness, and unconditional positive regard are:",o:["Core therapeutic conditions","A form of punishment","A diagnostic test","Group screening rules"],a:0,why:"Carl Rogers emphasized empathy, congruence (genuineness), and unconditional positive regard as central therapeutic conditions."},
+ {q:"During the early stage of a counseling group, the leader should primarily:",o:["Establish purpose, expectations, safety, and group norms","Force members to disclose secrets","Avoid explaining confidentiality","End the group immediately"],a:0,why:"Early group work builds safety and structure. Clarify goals, informed consent, confidentiality limits, expectations, and participation."},
+ {q:"A counselor compares outcomes before and after an intervention and considers other explanations for change. This reflects:",o:["Evidence-informed evaluation","A guarantee of causation","A projective technique","A diagnosis"],a:0,why:"Evaluation asks whether an intervention is helping and considers measurement quality, context, and alternative explanations."}]},
+ {name:"The Shadow King's Citadel",skill:"Research, Diagnosis & Integration",intro:"The princess is held in the Citadel. The Shadow King uses misleading clues. Combine diagnosis, research literacy, and clinical judgment to reach the throne room.",boss:"The Shadow King",foes:["Label Thief","False-Cause Shade","Night Sentinel"],loot:"Crown of Clinical Wisdom",questions:[
+ {q:"A client has symptoms that overlap with several disorders. What should the counselor do?",o:["Choose the first label that comes to mind","Gather more history, assess duration and impairment, and consider differential diagnoses","Diagnose from one symptom","Ignore medical and substance factors"],a:1,why:"Differential diagnosis requires a careful history, symptom pattern, duration, impairment, context, and consideration of medical or substance-related causes."},
+ {q:"A study finds that two variables are correlated. What can you conclude?",o:["One definitely caused the other","They are associated, but correlation alone does not establish causation","The result must be false","The variables are identical"],a:1,why:"Correlation shows association, not cause. Third variables, directionality, and study design matter."},
+ {q:"A counselor notices a client's symptoms may be related to a medical condition or medication. What is appropriate?",o:["Make medication changes","Coordinate with qualified medical providers with appropriate consent","Tell the client to stop medication","Ignore the possibility"],a:1,why:"Counselors do not prescribe or change medication. Coordinate care with qualified providers and stay within scope of practice."},
+ {q:"Which statement best describes a sound diagnosis?",o:["It is based on a single behavior","It integrates symptom criteria, duration, distress or impairment, context, and rule-outs","It never changes","It replaces the client's story"],a:1,why:"Diagnosis is a clinical judgment based on a full assessment. Consider criteria, duration, impairment, culture, context, and alternative explanations."}]}
+];
+let nqState=null,nqKeyHandler=null;
+function nqEsc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function startNceQuest(){
+ const modal=document.getElementById('mini-modal'),body=modal&&modal.querySelector('.modal-body'),title=document.getElementById('mini-title');
+ if(!modal||!body) return;
+ modal.classList.add('quest-mode');title.textContent='NCE Quest · A Counselor’s Journey';
+ nqState={level:0,x:1,y:5,hp:5,maxHp:5,xp:0,weapon:0,shield:false,potions:1,defeated:[],chests:[],question:null,feedback:null,locked:false,won:false};
+ body.innerHTML='<div class="nq-game" id="nq-root"><section class="nq-intro"><div><div class="nq-kicker">A STORY-DRIVEN NCE LEARNING ADVENTURE</div><h2>NCE<br>QUEST</h2><p>The Shadow King has stolen the Princess of Evervale and sealed the five roads to her castle. You are a young guardian chosen to bring her home. Your sword can defeat monsters—but only your counseling knowledge can break the seals.</p><p>Explore each world, find helpful gear, face creatures, and solve real-world NCE-style challenges. Every answer teaches you why a choice is best.</p><button class="nq-start" onclick="nqBegin()">BEGIN THE QUEST</button></div><div class="nq-story-art" aria-label="A brave adventurer setting out to rescue a princess">🛡️⚔️</div></section></div>';
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function nqBegin(){nqRender();}
+function nqRender(){
+ const root=document.getElementById('nq-root');if(!root||!nqState)return;
+ const L=NQ_LEVELS[nqState.level],map=[];
+ for(let y=0;y<7;y++){for(let x=0;x<9;x++){
+  let cls='grass',glyph='';if(x===0||x===8||y===0||y===6){cls='wall';glyph='🪨';}
+  else if((x===3&&y<4)||(x===6&&y>2)){cls='wall';glyph='🌲';}
+  else if(x===7&&y===5){cls='exit';glyph='🚪';}
+  else if(x===2&&y===4){cls='path';glyph='🧰';}
+  else if(x===4&&y===2){cls='path';glyph='🪙';}
+  const foeIndex=(y*9+x)%3,foePos=[[4,1],[5,4],[2,2]][foeIndex];
+  const foeKey=nqState.level+'-'+foeIndex;
+  if(x===foePos[0]&&y===foePos[1]&&!nqState.defeated.includes(foeKey)){glyph=['👹','🦇','🐺'][foeIndex];cls='path';}
+  if(x===2&&y===4&&!nqState.chests.includes(nqState.level)){glyph='🧰';cls='path';}
+  if(x===nqState.x&&y===nqState.y){glyph='🧝';cls='player';}
+  map.push('<div class="nq-tile '+cls+'" data-x="'+x+'" data-y="'+y+'">'+glyph+'</div>');
+ }}
+ const defeatedCount=nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length;
+ const allFoes=defeatedCount>=3;
+ root.innerHTML='<div class="nq-hud"><strong>🗡️ NCE QUEST</strong><span class="nq-stat">❤️ '+nqState.hp+'/'+nqState.maxHp+'</span><span class="nq-stat">⭐ XP '+nqState.xp+'</span><span class="nq-stat">⚔️ '+(nqState.weapon? 'Iron Sword':'Wooden Sword')+'</span><span class="nq-stat">🧪 '+nqState.potions+'</span></div><div class="nq-world"><main class="nq-main"><div class="nq-level-title"><span>WORLD '+(nqState.level+1)+' / 5 · '+L.name+'</span><span>'+defeatedCount+'/3 creatures</span></div><div class="nq-map" role="img" aria-label="Top-down adventure map">'+map.join('')+'</div><div class="nq-controls"><span class="empty"></span><button onclick="nqMove(0,-1)" aria-label="Move up">▲</button><span class="empty"></span><button onclick="nqMove(-1,0)" aria-label="Move left">◀</button><button onclick="nqMove(0,1)" aria-label="Move down">▼</button><button onclick="nqMove(1,0)" aria-label="Move right">▶</button></div><div class="nq-hint">Move with arrow keys / WASD or the controls. Walk into a creature to battle.</div><div class="nq-log" id="nq-log">'+nqEsc(L.intro)+'</div><div id="nq-event"></div></main><aside class="nq-side"><h3>Hero’s Pack</h3><div class="nq-inventory"><div class="nq-item">🗡️ '+(nqState.weapon?'Iron Sword · +1 strength':'Wooden Sword · starter gear')+'</div><div class="nq-item">🛡️ '+(nqState.shield?'Oak Shield · blocks one hit':'No shield yet')+'</div><div class="nq-item">🧪 Healing potion × '+nqState.potions+'</div><div class="nq-item">📜 '+nqEsc(L.loot)+(nqState.chests.includes(nqState.level)?' · found':' · hidden')+'</div></div><h3 style="margin-top:16px">NCE skill</h3><p>'+nqEsc(L.skill)+'</p><p>Defeat all three creatures, then challenge the guardian at the golden gate. A wrong answer costs a heart; the explanation teaches the concept.</p><button class="nq-action" onclick="nqPotion()" style="width:100%">USE HEALING POTION</button></aside></div>';
+ if(nqState.question)nqQuestionPanel();
+ if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);
+ nqKeyHandler=e=>{if(!document.getElementById('nq-root')||nqState.question)return;const k=e.key.toLowerCase();const m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(m){e.preventDefault();nqMove(m[0],m[1]);}};
+ document.addEventListener('keydown',nqKeyHandler);
+}
+function nqMove(dx,dy){
+ if(!nqState||nqState.question||nqState.won)return;
+ const x=nqState.x+dx,y=nqState.y+dy;if(x<1||x>7||y<1||y>5)return;
+ if((x===3&&y<4)||(x===6&&y>2))return;
+ nqState.x=x;nqState.y=y;
+ if(x===2&&y===4&&!nqState.chests.includes(nqState.level)){nqState.question={type:'chest',index:0};nqChest();}
+ else{
+ const foes=[[4,1],[5,4],[2,2]],idx=foes.findIndex(p=>p[0]===x&&p[1]===y),key=nqState.level+'-'+idx;
+ if(idx>=0&&!nqState.defeated.includes(key)){nqState.question={type:'foe',index:idx};nqBattle();}
+ else if(x===7&&y===5){if(nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length<3){nqLog('The gate is sealed. Defeat all three creatures first.');}else nqBoss();}
+ else nqRender();
+ }
+}
+function nqLog(t){const el=document.getElementById('nq-log');if(el)el.textContent=t;}
+function nqChest(){
+ const root=document.getElementById('nq-event');if(!root)return;
+ root.innerHTML='<section class="nq-panel"><h3>🧰 A traveler’s chest!</h3><p>A small chest bears an inscription: “Wisdom is the key that opens every lock.” Answer this NCE question to claim the treasure.</p><button class="nq-action" onclick="nqAsk(0)">OPEN THE CHEST</button></section>';
+}
+function nqBattle(){
+ const L=NQ_LEVELS[nqState.level],foe=['Moss Goblin','Fog Bat','Thorn Wolf'][nqState.question.index];
+ nqAsk((nqState.question.index+nqState.level)%L.questions.length,foe);
+}
+function nqAsk(qi,foe){
+ const L=NQ_LEVELS[nqState.level],q=L.questions[qi];nqState.question.q=q;
+ const root=document.getElementById('nq-event');if(!root)return;
+ root.innerHTML='<section class="nq-panel"><div class="nq-kicker">'+(foe?'MONSTER ENCOUNTER':'TREASURE CHALLENGE')+'</div><h3>'+(foe?'⚔️ '+nqEsc(foe)+' blocks your path':'📜 A riddle guards the chest')+'</h3><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
+}
+function nqQuestionPanel(){}
+function nqAnswer(i){
+ if(!nqState||!nqState.question)return;
+ const q=nqState.question.q,correct=i===q.a,feedback=document.getElementById('nq-feedback');
+ document.querySelectorAll('.nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor='#8fbd78';if(j===i&&!correct)b.style.borderColor='#d98272';});
+ if(correct){
+  nqState.xp+=20;
+  if(nqState.question.type==='chest'){
+   nqState.chests.push(nqState.level);if(!nqState.weapon)nqState.weapon=1;else if(!nqState.shield)nqState.shield=true;else nqState.potions++;
+   feedback.innerHTML='<div class="nq-feedback">Correct! '+nqEsc(q.why)+'<br><strong>Treasure found:</strong> '+nqEsc(NQ_LEVELS[nqState.level].loot)+'. Your gear has improved.</div><button class="nq-action" onclick="nqCloseEvent()">CONTINUE</button>';
+  }else{
+   const key=nqState.level+'-'+nqState.question.index;nqState.defeated.push(key);
+   feedback.innerHTML='<div class="nq-feedback">Monster defeated! '+nqEsc(q.why)+'<br><strong>+20 XP</strong></div><button class="nq-action" onclick="nqCloseEvent()">CONTINUE</button>';
+  }
+ }else{
+  nqState.hp--;feedback.innerHTML='<div class="nq-feedback bad">Not quite. '+nqEsc(q.why)+'<br><strong>One heart lost.</strong> Study the explanation, then try again when you are ready.</div><button class="nq-action" onclick="nqRetry()">TRY AGAIN</button>';
+ }
+}
+function nqCloseEvent(){nqState.question=null;document.getElementById('nq-event').innerHTML='';nqRender();}
+function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=1;nqState.y=5;nqState.question=null;nqRender();nqLog('The village healer restored your hearts. The challenge remains—use the explanation and try again.');return;}if(nqState.question.type==='chest')nqChest();else nqBattle();}
+function nqPotion(){if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}nqState.potions--;nqState.hp=Math.min(nqState.maxHp,nqState.hp+2);nqRender();nqLog('You used a healing potion and restored two hearts.');}
+function nqBoss(){
+ const L=NQ_LEVELS[nqState.level];nqState.question={type:'boss',index:0};const q=L.questions[(nqState.level+2)%L.questions.length];
+ nqState.question.q=q;const root=document.getElementById('nq-event');root.innerHTML='<section class="nq-panel nq-boss"><div class="nq-kicker">WORLD GUARDIAN</div><h3>👑 '+nqEsc(L.boss)+'</h3><p>The guardian roars: “Show me that you understand '+nqEsc(L.skill)+'!”</p><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqBossAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
+}
+function nqBossAnswer(i){
+ const q=nqState.question.q,feedback=document.getElementById('nq-feedback'),ok=i===q.a;
+ document.querySelectorAll('.nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.style.borderColor='#8fbd78';});
+ if(!ok){nqState.hp--;feedback.innerHTML='<div class="nq-feedback bad">The guardian blocks your strike. '+nqEsc(q.why)+' One heart lost.</div><button class="nq-action" onclick="nqBossRetry()">FACE THE GUARDIAN AGAIN</button>';return;}
+ nqState.xp+=50;feedback.innerHTML='<div class="nq-feedback">The guardian falls! '+nqEsc(q.why)+'<br><strong>+50 XP · '+nqEsc(L.loot)+' earned</strong></div><button class="nq-action" onclick="nqNextLevel()">ENTER THE NEXT WORLD</button>';
+}
+function nqBossRetry(){if(nqState.hp<=0)nqState.hp=nqState.maxHp;nqState.question=null;nqRender();nqBoss();}
+function nqNextLevel(){
+ nqState.level++;nqState.question=null;
+ if(nqState.level>=NQ_LEVELS.length){nqVictory();return;}
+ nqState.x=1;nqState.y=5;nqRender();nqLog(NQ_LEVELS[nqState.level].intro);
+}
+function nqVictory(){
+ const root=document.getElementById('nq-root');if(!root)return;
+ root.innerHTML='<section class="nq-ending"><div style="font-size:78px">🏰👸🛡️</div><div class="nq-kicker">THE FIVE WORLDS ARE FREE</div><h2>You rescued the Princess!</h2><p>The Shadow King’s curse is broken. Evervale celebrates its new guardian—not because you memorized every answer, but because you learned how to think like a counselor.</p><p><strong>Final score: '+nqState.xp+' XP</strong></p><p>You practiced ethics, assessment and career development, human growth, counseling and group work, research, diagnosis, and clinical integration.</p><button class="nq-start" onclick="startNceQuest()">PLAY THE QUEST AGAIN</button> <button class="nq-action" onclick="closeMini()">RETURN TO NCE GAMES</button></section>';
+}
+function stopNceQuest(){if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);nqKeyHandler=null;const m=document.getElementById('mini-modal');if(m)m.classList.remove('quest-mode');nqState=null;}
 </script>
 </body>
 </html>
