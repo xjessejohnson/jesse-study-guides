@@ -719,6 +719,19 @@
 .nq-hint{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;line-height:1.35}
 .nq-hint span:first-child{color:#d6c89f}
 .nq-hint span:last-child{color:#f0d18a;font-weight:900;white-space:nowrap}
+
+.nq-mechanism{margin:12px 0;padding:12px;border:1px solid #85734d;border-radius:12px;background:linear-gradient(145deg,#111a15,#263328)}
+.nq-mechanism-status{text-align:center;color:#f3d28b;font:900 11px monospace;letter-spacing:.08em;margin-bottom:10px}
+.nq-mechanism-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.nq-mechanism-button{min-width:0;min-height:88px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:7px 4px;border:1px solid #8d895d;border-radius:9px;background:linear-gradient(145deg,#3d4b34,#1a251d);color:#f8edce;touch-action:manipulation}
+.nq-mechanism-button span{font-size:28px;color:#e7d08c;text-shadow:0 0 10px #e3c87866}
+.nq-mechanism-button b{font-size:10px;line-height:1.2;text-align:center}
+.nq-mechanism.mirror .nq-mechanism-button{background:linear-gradient(145deg,#34505b,#192b32);border-color:#7cb8c0}
+.nq-mechanism.valve .nq-mechanism-button{background:linear-gradient(145deg,#64432b,#2c2118);border-color:#d18b52}
+.nq-mechanism.archive .nq-mechanism-button{background:linear-gradient(145deg,#55472e,#29241b);border-color:#c0a56b}
+.nq-mechanism.ward .nq-mechanism-button{background:linear-gradient(145deg,#4b355d,#211b2c);border-color:#a88bd2}
+.nq-mechanism-trace{min-height:28px;margin-top:10px;text-align:center;color:#e7d08c;font:900 11px monospace;letter-spacing:.06em;overflow-wrap:anywhere}
+@media(max-width:390px){.nq-mechanism{padding:8px}.nq-mechanism-button{min-height:76px}.nq-mechanism-button b{font-size:9px}}
 </style>
 </head>
 <body>
@@ -2104,16 +2117,37 @@ function nqClaimSecret(i){
  else{nqState.hp=Math.max(1,nqState.hp-0.5);if(root)root.innerHTML='<div class="nq-feedback bad">That relic is trapped. '+nqEsc(room.why)+'<br><strong>One half-heart lost. The chamber’s treasure remains yours to claim.</strong></div>';}
  const b=document.createElement('button');b.className='nq-action';b.textContent='RETURN TO THE MAP';b.onclick=()=>{nqState.question=null;nqState.secretRoomData=null;nqRender();nqLog(i===room.correct?'Secret chamber cleared. You found '+NQ_EXPEDITIONS[nqState.level].treasure+'.':'The chamber settles. You may search again.');};root.appendChild(b);
 }
+
+const NQ_PUZZLE_MECHANICS=[
+ {name:"Rootsong Sequence",instruction:"Follow the firefly trail. Activate the roots in this order: LEFT → RIGHT → CENTER.",actions:["LEFT ROOT","CENTER ROOT","RIGHT ROOT"],sequence:[0,2,1],kind:"root"},
+ {name:"Mirror Alignment",instruction:"Turn the marsh mirrors in the moonbeam's order: CENTER → RIGHT → LEFT.",actions:["LEFT MIRROR","CENTER MIRROR","RIGHT MIRROR"],sequence:[1,2,0],kind:"mirror"},
+ {name:"Pressure Valve Rhythm",instruction:"Cool the forge by closing the vents in pulse order: RIGHT → LEFT → CENTER.",actions:["LEFT VALVE","CENTER VALVE","RIGHT VALVE"],sequence:[2,0,1],kind:"valve"},
+ {name:"Archive Chronology",instruction:"Restore the lost passage by activating its fragments in order: FIRST → THIRD → SECOND.",actions:["FIRST TABLET","SECOND TABLET","THIRD TABLET"],sequence:[0,2,1],kind:"archive"},
+ {name:"Royal Ward Breaker",instruction:"Break the guardian ward in its marked order: RIGHT → CENTER → LEFT.",actions:["LEFT WARD","CENTER WARD","RIGHT WARD"],sequence:[2,1,0],kind:"ward"}
+];
 function nqShowExpeditionPuzzle(){
- const e=NQ_EXPEDITIONS[nqState.level],root=document.getElementById('nq-event');if(!root)return;nqState.question={type:'expedition'};
- root.innerHTML='<section class="nq-panel nq-expedition-panel"><div class="nq-kicker">WORLD DISCOVERY · '+e.theme.toUpperCase()+'</div><h3>'+e.glyph+' '+nqEsc(e.title)+'</h3><p>'+nqEsc(e.clue)+'</p><div class="nq-expedition-answers">'+e.answers.map((v,i)=>'<button class="nq-answer" onclick="nqSolveExpedition('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-expedition-feedback"></div></section>';
+ const e=NQ_EXPEDITIONS[nqState.level],m=NQ_PUZZLE_MECHANICS[nqState.level],root=document.getElementById('nq-event');if(!root)return;
+ nqState.question={type:'expedition'};nqState.expeditionSequence=[];
+ const symbols=m.kind==='root'?['♧','♧','♧']:m.kind==='mirror'?['◩','◩','◩']:m.kind==='valve'?['◉','◉','◉']:m.kind==='archive'?['▤','▤','▤']:['✥','✥','✥'];
+ root.innerHTML='<section class="nq-panel nq-expedition-panel"><div class="nq-kicker">WORLD MECHANISM · '+e.theme.toUpperCase()+'</div><h3>'+e.glyph+' '+nqEsc(e.title)+'</h3><p>'+nqEsc(m.instruction)+'</p><div class="nq-mechanism '+m.kind+'"><div class="nq-mechanism-status" id="nq-mechanism-status">Sequence: 0 / 3</div><div class="nq-mechanism-actions">'+m.actions.map((v,i)=>'<button class="nq-mechanism-button" onclick="nqExpeditionAction('+i+')"><span>'+symbols[i]+'</span><b>'+nqEsc(v)+'</b></button>').join('')+'</div><div class="nq-mechanism-trace" id="nq-mechanism-trace">◇　◇　◇</div></div><div id="nq-expedition-feedback"></div></section>';
 }
-function nqSolveExpedition(i){
- const e=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition,root=document.getElementById('nq-expedition-feedback'),ok=i===e.correct;
- document.querySelectorAll('.nq-expedition-answers .nq-answer').forEach((b,j)=>{b.disabled=true;if(j===e.correct)b.classList.add('is-right');if(j===i&&!ok)b.classList.add('is-wrong');});
- if(ok){ex.puzzleSolved=true;ex.secretOpen=true;nqState.xp+=25;if(root)root.innerHTML='<div class="nq-feedback">The mechanism clicks open. '+nqEsc(e.lesson)+'<br><strong>+25 XP · A hidden passage has opened on your map.</strong></div>';}
- else if(root)root.innerHTML='<div class="nq-feedback bad">The mechanism remains sealed. '+nqEsc(e.lesson)+'<br><strong>Study the clue and try again.</strong></div>';
- const btn=document.createElement('button');btn.className='nq-action';btn.textContent='RETURN TO EXPLORATION';btn.onclick=()=>{nqState.question=null;nqRender();nqLog(ok?'You hear stone grind beneath the floor. A secret passage is now open.':'The mechanism waits for a better answer.');};root.appendChild(btn);
+function nqExpeditionAction(i){
+ const m=NQ_PUZZLE_MECHANICS[nqState.level],seq=nqState.expeditionSequence||(nqState.expeditionSequence=[]),root=document.getElementById('nq-expedition-feedback');
+ if(seq.length>=3)return;seq.push(i);
+ const status=document.getElementById('nq-mechanism-status'),trace=document.getElementById('nq-mechanism-trace');
+ if(status)status.textContent='Sequence: '+seq.length+' / 3';
+ if(trace)trace.textContent=seq.map(v=>m.actions[v].replace(/ .*/, '')).join(' → ')+'  '+(seq.length<3?'→  ◇':'');
+ if(seq[seq.length-1]!==m.sequence[seq.length-1]){
+  nqState.expeditionSequence=[];if(status)status.textContent='Sequence reset · try again';if(trace)trace.textContent='◇　◇　◇';
+  if(root)root.innerHTML='<div class="nq-feedback bad">The mechanism slips out of alignment. Read the environmental clue and try the sequence again.</div>';return;
+ }
+ if(seq.length===3)nqCompleteExpeditionPuzzle();
+}
+function nqCompleteExpeditionPuzzle(){
+ const e=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition,root=document.getElementById('nq-expedition-feedback');
+ ex.puzzleSolved=true;ex.secretOpen=true;nqState.xp+=25;
+ if(root)root.innerHTML='<div class="nq-feedback">The mechanism locks into place. '+nqEsc(e.lesson)+'<br><strong>+25 XP · A hidden passage opens on your map.</strong></div>';
+ const b=document.createElement('button');b.className='nq-action';b.textContent='RETURN TO EXPLORATION';b.onclick=()=>{nqState.question=null;nqRender();nqLog('You solved '+e.title+'. The hidden passage is now open.');};root.appendChild(b);
 }
 function nqLog(t){const el=document.getElementById('nq-log');if(el)el.textContent=t;}
 function nqChest(){
