@@ -217,6 +217,55 @@
 @keyframes pgPulse{50%{transform:scale(1.1);filter:brightness(1.35)}}
 @media(max-width:560px){.pg-board{grid-template-columns:1fr}.pg-patient-board{min-height:380px}.pg-body{transform:translateX(-50%) scale(.94);transform-origin:top center}.pg-side{display:grid;grid-template-columns:1fr 1fr}.pg-sidebox{padding:8px}.pg-tool{font-size:10px;padding:8px 5px}.pg-dispatch button{font-size:9px;padding:9px 3px}}
 
+
+/* Clinical Judgment Lab visual rebuild */
+.pg-lab{background:radial-gradient(ellipse at 12% 0%,#183d62 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#382052 0,transparent 40%),linear-gradient(145deg,#071326,#10152e 58%,#090d20);border:1px solid #45d8ee88;box-shadow:0 18px 55px #020713aa,inset 0 0 40px #6b4cff12}
+.pg-lab-meter{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.pg-lab-meter span{font:800 9px var(--mono);letter-spacing:.1em;color:#b9edff;border:1px solid #4bd7ed55;background:#09223a;padding:7px 9px;border-radius:7px}
+.pg-lab-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:12px;padding:12px}
+.pg-evidence,.pg-decision{min-width:0;border:1px solid #50cde755;border-radius:15px;padding:15px;background:linear-gradient(150deg,#102c49ed,#171332f2);box-shadow:inset 0 0 24px #54dfff0b}
+.pg-section-label{font:900 9px var(--mono);letter-spacing:.14em;color:#78eaff;text-transform:uppercase}
+.pg-patient-name{font-size:clamp(19px,3vw,25px);font-weight:950;line-height:1.12;margin:12px 0;color:#fff}
+.pg-story-text{font-size:13px;line-height:1.65;color:#d5e5f7;margin:0}
+.pg-clue-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:15px}
+.pg-clue{display:flex;align-items:center;gap:8px;padding:10px 8px;border:1px solid #55c9e544;border-radius:9px;background:linear-gradient(120deg,#123c59aa,#20143aaa);font-size:11px;font-weight:750;color:#e7f6ff;min-height:48px}
+.pg-clue span{font:900 9px var(--mono);color:#9cff75}
+.pg-nce-note{display:grid;gap:5px;margin-top:14px;padding:11px;border-left:3px solid #bd82ff;background:#241b42aa;border-radius:0 9px 9px 0;font-size:11px;line-height:1.5;color:#d9caff}
+.pg-nce-note b{font:900 9px var(--mono);letter-spacing:.12em;color:#d7a7ff}
+.pg-stage-row{display:flex;align-items:center;gap:11px}
+.pg-stage-number{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#2e7f9b,#5c358d);font:950 16px var(--mono);color:#fff;box-shadow:0 0 18px #54dfff33}
+.pg-stage-title{font-size:19px;font-weight:950;color:#fff;margin-top:3px}
+.pg-question{font-size:15px;line-height:1.45;font-weight:850;color:#f5f5ff;margin:15px 0 12px}
+.pg-choice-grid{display:grid;gap:8px}
+.pg-choice{display:flex;align-items:center;gap:10px;text-align:left;width:100%;min-height:54px;padding:10px 11px;border:1px solid #53cbe866;border-radius:10px;background:linear-gradient(110deg,#102e4c,#21183f);color:#f4f8ff;font:750 12px/1.4 inherit;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.pg-choice:hover:not(:disabled){transform:translateY(-2px);border-color:#91f2ff;background:linear-gradient(110deg,#17496a,#36205a)}
+.pg-choice:disabled{cursor:default;opacity:.78}
+.pg-choice-letter{flex:0 0 25px;height:25px;display:grid;place-items:center;border-radius:7px;background:#3ad5ef22;color:#8ef0ff;font:900 10px var(--mono)}
+.pg-choice-arrow{margin-left:auto;color:#8bdff4;font-size:20px}
+.pg-choice.is-correct{border-color:#aaff76;background:#244b31;color:#efffe5;box-shadow:0 0 15px #9bff5e33}
+.pg-choice.is-wrong{border-color:#ff6689;background:#4a1c37;color:#ffdbe4}
+.pg-learning,.pg-feedback{display:grid;gap:5px;margin-top:10px;padding:11px;border-radius:10px;font-size:11px;line-height:1.5;color:#d9eaff;background:#071b31;border:1px solid #4fc9e544}
+.pg-learning b,.pg-feedback b{font:900 9px var(--mono);letter-spacing:.1em;color:#91eaff}
+.pg-feedback{background:#17132f;border-color:#a67be955;min-height:52px}
+.pg-feedback .pg-good{color:#baff82}.pg-feedback .pg-bad{color:#ff9bb0}
+.pg-feedback small{color:#bba8db}
+.pg-control-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pg-control{flex:1;min-width:95px;padding:11px 9px;border-radius:9px;border:1px solid #8e72cb88;background:#201b43;color:#eeeaff;font:850 10px var(--mono);cursor:pointer}
+.pg-control:disabled{opacity:.38;cursor:not-allowed}
+.pg-control.pg-primary{background:linear-gradient(110deg,#caff8d,#70ed54);border-color:#d5ffac;color:#10200b;box-shadow:0 0 16px #9cff5e22}
+.pg-pause-veil{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#050a18eF;backdrop-filter:blur(8px)}
+.pg-pause-veil>div{max-width:280px;margin:15px;padding:24px;text-align:center;border:1px solid #67dff2;border-radius:16px;background:#111c38;box-shadow:0 0 30px #42d9ef33}
+.pg-pause-veil b{font-size:23px;color:#9cefff}.pg-pause-veil p{font-size:12px;color:#d3e4f7}
+.pg-pause-veil button{padding:12px 18px;border:0;border-radius:9px;background:#baff7c;color:#13220c;font-weight:900}
+.pg-result{padding:22px 14px}.pg-result-inner{max-width:540px;margin:auto;text-align:center;padding:22px;border:1px solid #53d9ee88;border-radius:18px;background:linear-gradient(145deg,#102a47,#21163e)}
+.pg-result h2{font-size:27px;margin:10px 0;color:#fff}.pg-final-score{font-size:54px;font-weight:1000;color:#baff7c;text-shadow:0 0 20px #aaff6655}
+.pg-result-sub{font:850 10px var(--mono);letter-spacing:.12em;color:#9feeff}
+.pg-result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:17px 0}
+.pg-result-stats div{padding:11px 5px;border:1px solid #55cde655;border-radius:9px;background:#081c32}
+.pg-result-stats b{display:block;font-size:19px;color:#fff}.pg-result-stats span{display:block;font:800 8px var(--mono);color:#9fc3dd;margin-top:4px}
+.pg-result-inner>p:not(.pg-result-sub){font-size:12px;line-height:1.6;color:#d6e5f6}
+@media(max-width:700px){.pg-lab-layout{grid-template-columns:1fr;padding:9px}.pg-evidence,.pg-decision{padding:12px}.pg-clue{font-size:10px;min-height:44px}.pg-lab-meter span{font-size:8px}.pg-patient-name{font-size:20px}.pg-choice{min-height:52px;font-size:12px}}
+@media(max-width:380px){.pg-clue-grid{grid-template-columns:1fr}.pg-control{min-width:82px;padding:10px 6px;font-size:9px}.pg-result-stats span{font-size:7px}}
+
 </style>
 </head>
 <body>
