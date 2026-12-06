@@ -148,6 +148,14 @@
 @media(max-width:560px){.blaster-brief{align-items:flex-start}.blaster-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.blaster-metric{padding:7px 5px}.blaster-metric span{font-size:7px;letter-spacing:.06em}.blaster-metric b{font-size:15px}.radar.blaster-arena{height:clamp(380px,55vh,510px);min-height:380px}.blaster-arena .target{width:100px;min-height:46px;font-size:12px}.blaster-controls{align-items:stretch}.blaster-power{width:100%}.blaster-power button{flex:1}.blaster-hint{width:100%}}
 @media(prefers-reduced-motion:reduce){.blaster-arena .target.scanned{animation:none}}
 
+
+.blaster-debrief{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 15px}
+.blaster-debrief>div{padding:11px 8px;border:1px solid #31dfff42;border-radius:10px;background:linear-gradient(145deg,#142233dd,#07101ddd);text-align:center}
+.blaster-debrief span{display:block;color:#9fb4c4;font:700 8px var(--display);letter-spacing:.08em}
+.blaster-debrief b{display:block;margin-top:6px;color:#a8ff73;font:900 20px var(--display)}
+.radar.blaster-arena .beam{animation:laserStrike .24s ease-out}
+@keyframes laserStrike{0%{opacity:0;filter:brightness(2)}25%{opacity:1;filter:brightness(2.4)}100%{opacity:.8;filter:brightness(1)}}
+@media(max-width:560px){.blaster-debrief{grid-template-columns:repeat(2,minmax(0,1fr))}.blaster-debrief b{font-size:18px}}
 </style></head><body>
 <main class="site" id="main-content">
 <!-- SITE HEADER: Matches the shared Jesse's Study Guides page template. -->
@@ -204,7 +212,7 @@ let g='',queue=[],cur=null,score=0,logs=[],clock=null,cloudMarchTimer=null,left=
   try{games[x]();}catch(error){console.error('Unable to start game:',error);game.classList.remove('open');alert('This game could not start. Please reload the page and try again.');}
 }
 window.launchCisspGame=launch;
-document.querySelectorAll('[data-game]').forEach(button=>button.addEventListener('click',()=>launch(button.dataset.game)));$('game-close').onclick=()=>{stop();game.classList.remove('open')};$('fclose').onclick=()=>{$('feedback').classList.remove('open');let x=next;next=null;if(x)x()};$('debrief').onclick=()=>{stop();body.innerHTML=`<div class="stage"><div class="prompt">SESSION <span>DEBRIEF</span></div><div class="debrief">${logs.length?logs.map(x=>`<div class="log ${x.ok?'good':'bad'}"><b>${x.ok?'✓':'✕'} ${e(x.item)}</b><br>Yours: ${e(x.yours)} · Answer: ${e(x.answer)}</div>`).join(''):'<div class="log">No rounds completed.</div>'}</div><div style="text-align:center;margin-top:14px"><button class="btn green" id="again">PLAY AGAIN</button></div></div>`;$('again').onclick=()=>launch(g)};
+document.querySelectorAll('[data-game]').forEach(button=>button.addEventListener('click',()=>launch(button.dataset.game)));$('game-close').onclick=()=>{stop();game.classList.remove('open')};$('fclose').onclick=()=>{$('feedback').classList.remove('open');let x=next;next=null;if(x)x()};$('debrief').onclick=()=>{stop();const summary=g==='blaster'?`<div class="blaster-debrief"><div><span>HOSTILES NEUTRALIZED</span><b>${blasterState.hits} / ${blasterState.shots}</b></div><div><span>BEST COMBO</span><b>${blasterState.best}</b></div><div><span>FINAL ACCURACY</span><b>${blasterState.shots?Math.round(blasterState.hits/blasterState.shots*100):0}%</b></div><div><span>SHIELD LEFT</span><b>${blasterState.lives} / 3</b></div></div>`:'';body.innerHTML=`<div class="stage">${summary}<div class="prompt">SESSION <span>DEBRIEF</span></div><div class="debrief">${logs.length?logs.map(x=>`<div class="log ${x.ok?'good':'bad'}"><b>${x.ok?'✓':'✕'} ${e(x.item)}</b><br>Yours: ${e(x.yours)} · Answer: ${e(x.answer)}</div>`).join(''):'<div class="log">No rounds completed.</div>'}</div><div style="text-align:center;margin-top:14px"><button class="btn green" id="again">PLAY AGAIN</button></div></div>`;$('again').onclick=()=>launch(g)};
 let blasterState={lives:3,combo:0,best:0,hits:0,shots:0,scans:1,emps:2,round:0,empUntil:0};
 function blaster(){ $('game-title').textContent='LASER BLASTER · CYBER DEFENSE';blasterState={lives:3,combo:0,best:0,hits:0,shots:0,scans:1,emps:2,round:0,empUntil:0};queue=sh(P);br() }
 function blasterHud(){
