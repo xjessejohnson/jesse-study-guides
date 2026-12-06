@@ -2037,7 +2037,7 @@ function nqBattle(){nqStartCombat(false);}
 function nqStartCombat(boss){
  clearInterval(nqCombatTimer);const L=NQ_LEVELS[nqState.level],idx=nqState.question&&nqState.question.index||0;
  nqState.question={type:boss?'bosscombat':'combat',index:idx};
- nqState.combat={boss,enemy:boss?L.boss:(L.foes[idx]||'Creature'),enemyMax:boss?9:2+(nqState.level>2?1:0),enemyHp:boss?9:2+(nqState.level>2?1:0),phase:'approach',phaseAt:Date.now()+900,attackReady:0,invulnerableUntil:0,blockUntil:0,playerSwingUntil:0,pattern:0,stunUntil:0};
+ nqState.combat={boss,enemy:boss?L.boss:(L.foes[idx]||'Creature'),enemyMax:boss?9:2+(nqState.level>2?1:0),enemyHp:boss?9:2+(nqState.level>2?1:0),phase:'approach',phaseAt:Date.now()+900,attackReady:0,invulnerableUntil:0,blockUntil:0,playerSwingUntil:0,pattern:0,stunUntil:0,enemyIndex:idx};
  nqRenderCombat();nqCombatTimer=setInterval(nqCombatTick,100);
 }
 function nqRenderCombat(){
@@ -2059,7 +2059,7 @@ function nqPlayerAction(action){
  if(action==='attack'||action==='special'){
   if(now<c.attackReady){nqCombatUI('Your weapon is still recovering.');return;}if(c.phase==='attack'){nqCombatUI('The enemy is striking — dodge or block!');return;}
   nqState.stamina-=cost;c.attackReady=now+(action==='special'?1000:550);c.playerSwingUntil=now+260;
-  let dmg=action==='special'?3+(nqState.weapon?1:0):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;}
+  let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;}
   c.enemyHp=Math.max(0,c.enemyHp-dmg);nqCombatUI((action==='special'?'FOCUS STRIKE! ':'Hit! ')+dmg+' damage.');
   if(c.enemyHp<=0)nqFinishCombat();
  }else if(action==='dodge'){nqState.stamina-=cost;c.invulnerableUntil=now+900;c.phase='recover';c.phaseAt=now+900;nqCombatUI('Perfect dodge! You escaped the attack lane.');}
@@ -2068,10 +2068,10 @@ function nqPlayerAction(action){
 function nqCombatTick(){
  const c=nqState&&nqState.combat;if(!c||!nqState.question){clearInterval(nqCombatTimer);nqCombatTimer=null;return;}
  const now=Date.now();nqState.stamina=Math.min(nqState.maxStamina,nqState.stamina+(c.phase==='warning'?0.7:1.7));
- if(c.phase==='approach'&&now>=c.phaseAt){c.phase='warning';c.phaseAt=now+850;nqCombatUI('Enemy winds up — react now!');}
- else if(c.phase==='warning'&&now>=c.phaseAt){c.phase='attack';c.phaseAt=now+380;if(now>=c.invulnerableUntil){const blocked=now<c.blockUntil;nqState.hp=Math.max(0,nqState.hp-(blocked?0.5:(c.boss?1.5:1)));nqCombatUI(blocked?'Your guard absorbs most of the blow.':'You are hit!');}else nqCombatUI('Your dodge makes the attack miss!');}
- else if(c.phase==='attack'&&now>=c.phaseAt){c.phase='recover';c.phaseAt=now+(c.boss?700:1050);c.pattern++;nqCombatUI('Enemy exposed — this is your opening!');}
- else if(c.phase==='recover'&&now>=c.phaseAt){c.phase='approach';c.phaseAt=now+(c.boss?650:950);nqCombatUI('The enemy circles. Prepare for the next pattern.');}
+ if(c.phase==='approach'&&now>=c.phaseAt){c.phase='warning';const fast=!c.boss&&c.enemyIndex===1,heavy=c.boss||c.enemyIndex===2;c.phaseAt=now+(fast?520:heavy?1050:800);nqCombatUI(fast?'⚡ '+c.enemy+' prepares a rapid swipe!':heavy?'💥 '+c.enemy+' gathers power for a heavy strike!':'⚠ '+c.enemy+' draws back for an attack!');}
+ else if(c.phase==='warning'&&now>=c.phaseAt){c.phase='attack';c.phaseAt=now+380;if(now>=c.invulnerableUntil){const blocked=now<c.blockUntil;const raw=c.boss?1.5:(c.enemyIndex===2?1.5:c.enemyIndex===1?0.75:1);nqState.hp=Math.max(0,nqState.hp-(blocked?0.5:raw));nqCombatUI(blocked?'Your guard absorbs most of the blow.':'You are hit!');}else nqCombatUI('Your dodge makes the attack miss!');}
+ else if(c.phase==='attack'&&now>=c.phaseAt){c.phase='recover';c.phaseAt=now+(c.boss?900:c.enemyIndex===1?650: c.enemyIndex===2?1250:900);c.pattern++;nqCombatUI(c.boss?'Guardian recovering from a crushing swing!':c.enemyIndex===1?'Bat overextended after its quick swipe!':c.enemyIndex===2?'Wolf is landing from its pounce — strike now!':'Goblin is open after its slash!');}
+ else if(c.phase==='recover'&&now>=c.phaseAt){c.phase='approach';c.phaseAt=now+(c.boss?550:c.enemyIndex===1?850:c.enemyIndex===2?500:700);nqCombatUI('The enemy resets its stance. Watch for its next attack pattern.');}
  nqCombatUI();if(nqState.hp<=0){clearInterval(nqCombatTimer);nqCombatTimer=null;nqState.combat=null;nqState.question=null;nqRender();nqLog('You were knocked down. Recover at the trailhead and try a new timing strategy.');}
 }
 function nqFinishCombat(){
