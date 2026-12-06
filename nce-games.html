@@ -681,7 +681,7 @@
 .nq-combat-readout{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;background:#0c130f;border:1px solid #526744;border-radius:9px;font-size:11px}.nq-combat-readout span:first-child{flex:1}.nq-combat-readout span:last-child{color:#f2ce7b;font-weight:900;white-space:nowrap}
 .nq-resource{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:10px 2px;font-size:10px;color:#e8d8b4}.nq-resource-track{height:9px;border-radius:10px;background:#070b08;border:1px solid #69764e;overflow:hidden}.nq-resource-track i{display:block;height:100%;background:linear-gradient(90deg,#48b7a1,#c2ed74);transition:width .15s}
 .nq-action-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-act{min-height:62px;border-radius:10px;border:1px solid #927c51;background:linear-gradient(145deg,#29382a,#151d17);color:#fff2d2;text-align:left;padding:8px 10px;cursor:pointer;touch-action:manipulation}.nq-act:active{transform:scale(.97);filter:brightness(1.3)}.nq-act strong,.nq-act small{display:block}.nq-act strong{font-size:12px}.nq-act small{font-size:10px;color:#c9c6ac;margin-top:4px}.nq-act.attack{border-color:#b77c4d}.nq-act.dodge{border-color:#5d9ba7}.nq-act.block{border-color:#829b68}.nq-act.special{border-color:#a68bd0;background:linear-gradient(145deg,#44345b,#211b30)}
-.nq-combat-tip{font-size:10px;line-height:1.45;color:#c8d0bc;margin:9px 2px 0}.nq-learning{width:min(100%,620px);max-height:calc(100% - 8px);overflow:auto}.nq-learning .nq-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-learning .nq-answer{min-height:46px;text-align:left;padding:9px;border-radius:8px;background:#202c20;color:#f8efd9;border:1px solid #647a51;font-size:12px}
+.nq-combat-tip{font-size:10px;line-height:1.45;color:#c8d0bc;margin:9px 2px 0}.nq-learning{width:min(100%,620px);max-height:calc(100% - 8px);overflow:auto}.nq-learning .nq-answers{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nq-learning .nq-answer{min-height:46px;text-align:left;padding:9px;border-radius:8px;background:#202c20;color:#f8efd9;border:1px solid #647a51;font-size:12px}.nq-question-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}.nq-question-meta span{font:700 9px 'JetBrains Mono',monospace;letter-spacing:.07em;color:#d7ffad;border:1px solid #75ff1966;background:#75ff1912;border-radius:999px;padding:5px 8px}.nq-learning>p{line-height:1.5}.nq-learning>p strong{font-size:14px;color:#fff}
 @keyframes nqAlarm{to{transform:scale(1.015);filter:brightness(1.3)}}@keyframes nqWind{to{transform:translateX(9px) rotate(7deg);filter:drop-shadow(0 0 12px #ff432d)}}
 @media(max-width:520px){.nq-action-battle{padding:9px}.nq-arena{height:190px}.nq-fighter-art{height:78px}.nq-action-controls{gap:6px}.nq-act{min-height:58px;padding:7px}.nq-combat-readout{font-size:10px}.nq-learning .nq-answers{grid-template-columns:1fr}}
 
@@ -2148,12 +2148,12 @@ function nqMove(dx,dy){
  const expedition=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition||(nqState.expedition={puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false});
  if(x===expedition.puzzle[0]&&y===expedition.puzzle[1]&&!ex.puzzleSolved){nqShowExpeditionPuzzle();return;}
  if(x===expedition.trap[0]&&y===expedition.trap[1]&&!ex.trapSprung){ex.trapSprung=true;nqState.hp=Math.max(1,nqState.hp-1);nqRender();nqLog(expedition.hazard+' Look for environmental clues before crossing unfamiliar ground.');return;}
- if(x===expedition.cache[0]&&y===expedition.cache[1]&&!ex.cacheFound){ex.cacheFound=true;nqState.xp+=35;if(nqState.level===1||nqState.level===3)nqState.hp=Math.min(nqState.maxHp,nqState.hp+1);else nqState.potions++;if(nqState.level===4)nqState.stamina=nqState.maxStamina;nqRender();nqLog(expedition.reward);return;}
+ if(x===expedition.cache[0]&&y===expedition.cache[1]&&!ex.cacheFound){ex.cacheFound=true;nqState.question={type:'learning',rewardKind:'cache'};nqShowLearningChallenge(false);nqLog('A hidden cache contains a field note. Solve the clinical case to understand the discovery and earn its supply.');return;}
  if(x===expedition.secret[0]&&y===expedition.secret[1]&&ex.secretOpen){nqOpenSecretRoom();return;}
  if(x===expedition.shortcut[0]&&y===expedition.shortcut[1]&&!ex.shortcutFound){ex.shortcutFound=true;nqState.x=4;nqState.y=3;nqState.xp+=10;nqRender();nqLog('SHORTCUT UNLOCKED! An old passage carries you toward the guardian road. +10 XP.');return;}
 
  if(x===NQ_CHEST[0]&&y===NQ_CHEST[1]&&!nqState.chests.includes(nqState.level)){nqState.question={type:'chest',index:0};nqChest();return;}
- if(x===NQ_RELIC[0]&&y===NQ_RELIC[1]&&!nqState.relics.includes(nqState.level)){nqState.relics.push(nqState.level);nqState.xp+=10;nqRender();nqLog('You recovered the realm relic. +10 XP.');return;}
+ if(x===NQ_RELIC[0]&&y===NQ_RELIC[1]&&!nqState.relics.includes(nqState.level)){nqState.relics.push(nqState.level);nqState.question={type:'learning',rewardKind:'relic'};nqShowLearningChallenge(false);nqLog('The realm relic reveals a counselor’s field note. Apply the principle to claim its full benefit.');return;}
  if(x===NQ_GATE[0]&&y===NQ_GATE[1]){if(nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length<3)nqLog('The guardian seal remains. Defeat all three roaming creatures first.');else nqBoss();return;}
  nqRender();
 }
@@ -2276,17 +2276,21 @@ function nqShowLearningChallenge(boss){
  root.innerHTML='<section class="nq-panel nq-learning"><div class="nq-kicker">FIELD NOTES · '+nqEsc(q.domain.toUpperCase())+'</div><h3>'+(boss?'The guardian’s final case':'Clinical reasoning challenge')+'</h3><div class="nq-question-meta"><span>'+difficulty+'</span><span>'+nqEsc(q.domain)+'</span><span>NEW CASE</span></div><p>Read the situation, identify what matters clinically, and choose the most defensible next step.</p><p><strong>'+nqEsc(q.q)+'</strong></p><div class="nq-answers">'+q.o.map((v,i)=>'<button class="nq-answer" onclick="nqLearningAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
 }
 function nqLearningAnswer(i){
- const q=nqState.question.q,ok=i===q.a,boss=nqState.question.challengeBoss,chest=nqState.question.rewardKind==='chest',root=document.getElementById('nq-feedback');
+ const q=nqState.question.q,ok=i===q.a,boss=nqState.question.challengeBoss,rewardKind=nqState.question.rewardKind,chest=rewardKind==='chest',cache=rewardKind==='cache',relic=rewardKind==='relic',root=document.getElementById('nq-feedback');
  document.querySelectorAll('#nq-event .nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('is-right');if(j===i&&!ok)b.classList.add('is-wrong');});
  let reward='';
  if(ok){
-  nqState.xp+=boss?100:chest?35:25;nqState.stamina=nqState.maxStamina;nqState.abilityRank=(nqState.abilityRank||0)+1;
-  if(chest){nqState.chests.push(nqState.level);if(!nqState.weapon)nqState.weapon=1;else if(!nqState.shield)nqState.shield=true;else nqState.potions++;reward='<br><strong>Treasure unlocked: '+nqEsc(NQ_LEVELS[nqState.level].loot)+'. '+(!nqState.shield?'Equipment improved.': 'A healing potion added.')+'</strong>';}
-  if(root)root.innerHTML='<div class="nq-feedback">Strong clinical reasoning. '+nqEsc(q.why)+reward+'<br><strong>+'+(boss?100:chest?35:25)+' XP · Focus ability upgraded · stamina restored.</strong></div>';
+  nqState.xp+=boss?100:chest?35:cache?45:relic?40:25;nqState.stamina=nqState.maxStamina;nqState.abilityRank=(nqState.abilityRank||0)+1;
+  if(chest){nqState.chests.push(nqState.level);let gear='';if(!nqState.weapon){nqState.weapon=1;gear='Iron Sword equipped.';}else if(!nqState.shield){nqState.shield=true;gear='Oak Shield equipped.';}else{nqState.potions++;gear='Healing potion added.';}reward='<br><strong>Treasure unlocked: '+nqEsc(NQ_LEVELS[nqState.level].loot)+'. '+gear+'</strong>'; }
+  if(cache){if(nqState.level===1||nqState.level===3)nqState.hp=Math.min(nqState.maxHp,nqState.hp+1);else nqState.potions++;if(nqState.level===4)nqState.stamina=nqState.maxStamina;reward='<br><strong>Hidden cache secured: '+(nqState.level===1||nqState.level===3?'one heart restored':'one healing potion added')+'.</strong>';}
+  if(relic)reward='<br><strong>Realm relic attuned. Its insight strengthens your focus ability.</strong>';
+  if(root)root.innerHTML='<div class="nq-feedback">Strong clinical reasoning. '+nqEsc(q.why)+reward+'<br><strong>+'+(boss?100:chest?35:cache?45:relic?40:25)+' XP · Focus ability upgraded · stamina restored.</strong></div>';
  }else{
-  nqState.xp+=boss?35:5;
+  nqState.xp+=boss?35:cache?10:relic?10:5;
+  if(cache){if(nqState.level===1||nqState.level===3)nqState.hp=Math.min(nqState.maxHp,nqState.hp+1);else nqState.potions++;reward='<br><strong>You still recover the basic cache supply.</strong>';}
+  if(relic)reward='<br><strong>The relic is recovered; the bonus insight remains unclaimed.</strong>';
   if(chest){nqState.chests.push(nqState.level);nqState.potions++;reward='<br><strong>You still receive a basic supply from the chest: +1 healing potion. Revisit the explanation to learn the principle.</strong>';}
-  if(root)root.innerHTML='<div class="nq-feedback bad">Review the reasoning. '+nqEsc(q.why)+reward+'<br><strong>Base victory retained. +'+(boss?35:chest?5:5)+' XP.</strong></div>';
+  if(root)root.innerHTML='<div class="nq-feedback bad">Review the reasoning. '+nqEsc(q.why)+reward+'<br><strong>Base victory retained. +'+(boss?35:chest?5:cache?10:relic?10:5)+' XP.</strong></div>';
  }
  const btn=document.createElement('button');btn.className='nq-action';btn.textContent=boss?(nqState.level===4?'RESCUE THE PRINCESS':'ENTER THE NEXT WORLD'):chest?'CLAIM TREASURE':'RETURN TO THE ADVENTURE';btn.onclick=()=>boss?nqNextLevel():nqCloseEvent();root.appendChild(btn);
 }
