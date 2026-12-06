@@ -178,6 +178,45 @@
 .pharm-end p{color:#c4d5ec;font-size:13px;line-height:1.6}
 @media(max-width:520px){.pharm-hud{gap:5px;padding:9px}.pharm-stat{padding:8px 3px}.pharm-stat small{font-size:8px}.pharm-stat strong{font-size:16px}.pharm-case,.pharm-task{margin-left:9px;margin-right:9px;padding:11px}.pharm-options{grid-template-columns:1fr}.pharm-option{min-height:48px}.pharm-title{font-size:24px}.pharm-footer{padding-left:9px;padding-right:9px}}
 
+
+/* OPERATION-STYLE RED FLAG RESCUE BOARD */
+.pharm-game{background:radial-gradient(ellipse at 50% 10%,#173d61 0,#0a1530 42%,#080b1b 100%);border:1px solid #39dff5;box-shadow:0 0 28px #18bde633,inset 0 0 35px #6437a822;border-radius:18px;overflow:hidden;color:#eef8ff}
+.pg-arcade-head{padding:14px 16px;background:linear-gradient(100deg,#091c37,#21113f);border-bottom:1px solid #37c8e9}
+.pg-arcade-title{font-weight:1000;font-size:clamp(22px,4vw,31px);letter-spacing:.03em;text-transform:uppercase;text-shadow:0 0 16px #31dfff88}.pg-arcade-title em{font-style:normal;color:#d28bff}
+.pg-arcade-hint{font-size:12px;color:#b9d5ec;margin-top:5px}
+.pg-board{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:10px;padding:12px}
+.pg-patient-board{position:relative;min-height:410px;border:1px solid #45d9ef88;border-radius:16px;background:radial-gradient(ellipse at 50% 45%,#174a6b77,transparent 54%),linear-gradient(145deg,#071a34,#11102f);overflow:hidden}
+.pg-scanline{position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 8px,#54eaff08 9px 10px);pointer-events:none}
+.pg-body{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:190px;height:365px}
+.pg-headshape{position:absolute;top:0;left:69px;width:52px;height:62px;border:2px solid #5eeaff;border-radius:48% 48% 42% 42%;background:linear-gradient(145deg,#4386a7,#122d54);box-shadow:0 0 20px #48dfff66}
+.pg-neck{position:absolute;top:55px;left:83px;width:25px;height:28px;background:#245579;border-left:2px solid #5eeaff;border-right:2px solid #5eeaff}
+.pg-torso{position:absolute;top:77px;left:40px;width:110px;height:155px;border:2px solid #5eeaff;border-radius:38px 38px 24px 24px;background:linear-gradient(130deg,#2a6d8b,#12234a 70%);box-shadow:inset 0 0 24px #6aeaff33,0 0 22px #38c8f544}
+.pg-arm{position:absolute;top:90px;width:28px;height:135px;border:2px solid #53dff5;border-radius:20px;background:linear-gradient(#286589,#10254a)}.pg-arm.left{left:14px;transform:rotate(10deg)}.pg-arm.right{right:14px;transform:rotate(-10deg)}
+.pg-leg{position:absolute;top:222px;width:40px;height:137px;border:2px solid #53dff5;border-radius:15px 15px 20px 20px;background:linear-gradient(#235477,#101e40)}.pg-leg.left{left:51px}.pg-leg.right{right:51px}
+.pg-organ{position:absolute;z-index:2;width:35px;height:35px;border-radius:50%;border:2px solid #ff638d;background:radial-gradient(circle,#ff8da9 0,#d51e59 38%,#4c123d 72%);box-shadow:0 0 15px #ff387e;display:grid;place-items:center;color:white;font-size:16px;cursor:pointer;animation:pgPulse 1.5s infinite}
+.pg-organ.target{outline:3px solid #fff;outline-offset:4px;box-shadow:0 0 25px #ff438f}
+.pg-organ.done{background:radial-gradient(circle,#d8ff9b,#50b82e 65%,#174a27);border-color:#baff78;box-shadow:0 0 18px #9bff5e}
+.pg-organ.head{top:20px;left:77px}.pg-organ.chest{top:121px;left:77px}.pg-organ.abdomen{top:184px;left:77px}.pg-organ.muscle{top:100px;left:25px}.pg-organ.breath{top:143px;right:24px}
+.pg-zone-label{position:absolute;top:8px;left:8px;font:800 9px monospace;letter-spacing:.1em;color:#8deeff}
+.pg-board-msg{position:absolute;bottom:8px;left:8px;right:8px;text-align:center;font-size:11px;color:#d8efff;background:#07152bdc;padding:8px;border-radius:8px}
+.pg-side{display:flex;flex-direction:column;gap:8px}
+.pg-sidebox{padding:10px;border:1px solid #48cce588;border-radius:11px;background:linear-gradient(145deg,#0d2949,#171039)}
+.pg-sidebox small{display:block;color:#91b9d9;font:800 9px monospace;letter-spacing:.1em;margin-bottom:6px}
+.pg-tool{width:100%;padding:10px 7px;margin:3px 0;border-radius:9px;border:1px solid #45cbe4aa;background:#0d2142;color:#f1f8ff;text-align:left;font-size:11px;font-weight:800;cursor:pointer}
+.pg-tool.selected{border-color:#d49aff;background:linear-gradient(100deg,#522b83,#133d60);box-shadow:0 0 15px #bb7cff55}
+.pg-tool.used{opacity:.4;pointer-events:none}
+.pg-casebar{margin:0 12px 10px;padding:11px 13px;border:1px solid #4dd8e788;border-radius:11px;background:#07162de8}
+.pg-casebar b{color:#9cefff;font-size:12px}.pg-casebar p{margin:5px 0 0;font-size:12px;line-height:1.45;color:#d3e3f6}
+.pg-dispatch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 12px 12px}
+.pg-dispatch button{padding:10px 5px;border:1px solid #4bd7eb99;border-radius:9px;background:linear-gradient(140deg,#103653,#251344);color:#eaf8ff;font-size:10px;font-weight:900;cursor:pointer}
+.pg-dispatch button:hover{border-color:#aaff72;box-shadow:0 0 12px #8eff5c55}
+.pg-actionlog{margin:0 12px 12px;padding:10px;border-radius:9px;background:#050d20;border:1px solid #a77cff77;font-size:11px;line-height:1.5;color:#dce9ff;min-height:42px}
+.pg-bottom{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 14px}
+.pg-bottom button{padding:9px 12px;border-radius:9px;border:1px solid #b27aff88;background:#211442;color:white;font-size:10px;font-weight:900;cursor:pointer}
+.pg-bottom .go{margin-left:auto;background:linear-gradient(110deg,#d0ff9c,#68ed39);border-color:#c4ff8c;color:#0c2107}
+@keyframes pgPulse{50%{transform:scale(1.1);filter:brightness(1.35)}}
+@media(max-width:560px){.pg-board{grid-template-columns:1fr}.pg-patient-board{min-height:380px}.pg-body{transform:translateX(-50%) scale(.94);transform-origin:top center}.pg-side{display:grid;grid-template-columns:1fr 1fr}.pg-sidebox{padding:8px}.pg-tool{font-size:10px;padding:8px 5px}.pg-dispatch button{font-size:9px;padding:9px 3px}}
+
 </style>
 </head>
 <body>
@@ -1125,6 +1164,55 @@ function pgAnswer(choice){if(pgLocked)return;pgLocked=true;const c=pgDeck[pgInde
 function pgNext(){if(!pgLocked)return;if(pgLives<=0){pgFinish("SHIFT ENDED · LIVES USED");return;}if(pgStage<2){pgStage++;pgRender();}else{pgIndex++;pgStage=0;if(pgIndex>=pgDeck.length)pgFinish("SHIFT COMPLETE");else pgRender();}}
 function pgFinish(label){pgStopClock();const root=document.getElementById("mini-play");if(!root)return;const max=pgDeck.length*3*200;const pct=Math.round(pgScore/max*100);root.innerHTML='<div class="pharm-game"><div class="pharm-end"><div class="pharm-eyebrow">'+label+'</div><h3>SHIFT DEBRIEF</h3><div style="font-size:42px;font-weight:950;color:#b6ff79;text-shadow:0 0 18px rgba(166,255,112,.4)">'+pgScore+'</div><p>Points earned · '+pgIndex+' / '+pgDeck.length+' cases completed<br>Best decision streak: '+pgBest+' · Time remaining: '+Math.floor(pgTimer/60)+':'+String(pgTimer%60).padStart(2,"0")+'</p><p>'+(pgLives>0?"Strong work. Review the explanations and keep practicing recognition, urgency, and scope-of-practice decisions.":"The shift ended when your safety margin ran out. Review the missed red flags and try again.")+'</p><div class="pharm-footer" style="justify-content:center"><button class="pharm-btn primary" onclick="pgRestart()">RUN ANOTHER SHIFT ↻</button><button class="pharm-btn" onclick="closeMini()">ARCADE MENU</button></div></div></div>';}
 function pgPause(){if(pgClock){pgStopClock();const f=document.getElementById("pg-feedback");if(f)f.innerHTML="<strong>SHIFT PAUSED</strong><br>Timer stopped. Press Resume to continue.";const b=document.querySelector(".pharm-footer .pharm-btn");if(b){b.textContent="▶ RESUME";b.onclick=()=>{pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("TIME EXPIRED");}},1000);pgRender();};}}else{pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("TIME EXPIRED");}},1000);pgRender();}}
+function pgRestart(){pgStart();}
+
+
+const PG_PROFILE={
+"SEROTONIN OVERLOAD":{zone:"head",tool:"Emergency response",transport:"911",tip:"Clonus + agitation + fever after serotonergic exposure"},
+"LITHIUM WARNING":{zone:"muscle",tool:"Emergency response",transport:"911",tip:"Coarse tremor, ataxia and confusion after dehydration"},
+"MAOI INTERACTION":{zone:"chest",tool:"Emergency response",transport:"911",tip:"Sudden severe headache and chest symptoms after tyramine exposure"},
+"NEUROLEPTIC MALIGNANT SYNDROME":{zone:"muscle",tool:"Emergency response",transport:"911",tip:"Fever, severe rigidity and autonomic instability"},
+"CLOZAPINE ALERT":{zone:"head",tool:"Urgent prescriber",transport:"Same-day",tip:"Fever and sore throat can signal severe neutropenia"},
+"BENZODIAZEPINE + SEDATION":{zone:"breath",tool:"Airway watch",transport:"911",tip:"Slow breathing and reduced alertness after depressant combination"},
+"TARDIVE DYSKINESIA":{zone:"head",tool:"Urgent prescriber",transport:"Prescriber",tip:"Persistent involuntary oro-facial movements need prompt review"},
+"ACUTE DYSTONIA":{zone:"breath",tool:"Airway watch",transport:"911",tip:"Noisy breathing and swallowing difficulty may mean airway involvement"},
+"VALPROATE PANCREATITIS":{zone:"abdomen",tool:"Emergency response",transport:"911",tip:"Severe persistent abdominal pain with vomiting"},
+"NEW SUICIDALITY / ACTIVATION":{zone:"head",tool:"Safety protocol",transport:"Crisis",tip:"New suicidal thoughts and inability to confirm safety require immediate risk action"},
+"STIMULANT / MANIA WARNING":{zone:"head",tool:"Urgent prescriber",transport:"Same-day",tip:"Major sleep and behavior change after stimulant dose change"},
+"SSRI DISCONTINUATION":{zone:"head",tool:"Urgent prescriber",transport:"Prescriber",tip:"Discontinuation symptoms require prescriber coordination"}
+};
+let pgZoneDone=false,pgToolChosen="",pgDispatchDone=false,pgPauseFlag=false;
+function pgRender(){
+ const root=document.getElementById("mini-play");if(!root)return;
+ if(pgIndex>=pgDeck.length){pgFinish("SHIFT COMPLETE");return;}
+ pgLocked=false;pgZoneDone=false;pgToolChosen="";pgDispatchDone=false;
+ const c=pgDeck[pgIndex],p=PG_PROFILE[c.tag]||{zone:"chest",tool:"Emergency response",transport:"911",tip:c.vitals.join(" · ")};
+ root.innerHTML='<div class="pharm-game"><header class="pg-arcade-head"><div class="pharm-eyebrow">Jesse’s Study Guides · Interactive clinical arcade</div><div class="pg-arcade-title">OPERATION: <em>RED FLAG RESCUE</em></div><div class="pg-arcade-hint">Find the danger. Equip the right response. Dispatch the right level of care.</div></header><div class="pharm-hud"><div class="pharm-stat"><small>🏆 SCORE</small><strong class="lime" id="pg-score">'+pgScore+'</strong></div><div class="pharm-stat"><small>CASE</small><strong id="pg-case">'+(pgIndex+1)+'/'+pgDeck.length+'</strong></div><div class="pharm-stat"><small>⏱ TIME</small><strong id="pg-time">3:00</strong></div><div class="pharm-stat"><small>STREAK / LIVES</small><strong id="pg-streak">x'+pgStreak+'</strong><small id="pg-lives">♥♥♥</small></div></div><div class="pharm-progress"><span id="pg-progress"></span></div><div class="pg-casebar"><b>LIVE PATIENT · '+c.tag+'</b><p>'+c.story+'</p></div><div class="pg-board"><div class="pg-patient-board"><div class="pg-scanline"></div><div class="pg-zone-label">PATIENT SCANNER · TAP THE RED-FLAG ZONE</div><div class="pg-body"><div class="pg-headshape"></div><div class="pg-neck"></div><div class="pg-arm left"></div><div class="pg-arm right"></div><div class="pg-torso"></div><div class="pg-leg left"></div><div class="pg-leg right"></div><button class="pg-organ head" onclick="pgZone(\\'head\\')" aria-label="Head">✦</button><button class="pg-organ chest" onclick="pgZone(\\'chest\\')" aria-label="Chest">♥</button><button class="pg-organ abdomen" onclick="pgZone(\\'abdomen\\')" aria-label="Abdomen">✚</button><button class="pg-organ muscle" onclick="pgZone(\\'muscle\\')" aria-label="Muscles">ϟ</button><button class="pg-organ breath" onclick="pgZone(\\'breath\\')" aria-label="Airway">◉</button></div><div class="pg-board-msg" id="pg-board-msg">SCAN: Tap the body zone that best matches the red flag.</div></div><aside class="pg-side"><div class="pg-sidebox"><small>RESPONSE TOOLS</small><button class="pg-tool" onclick="pgTool(\\'Emergency response\\')">🚨 Emergency response</button><button class="pg-tool" onclick="pgTool(\\'Airway watch\\')">🫁 Airway watch</button><button class="pg-tool" onclick="pgTool(\\'Urgent prescriber\\')">☎ Prescriber alert</button><button class="pg-tool" onclick="pgTool(\\'Safety protocol\\')">🛡 Safety protocol</button></div><div class="pg-sidebox"><small>MISSION CHECKLIST</small><div style="font-size:11px;line-height:1.8;color:#d9eaff" id="pg-check">① Locate the red flag<br>② Equip a response tool<br>③ Dispatch care</div><div style="margin-top:9px;color:#8feeff;font-size:10px" id="pg-combo">Combo x'+pgStreak+'</div></div></aside></div><div class="pg-dispatch"><button onclick="pgDispatch(\\'911\\')">🚑 EMERGENCY 911</button><button onclick="pgDispatch(\\'Same-day\\')">⚡ SAME-DAY</button><button onclick="pgDispatch(\\'Prescriber\\')">☎ PRESCRIBER</button><button onclick="pgDispatch(\\'Crisis\\')">🛡 CRISIS SUPPORT</button><button onclick="pgDispatch(\\'Monitor\\')">◷ MONITOR</button><button onclick="pgDispatch(\\'Routine\\')">📅 ROUTINE</button></div><div class="pg-actionlog" id="pg-log">Awaiting scan… Choose a body zone to begin.</div><div class="pg-bottom"><button onclick="pgPause()">Ⅱ PAUSE</button><button onclick="pgRestart()">↻ RESTART</button><button class="go" id="pg-next" onclick="pgNext()" disabled>NEXT PATIENT →</button></div></div>';
+ pgHud();pgLog("Scan the patient and locate the warning signal.");
+}
+function pgLog(t){const e=document.getElementById("pg-log");if(e)e.textContent=t;}
+function pgZone(z){
+ if(pgZoneDone||pgLocked)return;
+ const c=pgDeck[pgIndex],p=PG_PROFILE[c.tag]||{};
+ if(z===p.zone){pgZoneDone=true;pgScore+=100;document.querySelectorAll(".pg-organ").forEach(b=>{if(b.classList.contains(z))b.classList.add("done");});const m=document.getElementById("pg-board-msg");if(m)m.textContent="SIGNAL LOCATED · Now equip the correct response tool.";const q=document.getElementById("pg-check");if(q)q.innerHTML="✓ Locate the red flag<br>② Equip a response tool<br>③ Dispatch care";pgLog("Correct scan! "+p.tip+". Choose the response tool.");pgHud();}
+ else{pgLives--;pgStreak=0;pgLog("MISSED SIGNAL · Review the symptoms: "+c.vitals.join(", ")+". Try another zone.");pgHud();if(pgLives<=0)pgFinish("PATIENT LOST · SHIFT OVER");}
+}
+function pgTool(t){
+ if(!pgZoneDone||pgToolChosen||pgLocked)return;
+ const p=PG_PROFILE[pgDeck[pgIndex].tag]||{};
+ if(t===p.tool){pgToolChosen=t;pgScore+=150;document.querySelectorAll(".pg-tool").forEach(b=>{if(b.textContent.includes(t==="Emergency response"?"Emergency response":t==="Airway watch"?"Airway watch":t==="Urgent prescriber"?"Prescriber alert":"Safety protocol"))b.classList.add("selected");});const q=document.getElementById("pg-check");if(q)q.innerHTML="✓ Locate the red flag<br>✓ Equip the response tool<br>③ Dispatch care";pgLog("Good choice. "+t+" is the appropriate action within the counselor's role. Now dispatch the correct level of care.");}
+ else{pgLives--;pgStreak=0;pgLog("WRONG TOOL · The safest tool for this case is different. Recheck the warning pattern and try again.");pgHud();if(pgLives<=0)pgFinish("PATIENT LOST · SHIFT OVER");}
+}
+function pgDispatch(t){
+ if(!pgToolChosen||pgDispatchDone||pgLocked)return;
+ const p=PG_PROFILE[pgDeck[pgIndex].tag]||{};
+ if(t===p.transport){pgDispatchDone=true;pgLocked=true;pgScore+=250;pgStreak++;pgBest=Math.max(pgBest,pgStreak);const q=document.getElementById("pg-check");if(q)q.innerHTML="✓ Red flag located<br>✓ Correct tool applied<br>✓ Care level dispatched";pgLog("PATIENT STABILIZED · "+p.tip+". "+pgDeck[pgIndex].why);const n=document.getElementById("pg-next");if(n)n.disabled=false;const m=document.getElementById("pg-board-msg");if(m)m.textContent="STABLE · Correct triage sequence complete!";pgHud();}
+ else{pgLives--;pgStreak=0;pgLog("DISPATCH MISMATCH · This level of care does not fit the case. Reassess the urgency before sending.");pgHud();if(pgLives<=0)pgFinish("PATIENT LOST · SHIFT OVER");}
+}
+function pgNext(){if(!pgDispatchDone)return;pgIndex++;if(pgIndex>=pgDeck.length){pgFinish("SHIFT COMPLETE");return;}pgRender();}
+function pgPause(){if(pgClock){pgStopClock();pgPauseFlag=true;pgLog("SHIFT PAUSED · Timer stopped. Tap RESUME to continue.");const b=document.querySelector(".pg-bottom button");if(b){b.textContent="▶ RESUME";b.onclick=()=>{pgPauseFlag=false;pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("TIME EXPIRED");}},1000);pgRender();};}}else if(pgPauseFlag){pgPauseFlag=false;pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("TIME EXPIRED");}},1000);pgRender();}}
+function pgStart(){pgStopClock();pgDeck=pgShuffle(PHARM_CASES).slice(0,10);pgIndex=0;pgScore=0;pgLives=3;pgStreak=0;pgBest=0;pgStage=0;pgTimer=240;pgLocked=false;pgPauseFlag=false;pgRender();pgClock=setInterval(()=>{if(pgTimer>0){pgTimer--;pgHud();}else{pgStopClock();pgFinish("TIME EXPIRED");}},1000);}
+function pgFinish(label){pgStopClock();const root=document.getElementById("mini-play");if(!root)return;root.innerHTML='<div class="pharm-game"><div class="pharm-end"><div class="pharm-eyebrow">'+label+'</div><h3>RESCUE DEBRIEF</h3><div style="font-size:44px;font-weight:950;color:#b6ff79">'+pgScore+'</div><p>Points earned · '+pgIndex+' / '+pgDeck.length+' patients stabilized<br>Best rescue streak: '+pgBest+' · Time remaining: '+Math.floor(pgTimer/60)+':'+String(pgTimer%60).padStart(2,"0")+'</p><p>Each patient required a scan, the correct response tool, and an appropriate care dispatch. Review the case explanations to reinforce safe clinical triage.</p><div class="pg-bottom" style="justify-content:center"><button class="go" onclick="pgRestart()">RUN ANOTHER SHIFT ↻</button><button onclick="closeMini()">ARCADE MENU</button></div></div></div>';}
 function pgRestart(){pgStart();}
 
 function openMini(id) {
