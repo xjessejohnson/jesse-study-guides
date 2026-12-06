@@ -701,6 +701,8 @@
 .nq-expedition-answers .nq-answer.is-right{border-color:#8fca78;background:#29472c}
 .nq-expedition-answers .nq-answer.is-wrong{border-color:#d36f63;background:#482b29}
 @keyframes nqDiscoveryPulse{50%{box-shadow:inset 0 0 22px #e6c46b77,0 0 17px #e8ca7288}}
+
+.nq-feature.secret-claimed{background:linear-gradient(145deg,#344039,#202a25)!important;border-color:#718879!important;opacity:.7}
 </style>
 </head>
 <body>
@@ -1972,12 +1974,12 @@ function nqRender(){
  for(let y=0;y<15;y++){for(let x=0;x<9;x++){
   const key=x+','+y,seen=discovered.includes(key)||(x===0||x===8||y===0||y===14);let cls='grass',glyph='',label='Open trail';
   if(x===0||x===8||y===0||y===14){cls='wall';glyph='🪨';label='Rocky boundary';}
-  else if(blocked.has(key)&&!(nqState.expedition&&nqState.expedition.secretOpen&&x===NQ_EXPEDITIONS[nqState.level].secret[0]&&y===NQ_EXPEDITIONS[nqState.level].secret[1])){cls='wall';glyph=nqState.level===2?'🪨':nqState.level===3?'🧱':'🌳';label='Blocked terrain';}
+  else if((blocked.has(key)&&!(nqState.expedition&&nqState.expedition.secretOpen&&x===NQ_EXPEDITIONS[nqState.level].secret[0]&&y===NQ_EXPEDITIONS[nqState.level].secret[1]))||(x===NQ_EXPEDITIONS[nqState.level].secret[0]&&y===NQ_EXPEDITIONS[nqState.level].secret[1]&&!(nqState.expedition&&nqState.expedition.secretOpen))){cls='wall';glyph=nqState.level===2?'🪨':nqState.level===3?'🧱':'🌳';label='Blocked terrain';}
   else if(water.has(key)){cls='water';glyph='';label='Shallow water';}
   else if((x===4&&y>=2&&y<=13)||(y===4&&x>=2&&x<=6)||(y===7&&x>=3&&x<=6)||(y===9&&x>=3&&x<=5)||(y===10&&x>=2&&x<=4)){cls='path';label='Worn stone path';}
   const expedition=NQ_EXPEDITIONS[nqState.level],ex=nqState.expedition||(nqState.expedition={puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false});
   if(x===expedition.puzzle[0]&&y===expedition.puzzle[1]&&!ex.puzzleSolved){cls='nq-feature puzzle-feature';glyph=expedition.glyph;label=expedition.title+' · ancient mechanism';}
-  if(x===expedition.secret[0]&&y===expedition.secret[1]){if(ex.secretOpen){cls='nq-feature secret-feature';glyph=expedition.secretGlyph;label='Hidden passage · secret chamber';}else if(seen){cls='nq-feature secret-hint';glyph='✧';label='A faint draft comes from the stone';}}
+  if(x===expedition.secret[0]&&y===expedition.secret[1]){if(ex.secretOpen){cls='nq-feature secret-feature';glyph=expedition.secretGlyph;label='Hidden passage · secret chamber';}else if(ex.secretClaimed){cls='nq-feature secret-claimed';glyph='·';label='Explored secret chamber';}else if(seen){cls='nq-feature secret-hint';glyph='✧';label='A faint draft comes from the stone';}}
   if(x===expedition.trap[0]&&y===expedition.trap[1]&&!ex.trapSprung){cls='nq-feature trap-feature';glyph=expedition.trapGlyph;label='Environmental hazard';}
   if(x===expedition.cache[0]&&y===expedition.cache[1]&&!ex.cacheFound){cls='nq-feature cache-feature';glyph=expedition.cacheGlyph;label=expedition.treasure+' · hidden cache';}
   if(x===expedition.shortcut[0]&&y===expedition.shortcut[1]&&!ex.shortcutFound){cls='nq-feature shortcut-feature';glyph=expedition.shortcutGlyph;label='Ancient shortcut';}
@@ -2047,7 +2049,7 @@ function nqDash(){if(!nqState||nqState.question||nqState.won)return;if(Date.now(
 function nqMove(dx,dy){
  if(!nqState||nqState.question||nqState.won)return;
  const x=nqState.x+dx,y=nqState.y+dy;if(x<1||x>7||y<1||y>13)return;
- if(NQ_WORLD_MAPS[nqState.level].blocked.some(p=>p[0]===x&&p[1]===y)||NQ_WORLD_MAPS[nqState.level].water.some(p=>p[0]===x&&p[1]===y))return;
+ const exp=NQ_EXPEDITIONS[nqState.level],expState=nqState.expedition||(nqState.expedition={puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false});if(NQ_WORLD_MAPS[nqState.level].blocked.some(p=>p[0]===x&&p[1]===y)||NQ_WORLD_MAPS[nqState.level].water.some(p=>p[0]===x&&p[1]===y)||(x===exp.secret[0]&&y===exp.secret[1]&&!expState.secretOpen))return;
  nqState.x=x;nqState.y=y;nqState.lastMove=[dx,dy];
  const positions=nqFoePositions();let idx=positions.findIndex((p,i)=>p[0]===x&&p[1]===y&&!nqState.defeated.includes(nqState.level+'-'+i));
  if(idx<0)idx=nqAdvanceMonsters();
@@ -2066,7 +2068,7 @@ function nqMove(dx,dy){
 }
 
 function nqShowExpeditionPuzzle(){
- const e=NQ_EXPEDITIONS[nqState.level],root=document.getElementById('nq-event');if(!root)return;
+ const e=NQ_EXPEDITIONS[nqState.level],root=document.getElementById('nq-event');if(!root)return;nqState.question={type:'expedition'};
  root.innerHTML='<section class="nq-panel nq-expedition-panel"><div class="nq-kicker">WORLD DISCOVERY · '+e.theme.toUpperCase()+'</div><h3>'+e.glyph+' '+nqEsc(e.title)+'</h3><p>'+nqEsc(e.clue)+'</p><div class="nq-expedition-answers">'+e.answers.map((v,i)=>'<button class="nq-answer" onclick="nqSolveExpedition('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-expedition-feedback"></div></section>';
 }
 function nqSolveExpedition(i){
