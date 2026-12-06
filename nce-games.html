@@ -425,6 +425,15 @@
 @media(min-width:701px){.nq-map{grid-template-columns:repeat(9,88px);grid-auto-rows:80px}.nq-tile{width:88px;height:80px;font-size:34px}.nq-map-viewport{max-height:650px}}
 @media(max-width:700px){.nq-map-viewport{max-height:min(62dvh,560px);margin:0 auto}.nq-map{grid-template-columns:repeat(9,68px);grid-auto-rows:64px;padding:7px}.nq-tile{width:68px;height:64px;font-size:27px}.nq-world{padding:7px}.nq-level-title{font-size:13px}}
 
+
+/* NCE QUEST MAP FIT: keep the game viewport at phone width; pan vertically, never enlarge the page */
+.nq-map-viewport{width:100%;max-width:100%;height:min(52dvh,470px);max-height:min(52dvh,470px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin}
+.nq-map{display:grid;width:100%;min-width:0;grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:auto;gap:3px;padding:7px;box-sizing:border-box}
+.nq-tile{width:auto;min-width:0;height:auto;aspect-ratio:1/1;font-size:clamp(17px,5vw,25px);border-radius:6px}
+.nq-tile-glyph{font-size:inherit}
+@media(min-width:701px){.nq-map-viewport{height:min(58vh,560px);max-height:min(58vh,560px)}.nq-map{grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:auto}.nq-tile{width:auto;height:auto;aspect-ratio:1/1;font-size:clamp(24px,2.5vw,34px)}}
+@media(max-width:700px){.nq-map-viewport{height:min(49dvh,420px);max-height:min(49dvh,420px)}.nq-map{grid-template-columns:repeat(9,minmax(0,1fr));grid-auto-rows:auto;padding:5px;gap:2px}.nq-tile{width:auto;height:auto;aspect-ratio:1/1;font-size:clamp(16px,5vw,23px)}}
+
 /* NCE QUEST: animated monster-duel encounter screen */
 .nq-battle{margin:10px;padding:12px;border:1px solid #b58a4d;border-radius:16px;background:linear-gradient(145deg,#1b241b,#11151a);box-shadow:0 16px 38px #000b;overflow:hidden}
 .nq-battle-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#f2d28b;font:900 9px monospace;letter-spacing:.12em;padding-bottom:9px;border-bottom:1px solid #b58a4d66}
