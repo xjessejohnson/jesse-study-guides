@@ -110,6 +110,44 @@
 .card>div{padding:0 20px 16px}.card .game-art{display:block;width:100%;height:165px;object-fit:cover;border-bottom:1px solid rgba(49,223,255,.35);background:#06101d}.card h2{margin:14px 0 7px;color:#fff;font:900 18px var(--display);letter-spacing:-.03em}.card p{margin:0;color:#c8d8e5;font-size:15px;line-height:1.35}.card .play{display:block;padding:0 20px 17px;color:var(--g);font:800 10px var(--display);letter-spacing:.12em}.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--g);box-shadow:0 14px 34px #0008,0 0 26px #31dfff27}.card:hover .game-art{filter:saturate(1.15) brightness(1.08)}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{min-height:260px}.card .game-art{height:135px}.card>div{padding:0 13px 13px}.card .play{padding:0 13px 14px}.card h2{font-size:15px}}
 @media(max-width:420px){.grid{gap:9px;width:calc(100% - 20px)}.card{min-height:246px}.card .game-art{height:118px}.card p{font-size:14px}}
+
+/* LASER BLASTER: cinematic field, tactical HUD, responsive touch targets */
+.radar.blaster-arena{height:clamp(390px,62vh,590px);min-height:390px;border:1px solid rgba(49,223,255,.7);border-radius:15px;background-color:#020711;background-image:linear-gradient(180deg,rgba(2,7,17,.06),rgba(2,7,17,.2) 45%,rgba(2,7,17,.7)),url('cissp-laser-blaster.webp');background-size:cover;background-position:center;box-shadow:inset 0 0 65px rgba(0,0,0,.55),0 0 34px rgba(49,223,255,.12)}
+.radar.blaster-arena:after{width:min(55vw,380px);top:43%;border-color:#31dfff3b;box-shadow:0 0 0 42px #31dfff0b,0 0 0 84px #31dfff08,inset 0 0 38px #31dfff14}
+.blaster-stage{display:grid;gap:10px;min-height:100%;align-content:start}
+.blaster-brief{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;border:1px solid #31dfff45;border-radius:12px;background:linear-gradient(110deg,#0a1d2bdc,#08111ce8);box-shadow:inset 0 1px #ffffff16}
+.blaster-brief strong{display:block;color:#eafcff;font:800 10px var(--display);letter-spacing:.12em}
+.blaster-brief small{display:block;margin-top:4px;color:#b8cbd5;font-size:13px}
+.blaster-live{color:#75ff19;font:800 9px var(--display);letter-spacing:.1em;white-space:nowrap}
+.blaster-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.blaster-metric{padding:8px 9px;border:1px solid #ffffff25;border-radius:10px;background:linear-gradient(145deg,#142233dd,#07101ddd);box-shadow:inset 0 1px #ffffff13}
+.blaster-metric span{display:block;color:#9fb4c4;font:700 8px var(--display);letter-spacing:.12em}
+.blaster-metric b{display:block;margin-top:4px;color:#fff;font:800 19px var(--display)}
+.blaster-metric b.green{color:#a8ff73}.blaster-metric b.cyan{color:#6deaff}.blaster-progress{height:5px;overflow:hidden;border-radius:9px;background:#ffffff1b}
+.blaster-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#75ff19,#31dfff);box-shadow:0 0 12px #31dfff;transition:width .25s}
+.blaster-arena .target{width:112px;min-height:49px;padding:7px 8px;border:1px solid #ff647c;border-radius:11px;background:linear-gradient(145deg,#172536f5,#050a12f7);color:#fff;text-align:center;font:900 14px var(--display);letter-spacing:.04em;box-shadow:inset 0 1px #ffffff26,0 8px 22px #0009,0 0 15px #fb718544;transition:border-color .12s,box-shadow .12s}
+.blaster-arena .target:before{content:"HOSTILE NODE";display:block;margin-bottom:3px;color:#ff9baa;font:700 7px var(--display);letter-spacing:.17em}
+.blaster-arena .target:after{content:"";position:absolute;inset:3px;border:1px solid #fb71852b;border-radius:7px;pointer-events:none}
+.blaster-arena .target:hover,.blaster-arena .target:focus-visible{border-color:#fff;box-shadow:0 0 0 2px #31dfff55,0 0 25px #31dfffaa}
+.blaster-arena .target.hit{border-color:#75ff19;background:linear-gradient(145deg,#1b4a25f5,#06140cf7);box-shadow:0 0 28px #75ff19aa}
+.blaster-arena .target.miss{border-color:#fb7185;box-shadow:0 0 26px #fb7185}
+.blaster-arena .target.scanned{border-color:#75ff19;box-shadow:0 0 0 3px #75ff1944,0 0 34px #75ff19;animation:scanPulse .65s ease-in-out infinite alternate}
+@keyframes scanPulse{to{filter:brightness(1.8);transform:scale(1.07)}}
+.blaster-turret{position:absolute;left:50%;bottom:9px;z-index:8;width:90px;height:70px;transform:translateX(-50%);border:0;background:linear-gradient(90deg,transparent,#31dfff24,transparent);pointer-events:none}
+.blaster-turret:before{content:"";position:absolute;left:50%;bottom:0;width:64px;height:36px;transform:translateX(-50%);border:2px solid #a5f5ff;border-radius:20px 20px 8px 8px;background:linear-gradient(145deg,#203b4d,#07111b 68%);box-shadow:inset 0 0 14px #31dfff88,0 0 20px #31dfff88}
+.blaster-turret:after{content:"";position:absolute;left:50%;bottom:29px;width:13px;height:42px;transform:translateX(-50%);border:2px solid #d9fbff;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#1b5262,#eaffff,#137a91);box-shadow:0 0 14px #31dfff}
+.blaster-arena .beam{height:0;border-radius:9px}
+.blaster-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.blaster-power{display:flex;gap:8px;flex-wrap:wrap}
+.blaster-power button{min-height:40px;padding:8px 12px;border:1px solid #31dfff6b;border-radius:9px;background:linear-gradient(145deg,#10283a,#08121f);color:#e8fbff;font:800 9px var(--display);letter-spacing:.05em;cursor:pointer}
+.blaster-power button:disabled{opacity:.38;cursor:not-allowed}
+.blaster-power button strong{color:#75ff19}
+.blaster-hint{color:#b6c5d1;font-size:12px}
+.blaster-hint b{color:#75ff19}
+.blaster-feedback{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#aebfca;font-size:12px}
+@media(max-width:560px){.blaster-brief{align-items:flex-start}.blaster-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.blaster-metric{padding:7px 5px}.blaster-metric span{font-size:7px;letter-spacing:.06em}.blaster-metric b{font-size:15px}.radar.blaster-arena{height:clamp(380px,55vh,510px);min-height:380px}.blaster-arena .target{width:100px;min-height:46px;font-size:12px}.blaster-controls{align-items:stretch}.blaster-power{width:100%}.blaster-power button{flex:1}.blaster-hint{width:100%}}
+@media(prefers-reduced-motion:reduce){.blaster-arena .target.scanned{animation:none}}
+
 </style></head><body>
 <main class="site" id="main-content">
 <!-- SITE HEADER: Matches the shared Jesse's Study Guides page template. -->
@@ -166,7 +204,62 @@ let g='',queue=[],cur=null,score=0,logs=[],clock=null,cloudMarchTimer=null,left=
 }
 window.launchCisspGame=launch;
 document.querySelectorAll('[data-game]').forEach(button=>button.addEventListener('click',()=>launch(button.dataset.game)));$('game-close').onclick=()=>{stop();game.classList.remove('open')};$('fclose').onclick=()=>{$('feedback').classList.remove('open');let x=next;next=null;if(x)x()};$('debrief').onclick=()=>{stop();body.innerHTML=`<div class="stage"><div class="prompt">SESSION <span>DEBRIEF</span></div><div class="debrief">${logs.length?logs.map(x=>`<div class="log ${x.ok?'good':'bad'}"><b>${x.ok?'✓':'✕'} ${e(x.item)}</b><br>Yours: ${e(x.yours)} · Answer: ${e(x.answer)}</div>`).join(''):'<div class="log">No rounds completed.</div>'}</div><div style="text-align:center;margin-top:14px"><button class="btn green" id="again">PLAY AGAIN</button></div></div>`;$('again').onclick=()=>launch(g)};
-function blaster(){$('game-title').textContent='Laser Blaster';queue=sh(P);br()}function br(){stop();if(!queue.length){$('debrief').click();return}cur=queue.pop();let choices=sh([cur,...sh(P.filter(x=>x.n!==cur.n)).slice(0,3)]);body.innerHTML=`<div class="stage"><div class="prompt">Blast the port used by <span>${e(cur.u)}</span></div><div class="radar" id="radar">${choices.map(x=>`<button type="button" class="target" data-port="${x.n}">PORT ${x.n}</button>`).join('')}<div class="beam" id="beam"></div><div class="turret" id="turret"><div class="barrel"></div></div></div></div>`;let r=$('radar');r.querySelectorAll('.target').forEach((el,i)=>{let x=30+i*150,y=35+(i%2)*135,vx=(i%2?1:-1)*(1+i*.08),vy=(i<2?1:-1)*(.75+i*.04),id=0;function move(){let mx=Math.max(10,r.clientWidth-el.offsetWidth-10),my=Math.max(10,r.clientHeight-el.offsetHeight-80);x+=vx;y+=vy;if(x<=8||x>=mx)vx*=-1;if(y<=8||y>=my)vy*=-1;x=Math.max(8,Math.min(mx,x));y=Math.max(8,Math.min(my,y));el.style.left=x+'px';el.style.top=y+'px';id=requestAnimationFrame(move)}move();rafIds.push(id);el.onclick=()=>shot(el,+el.dataset.port)});timed(20,()=>{log(cur.u,'Timeout','Port '+cur.n,false);fb(false,`Correct: <b>Port ${cur.n}</b>.`,br)})}function shot(el,v){stop();let r=$('radar').getBoundingClientRect(),t=el.getBoundingClientRect(),ox=r.width/2,oy=r.height-36,tx=t.left-r.left+t.width/2,ty=t.top-r.top+t.height/2,dx=tx-ox,dy=ty-oy,d=Math.hypot(dx,dy),a=Math.atan2(dx,-dy)*180/Math.PI;$('turret').style.transform=`translateX(-50%) rotate(${a}deg)`;$('beam').style.display='block';$('beam').style.height=d+'px';$('beam').style.transform=`translateX(-50%) rotate(${a}deg)`;let ok=v===cur.n;el.classList.add(ok?'hit':'miss');if(ok)score++;hud();log(cur.u,'Port '+v,'Port '+cur.n,ok);setTimeout(()=>fb(ok,ok?'Direct hit!':`Correct: <b>Port ${cur.n}</b>.`,br),320)}
+let blasterState={lives:3,combo:0,best:0,hits:0,shots:0,scans:1,emps:2,round:0,empUntil:0};
+function blaster(){ $('game-title').textContent='LASER BLASTER · CYBER DEFENSE';blasterState={lives:3,combo:0,best:0,hits:0,shots:0,scans:1,emps:2,round:0,empUntil:0};queue=sh(P);br() }
+function blasterHud(){
+ const s=blasterState,accuracy=s.shots?Math.round(s.hits/s.shots*100):100;
+ const lives='◆'.repeat(s.lives)+'◇'.repeat(3-s.lives);
+ const stats=$('blaster-metrics');if(!stats)return;
+ $('blaster-lives').textContent=lives;$('blaster-combo').textContent='x'+Math.max(1,Math.floor(s.combo/3)+1);
+ $('blaster-accuracy').textContent=accuracy+'%';$('blaster-round').textContent=s.round+'/20';
+ $('blaster-progress').style.width=(s.round/20*100)+'%';
+ $('blaster-scan').disabled=s.scans<=0;$('blaster-emp').disabled=s.emps<=0;
+ $('blaster-scan').innerHTML='SCAN PULSE <strong>'+s.scans+'</strong>';$('blaster-emp').innerHTML='EMP BURST <strong>'+s.emps+'</strong>';
+}
+function br(){
+ stop();
+ if(!queue.length||blasterState.lives<=0){$('debrief').click();return}
+ cur=queue.pop();const s=blasterState;s.round=20-queue.length;
+ const count=s.round>=12?5:4;
+ const choices=sh([cur,...sh(P.filter(x=>x.n!==cur.n)).slice(0,count-1)]);
+ body.innerHTML=`<div class="stage blaster-stage">
+ <div class="blaster-brief"><div><strong>SECTOR ${String(s.round).padStart(2,'0')} / 20 · PORT INTERCEPT</strong><small>Identify the service port and neutralize its hostile node</small></div><div class="blaster-live">● LIVE DEFENSE</div></div>
+ <div class="prompt">Incoming service: <span>${e(cur.u)}</span></div>
+ <div class="blaster-metrics" id="blaster-metrics">
+ <div class="blaster-metric"><span>SHIELD INTEGRITY</span><b class="green" id="blaster-lives">◆◆◆</b></div>
+ <div class="blaster-metric"><span>COMBO MULTIPLIER</span><b class="cyan" id="blaster-combo">x1</b></div>
+ <div class="blaster-metric"><span>ACCURACY</span><b id="blaster-accuracy">100%</b></div>
+ <div class="blaster-metric"><span>MISSION</span><b id="blaster-round">${s.round}/20</b></div></div>
+ <div class="blaster-progress"><i id="blaster-progress" style="width:${s.round/20*100}%"></i></div>
+ <div class="radar blaster-arena" id="radar" aria-label="Cyber defense arena with moving hostile port nodes">
+ ${choices.map(x=>`<button type="button" class="target" data-port="${x.n}" aria-label="Fire at port ${x.n}">PORT ${x.n}</button>`).join('')}
+ <div class="beam" id="beam"></div><div class="blaster-turret" id="turret" aria-hidden="true"></div></div>
+ <div class="blaster-controls"><div class="blaster-power"><button type="button" id="blaster-scan">SCAN PULSE <strong>${s.scans}</strong></button><button type="button" id="blaster-emp">EMP BURST <strong>${s.emps}</strong></button></div><div class="blaster-hint">Tap a moving node to fire · <b>3 consecutive hits</b> raise your multiplier</div></div>
+ <div class="blaster-feedback"><span>THREAT VECTOR TRACKING ACTIVE</span><span>TIME LIMIT: <b>18 SEC</b></span></div></div>`;
+ const r=$('radar'),targets=[...r.querySelectorAll('.target')],speed=1.05+s.round*.12;
+ targets.forEach((el,i)=>{
+  const maxX=Math.max(8,r.clientWidth-el.offsetWidth-8),maxY=Math.max(8,r.clientHeight-el.offsetHeight-86);
+  const obj={el,x:12+Math.random()*Math.max(20,maxX-120),y:18+Math.random()*Math.max(20,maxY-50),vx:(Math.random()>.5?1:-1)*(speed+Math.random()*.7),vy:(Math.random()>.5?1:-1)*(speed*.65+Math.random()*.45)};
+  el.style.left=obj.x+'px';el.style.top=obj.y+'px';
+  const move=()=>{if(!el.isConnected)return;const now=performance.now();if(now>=s.empUntil){obj.x+=obj.vx;obj.y+=obj.vy;if(obj.x<=6||obj.x>=maxX)obj.vx*=-1;if(obj.y<=6||obj.y>=maxY)obj.vy*=-1;obj.x=Math.max(6,Math.min(maxX,obj.x));obj.y=Math.max(6,Math.min(maxY,obj.y));el.style.left=obj.x+'px';el.style.top=obj.y+'px'}const id=requestAnimationFrame(move);rafIds.push(id)};
+  const id=requestAnimationFrame(move);rafIds.push(id);el.onclick=()=>shot(el,+el.dataset.port);
+ });
+ $('blaster-scan').onclick=()=>{if(!s.scans)return;s.scans--;const correct=r.querySelector('[data-port="'+cur.n+'"]');if(correct){correct.classList.add('scanned');correct.setAttribute('aria-label','Scanned correct target, port '+cur.n);setTimeout(()=>{if(correct.isConnected)correct.classList.remove('scanned')},1900)}blasterHud()};
+ $('blaster-emp').onclick=()=>{if(!s.emps)return;s.emps--;s.empUntil=performance.now()+2600;r.classList.add('emp-active');setTimeout(()=>{if(r.isConnected)r.classList.remove('emp-active')},2600);blasterHud()};
+ blasterHud();
+ timed(18,()=>{s.shots++;s.combo=0;s.lives=Math.max(0,s.lives-1);log(cur.u,'TIME EXPIRED','Port '+cur.n,false);blasterHud();fb(false,`Threat escaped. Shield integrity reduced. Correct port: <b>${cur.n}</b> (${e(cur.u)}).`,br)});
+}
+function shot(el,v){
+ const s=blasterState;stop();
+ const r=$('radar'),t=el.getBoundingClientRect(),rr=r.getBoundingClientRect(),ox=rr.width/2,oy=rr.height-34,tx=t.left-rr.left+t.width/2,ty=t.top-rr.top+t.height/2,dx=tx-ox,dy=ty-oy,d=Math.hypot(dx,dy),a=Math.atan2(dx,-dy)*180/Math.PI;
+ $('turret').style.transform=`translateX(-50%) rotate(${a}deg)`;$('beam').style.display='block';$('beam').style.height=d+'px';$('beam').style.transform=`translateX(-50%) rotate(${a}deg)`;
+ const ok=v===cur.n;s.shots++;
+ if(ok){s.hits++;s.combo++;s.best=Math.max(s.best,s.combo);const multiplier=Math.min(5,Math.floor((s.combo-1)/3)+1);const speedBonus=left>=12?35:left>=7?20:0;const points=100*multiplier+speedBonus;score+=points;el.classList.add('hit');}
+ else{s.combo=0;s.lives=Math.max(0,s.lives-1);el.classList.add('miss')}
+ hud();blasterHud();log(cur.u,'Port '+v,'Port '+cur.n,ok);
+ const detail=ok?`Direct hit! <b>+${Math.min(5,Math.floor((s.combo-1)/3)+1)*100+(left>=12?35:left>=7?20:0)} points</b>. ${s.combo>=3?'Combo streak building!':''}`:`Wrong node. Shield integrity reduced. The correct port is <b>${cur.n}</b> (${e(cur.u)}).`;
+ setTimeout(()=>{if(s.lives<=0)fb(ok,detail+'<br><br><b>Defense line breached.</b>',()=>{$('debrief').click()});else fb(ok,detail,br)},380);
+}
 let secret='',guessed=new Set(),round=0,ang=0,slice=null,spinning=false;function wheel(){$('game-title').textContent='Wheel of CISSP';queue=sh(T);wr()}function wr(){stop();if(!queue.length){$('debrief').click();return}cur=queue.pop();secret=cur[0];guessed=new Set();round=0;slice=null;rw()}function rw(){if([...secret].every(c=>guessed.has(c))){score+=round;hud();log(cur[1],secret,secret,true);fb(true,`Solved <b>${secret}</b>.`,wr);return}body.innerHTML=`<div class="stage"><div class="wheel-scene"><strong>FORTUNE ENGINE · SECURITY KNOWLEDGE SPIN</strong></div><div class="wheelrow"><div class="wheelwrap"><div class="pointer" aria-label="Landing arrow"></div><canvas id="wheel" class="wheel" width="204" height="204" style="transform:rotate(${ang}deg)"></canvas><button type="button" class="spin" id="spin" ${spinning||slice?'disabled':''}>SPIN</button></div><div><b style="color:var(--g)">Round: ${round}</b><p>${e(cur[1])}</p><p>${slice?'Arrow points to: <b>'+e(slice[0])+'</b>':'Spin, then choose a letter.'}</p></div></div><div class="slots">${[...secret].map(c=>`<span class="slot">${guessed.has(c)?c:'_'}</span>`).join('')}</div><div class="alphabet">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c=>`<button type="button" class="alpha" data-l="${c}" ${guessed.has(c)||!slice?'disabled':''}>${c}</button>`).join('')}</div></div>`;draw();$('spin').onclick=spin;document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>guess(b.dataset.l))}function draw(){let cv=$('wheel'),c=cv.getContext('2d'),arc=2*Math.PI/W.length;c.clearRect(0,0,204,204);c.save();c.translate(102,102);W.forEach((s,i)=>{c.beginPath();c.fillStyle=s[0]==='BANKRUPT'?'#991b1b':s[0]==='LOSE TURN'?'#374151':['#0e7490','#047857','#4338ca','#b45309'][i%4];c.moveTo(0,0);c.arc(0,0,100,i*arc,(i+1)*arc);c.fill();c.strokeStyle='#ffffff55';c.stroke();c.save();c.rotate(i*arc+arc/2);c.textAlign='right';c.fillStyle='#fff';c.font='bold 9px Arial';c.fillText(s[0],91,3);c.restore()});c.restore()}function spin(){spinning=true;let i=Math.floor(Math.random()*W.length),step=360/W.length,target=(270-(i*step+step/2)+360)%360,mod=((ang%360)+360)%360;ang+=1800+(target-mod+360)%360;$('wheel').style.transform=`rotate(${ang}deg)`;setTimeout(()=>{spinning=false;slice=W[i];if(slice[0]==='BANKRUPT'){round=0;fb(false,'BANKRUPT.',()=>{slice=null;rw()})}else if(slice[0]==='LOSE TURN')fb(false,'Lose a turn.',()=>{slice=null;rw()});else rw()},2850)}function guess(c){guessed.add(c);if(secret.includes(c)){round+=slice[1]*[...secret].filter(x=>x===c).length;slice=null;rw()}else fb(false,`No <b>${c}</b>.`,()=>{slice=null;rw()})}
 let board=[];
 const JEOPARDY_CATEGORIES=['CRYPTOGRAPHY & TRUST','NETWORK DEFENSE','ACCESS CONTROL'];
