@@ -1472,7 +1472,8 @@ function openMini(id) {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    if (id === 'quest') { startNceQuest(); return; }\n    if (id === 'theorist') { tgStart(); return; }
+    if (id === 'quest') { startNceQuest(); return; }
+    if (id === 'theorist') { tgStart(); return; }
     if (id === 'pharm') { pgStart(); return; }
     if (id === 'dsm') {
       restartDsmDetective();
