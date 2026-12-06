@@ -1947,10 +1947,10 @@ function nqRender(){
 }
 function nqFoePositions(){if(!nqState.foePositions)nqState.foePositions=NQ_FOES.map(p=>p.slice());return nqState.foePositions;}
 function nqAdvanceMonsters(){
- const positions=nqFoePositions(),blocked=new Set(NQ_WORLD_MAPS[nqState.level].blocked.map(p=>p.join(','))),water=new Set(NQ_WORLD_MAPS[nqState.level].water.map(p=>p.join(','))),occupied=new Set();
+ const positions=nqFoePositions(),blocked=new Set(NQ_WORLD_MAPS[nqState.level].blocked.map(p=>p.join(','))),water=new Set(NQ_WORLD_MAPS[nqState.level].water.map(p=>p.join(','))),occupied=new Set(positions.map((p,i)=>nqState.defeated.includes(nqState.level+'-'+i)?'':p.join(',')).filter(Boolean));
  for(let i=0;i<positions.length;i++){
   if(nqState.defeated.includes(nqState.level+'-'+i))continue;
-  const p=positions[i],distance=Math.abs(p[0]-nqState.x)+Math.abs(p[1]-nqState.y);
+  const p=positions[i],distance=Math.abs(p[0]-nqState.x)+Math.abs(p[1]-nqState.y);occupied.delete(p.join(','));
   if(distance<=1){occupied.add(p.join(','));continue;}
   const choices=[[0,1],[1,0],[0,-1],[-1,0]].sort(()=>Math.random()-.5);
   for(const d of choices){const nx=p[0]+d[0],ny=p[1]+d[1],k=nx+','+ny;
