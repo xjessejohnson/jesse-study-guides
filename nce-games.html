@@ -2049,7 +2049,7 @@ function nqRenderCombat(){
 function nqCombatUI(message){
  const c=nqState.combat;if(!c)return;const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},bar=(id,v)=>{const e=document.getElementById(id);if(e)e.style.width=Math.max(0,v)+'%';};
  bar('nq-player-hp',nqState.hp/nqState.maxHp*100);bar('nq-enemy-hp',c.enemyHp/c.enemyMax*100);bar('nq-stamina-bar',nqState.stamina/nqState.maxStamina*100);set('nq-stamina-value',Math.floor(nqState.stamina));
- set('nq-combat-message',message||'Choose your next move.');set('nq-combat-phase',c.phase==='warning'?'⚠ INCOMING':c.phase==='attack'?'ENEMY STRIKE':c.phase==='recover'?'OPENING':'YOUR TURN');
+ if(message)set('nq-combat-message',message);set('nq-combat-phase',c.phase==='warning'?'⚠ INCOMING':c.phase==='attack'?'ENEMY STRIKE':c.phase==='recover'?'OPENING':'YOUR TURN');
  const w=document.getElementById('nq-warning');if(w){w.textContent=c.phase==='warning'?'⚠ '+c.enemy+' is winding up — DODGE or BLOCK!':c.phase==='attack'?'💥 IMPACT!':c.phase==='recover'?'Enemy exposed — strike now!':'Watch the enemy and prepare.';w.classList.toggle('is-danger',c.phase==='warning');}
  const p=document.getElementById('nq-player-fighter'),e=document.getElementById('nq-enemy-fighter');if(p){p.classList.toggle('is-dodging',Date.now()<c.invulnerableUntil);p.classList.toggle('is-blocking',Date.now()<c.blockUntil);p.classList.toggle('is-swinging',Date.now()<c.playerSwingUntil);}if(e){e.classList.toggle('is-winding',c.phase==='warning');e.classList.toggle('is-striking',c.phase==='attack');e.classList.toggle('is-stunned',Date.now()<c.stunUntil);}
 }
