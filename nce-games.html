@@ -1920,6 +1920,8 @@ const NQ_WORLD_MAPS = [
 const NQ_CHEST=[2,10],NQ_RELIC=[6,7],NQ_FOES=[[3,4],[6,5],[4,9]],NQ_GATE=[4,1];
 function nqRender(){
  const root=document.getElementById('nq-root');if(!root||!nqState)return;
+ const priorViewport=root.querySelector('.nq-map-viewport');
+ const priorScroll=priorViewport?{top:priorViewport.scrollTop,left:priorViewport.scrollLeft}:null;
  const L=NQ_LEVELS[nqState.level],world=NQ_WORLD_MAPS[nqState.level],map=[];
  const blocked=new Set(world.blocked.map(p=>p.join(','))),water=new Set(world.water.map(p=>p.join(',')));
  const scenery=new Map(world.scenery.map(p=>[p[0]+','+p[1],p]));
@@ -1946,9 +1948,16 @@ function nqRender(){
   map.push('<div class="nq-tile '+cls+' biome-'+nqState.level+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+nqEsc(label)+'"><span class="nq-tile-glyph">'+glyph+'</span>'+terrainMark+'<i class="nq-tile-detail" aria-hidden="true"></i></div>');
  }}
  const defeatedCount=nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length;
- root.innerHTML='<div class="nq-hud"><strong>🗡️ NCE QUEST</strong><span class="nq-stat">❤️ '+nqState.hp+'/'+nqState.maxHp+'</span><span class="nq-stat">⭐ XP '+nqState.xp+'</span><span class="nq-stat">⚔️ '+(nqState.weapon?'Iron Sword':'Wooden Sword')+'</span><span class="nq-stat">🧪 '+nqState.potions+'</span></div><div class="nq-world-banner"><div><span class="nq-world-kicker">THE FIVE REALMS · REALM '+(nqState.level+1)+'</span><h2>'+nqEsc(L.name)+'</h2><p>'+nqEsc(L.intro)+'</p></div><div class="nq-world-progress"><b>'+exploredPct+'%</b><span>EXPLORED</span><i><em style="width:'+exploredPct+'%"></em></i></div></div><div class="nq-world"><main class="nq-main"><div class="nq-level-title"><span>🧭 FIELD MAP · '+L.name+'</span><span>'+defeatedCount+'/3 guardians</span></div><div class="nq-map-viewport" aria-label="Scrollable adventure map"><div class="nq-map nq-world-'+(nqState.level+1)+'" data-world="'+nqState.level+'" role="group" aria-label="Detailed 9-column by 15-row exploration map">'+map.join('')+'</div><div class="nq-touch-pad" role="group" aria-label="Movement controls"><button class="nq-pad-up" onclick="nqMove(0,-1)" aria-label="Move up">⌃</button><button class="nq-pad-left" onclick="nqMove(-1,0)" aria-label="Move left">‹</button><button class="nq-pad-dash" onclick="nqDash()" aria-label="Dash two spaces in your last direction" title="Dash">✦</button><button class="nq-pad-right" onclick="nqMove(1,0)" aria-label="Move right">›</button><button class="nq-pad-down" onclick="nqMove(0,1)" aria-label="Move down">⌄</button></div></div><div class="nq-hint"><span>🧭 Uncover the realm as you travel</span><span>DISCOVERED '+exploredPct+'%</span></div><div class="nq-log" id="nq-log">'+nqEsc(L.intro)+'</div></main><aside class="nq-side"><h3>Hero’s Pack</h3><div class="nq-inventory"><div class="nq-item">🗡️ '+(nqState.weapon?'Iron Sword · +1 strength':'Wooden Sword · starter gear')+'</div><div class="nq-item">🛡️ '+(nqState.shield?(nqState.shieldUsed?'Oak Shield · used':'Oak Shield · blocks one hit'):'No shield yet')+'</div><div class="nq-item">🧪 Healing potion × '+nqState.potions+'</div><div class="nq-item">📜 '+nqEsc(L.loot)+(nqState.chests.includes(nqState.level)?' · found':' · hidden')+'</div></div><h3 style="margin-top:16px">NCE skill</h3><p>'+nqEsc(L.skill)+'</p><p>Defeat all three creatures, then challenge the guardian at the golden gate. A wrong answer costs a heart; the explanation teaches the concept.</p><button class="nq-action" onclick="nqPotion()" style="width:100%">USE HEALING POTION</button></aside></div><div id="nq-event" aria-live="polite"></div>';
+ root.innerHTML='<div class="nq-hud"><strong>🗡️ NCE QUEST</strong><span class="nq-stat">❤️ '+nqState.hp+'/'+nqState.maxHp+'</span><span class="nq-stat">⭐ XP '+nqState.xp+'</span><span class="nq-stat">⚔️ '+(nqState.weapon?'Iron Sword':'Wooden Sword')+'</span><span class="nq-stat">🧪 '+nqState.potions+'</span><span class="nq-stat nq-dash-status">✦ DASH READY</span></div><div class="nq-world-banner"><div><span class="nq-world-kicker">THE FIVE REALMS · REALM '+(nqState.level+1)+'</span><h2>'+nqEsc(L.name)+'</h2><p>'+nqEsc(L.intro)+'</p></div><div class="nq-world-progress"><b>'+exploredPct+'%</b><span>EXPLORED</span><i><em style="width:'+exploredPct+'%"></em></i></div></div><div class="nq-world"><main class="nq-main"><div class="nq-level-title"><span>🧭 FIELD MAP · '+L.name+'</span><span>'+defeatedCount+'/3 guardians</span></div><div class="nq-map-viewport" aria-label="Scrollable adventure map"><div class="nq-map nq-world-'+(nqState.level+1)+'" data-world="'+nqState.level+'" role="group" aria-label="Detailed 9-column by 15-row exploration map">'+map.join('')+'</div><div class="nq-touch-pad" role="group" aria-label="Movement controls"><button class="nq-pad-up" onclick="nqMove(0,-1)" aria-label="Move up">⌃</button><button class="nq-pad-left" onclick="nqMove(-1,0)" aria-label="Move left">‹</button><button class="nq-pad-dash" onclick="nqDash()" aria-label="Dash two spaces in your last direction" title="Dash">✦</button><button class="nq-pad-right" onclick="nqMove(1,0)" aria-label="Move right">›</button><button class="nq-pad-down" onclick="nqMove(0,1)" aria-label="Move down">⌄</button></div></div><div class="nq-hint"><span>🧭 Uncover the realm as you travel</span><span>DISCOVERED '+exploredPct+'%</span></div><div class="nq-log" id="nq-log">'+nqEsc(L.intro)+'</div></main><aside class="nq-side"><h3>Hero’s Pack</h3><div class="nq-inventory"><div class="nq-item">🗡️ '+(nqState.weapon?'Iron Sword · +1 strength':'Wooden Sword · starter gear')+'</div><div class="nq-item">🛡️ '+(nqState.shield?(nqState.shieldUsed?'Oak Shield · used':'Oak Shield · blocks one hit'):'No shield yet')+'</div><div class="nq-item">🧪 Healing potion × '+nqState.potions+'</div><div class="nq-item">📜 '+nqEsc(L.loot)+(nqState.chests.includes(nqState.level)?' · found':' · hidden')+'</div></div><h3 style="margin-top:16px">NCE skill</h3><p>'+nqEsc(L.skill)+'</p><p>Defeat all three creatures, then challenge the guardian at the golden gate. A wrong answer costs a heart; the explanation teaches the concept.</p><button class="nq-action" onclick="nqPotion()" style="width:100%">USE HEALING POTION</button></aside></div><div id="nq-event" aria-live="polite"></div>';
  const mapView=root.querySelector('.nq-map-viewport'),heroTile=root.querySelector('.nq-tile.player');
- if(mapView&&heroTile){const ty=heroTile.offsetTop+heroTile.offsetHeight/2;mapView.scrollTop=Math.max(0,ty-mapView.clientHeight/2);}
+ if(mapView&&heroTile){
+  if(priorScroll){mapView.scrollTop=priorScroll.top;mapView.scrollLeft=priorScroll.left;}
+  const hx=heroTile.offsetLeft,hy=heroTile.offsetTop,hw=heroTile.offsetWidth,hh=heroTile.offsetHeight;
+  if(!priorScroll||hx<mapView.scrollLeft||hx+hw>mapView.scrollLeft+mapView.clientWidth||hy<mapView.scrollTop||hy+hh>mapView.scrollTop+mapView.clientHeight){
+   mapView.scrollLeft=Math.max(0,hx+hw/2-mapView.clientWidth/2);
+   mapView.scrollTop=Math.max(0,hy+hh/2-mapView.clientHeight/2);
+  }
+ }
  if(nqState.question)nqQuestionPanel();
  if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);
  nqKeyHandler=e=>{if(!document.getElementById('nq-root')||nqState.question)return;const k=e.key.toLowerCase();const m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(m){e.preventDefault();nqMove(m[0],m[1]);}};
@@ -1979,6 +1988,7 @@ function nqAdvanceMonsters(){
 function nqStartMonsterRoam(){
  clearInterval(nqMonsterTimer);
  nqMonsterTimer=setInterval(()=>{
+  const dashHud=document.querySelector('.nq-dash-status');if(dashHud&&nqState&&Date.now()>=(nqState.dashReadyAt||0))dashHud.textContent='✦ DASH READY';
   const modal=document.getElementById('mini-modal');
   if(!nqState||!modal||!modal.classList.contains('open')){clearInterval(nqMonsterTimer);nqMonsterTimer=null;return;}
   if(nqState.question||nqState.won)return;
@@ -1993,6 +2003,7 @@ function nqDash(){
  const [dx,dy]=nqState.lastMove||[0,-1];
  if(!dx&&!dy){nqLog('Choose a direction first, then dash.');return;}
  nqState.dashReadyAt=Date.now()+3500;
+ const dashHud=document.querySelector('.nq-dash-status');if(dashHud)dashHud.textContent='✦ DASH RECHARGING';
  nqLog('DASH! You surge two spaces through the realm.');
  nqMove(dx,dy);
  if(nqState&&!nqState.question)nqMove(dx,dy);
@@ -2060,8 +2071,15 @@ function nqAnswer(i){
  }
 }
 function nqCloseEvent(){const event=document.getElementById('nq-event');if(event)event.innerHTML='';nqState.question=null;nqRender();nqLog('Encounter complete. The used object has been cleared from the map. Keep exploring.');}
-function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=4;nqState.y=13;nqState.question=null;nqState.foeHp=null;nqRender();nqLog('The village healer restored your hearts. The challenge remains—use the explanation and try again.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk((nqState.question.index+nqState.level)%NQ_LEVELS[nqState.level].questions.length,nqState.foeName);else nqBoss();}
-function nqPotion(){if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}nqState.potions--;nqState.hp=Math.min(nqState.maxHp,nqState.hp+2);nqRender();nqLog('You used a healing potion and restored two hearts.');}
+function nqRetry(){if(nqState.hp<=0){nqState.hp=nqState.maxHp;nqState.x=4;nqState.y=13;nqState.foePositions=NQ_FOES.map(p=>p.slice());nqState.question=null;nqState.foeHp=null;nqState.dashReadyAt=0;nqRender();nqLog('The village healer restored your hearts and returned you to the trailhead. The creatures have regrouped.');return;}if(nqState.question.type==='chest')nqChest();else if(nqState.question.type==='foe')nqAsk((nqState.question.index+nqState.level)%NQ_LEVELS[nqState.level].questions.length,nqState.foeName);else nqBoss();}
+function nqPotion(){
+ if(!nqState||nqState.potions<1||nqState.hp>=nqState.maxHp){nqLog(nqState&&nqState.potions<1?'No healing potions remain.':'Your hearts are already full.');return;}
+ nqState.potions--;const restored=Math.min(2,nqState.maxHp-nqState.hp);nqState.hp+=restored;
+ const hud=document.querySelector('.nq-hud .nq-stat');if(hud)hud.textContent='❤️ '+nqState.hp+'/'+nqState.maxHp;
+ const pack=document.querySelector('.nq-inventory');if(pack){const items=pack.querySelectorAll('.nq-item');if(items[2])items[2].textContent='🧪 Healing potion × '+nqState.potions;}
+ const hero=document.querySelector('.nq-combatant.hero');if(hero){const bar=hero.querySelector('.nq-hp span'),small=hero.querySelector('small');if(bar)bar.style.width=(nqState.hp/nqState.maxHp*100)+'%';if(small)small.textContent=nqState.hp+' / '+nqState.maxHp+' hearts;'}
+ nqLog('You used a healing potion and restored '+restored+' heart'+(restored===1?'':'s')+'.');
+}
 function nqBoss(){
  const L=NQ_LEVELS[nqState.level];nqState.question={type:'boss',index:0};const q=L.questions[(nqState.level+2)%L.questions.length];
  nqState.question.q=q;const root=document.getElementById('nq-event');root.innerHTML='<section class="nq-panel nq-boss"><div class="nq-kicker">WORLD GUARDIAN</div><h3>👑 '+nqEsc(L.boss)+'</h3><p>The guardian roars: “Show me that you understand '+nqEsc(L.skill)+'!”</p><p>'+nqEsc(q.q)+'</p><div class="nq-answers">'+q.o.map((a,i)=>'<button class="nq-answer" onclick="nqBossAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(a)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
@@ -2082,7 +2100,7 @@ function nqVictory(){
  const root=document.getElementById('nq-root');if(!root)return;
  root.innerHTML='<section class="nq-ending"><div style="font-size:78px">🏰👸🛡️</div><div class="nq-kicker">THE FIVE WORLDS ARE FREE</div><h2>You rescued the Princess!</h2><p>The Shadow King’s curse is broken. Evervale celebrates its new guardian—not because you memorized every answer, but because you learned how to think like a counselor.</p><p><strong>Final score: '+nqState.xp+' XP</strong></p><p>You practiced ethics, assessment and career development, human growth, counseling and group work, research, diagnosis, and clinical integration.</p><button class="nq-start" onclick="startNceQuest()">PLAY THE QUEST AGAIN</button> <button class="nq-action" onclick="closeMini()">RETURN TO NCE GAMES</button></section>';
 }
-function stopNceQuest(){if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);nqKeyHandler=null;const m=document.getElementById('mini-modal');if(m)m.classList.remove('quest-mode');nqState=null;}
+function stopNceQuest(){clearInterval(nqMonsterTimer);nqMonsterTimer=null;if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);nqKeyHandler=null;const m=document.getElementById('mini-modal');if(m)m.classList.remove('quest-mode');nqState=null;}
 </script>
 </body>
 </html>
