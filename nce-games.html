@@ -732,6 +732,8 @@
 .nq-mechanism.ward .nq-mechanism-button{background:linear-gradient(145deg,#4b355d,#211b2c);border-color:#a88bd2}
 .nq-mechanism-trace{min-height:28px;margin-top:10px;text-align:center;color:#e7d08c;font:900 11px monospace;letter-spacing:.06em;overflow-wrap:anywhere}
 @media(max-width:390px){.nq-mechanism{padding:8px}.nq-mechanism-button{min-height:76px}.nq-mechanism-button b{font-size:9px}}
+
+.nq-act:disabled{opacity:.42;filter:grayscale(.7);cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -2247,13 +2249,46 @@ function nqStartCombat(boss){
   {phases:[{at:1,windup:1000,damage:1,move:'SHADOW CLAW',hint:'The King draws back one claw.'},{at:.55,windup:750,damage:1.5,move:'DREAD NOVA',hint:'Dark energy gathers around the throne.'},{at:0,windup:1400,damage:2,move:'NIGHTFALL',hint:'The arena dims before the final strike.'}]}
  ];
  const bd=boss?bossData[nqState.level]:null;
- nqState.combat={boss,enemy:boss?L.boss:(L.foes[idx]||'Creature'),enemyMax:boss?12:foe.hp,enemyHp:boss?12:foe.hp,phase:'approach',phaseAt:Date.now()+900,attackReady:0,invulnerableUntil:0,blockUntil:0,playerSwingUntil:0,pattern:0,stunUntil:0,enemyIndex:idx,species:foe,phases:bd?bd.phases:null,bossPhase:0,attackResolved:false};
+ nqState.combat={boss,enemy:boss?L.boss:(L.foes[idx]||'Creature'),enemyMax:boss?12:foe.hp,enemyHp:boss?12:foe.hp,phase:'approach',phaseAt:Date.now()+900,attackReady:0,invulnerableUntil:0,blockUntil:0,playerSwingUntil:0,pattern:0,stunUntil:0,enemyIndex:idx,species:foe,phases:bd?bd.phases:null,bossPhase:0,attackResolved:false,arenaUsed:false};
  nqRenderCombat();nqCombatTimer=setInterval(nqCombatTick,100);
+}
+const NQ_BOSS_RELICS=[
+ {name:'Thornward Mantle',effect:'Maximum health +1'},
+ {name:'Prism Lens',effect:'Maximum stamina +15'},
+ {name:'Forgegrip Gauntlets',effect:'Heavy attacks deal +1 damage'},
+ {name:'Scribe’s Seal',effect:'Gain one healing potion'},
+ {name:'Crown of the Unshaken',effect:'Combat actions cost 3 less stamina'}
+];
+function nqArenaAction(){
+ const c=nqState&&nqState.combat,now=Date.now();
+ if(!c||!c.boss||c.arenaUsed)return;
+ if(nqState.stamina<12){nqCombatUI('The mechanism needs 12 stamina.');return;}
+ nqState.stamina-=12;c.arenaUsed=true;
+ const effects=[
+  ()=>{c.enemyHp=Math.max(0,c.enemyHp-2);c.phase='recover';c.phaseAt=now+1500;nqCombatUI('ROOT ANCHOR! Living roots bind the Wraith and expose it.');},
+  ()=>{c.blockUntil=now+2600;c.phase='recover';c.phaseAt=now+1100;nqCombatUI('MIRROR WARD! A reflected image absorbs the next strike.');},
+  ()=>{c.invulnerableUntil=now+2200;c.enemyHp=Math.max(0,c.enemyHp-1);c.phase='recover';c.phaseAt=now+1400;nqCombatUI('VENT RELEASE! Steam blinds the Colossus.');},
+  ()=>{c.phase='recover';c.phaseAt=now+2200;c.enemyHp=Math.max(0,c.enemyHp-1);nqCombatUI('RUNE SEAL! The archive script interrupts the Guardian.');},
+  ()=>{nqState.stamina=Math.min(nqState.maxStamina,nqState.stamina+35);c.invulnerableUntil=now+1400;c.phase='recover';c.phaseAt=now+1400;nqCombatUI('THRONE SIGIL! The royal ward restores focus and shields you.');}
+ ];
+ effects[nqState.level]();
+ if(c.enemyHp<=0){nqFinishCombat();return;}
+ nqCombatUI();
+}
+function nqGrantBossRelic(){
+ const gear=NQ_BOSS_RELICS[nqState.level];nqState.bossGear=nqState.bossGear||[];
+ if(nqState.bossGear.some(x=>x.name===gear.name))return null;
+ nqState.bossGear.push(gear);
+ if(nqState.level===0){nqState.maxHp+=1;nqState.hp=Math.min(nqState.maxHp,nqState.hp+1);}
+ if(nqState.level===1){nqState.maxStamina+=15;nqState.stamina=nqState.maxStamina;}
+ if(nqState.level===3)nqState.potions++;
+ return gear;
 }
 function nqRenderCombat(){
  const c=nqState.combat,root=document.getElementById('nq-event');if(!c||!root)return;
  const boss=c.boss;
  root.innerHTML='<section class="nq-action-battle '+(boss?'is-boss':'')+'"><header><span>⚔ '+(boss?'WORLD GUARDIAN':'REAL-TIME ENCOUNTER')+'</span><b>'+nqEsc(NQ_LEVELS[nqState.level].name)+'</b></header><div class="nq-arena"><div class="nq-arena-ground"></div><div class="nq-fighter nq-player-fighter" id="nq-player-fighter"><div class="nq-fighter-art">🛡️<i>⚔️</i></div><b>YOU</b><div class="nq-bar"><i id="nq-player-hp" style="width:100%"></i></div></div><div class="nq-arena-vs">VS</div><div class="nq-fighter nq-enemy-fighter" id="nq-enemy-fighter"><div class="nq-fighter-art">'+(boss?'👑':'👹')+'</div><b>'+nqEsc(c.enemy)+'</b><div class="nq-bar enemy"><i id="nq-enemy-hp" style="width:100%"></i></div></div><div class="nq-warning" id="nq-warning">The enemy is watching your movement…</div></div><div class="nq-combat-readout"><span id="nq-combat-message">Strike between enemy swings. Watch the warning.</span><span id="nq-combat-phase">READY</span></div><div class="nq-resource"><label>❤️ '+nqState.hp+'/'+nqState.maxHp+'</label><div class="nq-resource-track"><i id="nq-stamina-bar" style="width:'+nqState.stamina+'%"></i></div><label>STAMINA <b id="nq-stamina-value">'+Math.round(nqState.stamina)+'</b></label></div><div class="nq-action-controls"><button onclick="nqPlayerAction('+"'attack'"+')" class="nq-act attack"><strong>⚔ ATTACK</strong><small>Quick strike · 12 stamina</small></button><button onclick="nqPlayerAction('+"'dodge'"+')" class="nq-act dodge"><strong>↗ DODGE</strong><small>Evade · 20 stamina</small></button><button onclick="nqPlayerAction('+"'block'"+')" class="nq-act block"><strong>🛡 BLOCK</strong><small>Reduce damage · 8 stamina</small></button><button onclick="nqPlayerAction('+"'special'"+')" class="nq-act special"><strong>✦ FOCUS STRIKE</strong><small>Heavy hit · 40 stamina</small></button></div><p class="nq-combat-tip">Attack during recovery. Dodge during the red warning, or block to reduce damage. Focus strike costs more energy but deals heavy damage.</p></section>';
+ if(boss){const mechanism=document.createElement('button');mechanism.className='nq-act special';mechanism.id='nq-arena-mechanism';mechanism.innerHTML='<strong>◇ ARENA MECHANISM</strong><small>Unique boss counter · 12 stamina</small>';mechanism.onclick=nqArenaAction;root.querySelector('.nq-action-controls').appendChild(mechanism);}
  nqCombatUI();
 }
 function nqCombatUI(message){
@@ -2265,11 +2300,11 @@ function nqCombatUI(message){
 }
 function nqPlayerAction(action){
  const c=nqState&&nqState.combat,now=Date.now();if(!c||!nqState.question||!['combat','bosscombat'].includes(nqState.question.type))return;
- const cost={attack:12,dodge:20,block:8,special:40}[action];if(nqState.stamina<cost){nqCombatUI('You are winded. Wait briefly for stamina to recover.');return;}
+ const discount=(nqState.bossGear||[]).some(g=>g.name==='Crown of the Unshaken')?3:0;const cost=Math.max(1,({attack:12,dodge:20,block:8,special:40}[action]||0)-discount);if(nqState.stamina<cost){nqCombatUI('You are winded. Wait briefly for stamina to recover.');return;}
  if(action==='attack'||action==='special'){
   if(now<c.attackReady){nqCombatUI('Your weapon is still recovering.');return;}if(c.phase==='attack'){nqCombatUI('The enemy is striking — dodge or block!');return;}
   nqState.stamina-=cost;c.attackReady=now+(action==='special'?1000:550);c.playerSwingUntil=now+260;
-  let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;} if(c.boss&&action==='special'&&c.bossPhase>0)dmg=Math.max(1,dmg-1);if(!c.boss&&c.species.weak===(action==='special'?'heavy':'quick'))dmg+=1;
+  let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;} if(c.boss&&action==='special'&&c.bossPhase>0)dmg=Math.max(1,dmg-1);if(c.boss&&action==='special'&&(nqState.bossGear||[]).some(g=>g.name==='Forgegrip Gauntlets'))dmg+=1;if(!c.boss&&c.species.weak===(action==='special'?'heavy':'quick'))dmg+=1;
   c.enemyHp=Math.max(0,c.enemyHp-dmg);nqCombatUI((action==='special'?'FOCUS STRIKE! ':'Hit! ')+dmg+' damage.');
   if(c.enemyHp<=0)nqFinishCombat();
  }else if(action==='dodge'){nqState.stamina-=cost;const timed=c.phase==='warning';c.invulnerableUntil=now+900;c.phase='recover';c.phaseAt=now+900;if(timed&&!c.boss&&c.species.weak==='dodge'){c.enemyHp=Math.max(0,c.enemyHp-2);nqCombatUI('Pounce baited! The beast crashes past you — counter for 2 damage.');if(c.enemyHp<=0)nqFinishCombat();}else nqCombatUI(timed?'Perfectly timed dodge! The attack misses.':'You evade and reposition.');}
@@ -2303,7 +2338,7 @@ function nqCombatTick(){
 function nqFinishCombat(){
  clearInterval(nqCombatTimer);nqCombatTimer=null;const c=nqState.combat,boss=c.boss,idx=nqState.question.index;
  if(!boss){const key=nqState.level+'-'+idx;if(!nqState.defeated.includes(key))nqState.defeated.push(key);}
- nqState.xp+=boss?50:30;nqState.combat=null;nqState.question={type:'reward',index:idx,challengeBoss:boss};
+ nqState.xp+=boss?50:30;const bossRelic=boss?nqGrantBossRelic():null;nqState.combat=null;nqState.question={type:'reward',index:idx,challengeBoss:boss,bossRelic};
  nqShowLearningChallenge(boss);
 }
 function nqShowLearningChallenge(boss){
@@ -2314,11 +2349,11 @@ function nqShowLearningChallenge(boss){
  root.innerHTML='<section class="nq-panel nq-learning"><div class="nq-kicker">FIELD NOTES · '+nqEsc(q.domain.toUpperCase())+'</div><h3>'+(boss?'The guardian’s final case':'Clinical reasoning challenge')+'</h3><div class="nq-question-meta"><span>'+difficulty+'</span><span>'+nqEsc(q.domain)+'</span><span>NEW CASE</span></div><p>Read the situation, identify what matters clinically, and choose the most defensible next step.</p><p><strong>'+nqEsc(q.q)+'</strong></p><div class="nq-answers">'+q.o.map((v,i)=>'<button class="nq-answer" onclick="nqLearningAnswer('+i+')">'+String.fromCharCode(65+i)+'. '+nqEsc(v)+'</button>').join('')+'</div><div id="nq-feedback"></div></section>';
 }
 function nqLearningAnswer(i){
- const q=nqState.question.q,ok=i===q.a,boss=nqState.question.challengeBoss,rewardKind=nqState.question.rewardKind,chest=rewardKind==='chest',cache=rewardKind==='cache',relic=rewardKind==='relic',root=document.getElementById('nq-feedback');
+ const q=nqState.question.q,ok=i===q.a,boss=nqState.question.challengeBoss,bossRelic=nqState.question.bossRelic,rewardKind=nqState.question.rewardKind,chest=rewardKind==='chest',cache=rewardKind==='cache',relic=rewardKind==='relic',root=document.getElementById('nq-feedback');
  const log=nqState.learningLog||(nqState.learningLog=[]),stats=nqState.domainStats||(nqState.domainStats={});
  if(!log.some(entry=>entry.q.id===q.id)){log.push({q,selected:i,correct:ok,world:NQ_LEVELS[nqState.level].name,difficulty:q.difficulty,domain:q.domain});const d=stats[q.domain]||(stats[q.domain]={correct:0,total:0});d.total++;if(ok)d.correct++;}
  document.querySelectorAll('#nq-event .nq-answer').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('is-right');if(j===i&&!ok)b.classList.add('is-wrong');});
- let reward='';
+ let reward=bossRelic?'<br><strong>Boss relic acquired: '+nqEsc(bossRelic.name)+' — '+nqEsc(bossRelic.effect)+'.</strong>':'';
  if(ok){
   nqState.xp+=boss?100:chest?35:cache?45:relic?40:25;nqState.stamina=nqState.maxStamina;nqState.abilityRank=(nqState.abilityRank||0)+1;
   if(chest){nqState.chests.push(nqState.level);let gear='';if(!nqState.weapon){nqState.weapon=1;gear='Iron Sword equipped.';}else if(!nqState.shield){nqState.shield=true;gear='Oak Shield equipped.';}else{nqState.potions++;gear='Healing potion added.';}reward='<br><strong>Treasure unlocked: '+nqEsc(NQ_LEVELS[nqState.level].loot)+'. '+gear+'</strong>'; }
