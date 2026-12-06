@@ -2269,10 +2269,10 @@ function nqPlayerAction(action){
  if(action==='attack'||action==='special'){
   if(now<c.attackReady){nqCombatUI('Your weapon is still recovering.');return;}if(c.phase==='attack'){nqCombatUI('The enemy is striking — dodge or block!');return;}
   nqState.stamina-=cost;c.attackReady=now+(action==='special'?1000:550);c.playerSwingUntil=now+260;
-  let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;} if(c.boss&&action==='special'&&c.bossPhase>0)dmg=Math.max(1,dmg-1);
+  let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;} if(c.boss&&action==='special'&&c.bossPhase>0)dmg=Math.max(1,dmg-1);if(!c.boss&&c.species.weak===(action==='special'?'heavy':'quick'))dmg+=1;
   c.enemyHp=Math.max(0,c.enemyHp-dmg);nqCombatUI((action==='special'?'FOCUS STRIKE! ':'Hit! ')+dmg+' damage.');
   if(c.enemyHp<=0)nqFinishCombat();
- }else if(action==='dodge'){nqState.stamina-=cost;c.invulnerableUntil=now+900;c.phase='recover';c.phaseAt=now+900;nqCombatUI('Perfect dodge! You escaped the attack lane.');}
+ }else if(action==='dodge'){nqState.stamina-=cost;const timed=c.phase==='warning';c.invulnerableUntil=now+900;c.phase='recover';c.phaseAt=now+900;if(timed&&!c.boss&&c.species.weak==='dodge'){c.enemyHp=Math.max(0,c.enemyHp-2);nqCombatUI('Pounce baited! The beast crashes past you — counter for 2 damage.');if(c.enemyHp<=0)nqFinishCombat();}else nqCombatUI(timed?'Perfectly timed dodge! The attack misses.':'You evade and reposition.');}
  else{nqState.stamina-=cost;c.blockUntil=now+1100;nqCombatUI('Guard raised. Hold your defense through impact.');}
 }
 function nqCombatTick(){
