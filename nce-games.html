@@ -1821,7 +1821,7 @@ const NQ_WORLD_MAPS = [
  {blocked:[[2,3],[2,4],[2,5],[6,9],[6,10],[6,11],[1,7],[7,7],[1,11],[7,11]],scenery:[[1,2,"🏛️","Broken arch"],[7,2,"🏛️","Broken arch"],[1,5,"📚","Lost books"],[7,5,"🗿","Stone scholar"],[2,12,"🕯️","Old lantern"],[6,12,"📜","Ancient scrolls"]],water:[]},
  {blocked:[[2,3],[2,4],[2,5],[6,9],[6,10],[6,11],[1,7],[7,7],[1,11],[7,11]],scenery:[[1,2,"🗼","Citadel tower"],[7,2,"🗼","Citadel tower"],[1,5,"🛡️","Fallen shield"],[7,5,"⚔️","Broken sword"],[2,12,"🔥","Braziers"],[6,12,"👑","Royal crest"]],water:[]}
 ];
-const NQ_CHEST=[2,10],NQ_RELIC=[6,7],NQ_FOES=[[2,4],[6,5],[4,9]],NQ_GATE=[4,1];
+const NQ_CHEST=[2,10],NQ_RELIC=[6,7],NQ_FOES=[[3,4],[6,5],[4,9]],NQ_GATE=[4,1];
 function nqRender(){
  const root=document.getElementById('nq-root');if(!root||!nqState)return;
  const L=NQ_LEVELS[nqState.level],world=NQ_WORLD_MAPS[nqState.level],map=[];
