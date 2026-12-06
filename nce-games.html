@@ -1302,7 +1302,7 @@ const pgStations=[
  {name:"WHAT SHOULD YOU DO FIRST?",short:"CHOOSE THE COUNSELOR’S NEXT STEP",field:"act",key:"a",sub:"Choose the safest first step a counselor can take."}
 ];
 function pgShuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);}
-function pgEsc(pgPlain(v)){return String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function pgEsc(v){return String(v??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 const PG_PLAIN={
 "SEROTONIN OVERLOAD":"Medication warning: too much serotonin activity","LITHIUM WARNING":"Possible lithium poisoning","MAOI INTERACTION":"Dangerous blood-pressure reaction","NEUROLEPTIC MALIGNANT SYNDROME":"Dangerous reaction to an antipsychotic medication","CLOZAPINE ALERT":"Possible low infection-fighting blood cells","BENZODIAZEPINE + SEDATION":"Dangerously slow breathing after mixing medicines","TARDIVE DYSKINESIA":"Repeated movements a person cannot control","ACUTE DYSTONIA":"Sudden muscle spasms","VALPROATE PANCREATITIS":"Possible pancreas inflammation","NEW SUICIDALITY / ACTIVATION":"New thoughts of suicide or major mood change","STIMULANT / MANIA WARNING":"Very little sleep with unusually high energy","SSRI DISCONTINUATION":"Symptoms after suddenly stopping an antidepressant",
