@@ -37,6 +37,8 @@
 .session-cancel{width:100%}
 @media(max-width:760px){.session-options{grid-template-columns:1fr}.head-actions .session-action{padding:8px 9px;font-size:8px}.session-options .mode-choice{min-height:0}}
 </style>
+<!-- Vercel Web Analytics -->
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head><body><main class="site">
 <!-- HEADER: Matches the CISM hub while keeping the exam timer visible. -->
 <header class="topbar"><a class="brand" href="index.html"><span class="brand-wordmark"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small></a><div class="head-actions"><a class="control coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">☕ SUPPORT</a><a class="control" href="cism.html">← CISM HUB</a><div class="timer" id="timer"><small>TIME REMAINING</small><b id="timer-text">04:00:00</b></div><button type="button" class="control" id="break-btn">BREAK 0/2</button><button type="button" class="control session-action" id="end-exam-btn" hidden>END EXAM</button><button type="button" class="danger session-action" id="restart-exam-btn" hidden>RESTART</button><button type="button" class="control" id="menu-btn" aria-expanded="false">MENU</button></div></header>
