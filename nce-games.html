@@ -816,6 +816,14 @@
 .nq-log-details>summary{padding:5px;color:#c9b78f;cursor:pointer}
 .nq-log-details .nq-log{margin-top:4px}
 @media(max-width:700px){.nq-map-viewport{height:min(61dvh,590px)!important;max-height:min(61dvh,590px)!important}.nq-map{padding:4px!important;gap:2px!important}.nq-menu-content{grid-template-columns:1fr 1fr}.nq-top-stats{font-size:11px}.nq-intro-compact .nq-story-art{min-height:100px!important;height:100px!important}}
+
+/* Atlas pose corrections: every player pose stays on the dedicated hero row; foes use their realm row */
+.nq-player-fighter.is-blocking .nq-fighter-art{background-position:50% 83.333%!important;animation:none!important}
+.nq-player-fighter.is-dodging .nq-fighter-art{background-position:25% 83.333%!important;animation:nqHeroDodgeSprite .38s ease-out!important}
+.nq-player-fighter.is-damaged .nq-fighter-art{background-position:0% 83.333%!important;animation:nqHeroDamageFlash .25s steps(2) infinite!important}
+.nq-enemy-fighter .nq-fighter-art{background-position:var(--nq-sprite-x,0%) var(--nq-sprite-y,0%)!important}
+.nq-action-battle.is-boss .nq-enemy-fighter .nq-fighter-art{background-position:var(--nq-boss-frame,0%) 100%!important}
+@keyframes nqHeroDamageFlash{0%,100%{filter:brightness(1.5) sepia(.5)}50%{filter:brightness(.65) sepia(.8)}}
 </style>
 </head>
 <body>
@@ -2118,6 +2126,7 @@ function startNceQuest(){
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function nqBegin(){clearInterval(nqMonsterTimer);nqMonsterTimer=null;nqState.roamStarted=false;nqState.roamGraceUntil=Infinity;nqState.roamTick=0;nqState.foePositions=NQ_FOES.map(p=>p.slice());nqRender();nqLog('SAFE EXPLORATION: creatures stay in their lairs. Step onto a creature’s tile when you are ready to engage.');}
+function nqToggleMenu(){const menu=document.querySelector('#nq-root .nq-menu-panel');if(!menu)return;menu.open=!menu.open;if(nqState)nqState.menuOpen=menu.open;}
 const NQ_WORLD_MAPS = [
  {blocked:[[2,3],[2,4],[2,5],[6,3],[6,4],[6,10],[6,11],[1,7],[7,7]],scenery:[[1,2,"🌳","Ancient oak"],[7,2,"🌳","Ancient oak"],[1,5,"🌲","Pine tree"],[7,5,"🌲","Pine tree"],[2,8,"🪨","Mossy boulder"],[6,12,"🌿","Fern patch"],[1,12,"🌳","Old tree"]],water:[[1,9],[2,9],[6,6],[7,6]]},
  {blocked:[[2,3],[2,4],[2,5],[6,9],[6,10],[6,11],[1,6],[7,6],[1,11],[7,11]],scenery:[[1,2,"🪷","Marsh lily"],[7,2,"🪷","Marsh lily"],[1,4,"🌾","Reeds"],[7,4,"🌾","Reeds"],[2,12,"🪵","Fallen log"],[6,2,"🪷","Marsh lily"]],water:[[1,8],[2,8],[6,7],[7,7],[1,9],[7,9],[1,12],[7,12]]},
@@ -2417,8 +2426,8 @@ function nqPlayerAction(action){
   let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;} if(c.boss&&action==='special'&&c.bossPhase>0)dmg=Math.max(1,dmg-1);if(action==='special'&&(nqState.bossGear||[]).some(g=>g.name==='Forgegrip Gauntlets'))dmg+=1;if(!c.boss&&c.species.weak===(action==='special'?'heavy':'quick'))dmg+=1;
   const interrupted=c.phase==='warning'||c.phase==='approach';c.enemyHp=Math.max(0,c.enemyHp-dmg);if(interrupted){c.phase='recover';c.phaseAt=now+720;c.stunUntil=now+720;}nqCombatUI((action==='special'?'FOCUS STRIKE! ':'Hit! ')+dmg+' damage.'+(interrupted?' Enemy interrupted — follow up during recovery.':''));
   if(c.enemyHp<=0){nqFinishCombat();return;}if(c.phase==='player'){c.phase='approach';c.phaseAt=now+850;}else if(interrupted){c.phaseAt=now+720;}nqCombatUI(interrupted?'You broke the enemy’s wind-up. It is briefly staggered.':'Your strike lands. The enemy is preparing its response.');
- }else if(action==='dodge'){nqState.stamina-=cost;const timed=c.phase==='warning';c.invulnerableUntil=now+(timed?1200:2600);if(timed){c.phase='recover';c.phaseAt=now+750;if(!c.boss&&c.species.weak==='dodge'){c.enemyHp=Math.max(0,c.enemyHp-2);nqCombatUI('Pounce baited! The beast crashes past you — counter for 2 damage.');if(c.enemyHp<=0){nqFinishCombat();return;}}else nqCombatUI('Perfect dodge! The enemy misses.');}else{c.phase='approach';c.phaseAt=now+850;nqCombatUI('You reposition. The enemy is preparing its response.');}}
- else{nqState.stamina-=cost;c.blockUntil=now+(c.phase==='player'?2800:1500);if(c.phase==='player'){c.phase='approach';c.phaseAt=now+850;}nqCombatUI('Guard raised. The enemy is preparing its response.');}
+ }else if(action==='dodge'){nqState.stamina-=cost;const timed=c.phase==='warning';c.invulnerableUntil=now+(timed?1200:650);if(timed){c.phase='recover';c.phaseAt=now+750;if(!c.boss&&c.species.weak==='dodge'){c.enemyHp=Math.max(0,c.enemyHp-2);nqCombatUI('Pounce baited! The beast crashes past you — counter for 2 damage.');if(c.enemyHp<=0){nqFinishCombat();return;}}else nqCombatUI('Perfect dodge! The enemy misses.');}else{c.phase='approach';c.phaseAt=now+850;nqCombatUI('You reposition. The enemy is preparing its response.');}}
+ else{nqState.stamina-=cost;c.blockUntil=now+(c.phase==='player'?1000:1500);if(c.phase==='player'){c.phase='approach';c.phaseAt=now+850;}nqCombatUI('Guard raised. The enemy is preparing its response.');}
 }
 function nqCombatTick(){
  const c=nqState&&nqState.combat;if(!c||!nqState.question){clearInterval(nqCombatTimer);nqCombatTimer=null;return;}
