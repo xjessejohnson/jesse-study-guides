@@ -2164,7 +2164,7 @@ function nqRender(){
  }
  if(nqState.question)nqQuestionPanel();
  if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);
- nqKeyHandler=e=>{if(!document.getElementById('nq-root')||nqState.question)return;const k=e.key.toLowerCase();const m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(m){e.preventDefault();nqMove(m[0],m[1]);}};
+ nqKeyHandler=e=>{if(!document.getElementById('nq-root')||!nqState)return;const k=e.key.toLowerCase();if(nqState.question&&['combat','bosscombat'].includes(nqState.question.type)){const action=k===' '||k==='j'?'attack':k==='shift'||k==='k'?'dodge':k==='l'?'block':k==='u'?'special':null;if(action){e.preventDefault();nqPlayerAction(action);}return;}if(nqState.question)return;const m={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]}[k];if(m){e.preventDefault();nqMove(m[0],m[1]);}};
  document.addEventListener('keydown',nqKeyHandler);
 }
 function nqFoePositions(){if(!nqState.foePositions)nqState.foePositions=NQ_FOES.map(p=>p.slice());return nqState.foePositions;}
@@ -2396,12 +2396,15 @@ function nqCombatTick(){
  if(c.phase==='approach'&&now>=c.phaseAt){
   c.phase='warning';c.attackResolved=false;
   const spec=c.boss?c.phases[c.bossPhase]:c.species;
-  c.phaseAt=now+(spec.windup||800);
-  nqCombatUI(c.boss?spec.move+' — '+spec.hint:c.species.hint);
+  const pattern=spec.pattern||[];const move=pattern.length?pattern[c.pattern%pattern.length]:'';c.currentMove=move;
+  const tell=move==='feint'?'The goblin feints — hold your nerve; its real slash follows.':move==='slash'?'The goblin draws back its blade. Dodge or block the slash.':move==='quick'?'The sprite flashes forward. A quick strike is coming.':move==='pause'?'The sprite pauses and circles. Save stamina; do not waste a dodge.':move==='pounce'?'The wolf crouches low and coils for a long pounce.':spec.hint;
+  c.phaseAt=now+(spec.windup||800)+(move==='feint'?350:move==='pause'?500:0);
+  nqCombatUI(c.boss?spec.move+' — '+spec.hint:tell);
  }else if(c.phase==='warning'&&now>=c.phaseAt){
   c.phase='attack';c.phaseAt=now+300;
   if(!c.attackResolved){c.attackResolved=true;
-   if(now>=c.invulnerableUntil){const blocked=now<c.blockUntil,raw=c.boss?c.phases[c.bossPhase].damage:c.species.damage;nqState.hp=Math.max(0,nqState.hp-(blocked?Math.max(.25,raw*.35):raw));nqCombatUI(blocked?'Guard timed correctly. Reduced damage.':'The attack connects.');}
+   if(!c.boss&&c.currentMove==='pause'){nqCombatUI('The sprite only circles this turn. Recover stamina and watch its next move.');}
+   else if(now>=c.invulnerableUntil){const blocked=now<c.blockUntil,raw=c.boss?c.phases[c.bossPhase].damage:c.species.damage;nqState.hp=Math.max(0,nqState.hp-(blocked?Math.max(.25,raw*.35):raw));nqCombatUI(blocked?'Guard timed correctly. Reduced damage.':'The attack connects.');}
    else nqCombatUI('Clean dodge — the attack misses.');
   }
  }else if(c.phase==='attack'&&now>=c.phaseAt){
