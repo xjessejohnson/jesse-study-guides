@@ -738,7 +738,7 @@
 /* Generated NCE Quest artwork: original character and environment atlases */
 .nq-world-banner{background-image:linear-gradient(90deg,rgba(8,16,15,.86),rgba(8,12,22,.48)),url('assets/nce-quest-environments.svg');background-size:cover,800% 300%;background-position:center,var(--nq-world,0%) 100%;border-color:#d2b36a;min-height:112px}
 .nq-tile-glyph{display:grid;place-items:center;width:100%;height:100%;font-size:0;filter:none}
-.nq-map-sprite{position:absolute;z-index:3;display:block;width:88%;height:88%;left:6%;top:5%;background-repeat:no-repeat;mix-blend-mode:screen;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 3px 2px #000b)}
+.nq-map-sprite{position:absolute;z-index:3;display:block;width:96%;height:96%;left:2%;top:2%;background-repeat:no-repeat;mix-blend-mode:normal;image-rendering:auto;pointer-events:none;filter:drop-shadow(0 3px 3px #000d) saturate(1.16) contrast(1.08)}
 .nq-map-hero,.nq-map-foe{background-image:url('assets/nce-quest-characters.svg');background-size:500% 700%}
 .nq-map-hero{background-position:0 0;animation:nqMapHero 1.1s steps(4) infinite}
 .nq-map-foe{background-position:var(--nq-sprite-x,0%) var(--nq-sprite-y,83.333%);animation:nqMapFoe 1.5s ease-in-out infinite}
@@ -748,7 +748,7 @@
 .nq-tile.landmark .nq-tile-glyph,.nq-tile.treasure .nq-tile-glyph,.nq-tile.relic .nq-tile-glyph,.nq-tile.exit .nq-tile-glyph,.nq-feature .nq-tile-glyph{display:none}
 @keyframes nqMapHero{from{background-position:0 0}to{background-position:75% 0}}
 @keyframes nqMapFoe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4%) scale(1.04)}}
-.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art{width:100%;height:100%;min-height:100px;background-image:url('assets/nce-quest-characters.svg');background-repeat:no-repeat;background-size:500% 700%;background-position:var(--nq-sprite-x,0%) var(--nq-sprite-y,0%);mix-blend-mode:screen;image-rendering:pixelated;filter:drop-shadow(0 9px 7px #000b)}
+.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art{width:100%;height:100%;min-height:116px;background-image:url('assets/nce-quest-characters.svg');background-repeat:no-repeat;background-size:500% 700%;background-position:var(--nq-sprite-x,0%) var(--nq-sprite-y,0%);mix-blend-mode:normal;image-rendering:auto;filter:drop-shadow(0 8px 6px #000d) saturate(1.16) contrast(1.08)}
 .nq-player-fighter .nq-fighter-art:before,.nq-enemy-fighter .nq-fighter-art:before{content:none!important}
 .nq-player-fighter .nq-fighter-art{background-position:0 0;animation:nqHeroIdleSprite 1s steps(4) infinite}
 @keyframes nqHeroIdleSprite{from{background-position:0 0}to{background-position:75% 0}}
@@ -776,7 +776,7 @@
 .nq-map.nq-world-4{--nq-world:42.857%;background-image:linear-gradient(145deg,#34495aaa,#1b1828cc),url('assets/nce-quest-environments.svg')!important}
 .nq-map.nq-world-5{--nq-world:57.143%;background-image:linear-gradient(145deg,#48253aaa,#211421cc),url('assets/nce-quest-environments.svg')!important}
 @media(prefers-reduced-motion:reduce){.nq-map-hero,.nq-map-foe,.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art,.nq-story-art.nq-story-hero i{animation:none!important}}
-@media(max-width:700px){.nq-map-sprite{width:92%;height:92%;left:4%;top:3%}.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art{min-height:82px}.nq-story-art.nq-story-hero{min-height:170px}.nq-story-art.nq-story-hero i{height:160px;width:160px}.nq-world-banner{min-height:100px}}
+@media(max-width:700px){.nq-map-sprite{width:96%;height:96%;left:2%;top:2%}.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art{min-height:100px}.nq-story-art.nq-story-hero{min-height:170px}.nq-story-art.nq-story-hero i{height:160px;width:160px}.nq-world-banner{min-height:100px}}
 
 /* NCE QUEST MOBILE FIXES: controls stay inside the map, not over the guidance */
 .nq-map-viewport{position:relative!important;isolation:isolate}
