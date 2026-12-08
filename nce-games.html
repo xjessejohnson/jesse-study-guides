@@ -764,6 +764,44 @@
 @keyframes nqEnemyGather{to{transform:scale(1.1) translateY(-5px);filter:drop-shadow(0 0 13px #ff704c)}}
 @keyframes nqEnemyLunge{to{transform:translateX(-16px) scale(1.12)}}
 @media(max-width:700px){.nq-world-banner{min-height:100px}.nq-fighter-art{height:92px}}
+
+/* NCE QUEST ART UPGRADE — original vector sprite atlas and five distinct realms */
+.nq-map-sprite{position:absolute;z-index:2;display:block;width:88%;height:88%;left:6%;top:5%;background-image:url('assets/nce-quest-sprites.svg');background-repeat:no-repeat;background-size:1000% 1200%;background-position:var(--nq-sprite-x,0%) var(--nq-sprite-y,0%);pointer-events:none;filter:drop-shadow(0 3px 2px #000b)}
+.nq-map-hero{background-position:0 0;animation:nqMapHero 1.1s steps(5) infinite}
+.nq-map-foe{animation:nqMapFoe 1.5s ease-in-out infinite}
+.nq-map-object{width:90%;height:90%;left:5%;top:4%}
+.nq-tile.player{background:radial-gradient(circle,#f9df8c55,#27342b 72%)!important;outline:2px solid #fff0a6;outline-offset:-2px}
+.nq-tile.foe{background:radial-gradient(circle,#a85a3e,#26171b 76%)!important;border-color:#f0ad79!important}
+.nq-tile.landmark .nq-tile-glyph,.nq-tile.treasure .nq-tile-glyph,.nq-tile.relic .nq-tile-glyph,.nq-tile.exit .nq-tile-glyph,.nq-feature .nq-tile-glyph{display:none}
+@keyframes nqMapHero{from{background-position:0 0}to{background-position:55.556% 0}}
+@keyframes nqMapFoe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4%) scale(1.04)}}
+.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art{width:100%;height:100%;min-height:100px;background-image:url('assets/nce-quest-sprites.svg');background-repeat:no-repeat;background-size:1000% 1200%;background-position:var(--nq-sprite-x,0%) var(--nq-sprite-y,0%);image-rendering:auto;filter:drop-shadow(0 9px 7px #000b)}
+.nq-player-fighter .nq-fighter-art:before,.nq-enemy-fighter .nq-fighter-art:before{content:none!important}
+.nq-player-fighter .nq-fighter-art{background-position:0 0;animation:nqHeroIdleSprite 1s steps(5) infinite}
+@keyframes nqHeroIdleSprite{from{background-position:0 0}to{background-position:55.556% 0}}
+.nq-player-fighter.is-swinging .nq-fighter-art{animation:nqHeroAttackSprite .34s steps(5) 1;background-position:0 9.091%}
+.nq-player-fighter.is-blocking .nq-fighter-art{animation:none;background-position:0 18.182%}
+.nq-player-fighter.is-dodging .nq-fighter-art{animation:nqHeroDodgeSprite .38s ease-out;background-position:0 27.273%}
+.nq-player-fighter.is-damaged .nq-fighter-art{animation:nqHeroDamageSprite .25s steps(2) infinite;background-position:0 36.364%}
+@keyframes nqHeroAttackSprite{from{background-position:0 9.091%}to{background-position:55.556% 9.091%}}
+@keyframes nqHeroDodgeSprite{0%{transform:translateX(0) scale(1)}50%{transform:translateX(-28px) scale(.88)}100%{transform:translateX(0) scale(1)}}
+@keyframes nqHeroDamageSprite{from{background-position:0 36.364%;filter:brightness(1.8) sepia(1)}to{background-position:11.111% 36.364%;filter:brightness(.65) sepia(1)}}
+.nq-enemy-fighter .nq-fighter-art{animation:nqEnemyIdleSprite 1.25s ease-in-out infinite}
+@keyframes nqEnemyIdleSprite{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+.nq-enemy-fighter.is-winding .nq-fighter-art{animation:nqEnemyWindSprite .38s ease-in-out infinite alternate}
+@keyframes nqEnemyWindSprite{to{transform:scale(1.12) translateY(-7px);filter:drop-shadow(0 0 15px #ff704c)}}
+.nq-enemy-fighter.is-striking .nq-fighter-art{animation:nqEnemyStrikeSprite .22s ease-out}
+@keyframes nqEnemyStrikeSprite{to{transform:translateX(-24px) scale(1.12)}}
+.nq-story-art.nq-story-hero{display:grid;place-items:center;min-height:210px;background:radial-gradient(ellipse at 50% 75%,#b9d16b2b,transparent 60%),linear-gradient(145deg,#182d24,#100d1c);border:1px solid #c9a96c66;border-radius:18px;overflow:hidden}
+.nq-story-art.nq-story-hero i{display:block;width:min(68%,190px);height:190px;background:url('assets/nce-quest-sprites.svg') no-repeat 0 0/1000% 1200%;filter:drop-shadow(0 12px 10px #000b);animation:nqStoryHero 1.2s steps(5) infinite}
+@keyframes nqStoryHero{from{background-position:0 0}to{background-position:55.556% 0}}
+.nq-map.nq-world-1{background-image:radial-gradient(ellipse at 50% 0%,#9bcf6330,transparent 50%),repeating-linear-gradient(125deg,transparent 0 26px,#a5c76b0b 27px 29px),linear-gradient(145deg,#2c5634,#101e17 68%,#192c1c)!important}
+.nq-map.nq-world-2{background-image:radial-gradient(ellipse at 50% 0%,#63d5d944,transparent 48%),repeating-linear-gradient(165deg,transparent 0 20px,#8ce7e31c 21px 23px),linear-gradient(145deg,#1c5960,#102a34 68%,#142b31)!important}
+.nq-map.nq-world-3{background-image:radial-gradient(ellipse at 50% 0%,#f4a04b44,transparent 48%),repeating-linear-gradient(45deg,transparent 0 25px,#f7b85b0b 26px 28px),linear-gradient(145deg,#70412e,#291c1a 68%,#201817)!important}
+.nq-map.nq-world-4{background-image:radial-gradient(ellipse at 50% 0%,#c2a5ef3b,transparent 48%),repeating-linear-gradient(90deg,transparent 0 25px,#d9c5f30d 26px 28px),linear-gradient(145deg,#46385d,#1b1828 68%,#171522)!important}
+.nq-map.nq-world-5{background-image:radial-gradient(ellipse at 50% 0%,#ef7e9a3b,transparent 48%),repeating-linear-gradient(135deg,transparent 0 22px,#e58da90c 23px 25px),linear-gradient(145deg,#51283e,#211421 68%,#17111d)!important}
+@media(prefers-reduced-motion:reduce){.nq-map-hero,.nq-map-foe,.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art,.nq-story-art.nq-story-hero i{animation:none!important}}
+@media(max-width:700px){.nq-map-sprite{width:92%;height:92%;left:4%;top:3%}.nq-player-fighter .nq-fighter-art,.nq-enemy-fighter .nq-fighter-art{min-height:82px}.nq-story-art.nq-story-hero{min-height:170px}.nq-story-art.nq-story-hero i{height:160px;width:160px}}
 </style>
 </head>
 <body>
@@ -2062,7 +2100,7 @@ function startNceQuest(){
  if(!modal||!body) return;
  modal.classList.add('quest-mode');title.textContent='NCE Quest · A Counselor’s Journey';
  nqState={level:0,x:4,y:13,hp:5,maxHp:5,xp:0,weapon:0,shield:false,shieldUsed:false,potions:1,stamina:100,maxStamina:100,learningLog:[],domainStats:{},expedition:{puzzleSolved:false,secretOpen:false,cacheFound:false,shortcutFound:false,trapSprung:false},defeated:[],chests:[],relics:[],discovered:{},foePositions:NQ_FOES.map(p=>p.slice()),lastMove:[0,-1],dashReadyAt:0,roamTick:0,question:null,askedQuestionIds:[],feedback:null,locked:false,won:false};
- body.innerHTML='<div class="nq-game" id="nq-root"><section class="nq-intro"><div><div class="nq-kicker">A STORY-DRIVEN NCE LEARNING ADVENTURE</div><h2>NCE<br>QUEST</h2><p>The Shadow King has stolen the Princess of Evervale and sealed the five roads to her castle. You are a young guardian chosen to bring her home. Your sword can defeat monsters—but only your counseling knowledge can break the seals.</p><p>Explore each world, find helpful gear, face creatures, and solve real-world NCE-style challenges. Every answer teaches you why a choice is best.</p><button class="nq-start" onclick="nqBegin()">BEGIN THE QUEST</button></div><div class="nq-story-art" aria-label="A brave adventurer setting out to rescue a princess">🛡️⚔️</div></section></div>';
+ body.innerHTML='<div class="nq-game" id="nq-root"><section class="nq-intro"><div><div class="nq-kicker">A STORY-DRIVEN NCE LEARNING ADVENTURE</div><h2>NCE<br>QUEST</h2><p>The Shadow King has stolen the Princess of Evervale and sealed the five roads to her castle. You are a young guardian chosen to bring her home. Your sword can defeat monsters—but only your counseling knowledge can break the seals.</p><p>Explore each world, find helpful gear, face creatures, and solve real-world NCE-style challenges. Every answer teaches you why a choice is best.</p><button class="nq-start" onclick="nqBegin()">BEGIN THE QUEST</button></div><div class="nq-story-art nq-story-hero" role="img" aria-label="An armored young guardian preparing for the five-world adventure"><i aria-hidden="true"></i></div></section></div>';
  modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
 }
 function nqBegin(){nqRender();nqStartMonsterRoam();}
@@ -2115,9 +2153,18 @@ function nqRender(){
   if(x===nqState.x&&y===nqState.y){glyph='';cls='player';label='Your hero';}
   if(!seen&&!(x===nqState.x&&y===nqState.y)){cls='fog';glyph='';label='Unexplored territory';}
   if(['puzzle-feature','secret-feature','secret-hint','secret-claimed','trap-feature','cache-feature','shortcut-feature','landmark'].includes(cls))glyph='';
-  const foeArtFrame=foeIndex>=0?foeIndex%6:0;
+  const spriteX=[0,22.222,44.444,66.667,88.889],spriteY=[45.455,54.545,63.636,72.727,81.818];
+  let sprite='';
+  if(cls==='player')sprite='<i class="nq-map-sprite nq-map-hero" aria-hidden="true"></i>';
+  else if(cls==='foe')sprite='<i class="nq-map-sprite nq-map-foe" style="--nq-sprite-x:'+([0,22.222,44.444][foeIndex%3])+'%;--nq-sprite-y:'+spriteY[nqState.level]+'%" aria-hidden="true"></i>';
+  else if(cls==='landmark')sprite='<i class="nq-map-sprite nq-map-object" style="--nq-sprite-x:'+([0,11.111,22.222,33.333,44.444][nqState.level])+'%;--nq-sprite-y:90.909%" aria-hidden="true"></i>';
+  else if(cls==='treasure'||cls==='relic'||cls==='exit')sprite='<i class="nq-map-sprite nq-map-object" style="--nq-sprite-x:'+({treasure:0,relic:11.111,exit:22.222}[cls])+'%;--nq-sprite-y:100%" aria-hidden="true"></i>';
+  else if(cls.includes('puzzle-feature')||cls.includes('secret-feature')||cls.includes('secret-hint')||cls.includes('trap-feature')||cls.includes('cache-feature')||cls.includes('shortcut-feature')){
+   const col=cls.includes('puzzle-feature')?3:cls.includes('secret')?4:cls.includes('trap')?5:cls.includes('cache')?6:7;
+   sprite='<i class="nq-map-sprite nq-map-object" style="--nq-sprite-x:'+(col*11.111)+'%;--nq-sprite-y:100%" aria-hidden="true"></i>';
+  }
   const terrainMark=seen&&cls==='grass'&&((x*7+y*11+nqState.level*13)%9===0)?'<i class="nq-flora" aria-hidden="true"></i>':'';
-  map.push('<div class="nq-tile '+cls+' biome-'+nqState.level+'" data-x="'+x+'" data-y="'+y+'" style="--nq-foe-frame:'+([0,11.111,22.222,33.333,44.444,55.556][foeArtFrame])+'%" aria-label="'+nqEsc(label)+'"><span class="nq-tile-glyph">'+glyph+'</span>'+terrainMark+'<i class="nq-tile-detail" aria-hidden="true"></i></div>');
+  map.push('<div class="nq-tile '+cls+' biome-'+nqState.level+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+nqEsc(label)+'"><span class="nq-tile-glyph">'+glyph+'</span>'+sprite+terrainMark+'<i class="nq-tile-detail" aria-hidden="true"></i></div>');
  }}
  const defeatedCount=nqState.defeated.filter(k=>k.startsWith(nqState.level+'-')).length;
  const expeditionProgress=nqState.expedition||{},discoveryCount=[expeditionProgress.puzzleSolved,expeditionProgress.secretClaimed,expeditionProgress.cacheFound,expeditionProgress.shortcutFound].filter(Boolean).length;
@@ -2325,7 +2372,7 @@ function nqGrantBossRelic(){
 function nqRenderCombat(){
  const c=nqState.combat,root=document.getElementById('nq-event');if(!c||!root)return;
  const boss=c.boss;
- root.innerHTML='<section class="nq-action-battle '+(boss?'is-boss':'')+'" style="--nq-boss-frame:'+([0,11.111,22.222,33.333,44.444][nqState.level])+'%;--nq-enemy-frame:'+([0,11.111,22.222,33.333,44.444,55.556][(nqState.question&&nqState.question.index||0)%6])+'%"><header><span>⚔ '+(boss?'WORLD GUARDIAN':'REAL-TIME ENCOUNTER')+'</span><b>'+nqEsc(NQ_LEVELS[nqState.level].name)+'</b></header><div class="nq-arena"><div class="nq-arena-ground"></div><div class="nq-fighter nq-player-fighter" id="nq-player-fighter"><div class="nq-fighter-art">🛡️<i>⚔️</i></div><b>YOU</b><div class="nq-bar"><i id="nq-player-hp" style="width:100%"></i></div></div><div class="nq-arena-vs">VS</div><div class="nq-fighter nq-enemy-fighter" id="nq-enemy-fighter"><div class="nq-fighter-art">'+(boss?'👑':'👹')+'</div><b>'+nqEsc(c.enemy)+'</b><div class="nq-bar enemy"><i id="nq-enemy-hp" style="width:100%"></i></div></div><div class="nq-warning" id="nq-warning">The enemy is watching your movement…</div></div><div class="nq-combat-readout"><span id="nq-combat-message">Strike between enemy swings. Watch the warning.</span><span id="nq-combat-phase">READY</span></div><div class="nq-resource"><label>❤️ '+nqState.hp+'/'+nqState.maxHp+'</label><div class="nq-resource-track"><i id="nq-stamina-bar" style="width:'+nqState.stamina+'%"></i></div><label>STAMINA <b id="nq-stamina-value">'+Math.round(nqState.stamina)+'</b></label></div><div class="nq-action-controls"><button onclick="nqPlayerAction('+"'attack'"+')" class="nq-act attack"><strong>⚔ ATTACK</strong><small>Quick strike · 12 stamina</small></button><button onclick="nqPlayerAction('+"'dodge'"+')" class="nq-act dodge"><strong>↗ DODGE</strong><small>Evade · 20 stamina</small></button><button onclick="nqPlayerAction('+"'block'"+')" class="nq-act block"><strong>🛡 BLOCK</strong><small>Reduce damage · 8 stamina</small></button><button onclick="nqPlayerAction('+"'special'"+')" class="nq-act special"><strong>✦ FOCUS STRIKE</strong><small>Heavy hit · 40 stamina</small></button></div><p class="nq-combat-tip">Attack during recovery. Dodge during the red warning, or block to reduce damage. Focus strike costs more energy but deals heavy damage.</p></section>';
+ root.innerHTML='<section class="nq-action-battle '+(boss?'is-boss':'')+'" style="--nq-boss-frame:'+([0,11.111,22.222,33.333,44.444][nqState.level])+'%;--nq-enemy-frame:'+([0,11.111,22.222,33.333,44.444,55.556][(nqState.question&&nqState.question.index||0)%6])+'%"><header><span>⚔ '+(boss?'WORLD GUARDIAN':'REAL-TIME ENCOUNTER')+'</span><b>'+nqEsc(NQ_LEVELS[nqState.level].name)+'</b></header><div class="nq-arena"><div class="nq-arena-ground"></div><div class="nq-fighter nq-player-fighter" id="nq-player-fighter"><div class="nq-fighter-art" aria-hidden="true"></div><b>YOU</b><div class="nq-bar"><i id="nq-player-hp" style="width:100%"></i></div></div><div class="nq-arena-vs">VS</div><div class="nq-fighter nq-enemy-fighter" id="nq-enemy-fighter" style="--nq-sprite-x:'+(boss?66.667:[0,22.222,44.444][idx%3])+'%;--nq-sprite-y:'+[45.455,54.545,63.636,72.727,81.818][nqState.level]+'%"><div class="nq-fighter-art" aria-hidden="true"></div><b>'+nqEsc(c.enemy)+'</b><div class="nq-bar enemy"><i id="nq-enemy-hp" style="width:100%"></i></div></div><div class="nq-warning" id="nq-warning">The enemy is watching your movement…</div></div><div class="nq-combat-readout"><span id="nq-combat-message">Strike between enemy swings. Watch the warning.</span><span id="nq-combat-phase">READY</span></div><div class="nq-resource"><label>❤️ '+nqState.hp+'/'+nqState.maxHp+'</label><div class="nq-resource-track"><i id="nq-stamina-bar" style="width:'+nqState.stamina+'%"></i></div><label>STAMINA <b id="nq-stamina-value">'+Math.round(nqState.stamina)+'</b></label></div><div class="nq-action-controls"><button onclick="nqPlayerAction('+"'attack'"+')" class="nq-act attack"><strong>⚔ ATTACK</strong><small>Quick strike · 12 stamina</small></button><button onclick="nqPlayerAction('+"'dodge'"+')" class="nq-act dodge"><strong>↗ DODGE</strong><small>Evade · 20 stamina</small></button><button onclick="nqPlayerAction('+"'block'"+')" class="nq-act block"><strong>🛡 BLOCK</strong><small>Reduce damage · 8 stamina</small></button><button onclick="nqPlayerAction('+"'special'"+')" class="nq-act special"><strong>✦ FOCUS STRIKE</strong><small>Heavy hit · 40 stamina</small></button></div><p class="nq-combat-tip">Attack during recovery. Dodge during the red warning, or block to reduce damage. Focus strike costs more energy but deals heavy damage.</p></section>';
  if(boss){const mechanism=document.createElement('button');mechanism.className='nq-act special';mechanism.id='nq-arena-mechanism';mechanism.innerHTML='<strong>◇ ARENA MECHANISM</strong><small>Unique boss counter · 12 stamina</small>';mechanism.onclick=nqArenaAction;root.querySelector('.nq-action-controls').appendChild(mechanism);}
  nqCombatUI();
 }
