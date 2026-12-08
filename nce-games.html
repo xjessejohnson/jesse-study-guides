@@ -2207,7 +2207,7 @@ function nqStartMonsterRoam(){
   const modal=document.getElementById('mini-modal');
   if(!nqState||!modal||!modal.classList.contains('open')){clearInterval(nqMonsterTimer);nqMonsterTimer=null;return;}
   if(nqState.question||nqState.won)return;
-  if(!nqState.roamStarted||Date.now()<(nqState.roamGraceUntil||0)){nqRender();return;}
+  if(!nqState.roamStarted||Date.now()<(nqState.roamGraceUntil||0))return;
   const hit=nqAdvanceMonsters();
   if(hit>=0){nqState.question={type:'foe',index:hit};nqBattle();return;}
   nqRender();
@@ -2404,6 +2404,7 @@ function nqCombatTick(){
   c.phase='attack';c.phaseAt=now+300;
   if(!c.attackResolved){c.attackResolved=true;
    if(!c.boss&&c.currentMove==='pause'){nqCombatUI('The sprite only circles this turn. Recover stamina and watch its next move.');}
+   else if(!c.boss&&c.currentMove==='feint'){nqCombatUI('The goblin feint misses. Its real slash is next — prepare to dodge or block.');}
    else if(now>=c.invulnerableUntil){const blocked=now<c.blockUntil,raw=c.boss?c.phases[c.bossPhase].damage:c.species.damage;nqState.hp=Math.max(0,nqState.hp-(blocked?Math.max(.25,raw*.35):raw));nqCombatUI(blocked?'Guard timed correctly. Reduced damage.':'The attack connects.');}
    else nqCombatUI('Clean dodge — the attack misses.');
   }
@@ -2528,7 +2529,7 @@ function nqVictory(){
  const log=nqState.learningLog||[],correct=log.filter(x=>x.correct).length,accuracy=log.length?Math.round(correct/log.length*100):0,missed=log.filter(x=>!x.correct).length,domains=nqState.domainStats||{},weakest=Object.keys(domains).sort((a,b)=>domains[a].correct/domains[a].total-domains[b].correct/domains[b].total)[0];
  root.innerHTML='<section class="nq-ending"><div style="font-size:78px">🏰👸🛡️</div><div class="nq-kicker">THE FIVE WORLDS ARE FREE</div><h2>You rescued the Princess!</h2><p>The Shadow King’s curse is broken. Evervale celebrates its new guardian—not because you memorized every answer, but because you learned how to think like a counselor.</p><p><strong>Final score: '+nqState.xp+' XP</strong></p><div class="nq-journal-summary"><div><b>'+log.length+'</b><span>CASES</span></div><div><b>'+accuracy+'%</b><span>ACCURACY</span></div><div><b>'+missed+'</b><span>TO REVIEW</span></div></div>'+(weakest?'<p><strong>Next training focus:</strong> '+nqEsc(weakest)+' ('+domains[weakest].correct+'/'+domains[weakest].total+' correct). Review this domain before your next quest.</p>':'<p>You completed the adventure without a clinical case record. Explore more encounters next run to build your mastery profile.</p>')+'<p>You practiced ethics, assessment and career development, human growth, counseling and group work, research, diagnosis, and clinical integration.</p><button class="nq-start" onclick="startNceQuest()">PLAY THE QUEST AGAIN</button> <button class="nq-action" onclick="closeMini()">RETURN TO NCE GAMES</button></section>';
 }
-function stopNceQuest(){clearInterval(nqMonsterTimer);nqMonsterTimer=null;if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);nqKeyHandler=null;const m=document.getElementById('mini-modal');if(m)m.classList.remove('quest-mode');nqState=null;}
+function stopNceQuest(){clearInterval(nqMonsterTimer);nqMonsterTimer=null;nqStopHold();if(nqKeyHandler)document.removeEventListener('keydown',nqKeyHandler);nqKeyHandler=null;const m=document.getElementById('mini-modal');if(m)m.classList.remove('quest-mode');nqState=null;}
 </script>
 </body>
 </html>
