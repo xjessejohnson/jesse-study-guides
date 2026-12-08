@@ -2414,7 +2414,7 @@ function nqCombatTick(){
  }else if(c.phase==='attack'&&now>=c.phaseAt){
   c.phase='recover';c.phaseAt=now+(c.boss?1050:c.species.recovery);
   c.pattern++;nqCombatUI(c.boss?'The guardian is exposed. Punish the recovery window!':c.species.style+' is recovering — strike now!');
- }else if(c.phase==='recover'&&now>=c.phaseAt){c.phase='player';c.phaseAt=0;c.firstAttack=false;c.pattern++;nqCombatUI('Your turn. Choose your next move.');}
+ }else if(c.phase==='recover'&&now>=c.phaseAt){c.phase='player';c.phaseAt=0;c.firstAttack=false;nqCombatUI('Your turn. Choose your next move.');}
  nqCombatUI();
  if(nqState.hp<=0){clearInterval(nqCombatTimer);nqCombatTimer=null;nqState.combat=null;nqState.question=null;nqRender();nqLog('You were knocked down. Enemies pause while you recover; use a potion or change your timing.');}
 }
