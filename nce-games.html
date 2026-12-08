@@ -2383,16 +2383,17 @@ function nqPlayerAction(action){
   let dmg=action==='special'?3+(nqState.weapon?1:0)+Math.floor((nqState.abilityRank||0)/2):(nqState.weapon?2:1);if(c.phase==='warning'||c.phase==='recover'){dmg++;c.stunUntil=now+500;} if(c.boss&&action==='special'&&c.bossPhase>0)dmg=Math.max(1,dmg-1);if(action==='special'&&(nqState.bossGear||[]).some(g=>g.name==='Forgegrip Gauntlets'))dmg+=1;if(!c.boss&&c.species.weak===(action==='special'?'heavy':'quick'))dmg+=1;
   c.enemyHp=Math.max(0,c.enemyHp-dmg);nqCombatUI((action==='special'?'FOCUS STRIKE! ':'Hit! ')+dmg+' damage.');
   if(c.enemyHp<=0){nqFinishCombat();return;}if(c.phase==='player'){c.phase='approach';c.phaseAt=now+850;}nqCombatUI('Your strike lands. The enemy is preparing its response.');
- }else if(action==='dodge'){nqState.stamina-=cost;const timed=c.phase==='warning';c.invulnerableUntil=now+(timed?1200:900);if(timed){c.phase='recover';c.phaseAt=now+750;if(!c.boss&&c.species.weak==='dodge'){c.enemyHp=Math.max(0,c.enemyHp-2);nqCombatUI('Pounce baited! The beast crashes past you — counter for 2 damage.');if(c.enemyHp<=0){nqFinishCombat();return;}}else nqCombatUI('Perfect dodge! The enemy misses.');}else{c.phase='approach';c.phaseAt=now+850;nqCombatUI('You reposition. The enemy is preparing its response.');}}
- else{nqState.stamina-=cost;c.blockUntil=now+1500;if(c.phase==='player'){c.phase='approach';c.phaseAt=now+850;}nqCombatUI('Guard raised. The enemy is preparing its response.');}
+ }else if(action==='dodge'){nqState.stamina-=cost;const timed=c.phase==='warning';c.invulnerableUntil=now+(timed?1200:2600);if(timed){c.phase='recover';c.phaseAt=now+750;if(!c.boss&&c.species.weak==='dodge'){c.enemyHp=Math.max(0,c.enemyHp-2);nqCombatUI('Pounce baited! The beast crashes past you — counter for 2 damage.');if(c.enemyHp<=0){nqFinishCombat();return;}}else nqCombatUI('Perfect dodge! The enemy misses.');}else{c.phase='approach';c.phaseAt=now+850;nqCombatUI('You reposition. The enemy is preparing its response.');}}
+ else{nqState.stamina-=cost;c.blockUntil=now+(c.phase==='player'?2800:1500);if(c.phase==='player'){c.phase='approach';c.phaseAt=now+850;}nqCombatUI('Guard raised. The enemy is preparing its response.');}
 }
 function nqCombatTick(){
  const c=nqState&&nqState.combat;if(!c||!nqState.question){clearInterval(nqCombatTimer);nqCombatTimer=null;return;}
- const now=Date.now();nqState.stamina=Math.min(nqState.maxStamina,nqState.stamina+(c.phase==='warning'?0.45:1.5));if(c.phase==='player'){nqCombatUI();return;}
+ const now=Date.now();nqState.stamina=Math.min(nqState.maxStamina,nqState.stamina+(c.phase==='warning'?0.45:1.5));
  if(c.boss&&c.phases){
   const ratio=c.enemyHp/c.enemyMax,phase=ratio<=.28?2:ratio<=.62?1:0;
   if(phase>c.bossPhase){c.bossPhase=phase;c.pattern=0;c.phase='recover';c.phaseAt=now+900;c.enemyHp=Math.min(c.enemyMax,c.enemyHp);nqCombatUI('PHASE '+(phase+1)+' — '+c.enemy+' changes its attack! '+c.phases[phase].hint);}
  }
+ if(c.phase==='player'){nqCombatUI();return;}
  if(c.phase==='approach'&&now>=c.phaseAt){
   c.phase='warning';c.attackResolved=false;
   const spec=c.boss?c.phases[c.bossPhase]:c.species;
