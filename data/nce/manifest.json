@@ -1,0 +1,9 @@
+{
+  "bankVersion": "2026.1",
+  "files": [
+    "areas-clinical-focus-01.json",
+    "counseling-skills-01.json",
+    "ethics-intake-01.json",
+    "treatment-core-clinical-01.json"
+  ]
+}
