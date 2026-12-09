@@ -1,1 +1,1400 @@
-[]
+[
+  {
+    "id": "acf-001",
+    "family": "panic-disorder-with-agoraphobic-avoidance",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "anxiety",
+      "panic",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.6",
+      "2B.12",
+      "2B.7"
+    ],
+    "q": "During intake, a client reports several unexpected episodes of intense fear with palpitations, shortness of breath, and fear of dying. For two months, the client has worried about having another episode and has stopped riding public transportation. Medical causes have been evaluated and are not contributing. Which diagnosis is MOST consistent with this presentation?",
+    "opts": [
+      "Agoraphobia without panic disorder",
+      "Generalized anxiety disorder",
+      "Panic disorder",
+      "Specific phobia"
+    ],
+    "ans": 2,
+    "exp": "Recurrent unexpected panic attacks followed by persistent concern and maladaptive behavior change are consistent with panic disorder. Avoidance of transportation may be associated with agoraphobic concerns, but the unexpected attacks and ongoing worry support panic disorder.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-002",
+    "family": "social-anxiety-versus-avoidant-traits",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "anxiety",
+      "social-anxiety",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client avoids giving presentations, eating in public, and initiating conversations because the client expects to be embarrassed or judged negatively. The fear occurs across several social situations and causes marked occupational impairment. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Social anxiety disorder",
+      "Specific phobia",
+      "Obsessive-compulsive disorder",
+      "Panic disorder"
+    ],
+    "ans": 0,
+    "exp": "Persistent fear of negative evaluation and avoidance of social or performance situations are central features of social anxiety disorder.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-003",
+    "family": "generalized-anxiety-versus-situational-stress",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "anxiety",
+      "generalized-anxiety",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.12"
+    ],
+    "q": "For more than six months, a client has experienced difficult-to-control worry about work, finances, family health, and routine responsibilities. The client also reports muscle tension, sleep disturbance, and trouble concentrating. Which diagnosis is MOST consistent with this presentation?",
+    "opts": [
+      "Acute stress disorder",
+      "Generalized anxiety disorder",
+      "Panic disorder",
+      "Adjustment disorder"
+    ],
+    "ans": 1,
+    "exp": "Excessive, difficult-to-control worry across multiple areas for at least six months with associated symptoms is consistent with generalized anxiety disorder when full criteria are met.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-004",
+    "family": "ocd-erp-treatment-fit",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "ocd",
+      "intervention-selection",
+      "exposure-response-prevention"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3A.8",
+      "4.6",
+      "4.7"
+    ],
+    "q": "A client with contamination obsessions repeatedly washes for long periods after touching common surfaces. The client agrees to behavioral treatment and no immediate safety issue is present. Which intervention has the MOST direct fit?",
+    "opts": [
+      "Exposure and response prevention",
+      "Free association",
+      "Aversion therapy",
+      "Unstructured supportive counseling only"
+    ],
+    "ans": 0,
+    "exp": "Exposure and response prevention involves approaching obsessional triggers while refraining from compulsive rituals, making it a direct evidence-based fit for obsessive-compulsive symptoms.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-005",
+    "family": "illness-anxiety-versus-somatic-symptom",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "somatic",
+      "illness-anxiety",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client has had minimal physical symptoms for eight months but remains preoccupied with having a serious disease. Despite repeated medical reassurance, the client frequently checks vital signs and seeks additional testing. Which diagnosis is MOST consistent with this presentation?",
+    "opts": [
+      "Somatic symptom disorder",
+      "Illness anxiety disorder",
+      "Factitious disorder",
+      "Conversion disorder"
+    ],
+    "ans": 1,
+    "exp": "Illness anxiety disorder involves preoccupation with having or acquiring a serious illness despite absent or mild somatic symptoms. Somatic symptom disorder typically involves prominent distressing physical symptoms.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-006",
+    "family": "ptsd-duration-and-clusters",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "trauma",
+      "ptsd",
+      "diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.1",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "Four months after a serious motor-vehicle collision, a client reports intrusive memories, avoidance of reminders, persistent negative beliefs, hypervigilance, and sleep disturbance. The symptoms cause significant impairment. Which diagnosis is MOST consistent with this presentation?",
+    "opts": [
+      "Acute stress disorder",
+      "Posttraumatic stress disorder",
+      "Brief psychotic disorder",
+      "Adjustment disorder only"
+    ],
+    "ans": 1,
+    "exp": "Trauma-related intrusion, avoidance, negative cognition or mood changes, and arousal symptoms lasting longer than one month are consistent with posttraumatic stress disorder when full criteria are met.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-007",
+    "family": "acute-stress-duration-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "trauma",
+      "acute-stress",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.1",
+      "2B.12"
+    ],
+    "q": "Ten days after witnessing a violent assault, a client reports nightmares, intrusive memories, dissociation, avoidance, and marked startle response. Which diagnosis should the counselor consider MOST strongly if full criteria are met?",
+    "opts": [
+      "Acute stress disorder",
+      "Posttraumatic stress disorder",
+      "Persistent depressive disorder",
+      "Panic disorder"
+    ],
+    "ans": 0,
+    "exp": "Acute stress disorder may be considered when qualifying trauma symptoms occur from three days to one month after the event. PTSD requires a longer duration.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-008",
+    "family": "depersonalization-versus-derealization",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "dissociation",
+      "depersonalization",
+      "assessment"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.5",
+      "2B.12"
+    ],
+    "q": "Following a traumatic event, a client states, 'I feel as if I am outside my body watching myself, but I know it is a feeling.' Which symptom is being described?",
+    "opts": [
+      "Depersonalization",
+      "Derealization",
+      "Delusion",
+      "Confabulation"
+    ],
+    "ans": 0,
+    "exp": "Depersonalization is a sense of detachment from one's self, body, thoughts, or feelings while reality testing remains intact. Derealization concerns a sense that the external environment is unreal.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-009",
+    "family": "trauma-informed-pacing-stabilization",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "trauma",
+      "stabilization",
+      "intervention-selection"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.1",
+      "3A.3",
+      "4.10"
+    ],
+    "q": "A client begins to dissociate when asked to describe a recent assault in detail during the first counseling session. The client is disoriented, reports feeling unreal, and has not yet developed grounding skills. What should the counselor do FIRST?",
+    "opts": [
+      "Continue detailed trauma processing to prevent avoidance",
+      "Shift to grounding, assess immediate safety and orientation, and stabilize the client",
+      "Ask the client to return only after remembering every detail",
+      "Challenge the client for resisting treatment"
+    ],
+    "ans": 1,
+    "exp": "When acute dissociation occurs, the immediate priority is safety, orientation, and stabilization. Trauma processing should be paced according to the client's readiness and treatment plan.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-010",
+    "family": "grief-versus-prolonged-grief-timing",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "grief",
+      "assessment",
+      "normalization"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.7",
+      "4.14"
+    ],
+    "q": "A client's spouse died two weeks ago. The client reports waves of yearning, poor concentration, disrupted sleep, and sadness but remains able to meet basic needs and seeks support from family. Which initial response is MOST appropriate?",
+    "opts": [
+      "Diagnose prolonged grief disorder immediately",
+      "Normalize acute grief while assessing safety, functioning, and immediate support needs",
+      "Require the client to remove all reminders of the spouse",
+      "Begin intensive exposure treatment for trauma regardless of the client's goals"
+    ],
+    "ans": 1,
+    "exp": "Early bereavement may involve intense and fluctuating reactions. The counselor should assess risk and functioning, provide support, and avoid premature diagnosis or imposing a rigid grief process.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-011",
+    "family": "suicide-risk-assessment-passive-death-wish",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "suicide-risk",
+      "assessment",
+      "safety"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "During intake, a client says, 'Sometimes I wish I would not wake up,' but denies a current plan or intent. What should the counselor do FIRST?",
+    "opts": [
+      "Assume there is no risk because the client denied intent",
+      "Complete a focused suicide-risk assessment that includes ideation, plan, intent, means, protective factors, and level-of-care needs",
+      "Immediately end the session because discussing suicide increases risk",
+      "Promise confidentiality before asking additional questions"
+    ],
+    "ans": 1,
+    "exp": "Passive death wishes warrant a focused, documented risk assessment. The appropriate response is based on the full risk picture, including protective factors and need for a higher level of care.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-012",
+    "family": "mania-versus-hypomania-hospitalization",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "mood-disorders",
+      "bipolar",
+      "diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client has a period of elevated mood, decreased need for sleep, pressured speech, grandiosity, and risky spending that results in psychiatric hospitalization. Which diagnosis is MOST consistent with this history?",
+    "opts": [
+      "Bipolar I disorder",
+      "Bipolar II disorder",
+      "Cyclothymic disorder",
+      "Persistent depressive disorder"
+    ],
+    "ans": 0,
+    "exp": "A manic episode, including one that requires hospitalization, supports bipolar I disorder when full diagnostic criteria are met.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-013",
+    "family": "major-depression-melancholic-features",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "mood-disorders",
+      "depression",
+      "specifier"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.12"
+    ],
+    "q": "A depressed client reports marked loss of pleasure, early-morning awakening, weight loss, and mood that is consistently worse in the morning. Which specifier is MOST consistent with these features?",
+    "opts": [
+      "With atypical features",
+      "With melancholic features",
+      "With seasonal pattern based on these facts alone",
+      "With peripartum onset"
+    ],
+    "ans": 1,
+    "exp": "Marked anhedonia with classic vegetative and diurnal features is consistent with melancholic features when the full criteria for the specifier are met.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-014",
+    "family": "psychosis-medical-safety-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychosis",
+      "mental-status-exam",
+      "safety"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.5",
+      "2B.7",
+      "2B.12"
+    ],
+    "q": "A client who has no prior psychotic history appears suddenly confused, disoriented, and unable to sustain attention. The client reports seeing insects on the wall and has a fever. What is the counselor's MOST appropriate immediate response?",
+    "opts": [
+      "Begin cognitive restructuring for hallucinations",
+      "Arrange urgent medical evaluation because an acute medical condition or delirium must be considered",
+      "Assume schizophrenia because hallucinations are present",
+      "Schedule a routine follow-up after the client rests"
+    ],
+    "ans": 1,
+    "exp": "Sudden onset, impaired attention, disorientation, and fever may indicate a medical emergency such as delirium. Urgent medical evaluation takes priority over routine counseling intervention.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-015",
+    "family": "delusion-versus-hallucination",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychosis",
+      "mental-status-exam",
+      "terminology"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.5",
+      "2B.12"
+    ],
+    "q": "A client holds a fixed belief that neighbors are transmitting secret messages through household appliances despite clear contrary evidence and no cultural explanation. This symptom is BEST described as a:",
+    "opts": [
+      "Delusion",
+      "Hallucination",
+      "Illusion",
+      "Loose association"
+    ],
+    "ans": 0,
+    "exp": "A delusion is a fixed false belief that persists despite contrary evidence and is not better explained by cultural context. A hallucination is a perception without an external stimulus.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-016",
+    "family": "alcohol-withdrawal-emergency",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-use",
+      "alcohol-withdrawal",
+      "medical-emergency"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.3",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client stopped heavy daily alcohol use about 36 hours ago and now has severe tremor, sweating, agitation, confusion, and visual hallucinations. What should the counselor do FIRST?",
+    "opts": [
+      "Arrange immediate emergency medical evaluation",
+      "Begin relapse-prevention counseling",
+      "Recommend driving home to rest and hydrate",
+      "Use exposure therapy for the hallucinations"
+    ],
+    "ans": 0,
+    "exp": "Severe alcohol withdrawal can be life-threatening. Emergency medical evaluation takes priority over routine counseling interventions.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-017",
+    "family": "opioid-overdose-emergency-response",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-use",
+      "opioids",
+      "crisis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.3",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "During an office visit, a client who recently used an opioid becomes difficult to awaken and has slow, shallow breathing. What should the counselor do FIRST?",
+    "opts": [
+      "Activate emergency response procedures and seek immediate medical assistance",
+      "Ask the client to discuss reasons for using substances",
+      "Wait to see whether the client becomes more alert",
+      "Schedule an appointment with a career counselor"
+    ],
+    "ans": 0,
+    "exp": "Reduced consciousness and slow or shallow breathing after opioid use may indicate overdose. The immediate priority is emergency response according to training, policy, and local procedures.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-018",
+    "family": "stages-of-change-contemplation",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-use",
+      "motivational-interviewing",
+      "stages-of-change"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.3",
+      "4.14"
+    ],
+    "q": "A client says, 'I know gambling has created problems, and I keep thinking about stopping, but I am not ready to set a quit date.' Which stage of change is MOST consistent with this statement?",
+    "opts": [
+      "Precontemplation",
+      "Contemplation",
+      "Action",
+      "Maintenance"
+    ],
+    "ans": 1,
+    "exp": "Contemplation involves recognizing a problem and considering change while remaining ambivalent and not yet committed to a specific action plan.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-019",
+    "family": "serotonin-syndrome-medical-referral",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychopharmacology",
+      "serotonin-syndrome",
+      "medical-emergency"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client taking an SSRI begins using St. John's wort and develops agitation, sweating, diarrhea, fever, and muscle rigidity. What is the PRIMARY concern?",
+    "opts": [
+      "Serotonin syndrome requiring prompt medical evaluation",
+      "A normal adjustment to counseling",
+      "Tardive dyskinesia",
+      "A mild caffeine reaction that can be managed at home"
+    ],
+    "ans": 0,
+    "exp": "Combining serotonergic agents can contribute to serotonin syndrome, a potentially serious condition that warrants prompt medical evaluation.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-020",
+    "family": "lithium-toxicity-medical-referral",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychopharmacology",
+      "lithium",
+      "medical-emergency"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client taking lithium reports severe nausea, coarse tremor, slurred speech, and increasing confusion after dehydration during a heat wave. What should the counselor do FIRST?",
+    "opts": [
+      "Arrange immediate medical evaluation for possible lithium toxicity",
+      "Advise the client to take an extra dose",
+      "Address the symptoms only with relaxation training",
+      "Wait until the next routine prescriber appointment"
+    ],
+    "ans": 0,
+    "exp": "Neurologic and gastrointestinal symptoms after dehydration may indicate lithium toxicity. Urgent medical assessment is appropriate.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-021",
+    "family": "bulimia-versus-binge-eating",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "eating-disorders",
+      "bulimia",
+      "diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "For at least three months, a client has recurrent episodes of binge eating followed by self-induced vomiting at least once a week. The client's weight is not significantly low. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Binge-eating disorder",
+      "Bulimia nervosa",
+      "Anorexia nervosa, restricting type",
+      "Avoidant/restrictive food intake disorder"
+    ],
+    "ans": 1,
+    "exp": "Bulimia nervosa involves recurrent binge eating and compensatory behaviors such as self-induced vomiting, typically occurring at least weekly for three months. Binge-eating disorder does not include recurrent compensatory behaviors.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-022",
+    "family": "anorexia-medical-risk-level-care",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "eating-disorders",
+      "level-of-care",
+      "medical-risk"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.7",
+      "3A.8",
+      "3B.1"
+    ],
+    "q": "A client with restrictive eating reports fainting, chest palpitations, and rapid recent weight loss. Which action is MOST appropriate?",
+    "opts": [
+      "Assess immediate medical risk and arrange an appropriate urgent medical evaluation or higher level of care",
+      "Begin body-image journaling and reassess next month",
+      "Assume the symptoms are motivational resistance",
+      "Focus only on career stress because it preceded the eating changes"
+    ],
+    "ans": 0,
+    "exp": "Fainting, palpitations, and rapid weight loss may signal medical instability. Safety and appropriate medical evaluation or level-of-care assessment take priority.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-023",
+    "family": "hoarding-disorder-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "ocd-related",
+      "hoarding",
+      "diagnosis"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client has persistent difficulty discarding possessions, regardless of actual value. Living areas are unusable because of accumulated items, and attempts to discard them cause marked distress. Which diagnosis is MOST consistent with this presentation?",
+    "opts": [
+      "Hoarding disorder",
+      "Delusional disorder",
+      "Obsessive-compulsive personality disorder alone",
+      "Generalized anxiety disorder"
+    ],
+    "ans": 0,
+    "exp": "Hoarding disorder involves persistent difficulty discarding possessions, a perceived need to save them, resulting clutter, and clinically significant distress or impairment.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-024",
+    "family": "borderline-personality-pattern",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "personality-disorders",
+      "borderline",
+      "diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client describes a longstanding pattern of unstable and intense relationships, frantic efforts to avoid abandonment, chronic emptiness, impulsive behavior, and rapidly shifting views of others. Which diagnosis is MOST consistent with this pattern?",
+    "opts": [
+      "Borderline personality disorder",
+      "Schizoid personality disorder",
+      "Obsessive-compulsive personality disorder",
+      "Bipolar I disorder based on these facts alone"
+    ],
+    "ans": 0,
+    "exp": "The described pervasive pattern is characteristic of borderline personality disorder. Bipolar disorders involve mood episodes and cannot be concluded from interpersonal instability alone.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-025",
+    "family": "child-odd-versus-conduct-disorder",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "child-adolescent",
+      "oppositional-defiant-disorder",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "For ten months, a child has frequently lost temper, argued with adults, deliberately annoyed others, and been spiteful when upset. There is no pattern of aggression toward people or animals, theft, serious rule violations, or destruction of property. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Oppositional defiant disorder",
+      "Conduct disorder",
+      "Antisocial personality disorder",
+      "Intermittent explosive disorder"
+    ],
+    "ans": 0,
+    "exp": "Oppositional defiant disorder includes a persistent pattern of angry or irritable mood and argumentative, defiant, or vindictive behavior. The absence of serious rights violations helps distinguish it from conduct disorder.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-026",
+    "family": "reactive-attachment-disorder-pattern",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "child-adolescent",
+      "attachment",
+      "reactive-attachment-disorder"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A young child with a history of severe neglect rarely seeks comfort when distressed and shows minimal response when comfort is offered by familiar caregivers. Which diagnosis should be considered if full criteria are met?",
+    "opts": [
+      "Reactive attachment disorder",
+      "Disinhibited social engagement disorder",
+      "Separation anxiety disorder",
+      "Autism spectrum disorder based only on these facts"
+    ],
+    "ans": 0,
+    "exp": "Reactive attachment disorder involves emotionally withdrawn behavior toward caregivers following a pattern of severe insufficient care. A full developmental and differential assessment remains necessary.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-027",
+    "family": "adolescent-self-harm-risk-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "adolescent",
+      "self-harm",
+      "risk-assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "An adolescent reveals recent cutting and says, 'It helps me stop feeling numb.' The adolescent denies wanting to die. What should the counselor do FIRST?",
+    "opts": [
+      "Conduct a focused assessment of self-harm and suicide risk, including intent, lethality, triggers, functions of the behavior, supports, and immediate safety needs",
+      "Assume there is no significant risk because the adolescent denied suicidal intent",
+      "Require the adolescent to promise never to self-harm again",
+      "Avoid asking further questions to prevent reinforcing the behavior"
+    ],
+    "ans": 0,
+    "exp": "Nonsuicidal self-injury and suicidal behavior can overlap. The counselor should assess the behavior's function, suicide risk, safety needs, and appropriate supports rather than relying only on a stated denial of intent.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-028",
+    "family": "autism-assessment-no-single-behavior-diagnosis",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "neurodevelopmental",
+      "assessment",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.11"
+    ],
+    "q": "A child is referred because of limited eye contact and preference for solitary activities. The family reports that direct eye contact is considered disrespectful in their cultural context, and the child demonstrates reciprocal play with familiar peers. What is the counselor's BEST next step?",
+    "opts": [
+      "Diagnose autism spectrum disorder from the eye-contact pattern",
+      "Explore developmental history, functioning, and cultural context before drawing diagnostic conclusions",
+      "Assume the child has oppositional defiant disorder",
+      "Tell the family that cultural explanations are irrelevant to assessment"
+    ],
+    "ans": 1,
+    "exp": "A single behavior cannot establish a diagnosis. Assessment should integrate developmental history, functional impact, multiple sources of information, and cultural context.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-029",
+    "family": "sleep-disorder-medical-assessment-referral",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "sleep",
+      "medical-referral",
+      "assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.7",
+      "3B.1"
+    ],
+    "q": "A client reports loud snoring, repeated nighttime gasping, and severe daytime sleepiness that has led to near-miss driving incidents. Which response is MOST appropriate?",
+    "opts": [
+      "Encourage prompt medical evaluation while addressing immediate safety concerns",
+      "Assume the symptoms are solely caused by anxiety",
+      "Use dream interpretation as the primary intervention",
+      "Tell the client to avoid discussing sleep with medical providers"
+    ],
+    "ans": 0,
+    "exp": "Snoring, gasping, and dangerous daytime sleepiness may indicate a sleep-related breathing disorder or another medical issue. The counselor should address immediate safety and facilitate appropriate medical evaluation.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-030",
+    "family": "chronic-pain-integrated-care",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "chronic-pain",
+      "integrated-care",
+      "treatment-planning"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3A.3",
+      "3A.6",
+      "3B.1",
+      "5.3"
+    ],
+    "q": "A client with chronic pain says previous providers dismissed the pain as 'all in your head.' The client asks for counseling help with sleep, mood, and activity pacing while continuing medical care. Which response BEST reflects an appropriate counseling approach?",
+    "opts": [
+      "Validate the client's experience, clarify counseling's role, and coordinate care as authorized with relevant providers",
+      "Tell the client to stop medical treatment because pain is psychological",
+      "Promise that counseling will eliminate all pain",
+      "Avoid discussing the effects of pain on mood or functioning"
+    ],
+    "ans": 0,
+    "exp": "Counseling can address the emotional, behavioral, and functional effects of chronic pain without dismissing the client's physical experience. Authorized coordination can support integrated care.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-031",
+    "family": "intimate-partner-violence-immediate-safety",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "relationship-violence",
+      "safety",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client reports that a partner has recently threatened them with a weapon and monitors their phone. The client is unsure whether it is safe to return home tonight. What should the counselor do FIRST?",
+    "opts": [
+      "Conduct an immediate safety assessment and follow applicable emergency, reporting, and referral procedures",
+      "Insist that the client confront the partner during the session",
+      "Begin couples counseling with both partners immediately",
+      "Tell the client that relationship conflict is private and cannot be discussed"
+    ],
+    "ans": 0,
+    "exp": "A reported weapon threat and uncertainty about immediate safety require prompt safety assessment and action consistent with applicable law, policy, and the client's circumstances. Couples counseling may be unsafe in active coercive violence.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-032",
+    "family": "cultural-formulation-family-obligations",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "culture",
+      "cultural-formulation"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.11",
+      "3A.6",
+      "4.2"
+    ],
+    "q": "A client from a collectivist family says that supporting parents and younger siblings is central to choosing a career. Which counseling response is MOST appropriate?",
+    "opts": [
+      "Explore how family obligations and personal goals fit the client's values and support an informed choice",
+      "Insist that healthy career choices must be independent of family",
+      "Treat family considerations as evidence of pathology",
+      "Avoid discussing culture because career counseling should be culture-free"
+    ],
+    "ans": 0,
+    "exp": "Culturally responsive counseling explores the client's own worldview and values rather than imposing an individualistic standard for decision-making.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-033",
+    "family": "minority-stress-affirming-care",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "minority-stress",
+      "affirming-care",
+      "culture"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "3A.6",
+      "4.2",
+      "4.8"
+    ],
+    "q": "A client reports anxiety and sleep problems after repeated workplace discrimination related to sexual orientation. What is the counselor's MOST appropriate approach?",
+    "opts": [
+      "Provide affirming, nonpathologizing care; explore the impact of minority stress, safety, supports, and the client's goals",
+      "Advise the client to conceal identity as the primary treatment goal",
+      "Interpret the anxiety as evidence that sexual orientation is disordered",
+      "Avoid discussing discrimination to remain neutral"
+    ],
+    "ans": 0,
+    "exp": "An affirming approach recognizes the potential impact of minority stress, avoids pathologizing identity, and supports safety, resilience, and client-defined goals.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-034",
+    "family": "acculturation-stress-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "culture",
+      "acculturation",
+      "assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.11",
+      "4.2"
+    ],
+    "q": "A recently immigrated client reports loneliness, conflict with family members about changing cultural expectations, and worry about language barriers. Which counselor response BEST demonstrates culturally responsive assessment?",
+    "opts": [
+      "Explore the client's migration history, cultural meanings, supports, stressors, and goals without assuming a universal acculturation process",
+      "Assume the client must adopt the dominant culture to improve",
+      "Avoid discussing culture because it could make the client uncomfortable",
+      "Diagnose a personality disorder based on family conflict"
+    ],
+    "ans": 0,
+    "exp": "Culturally responsive assessment considers migration, language, family, social context, and the client's own meanings rather than imposing a uniform expectation about acculturation.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-035",
+    "family": "career-recycling-transition",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "super",
+      "career-transition"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "3A.3",
+      "4.3"
+    ],
+    "q": "After a layoff, an experienced engineer reassesses interests, explores health-care occupations, and begins training for a new field. In Super's theory, this return to earlier career-development tasks is called:",
+    "opts": [
+      "Recycling",
+      "Disengagement",
+      "Circumscription",
+      "Foreclosure"
+    ],
+    "ans": 0,
+    "exp": "Recycling refers to revisiting earlier career-development tasks, such as exploration or establishment, during a career transition.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-036",
+    "family": "holland-conventional-environment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "holland",
+      "riasec"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "3A.3",
+      "4.3"
+    ],
+    "q": "A career client enjoys organizing records, working with numbers, following established procedures, and maintaining detailed systems. Which Holland type BEST fits these preferences?",
+    "opts": [
+      "Artistic",
+      "Social",
+      "Conventional",
+      "Realistic"
+    ],
+    "ans": 2,
+    "exp": "The Conventional Holland type is associated with orderly, structured, data-oriented activities such as organizing records and following established procedures.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-037",
+    "family": "development-piaget-conservation",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "development",
+      "piaget",
+      "conservation"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "4.7"
+    ],
+    "q": "A child understands that the amount of liquid remains the same after it is poured from a short, wide glass into a tall, narrow glass. Which Piagetian concept is demonstrated?",
+    "opts": [
+      "Object permanence",
+      "Conservation",
+      "Egocentrism",
+      "Animism"
+    ],
+    "ans": 1,
+    "exp": "Conservation is the understanding that quantity remains the same despite a change in appearance. It develops during the concrete operational stage.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-038",
+    "family": "development-erikson-adolescent-identity",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "development",
+      "erikson",
+      "adolescence"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "4.7"
+    ],
+    "q": "An adolescent is exploring values, roles, relationships, and future commitments. Which Eriksonian psychosocial task is MOST relevant?",
+    "opts": [
+      "Industry versus inferiority",
+      "Identity versus role confusion",
+      "Intimacy versus isolation",
+      "Generativity versus stagnation"
+    ],
+    "ans": 1,
+    "exp": "Erikson described adolescence as the primary period for working through identity versus role confusion.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-039",
+    "family": "development-attachment-secure-base",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "development",
+      "attachment",
+      "secure-base"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "4.7"
+    ],
+    "q": "A toddler explores a new playroom, periodically returns to the caregiver for reassurance, and then resumes play. The caregiver is functioning as a:",
+    "opts": [
+      "Secure base",
+      "Conditioned reinforcer",
+      "Transitional object",
+      "Projective figure"
+    ],
+    "ans": 0,
+    "exp": "In attachment theory, a secure base provides safety and reassurance that supports exploration.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-040",
+    "family": "dementia-delirium-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "older-adults",
+      "delirium",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.5",
+      "2B.7"
+    ],
+    "q": "An older adult who was functioning independently last week now has rapidly fluctuating confusion, impaired attention, and disorientation following a recent infection. Which concern should the counselor prioritize?",
+    "opts": [
+      "Possible delirium requiring prompt medical evaluation",
+      "Normal aging that needs no follow-up",
+      "A stable major neurocognitive disorder only",
+      "A personality disorder"
+    ],
+    "ans": 0,
+    "exp": "Rapid onset, fluctuating course, impaired attention, and acute medical illness raise concern for delirium, which warrants prompt medical evaluation.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-041",
+    "family": "perinatal-depression-safety-screening",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "perinatal",
+      "depression",
+      "risk-assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.4",
+      "2B.7"
+    ],
+    "q": "A client who recently gave birth reports persistent sadness, guilt, severe sleep disruption beyond infant-care demands, and thoughts that the baby might be better off without the client. What should the counselor do FIRST?",
+    "opts": [
+      "Conduct an immediate assessment of safety, suicidal thoughts, thoughts of harm, functioning, supports, and level-of-care needs",
+      "Assure the client that all new parents feel this way",
+      "Focus only on sleep hygiene and postpone risk questions",
+      "Tell the client to avoid discussing the thoughts with anyone"
+    ],
+    "ans": 0,
+    "exp": "Statements suggesting possible self-harm or harm-related concerns require prompt, focused assessment of safety, functioning, supports, and appropriate level of care.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-042",
+    "family": "adjustment-disorder-contextual-stressor",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "adjustment",
+      "diagnosis",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client develops marked distress and work impairment within two months of an unexpected job loss. The symptoms do not meet full criteria for another mental disorder and are clearly related to the stressor. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Adjustment disorder",
+      "Posttraumatic stress disorder",
+      "Panic disorder",
+      "Schizophrenia"
+    ],
+    "ans": 0,
+    "exp": "Adjustment disorder may be considered when clinically significant emotional or behavioral symptoms occur in response to an identifiable stressor and do not meet criteria for another disorder.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-043",
+    "family": "psychological-first-aid-disaster-response",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "crisis",
+      "disaster-response",
+      "stabilization"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.7",
+      "4.10",
+      "5.1"
+    ],
+    "q": "After a community disaster, a displaced client is tearful, overwhelmed, and unsure where to sleep that night. The client is not currently disoriented or suicidal. What is the counselor's MOST appropriate initial focus?",
+    "opts": [
+      "Support stabilization, assess immediate needs and safety, connect the client with practical resources, and avoid forcing detailed trauma processing",
+      "Require a complete recounting of the disaster before offering help",
+      "Interpret the client's distress as evidence of a personality disorder",
+      "Tell the client to wait until symptoms persist for several months"
+    ],
+    "ans": 0,
+    "exp": "In an acute disaster context, initial support emphasizes safety, stabilization, practical needs, connection to resources, and client-centered coping rather than forced trauma processing.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-044",
+    "family": "internet-gaming-disorder-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "behavioral-addictions",
+      "assessment",
+      "functional-impairment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.8",
+      "2B.9"
+    ],
+    "q": "A college student reports gaming most nights until early morning, missing classes, withdrawing from friends, and repeatedly failing to reduce play despite academic consequences. What should the counselor do FIRST?",
+    "opts": [
+      "Assess the pattern, functional impairment, co-occurring concerns, sleep, mood, and the client's goals before selecting an intervention",
+      "Label the student as lazy and require abstinence without assessment",
+      "Assume gaming is harmless because it occurs online",
+      "Focus only on study-skills training without discussing gaming"
+    ],
+    "ans": 0,
+    "exp": "The counselor should begin with a comprehensive assessment of the behavior, impairment, contributing factors, co-occurring concerns, and the client's readiness and goals.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-045",
+    "family": "moral-injury-spiritual-values-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "spirituality",
+      "moral-injury",
+      "values"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "3A.6",
+      "4.2"
+    ],
+    "q": "A veteran reports shame and spiritual distress after events during deployment that conflict with deeply held moral beliefs. The client asks whether these concerns can be discussed in counseling. What is the counselor's BEST response?",
+    "opts": [
+      "Invite exploration of the client's values and spiritual meaning if the client wishes, while assessing distress, safety, supports, and treatment needs",
+      "Tell the client that spirituality is outside the scope of counseling",
+      "Impose the counselor's own spiritual interpretation",
+      "Avoid discussing the event because shame should be ignored"
+    ],
+    "ans": 0,
+    "exp": "Counselors can explore a client's spiritual, moral, and cultural meanings when relevant to the client's goals, while maintaining competence, humility, and appropriate referral or consultation when needed.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-046",
+    "family": "immigration-legal-stressor-referral-boundaries",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "immigration",
+      "stress",
+      "referral"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.2",
+      "3B.1",
+      "5.1"
+    ],
+    "q": "A client experiences severe anxiety related to an upcoming immigration hearing and asks the counselor whether they will be deported. The counselor is not qualified to provide legal advice. What is the MOST appropriate response?",
+    "opts": [
+      "Acknowledge the distress, clarify the counseling role and limits, assess coping and safety, and offer referral information for qualified legal resources",
+      "Predict the likely legal outcome to reduce anxiety",
+      "Tell the client not to discuss immigration concerns in counseling",
+      "Promise to contact the court and resolve the case"
+    ],
+    "ans": 0,
+    "exp": "The counselor should remain within competence, address the client's emotional needs, clarify role limitations, and facilitate access to appropriate legal or community resources when authorized and relevant.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-047",
+    "family": "telemental-health-location-emergency-plan",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "telehealth",
+      "crisis",
+      "safety-planning"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.7",
+      "4.10",
+      "6.1",
+      "6.9"
+    ],
+    "q": "During a telehealth session, a client becomes increasingly suicidal and then stops responding. Before a future telehealth crisis occurs, which preparation BEST supports an effective response?",
+    "opts": [
+      "Obtain and periodically confirm the client's physical location, emergency contact, local emergency resources, and crisis-response plan",
+      "Assume the counselor can always identify the client's location from the video platform",
+      "Avoid discussing emergency procedures so the client does not worry",
+      "Rely only on a generic national resource without confirming local options"
+    ],
+    "ans": 0,
+    "exp": "Telehealth crisis planning should include current location, emergency contacts, local resources, and a clear response plan consistent with law, ethics, and organizational policy.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-048",
+    "family": "ai-tool-client-data-boundaries",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "technology",
+      "ai",
+      "privacy",
+      "ethics"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "6.9",
+      "6.16",
+      "6.19",
+      "6.20"
+    ],
+    "q": "A client asks the counselor to upload session recordings to a consumer artificial-intelligence tool so the tool can summarize progress. What should the counselor do FIRST?",
+    "opts": [
+      "Evaluate privacy, security, informed-consent, legal, ethical, organizational-policy, and clinical considerations before using or recommending the tool",
+      "Upload the recordings because the client requested it",
+      "Tell the client all artificial-intelligence tools are prohibited in every circumstance",
+      "Use the tool without documenting the decision"
+    ],
+    "ans": 0,
+    "exp": "AI-assisted tools raise confidentiality, privacy, security, consent, documentation, and policy questions. The counselor should evaluate the tool and applicable obligations before use rather than assuming consent alone resolves the issue.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-049",
+    "family": "language-access-qualified-interpreter",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "language-access",
+      "interpreter",
+      "assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.11",
+      "4.8",
+      "5.7"
+    ],
+    "q": "A client with limited English proficiency is accompanied by a 13-year-old child who offers to interpret sensitive intake questions. What is the counselor's MOST appropriate response?",
+    "opts": [
+      "Seek appropriate qualified language-access services, explain confidentiality and roles, and address the client directly",
+      "Use the child because family interpretation is always preferred",
+      "Speak only to the child throughout treatment",
+      "Cancel services permanently because of the language difference"
+    ],
+    "ans": 0,
+    "exp": "For sensitive clinical communication, appropriate qualified language-access services help protect confidentiality, accuracy, and client-centered communication. The counselor should address the client directly and clarify roles.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  },
+  {
+    "id": "acf-050",
+    "family": "client-feedback-treatment-adjustment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "treatment-feedback",
+      "therapeutic-alliance",
+      "outcome-monitoring"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3B.7",
+      "3B.8",
+      "4.12",
+      "4.15"
+    ],
+    "q": "After several sessions, a client says, 'I do not think this is helping, and I feel like you keep missing what matters to me.' What should the counselor do NEXT?",
+    "opts": [
+      "Invite specific feedback, acknowledge the possible rupture, reassess goals and treatment fit collaboratively, and adjust care as indicated",
+      "Defend the treatment plan because the counselor is the expert",
+      "Tell the client that progress requires more patience and end the discussion",
+      "Terminate immediately without discussing alternatives"
+    ],
+    "ans": 0,
+    "exp": "Client feedback can identify a therapeutic rupture or mismatch in goals or intervention. The counselor should respond collaboratively, reassess treatment effectiveness, and adjust or refer as appropriate.",
+    "status": "approved",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-09"
+  }
+]
