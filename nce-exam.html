@@ -429,7 +429,7 @@
     <header class="topbar">
       <a class="brand" href="https://xjessejohnson.github.io/jesse-study-guides/index.html" aria-label="Jesse's Study Guides home">
         <span class="brand-wordmark"><span>Jesse's</span><span>Study Guides</span></span>
-        <small class="version-tag">v3.1</small>
+        <small class="version-tag">v2.0</small>
       </a>
 
       <div class="head-actions">
@@ -1039,7 +1039,7 @@
       const beginBreakButton = $("begin-break");
       if (beginBreakButton) beginBreakButton.addEventListener("click", promptMidpointBreak);
       const finish = $("finish");
-      if (finish) finish.addEventListener("click", confirmFinish);
+      if (finish) finish.addEventListener("click", conf{irm}Finish);
 
       $("jump-toggle").addEventListener("click", event => {
         event.stopPropagation();
@@ -1095,9 +1095,9 @@
       $("question-heading")?.focus({ preventScroll: true });
     }
 
-    function confirmFinish() {
+    function conf{irm}Finish() {
       const unanswered = form.filter(item => answers[item.id] == null).length;
-      if (window.confirm(`Finish and grade now? ${unanswered} question(s) are unanswered.`)) {
+      if (window.conf{irm}(`Finish and grade now? ${unanswered} question(s) are unanswered.`)) {
         gradeExam(false);
       }
     }
@@ -1111,7 +1111,7 @@
         `First-half review: ${unanswered} unanswered and ${flaggedCount} flagged question(s).\n\n` +
         "After the scheduled break, Questions 1–100 will be locked and cannot be reviewed or changed. Begin the break?";
 
-      if (window.confirm(message)) beginScheduledBreak();
+      if (window.conf{irm}(message)) beginScheduledBreak();
     }
 
     function beginScheduledBreak() {
@@ -1284,7 +1284,7 @@
     }
 
     function resetToMode() {
-      if (mode && !window.confirm("Restart this session? Saved answers and progress will be deleted.")) return;
+      if (mode && !window.conf{irm}("Restart this session? Saved answers and progress will be deleted.")) return;
       clearInterval(timerId);
       clearInterval(breakId);
       clearSave();
@@ -1442,7 +1442,7 @@
     $("restart-btn").addEventListener("click", openSessionManager);
     $("session-close").addEventListener("click", () => closeModal("session-modal"));
     $("session-continue").addEventListener("click", () => closeModal("session-modal"));
-    $("session-end").addEventListener("click", () => { closeModal("session-modal", false); confirmFinish(); });
+    $("session-end").addEventListener("click", () => { closeModal("session-modal", false); conf{irm}Finish(); });
     $("session-restart").addEventListener("click", () => { closeModal("session-modal", false); resetToMode(); });
     $("open-privacy-btn").addEventListener("click", () => openModal("privacy-modal"));
     $("privacy-close").addEventListener("click", () => closeModal("privacy-modal"));
