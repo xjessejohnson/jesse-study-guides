@@ -353,10 +353,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A teenager has repeatedly engaged in aggression and serious rule violations and shows little remorse after hurting others, appears unconcerned about performance, and displays shallow affect across settings. Which clinical feature should the counselor assess further because it may qualify a conduct-disorder presentation?",
     "opts": [
-      "Limited prosocial emotions",
-      "Separation anxiety",
-      "Social communication deficits",
-      "Somatic preoccupation"
+      "Conduct disorder, childhood-onset type, without further specifier",
+      "Conduct disorder with limited prosocial emotions",
+      "Oppositional defiant disorder with the angry/irritable mood dimension",
+      "Intermittent explosive disorder with limited remorse"
     ],
     "ans": 0,
     "exp": "Limited prosocial emotions is a specifier that may apply to conduct disorder when traits such as lack of remorse, callousness, unconcern about performance, or shallow affect are persistent across relationships and settings.",
@@ -374,10 +374,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A young child with a history of severe insufficient care readily approaches unfamiliar adults, leaves with strangers without checking back, and shows little hesitation in new settings. Which diagnosis should be considered if full criteria are met?",
     "opts": [
-      "Reactive attachment disorder",
-      "Disinhibited social engagement disorder",
-      "Separation anxiety disorder",
-      "Selective mutism"
+      "Reactive attachment disorder, characterized by inhibited and emotionally withdrawn behavior toward caregivers",
+      "Disinhibited social engagement disorder, characterized by overly familiar behavior with unfamiliar adults",
+      "Separation anxiety disorder, characterized by excessive distress when separated from an attachment figure",
+      "Autism spectrum disorder, characterized by persistent social-communication differences and restricted or repetitive patterns"
     ],
     "ans": 1,
     "exp": "Disinhibited social engagement disorder involves culturally inappropriate, overly familiar behavior with unfamiliar adults following a history of severely insufficient care. Reactive attachment disorder involves withdrawal from caregivers.",
@@ -396,10 +396,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "An 11-year-old refuses school because of persistent fear that a parent will die in an accident, worries excessively when away from the parent, and has recurrent nightmares about separation. The pattern has continued for several months and exceeds developmental expectations. Which diagnosis is MOST consistent?",
     "opts": [
-      "Specific phobia",
-      "Social anxiety disorder",
-      "Separation anxiety disorder",
-      "Oppositional defiant disorder"
+      "Generalized anxiety disorder, with worry extending across multiple life domains",
+      "Specific phobia, involving fear tied to a particular object or situation",
+      "Separation anxiety disorder, involving excessive fear about separation from an attachment figure",
+      "Social anxiety disorder, involving fear of scrutiny or negative evaluation"
     ],
     "ans": 2,
     "exp": "Separation anxiety disorder involves developmentally inappropriate and excessive fear or anxiety concerning separation from attachment figures, with associated worries, avoidance, or physical symptoms.",
@@ -418,10 +418,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A child speaks freely with family at home but consistently does not speak at school despite using the same language in both settings. The child communicates nonverbally and appears distressed when expected to answer aloud. Which diagnosis is MOST consistent if the pattern persists and impairs functioning?",
     "opts": [
-      "Language disorder",
-      "Autism spectrum disorder",
-      "Social anxiety disorder only",
-      "Selective mutism"
+      "Language disorder, involving persistent difficulty acquiring and using language across contexts",
+      "Autism spectrum disorder, when social-communication differences and restricted or repetitive patterns are also present",
+      "Social anxiety disorder, when fear of evaluation is present without a consistent context-specific inability to speak",
+      "Selective mutism, involving consistent failure to speak in particular settings despite speaking in others"
     ],
     "ans": 3,
     "exp": "Selective mutism involves consistent failure to speak in specific social situations despite speaking in other situations. Social anxiety may be related, but the defining feature is the context-specific failure to speak.",
@@ -439,10 +439,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client has chronic gastrointestinal pain that has been medically evaluated. The client spends substantial time monitoring symptoms, repeatedly seeks reassurance, and experiences significant disruption in work and relationships. Which diagnosis is MOST consistent with the available information?",
     "opts": [
-      "Somatic symptom disorder",
-      "Illness anxiety disorder",
-      "Factitious disorder",
-      "Conversion disorder"
+      "Somatic symptom disorder, involving distressing physical symptoms and excessive related thoughts, feelings, or behaviors",
+      "Illness anxiety disorder, involving preoccupation with serious illness when somatic symptoms are absent or mild",
+      "Functional neurological symptom disorder, involving altered voluntary motor or sensory function",
+      "Factitious disorder, involving falsification or induction of symptoms associated with identified deception"
     ],
     "ans": 0,
     "exp": "Somatic symptom disorder involves distressing somatic symptoms together with excessive thoughts, feelings, or behaviors related to those symptoms. Illness anxiety disorder usually involves absent or mild physical symptoms.",
