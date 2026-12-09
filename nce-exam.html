@@ -357,6 +357,14 @@
     .privacy-link { cursor: pointer; color: #d8d0dd; border: 0; background: none; text-decoration: underline; text-underline-offset: 3px; font: inherit; }
     .privacy-link:hover { color: var(--purple); }
 
+
+
+    /* Reliability states: mode choices remain unavailable until the complete bank is ready. */
+    .mode-choice:disabled { cursor: wait; opacity: .58; }
+    .bank-status { margin-top: 14px; padding: 11px 13px; border-left: 3px solid var(--cyan); border-radius: 0 9px 9px 0; background: rgba(49,223,255,.08); color: #dfeaf0; font: 400 15px/1.45 var(--exam); }
+    .bank-status.error { border-left-color: var(--rose); background: rgba(251,113,133,.10); color: #ffe4e8; }
+    .bank-status button { margin-top: 10px; }
+
     @media (max-width: 850px) {
       .topbar, .exam-title { align-items: flex-start; flex-direction: column; }
       .head-actions, .status-row { justify-content: flex-start; }
@@ -375,53 +383,6 @@
     @media (prefers-reduced-transparency: reduce) {
       .question-panel, .modal-backdrop, .modal-box, .menu-panel { backdrop-filter: none; }
     }
-
-    /* Exam workspace refinements: preserve the original visual system while keeping
-       the active question and controls usable within a desktop viewport. */
-    .exam-lock-banner {
-      display:flex; align-items:flex-start; gap:10px; margin:0 0 16px; padding:11px 13px;
-      color:#fff0bf; border:1px solid rgba(251,191,36,.65); border-radius:10px;
-      background:rgba(251,191,36,.10); font:700 12px/1.45 var(--exam);
-    }
-    .exam-lock-banner b { display:block; color:#ffe6a0; font-family:var(--display); font-size:10px; letter-spacing:.055em; }
-    .jump.locked { opacity:.72; border-color:rgba(251,191,36,.55); color:#ffe5a1; cursor:not-allowed; }
-    .jump.restricted { border-color:rgba(49,223,255,.33); color:#bcf5ff; }
-    .jump.locked:hover, .jump.restricted:hover { background:rgba(251,191,36,.12); }
-    .map-help { margin:9px 2px 0; color:#b9afc0; font:600 12px/1.35 var(--body); }
-    .notice-icon { display:grid; flex:0 0 30px; width:30px; height:30px; place-items:center; border:1px solid rgba(251,191,36,.7); border-radius:50%; color:#ffe6a0; font:900 16px/1 var(--display); }
-    .notice-copy { margin:0 0 18px; color:#ddd5e2; font:400 16px/1.55 var(--exam); white-space:pre-line; }
-    .notice-modal .modal-box { width:min(560px,100%); }
-
-    @media (min-width: 851px) {
-      body.exam-active { overflow:hidden; }
-      body.exam-active .site { height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden; }
-      body.exam-active .topbar { flex:none; }
-      body.exam-active .exam-shell { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; width:min(1180px,calc(100% - 34px)); padding:12px 0 14px; }
-      body.exam-active .exam-title { flex:none; align-items:center; margin-bottom:8px; }
-      body.exam-active .exam-title h1 { margin-top:3px; font-size:clamp(22px,2.4vw,32px); }
-      body.exam-active .eyebrow { font-size:8px; }
-      body.exam-active .status-chip { font-size:10px; padding:4px 8px; }
-      body.exam-active .progress { flex:none; margin-bottom:10px; }
-      body.exam-active .legal-footer { display:none; }
-      body.exam-active #exam-main { flex:1 1 auto; min-height:0; display:flex; }
-      body.exam-active .question-panel { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; padding:clamp(16px,2.2vw,24px); overflow:visible; }
-      body.exam-active .q-tools { flex:none; margin-bottom:12px; }
-      body.exam-active .question-scroll { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:2px 12px 4px 0; scrollbar-color:rgba(196,91,255,.7) rgba(255,255,255,.06); }
-      body.exam-active .question-scroll::-webkit-scrollbar { width:9px; }
-      body.exam-active .question-scroll::-webkit-scrollbar-thumb { border-radius:99px; background:rgba(196,91,255,.58); }
-      body.exam-active .q-text { margin-bottom:16px; font-size:clamp(17px,1.7vw,20px); line-height:1.46; }
-      body.exam-active .options { gap:8px; }
-      body.exam-active .option { min-height:0; padding:11px 14px; font-size:15px; line-height:1.38; }
-      body.exam-active .exam-actions { flex:none; margin:12px -2px -2px; padding:13px 2px 0; border-top:1px solid rgba(255,255,255,.12); background:linear-gradient(180deg,rgba(10,8,16,.15),rgba(10,8,16,.55)); }
-      body.exam-active .feedback { margin-top:12px; }
-    }
-
-    @media (max-width: 850px) {
-      .question-scroll { overflow:visible; }
-      .exam-lock-banner { font-size:13px; }
-      .jump.locked, .jump.restricted { min-height:39px; }
-    }
-
   </style>
 </head>
 <body>
@@ -464,7 +425,7 @@
 
       <div class="progress" aria-hidden="true"><i id="progress-fill" style="width: 0%"></i></div>
       <div id="exam-status" class="sr-only" aria-live="polite"></div>
-      <div id="exam-main"><div class="question-panel"><div class="eyebrow">Preparing Exam</div><p class="q-text" style="margin-top:10px">Loading the approved question bank…</p></div></div>
+      <div id="exam-main"></div>
     </section>
 
     <footer class="legal-footer">
@@ -498,11 +459,11 @@
       <div class="modal-body">
         <p>Each session presents 200 original multiple-choice questions. The practice form scores 160 questions and includes 40 unscored field-test questions that are not identified during testing.</p>
         <div class="mode-grid">
-          <button type="button" class="mode-choice" id="choose-study">
+          <button type="button" class="mode-choice" id="choose-study" disabled aria-disabled="true">
             <h3>Instant Answer Study Mode</h3>
             <p>Use explanations, previous-question navigation, flags, and the question map. The optional countdown can be paused when needed.</p>
           </button>
-          <button type="button" class="mode-choice" id="choose-exam">
+          <button type="button" class="mode-choice" id="choose-exam" disabled aria-disabled="true">
             <h3>Exam Simulation</h3>
             <p>Use the 3-hour, 45-minute countdown. Answers remain hidden until grading. The first 100 questions lock after the scheduled midpoint break.</p>
           </button>
@@ -554,21 +515,6 @@
       <div class="modal-body">
         <p>This static page requires no account. Exam progress is saved only in this browser using local storage so an accidental refresh does not erase the session.</p>
         <p>Questions: <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
-      </div>
-    </div>
-  </div>
-
-
-  <div class="modal-backdrop notice-modal" id="navigation-notice-modal" role="dialog" aria-modal="true" aria-labelledby="navigation-notice-title" aria-describedby="navigation-notice-copy">
-    <div class="modal-box">
-      <div class="modal-top">
-        <div class="modal-title" id="navigation-notice-title">Navigation Notice</div>
-        <button type="button" class="modal-close" id="navigation-notice-close" aria-label="Close navigation notice">×</button>
-      </div>
-      <div class="modal-body">
-        <div class="notice-icon" aria-hidden="true">!</div>
-        <p class="notice-copy" id="navigation-notice-copy"></p>
-        <button type="button" class="primary" id="navigation-notice-ok">UNDERSTOOD</button>
       </div>
     </div>
   </div>
@@ -626,6 +572,9 @@
     let studyBreakResume = false;
     let lastSaveAt = 0;
     let lastFocus = null;
+    let bankReady = false;
+    let startInProgress = false;
+    const SESSION_SCHEMA = "nce-exam-session-v3";
 
     const $ = id => document.getElementById(id);
     const main = $("exam-main");
@@ -708,42 +657,56 @@
       );
     }
 
-    async function loadQuestionBank() {
-      const manifestResponse = await fetch(`${SITE_BASE}data/nce/manifest.json`, { cache: "no-cache" });
-      if (!manifestResponse.ok) throw new Error("Could not load data/nce/manifest.json.");
+    async function fetchJson(url, label, cacheMode) {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(url, { cache: cacheMode, signal: controller.signal });
+        if (!response.ok) throw new Error(`${label} could not be loaded (HTTP ${response.status}).`);
+        return await response.json();
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error(`${label} took too long to load. Please refresh and try again.`);
+        throw error;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    }
 
-      const manifest = await manifestResponse.json();
+    async function loadQuestionBank() {
+      bankReady = false;
+      const manifestUrl = new URL("data/nce/manifest.json", SITE_BASE).href;
+      const manifest = await fetchJson(manifestUrl, "The question-bank manifest", "no-store");
       if (!manifest || !Array.isArray(manifest.files) || !manifest.files.length) {
-        throw new Error("The question-bank manifest does not contain any files.");
+        throw new Error("The question-bank manifest does not list any question files.");
       }
 
       BANK_VERSION = String(manifest.bankVersion || "1");
-      STORAGE = `nceMockExam-${BANK_VERSION}`;
+      STORAGE = `${SESSION_SCHEMA}-${BANK_VERSION}`;
 
       const batches = await Promise.all(manifest.files.map(async fileName => {
-        const response = await fetch(`${SITE_BASE}data/nce/${encodeURIComponent(fileName)}`, { cache: "no-cache" });
-        if (!response.ok) throw new Error(`Could not load question file: ${fileName}`);
-        const records = await response.json();
-        if (!Array.isArray(records)) throw new Error(`Question file is not an array: ${fileName}`);
+        if (typeof fileName !== "string" || !fileName.endsWith(".json")) {
+          throw new Error("The question-bank manifest contains an invalid file name.");
+        }
+        const fileUrl = new URL(`data/nce/${encodeURIComponent(fileName)}?v=${encodeURIComponent(BANK_VERSION)}`, SITE_BASE).href;
+        const records = await fetchJson(fileUrl, `Question file ${fileName}`, "default");
+        if (!Array.isArray(records)) throw new Error(`Question file ${fileName} must contain a JSON array.`);
         return records;
       }));
 
       const invalid = [];
       const ids = new Set();
-      QUESTIONS = batches.flat().filter(question => question.status === "approved").filter(question => {
+      QUESTIONS = batches.flat().filter(question => question?.status === "approved").filter(question => {
         const isValid = validateQuestion(question);
-        const duplicateId = ids.has(question.id);
+        const duplicateId = ids.has(question?.id);
         if (!isValid || duplicateId) invalid.push(question?.id || "unknown");
-        ids.add(question.id);
+        if (question?.id) ids.add(question.id);
         return isValid && !duplicateId;
       });
 
-      if (invalid.length) {
-        console.warn("Ignored invalid or duplicate question records:", invalid);
-      }
-
+      if (invalid.length) console.warn("Ignored invalid or duplicate question records:", invalid);
       QUESTION_BY_ID = new Map(QUESTIONS.map(question => [question.id, question]));
       validateBankCoverage();
+      bankReady = true;
     }
 
     function validateBankCoverage() {
@@ -863,7 +826,7 @@
     }
 
     function save() {
-      if (!mode || !form.length) return;
+      if (!mode || form.length !== EXAM_SIZE || !STORAGE || STORAGE === "nceMockExam-unloaded") return;
       try {
         syncRemaining();
         localStorage.setItem(STORAGE, JSON.stringify({
@@ -893,33 +856,75 @@
       try { localStorage.removeItem(STORAGE); } catch (error) { console.warn("Unable to clear saved exam progress.", error); }
     }
 
-    function start(which) {
-      mode = which;
-      form = buildForm();
-      current = 0;
-      answers = {};
-      flagged = {};
-      revealed = {};
-      remaining = TOTAL_SECONDS;
-      startedAt = Date.now();
-      timerPaused = false;
-      scheduledBreakUsed = false;
-      firstHalfLocked = false;
-      sessionPhase = "testing";
-      breakEndsAt = 0;
-      studyBreakResume = false;
+    function setModeChoices(enabled, busy = false) {
+      [$("choose-study"), $("choose-exam")].forEach(button => {
+        if (!button) return;
+        button.disabled = !enabled || busy;
+        button.setAttribute("aria-disabled", String(!enabled || busy));
+      });
+    }
 
-      closeModal("mode-modal", false);
-      document.body.classList.add("exam-active");
-      $("mode-chip").textContent = which === "exam" ? "Exam Simulation" : "Instant Answer Study";
-      $("timer-label").textContent = which === "exam" ? "TIME REMAINING" : "OPTIONAL STUDY TIMER";
-      timerText.textContent = formatTime(TOTAL_SECONDS);
-      render();
-      setControls(true);
-      startTimerInterval();
-      updateTimer();
-      save();
-      announce(`Started ${which === "exam" ? "Exam Simulation" : "Instant Answer Study"}. Question 1 of ${EXAM_SIZE}.`);
+    function showStartupMessage(type, title, message) {
+      const safeTitle = escapeHtml(title);
+      const safeMessage = escapeHtml(message);
+      main.innerHTML = `
+        <div class="question-panel">
+          <div class="eyebrow">${type === "error" ? "Setup required" : "Question bank ready"}</div>
+          <h2 class="results-title">${safeTitle}</h2>
+          <div class="bank-status ${type === "error" ? "error" : ""}">${safeMessage}</div>
+        </div>`;
+    }
+
+    function start(which) {
+      if (!bankReady) {
+        showStartupMessage("error", "Question bank still loading", "Please wait for the loading status to change to ‘Choose a mode’ before starting an exam.");
+        return;
+      }
+      if (startInProgress || mode) return;
+      startInProgress = true;
+      setModeChoices(false, true);
+
+      try {
+        const nextForm = buildForm();
+        if (!Array.isArray(nextForm) || nextForm.length !== EXAM_SIZE) throw new Error("The practice form could not be created from the current question bank.");
+
+        mode = which;
+        form = nextForm;
+        current = 0;
+        answers = {};
+        flagged = {};
+        revealed = {};
+        remaining = TOTAL_SECONDS;
+        startedAt = Date.now();
+        timerPaused = false;
+        scheduledBreakUsed = false;
+        firstHalfLocked = false;
+        sessionPhase = "testing";
+        breakEndsAt = 0;
+        studyBreakResume = false;
+
+        closeModal("mode-modal", false);
+        $("mode-chip").textContent = which === "exam" ? "Exam Simulation" : "Instant Answer Study";
+        $("timer-label").textContent = which === "exam" ? "TIME REMAINING" : "OPTIONAL STUDY TIMER";
+        timerText.textContent = formatTime(TOTAL_SECONDS);
+        render();
+        setControls(true);
+        startTimerInterval();
+        updateTimer();
+        save();
+        announce(`Started ${which === "exam" ? "Exam Simulation" : "Instant Answer Study"}. Question 1 of ${EXAM_SIZE}.`);
+      } catch (error) {
+        console.error("Unable to start exam.", error);
+        clearInterval(timerId);
+        mode = "";
+        form = [];
+        sessionPhase = "idle";
+        $("mode-chip").textContent = "Question bank issue";
+        showStartupMessage("error", "Unable to start the practice form", `${error.message} Check the manifest and JSON files, then refresh.`);
+      } finally {
+        startInProgress = false;
+        if (!mode) setModeChoices(bankReady);
+      }
     }
 
     function questionIsLocked(index) {
@@ -934,22 +939,13 @@
       const question = displayQuestion(entry);
       const selected = answers[question.id];
       const showDomain = mode === "study";
-      const isSecondHalfRestricted = mode === "exam" && !firstHalfLocked;
 
       const jumps = form.map((item, index) => {
         const locked = questionIsLocked(index);
-        const restricted = isSecondHalfRestricted && index >= 100;
-        const state = locked ? "locked" : restricted ? "restricted" : "";
-        const label = locked
-          ? `Question ${index + 1}. Locked after the scheduled midpoint break. Select for details.`
-          : restricted
-            ? `Question ${index + 1}. Available after the scheduled midpoint break. Select for details.`
-            : `Go to Question ${index + 1}`;
-        return `<button type="button" class="jump ${answers[item.id] != null ? "answered" : ""} ${flagged[item.id] ? "flagged" : ""} ${index === current ? "current" : ""} ${state}" data-jump="${index}" data-nav-state="${state || "available"}" aria-label="${label}" title="${label}">${index + 1}</button>`;
+        return `<button type="button" class="jump ${answers[item.id] != null ? "answered" : ""} ${flagged[item.id] ? "flagged" : ""} ${index === current ? "current" : ""} ${locked ? "locked" : ""}" data-jump="${index}" ${locked ? "disabled aria-label=\"Question " + (index + 1) + " locked after midpoint break\"" : ""}>${index + 1}</button>`;
       }).join("");
 
-      // Keep Previous available at Question 101 so the learner receives an explanation rather than a silent disabled control.
-      const previousDisabled = current === 0;
+      const previousDisabled = current === 0 || questionIsLocked(current - 1);
       const isMidpoint = mode === "exam" && current === 99 && !firstHalfLocked;
       const nextControl = current < form.length - 1
         ? isMidpoint
@@ -966,37 +962,29 @@
             </div>
             <div class="jump-wrap">
               <button type="button" class="control" id="jump-toggle" aria-expanded="false" aria-controls="jump-menu">QUESTION MAP ▾</button>
-              <div class="jump-menu" id="jump-menu">
-                <div class="jump-grid">${jumps}</div>
-                ${isSecondHalfRestricted ? '<p class="map-help">Questions 101–200 become available after the scheduled midpoint break.</p>' : firstHalfLocked ? '<p class="map-help">Questions 1–100 are locked after the scheduled midpoint break.</p>' : ''}
-              </div>
+              <div class="jump-menu" id="jump-menu"><div class="jump-grid">${jumps}</div></div>
             </div>
           </div>
 
-          <div class="question-scroll" tabindex="-1" aria-label="Question content">
-            ${mode === "exam" && firstHalfLocked ? `
-              <div class="exam-lock-banner" role="status">
-                <span class="notice-icon" aria-hidden="true">!</span>
-                <span><b>FIRST HALF SUBMITTED</b>Questions 1–100 are locked for this Exam Simulation and cannot be reviewed or changed.</span>
-              </div>` : ""}
-            <h2 class="q-text" id="question-heading" tabindex="-1">${escapeHtml(question.q)}</h2>
-            <div class="options" role="group" aria-labelledby="question-heading">
-              ${question.opts.map((option, index) => `
-                <button type="button" class="option ${selected === index ? "selected" : ""} ${revealed[question.id] ? (index === question.ans ? "correct" : selected === index ? "wrong" : "") : ""}"
-                  data-option="${index}"
-                  aria-pressed="${selected === index ? "true" : "false"}"
-                  ${revealed[question.id] ? "disabled" : ""}>
-                  <span class="letter" aria-hidden="true">${"ABCD"[index]}</span>
-                  <span>${escapeHtml(option)}</span>
-                </button>
-              `).join("")}
-            </div>
-            ${revealed[question.id] ? `
-              <div class="feedback">
-                <strong>${selected === question.ans ? "Correct." : `Best response: ${escapeHtml(question.opts[question.ans])}`}</strong><br>
-                ${escapeHtml(question.exp)}
-              </div>` : ""}
+          <h2 class="q-text" id="question-heading" tabindex="-1">${escapeHtml(question.q)}</h2>
+          <div class="options" role="group" aria-labelledby="question-heading">
+            ${question.opts.map((option, index) => `
+              <button type="button" class="option ${selected === index ? "selected" : ""} ${revealed[question.id] ? (index === question.ans ? "correct" : selected === index ? "wrong" : "") : ""}"
+                data-option="${index}"
+                aria-pressed="${selected === index ? "true" : "false"}"
+                ${revealed[question.id] ? "disabled" : ""}>
+                <span class="letter" aria-hidden="true">${"ABCD"[index]}</span>
+                <span>${escapeHtml(option)}</span>
+              </button>
+            `).join("")}
           </div>
+
+          ${revealed[question.id] ? `
+            <div class="feedback">
+              <strong>${selected === question.ans ? "Correct." : `Best response: ${escapeHtml(question.opts[question.ans])}`}</strong><br>
+              ${escapeHtml(question.exp)}
+            </div>
+          ` : ""}
 
           <div class="exam-actions">
             <button type="button" class="control" id="prev" ${previousDisabled ? "disabled" : ""}>← PREVIOUS</button>
@@ -1018,7 +1006,15 @@
         });
       });
 
-      $("prev").addEventListener("click", () => navigateTo(current - 1));
+      $("prev").addEventListener("click", () => {
+        if (!previousDisabled) {
+          current--;
+          render();
+          save();
+          announce(`Question ${current + 1} of ${form.length}.`);
+        }
+      });
+
       $("flag").addEventListener("click", () => {
         flagged[question.id] = !flagged[question.id];
         render();
@@ -1027,19 +1023,28 @@
       });
 
       const submit = $("submit");
-      if (submit) submit.addEventListener("click", () => {
-        if (answers[question.id] == null) { window.alert("Select an answer first."); return; }
-        revealed[question.id] = true;
-        render();
-        save();
-      });
+      if (submit) {
+        submit.addEventListener("click", () => {
+          if (answers[question.id] == null) {
+            window.alert("Select an answer first.");
+            return;
+          }
+          revealed[question.id] = true;
+          render();
+          save();
+        });
+      }
 
       const next = $("next");
-      if (next) next.addEventListener("click", () => navigateTo(current + 1));
+      if (next) {
+        next.addEventListener("click", () => navigateTo(current + 1));
+      }
+
       const beginBreakButton = $("begin-break");
       if (beginBreakButton) beginBreakButton.addEventListener("click", promptMidpointBreak);
+
       const finish = $("finish");
-      if (finish) finish.addEventListener("click", conf{irm}Finish);
+      if (finish) finish.addEventListener("click", confirmFinish);
 
       $("jump-toggle").addEventListener("click", event => {
         event.stopPropagation();
@@ -1051,43 +1056,19 @@
       document.querySelectorAll("[data-jump]").forEach(button => {
         button.addEventListener("click", event => {
           event.stopPropagation();
-          navigateTo(Number(button.dataset.jump));
+          const target = Number(button.dataset.jump);
+          if (!button.disabled) navigateTo(target);
         });
       });
     }
 
-    function showNavigationNotice(title, message) {
-      $("navigation-notice-title").textContent = title;
-      $("navigation-notice-copy").textContent = message;
-      closeJumpMenu();
-      openModal("navigation-notice-modal");
-      announce(`${title}. ${message}`);
-    }
-
     function navigateTo(targetIndex) {
-      if (!Number.isInteger(targetIndex) || targetIndex < 0 || targetIndex >= form.length) return;
-
-      if (questionIsLocked(targetIndex)) {
-        showNavigationNotice(
-          "First Half Locked",
-          "Questions 1–100 were submitted before the scheduled midpoint break. In Exam Simulation, first-half responses can no longer be reviewed or changed. Continue with Questions 101–200."
-        );
-        return;
-      }
-
-      if (mode === "exam" && !firstHalfLocked && targetIndex >= 100) {
-        if (current === 99) {
-          promptMidpointBreak();
-        } else {
-          showNavigationNotice(
-            "Second Half Not Available Yet",
-            "Complete or review Questions 1–100 before beginning the scheduled midpoint break. Questions 101–200 become available after the break."
-          );
-        }
-        return;
-      }
-
+      if (targetIndex < 0 || targetIndex >= form.length || questionIsLocked(targetIndex)) return;
       closeJumpMenu();
+      if (mode === "exam" && !firstHalfLocked && current <= 99 && targetIndex >= 100) {
+        promptMidpointBreak();
+        return;
+      }
       current = targetIndex;
       render();
       save();
@@ -1095,9 +1076,9 @@
       $("question-heading")?.focus({ preventScroll: true });
     }
 
-    function conf{irm}Finish() {
+    function confirmFinish() {
       const unanswered = form.filter(item => answers[item.id] == null).length;
-      if (window.conf{irm}(`Finish and grade now? ${unanswered} question(s) are unanswered.`)) {
+      if (window.confirm(`Finish and grade now? ${unanswered} question(s) are unanswered.`)) {
         gradeExam(false);
       }
     }
@@ -1111,7 +1092,7 @@
         `First-half review: ${unanswered} unanswered and ${flaggedCount} flagged question(s).\n\n` +
         "After the scheduled break, Questions 1–100 will be locked and cannot be reviewed or changed. Begin the break?";
 
-      if (window.conf{irm}(message)) beginScheduledBreak();
+      if (window.confirm(message)) beginScheduledBreak();
     }
 
     function beginScheduledBreak() {
@@ -1235,7 +1216,6 @@
       const review = rows.filter(row => !row.ok);
       sessionPhase = "complete";
       mode = "";
-      document.body.classList.remove("exam-active");
       clearSave();
       $("mode-chip").textContent = "Session complete";
       $("timer-label").textContent = "TIME REMAINING";
@@ -1284,12 +1264,11 @@
     }
 
     function resetToMode() {
-      if (mode && !window.conf{irm}("Restart this session? Saved answers and progress will be deleted.")) return;
+      if (mode && !window.confirm("Restart this session? Saved answers and progress will be deleted.")) return;
       clearInterval(timerId);
       clearInterval(breakId);
       clearSave();
       mode = "";
-      document.body.classList.remove("exam-active");
       form = [];
       current = 0;
       answers = {};
@@ -1369,25 +1348,58 @@
       }
     }
 
+    function clearRuntimeState() {
+      clearInterval(timerId);
+      clearInterval(breakId);
+      mode = "";
+      form = [];
+      current = 0;
+      answers = {};
+      flagged = {};
+      revealed = {};
+      remaining = TOTAL_SECONDS;
+      startedAt = 0;
+      timerPaused = false;
+      scheduledBreakUsed = false;
+      firstHalfLocked = false;
+      sessionPhase = "idle";
+      breakEndsAt = 0;
+      studyBreakResume = false;
+    }
+
+    function discardSavedSession() {
+      try { if (STORAGE) localStorage.removeItem(STORAGE); } catch (error) { console.warn("Unable to discard saved session.", error); }
+    }
+
     function restore() {
+      let saved;
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE));
-        if (!saved || saved.bankVersion !== BANK_VERSION || !saved.mode || !Array.isArray(saved.form) || saved.form.length !== EXAM_SIZE) return false;
-        if (!saved.form.every(entry => qById(entry.id) && typeof entry.family === "string" && Array.isArray(entry.optOrder) && entry.optOrder.length === 4)) return false;
+        const raw = localStorage.getItem(STORAGE);
+        if (!raw) return false;
+        saved = JSON.parse(raw);
+        const validSession = saved &&
+          saved.bankVersion === BANK_VERSION &&
+          (saved.mode === "study" || saved.mode === "exam") &&
+          Array.isArray(saved.form) &&
+          saved.form.length === EXAM_SIZE &&
+          saved.form.every(entry => qById(entry?.id) && typeof entry.family === "string" && Array.isArray(entry.optOrder) && entry.optOrder.length === 4);
+        if (!validSession) {
+          discardSavedSession();
+          return false;
+        }
 
         mode = saved.mode;
-        document.body.classList.add("exam-active");
         form = saved.form;
         current = Math.min(Math.max(Number(saved.current) || 0, 0), form.length - 1);
-        answers = saved.answers || {};
-        flagged = saved.flagged || {};
-        revealed = saved.revealed || {};
+        answers = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
+        flagged = saved.flagged && typeof saved.flagged === "object" ? saved.flagged : {};
+        revealed = saved.revealed && typeof saved.revealed === "object" ? saved.revealed : {};
         startedAt = Number(saved.startedAt) || Date.now();
-        remaining = Number.isFinite(saved.remaining) ? saved.remaining : TOTAL_SECONDS;
+        remaining = Number.isFinite(saved.remaining) ? Math.max(0, saved.remaining) : TOTAL_SECONDS;
         timerPaused = mode === "study" && Boolean(saved.timerPaused);
         scheduledBreakUsed = Boolean(saved.scheduledBreakUsed);
         firstHalfLocked = Boolean(saved.firstHalfLocked);
-        sessionPhase = saved.sessionPhase || "testing";
+        sessionPhase = ["testing", "scheduled-break", "study-break"].includes(saved.sessionPhase) ? saved.sessionPhase : "testing";
         breakEndsAt = Number(saved.breakEndsAt) || 0;
         studyBreakResume = Boolean(saved.studyBreakResume);
 
@@ -1399,20 +1411,13 @@
         render();
         setControls(true);
 
-        if (sessionPhase === "scheduled-break") {
-          if (breakEndsAt > Date.now()) {
-            $("break-title").textContent = "Scheduled Midpoint Break";
-            $("break-copy").textContent = "Your examination timer is paused for up to 15 minutes. Questions 1–100 are now locked. Select Return to Exam whenever you are ready.";
-            $("end-break").textContent = "RETURN TO EXAM";
-            openModal("break-modal", false);
-            updateBreakClock();
-            breakId = window.setInterval(updateBreakClock, 1000);
-          } else {
-            sessionPhase = "testing";
-            breakEndsAt = 0;
-            startedAt = Date.now() - (TOTAL_SECONDS - remaining) * 1000;
-            startTimerInterval();
-          }
+        if (sessionPhase === "scheduled-break" && breakEndsAt > Date.now()) {
+          $("break-title").textContent = "Scheduled Midpoint Break";
+          $("break-copy").textContent = "Your examination timer is paused for up to 15 minutes. Questions 1–100 are now locked. Select Return to Exam whenever you are ready.";
+          $("end-break").textContent = "RETURN TO EXAM";
+          openModal("break-modal", false);
+          updateBreakClock();
+          breakId = window.setInterval(updateBreakClock, 1000);
         } else if (sessionPhase === "study-break") {
           $("break-title").textContent = "Study Break";
           $("break-copy").textContent = "Your optional Study Mode timer is paused. Select Return to Study whenever you are ready.";
@@ -1420,15 +1425,21 @@
           $("end-break").textContent = "RETURN TO STUDY";
           openModal("break-modal", false);
         } else {
+          const savedPhase = sessionPhase;
           sessionPhase = "testing";
+          if (savedPhase === "scheduled-break") {
+            startedAt = Date.now() - (TOTAL_SECONDS - remaining) * 1000;
+            breakEndsAt = 0;
+          }
           startTimerInterval();
           updateTimer();
         }
-
         announce("Saved exam session restored.");
         return true;
       } catch (error) {
-        console.warn("Unable to restore saved exam session.", error);
+        console.warn("Saved session was invalid and has been discarded.", error);
+        discardSavedSession();
+        clearRuntimeState();
         return false;
       }
     }
@@ -1442,14 +1453,12 @@
     $("restart-btn").addEventListener("click", openSessionManager);
     $("session-close").addEventListener("click", () => closeModal("session-modal"));
     $("session-continue").addEventListener("click", () => closeModal("session-modal"));
-    $("session-end").addEventListener("click", () => { closeModal("session-modal", false); conf{irm}Finish(); });
+    $("session-end").addEventListener("click", () => { closeModal("session-modal", false); confirmFinish(); });
     $("session-restart").addEventListener("click", () => { closeModal("session-modal", false); resetToMode(); });
     $("open-privacy-btn").addEventListener("click", () => openModal("privacy-modal"));
     $("privacy-close").addEventListener("click", () => closeModal("privacy-modal"));
     $("open-copyright-btn").addEventListener("click", () => openModal("copyright-modal"));
     $("copyright-close").addEventListener("click", () => closeModal("copyright-modal"));
-    $("navigation-notice-close").addEventListener("click", () => closeModal("navigation-notice-modal"));
-    $("navigation-notice-ok").addEventListener("click", () => closeModal("navigation-notice-modal"));
     $("menu-btn").addEventListener("click", openMenu);
     $("menu-close").addEventListener("click", closeMenu);
 
@@ -1461,44 +1470,46 @@
     document.addEventListener("keydown", event => {
       trapModalFocus(event);
       if (event.key !== "Escape") return;
-      if ($("navigation-notice-modal").classList.contains("open")) closeModal("navigation-notice-modal");
-      else if ($("session-modal").classList.contains("open")) closeModal("session-modal");
+      if ($("session-modal").classList.contains("open")) closeModal("session-modal");
       else if ($("privacy-modal").classList.contains("open")) closeModal("privacy-modal");
       else if ($("copyright-modal").classList.contains("open")) closeModal("copyright-modal");
       else if ($("site-menu").classList.contains("open")) closeMenu();
       else closeJumpMenu();
     });
 
-    window.addEventListener("beforeunload", save);
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "hidden") save();
     });
 
+    function enableExamModes() {
+      bankReady = true;
+      setModeChoices(true);
+      $("mode-chip").textContent = "Choose a mode";
+    }
+
+    setModeChoices(false);
     loadQuestionBank()
       .then(() => {
-        $("mode-chip").textContent = "Choose a mode";
+        enableExamModes();
         if (!restore()) {
-          main.innerHTML = `
-            <div class="question-panel">
-              <div class="eyebrow">Question bank ready</div>
-              <h2 class="results-title">Choose a practice mode to begin.</h2>
-              <p>This page loaded ${QUESTIONS.length} approved question records from bank version ${escapeHtml(BANK_VERSION)}.</p>
-            </div>`;
+          showStartupMessage("ready", "Choose a practice mode to begin.", `Loaded ${QUESTIONS.length} approved question records from bank version ${BANK_VERSION}.`);
         }
       })
       .catch(error => {
-        console.error(error);
+        console.error("Question bank unavailable.", error);
+        bankReady = false;
+        clearRuntimeState();
+        setModeChoices(false);
         $("mode-chip").textContent = "Question bank unavailable";
-        $("choose-study").disabled = true;
-        $("choose-exam").disabled = true;
-        main.innerHTML = `
-          <div class="question-panel">
-            <div class="eyebrow">Setup required</div>
-            <h2 class="results-title">Question Bank Unavailable</h2>
-            <p>The exam page could not load <code>data/nce/manifest.json</code> and its approved question batches.</p>
-            <p>Check the repository file paths, JSON syntax, and GitHub Pages deployment branch. Details: ${escapeHtml(error.message)}</p>
-          </div>`;
+        showStartupMessage("error", "Question Bank Unavailable", `${error.message} Confirm that manifest.json and every listed JSON file are committed to the GitHub Pages branch, then refresh.`);
       });
+
+    window.addEventListener("pagehide", () => {
+      save();
+      clearInterval(timerId);
+      clearInterval(breakId);
+    });
+
   </script>
 </body>
 </html>
