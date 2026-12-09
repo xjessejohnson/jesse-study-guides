@@ -1,1052 +1,1292 @@
 [
   {
-    "id": "csi-001",
-    "family": "accurate-empathy-personal-meaning",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-001",
+    "family": "informed-consent-ongoing-process",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "core-skills",
-      "empathy"
+      "informed-consent",
+      "client-rights"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'Since the layoff, I feel useless, and at home everyone acts as though I should already be over it.' Which response BEST demonstrates accurate empathy?",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.7",
+      "6.1"
+    ],
+    "q": "At the first session, a client signs the counseling consent form. Two months later, the counselor proposes adding telehealth appointments. What should the counselor do NEXT?",
     "opts": [
-      "Many people lose jobs, so you should try not to take it personally.",
-      "It sounds as though the layoff affected your sense of worth, and feeling misunderstood at home makes the loss heavier.",
-      "Your family is probably trying to motivate you.",
-      "What job-search steps have you completed this week?"
-    ],
-    "ans": 1,
-    "exp": "Accurate empathy reflects the client's emotional experience and personal meaning without minimizing, advising, or defending others.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-002",
-    "family": "paraphrase-versus-reflection-of-feeling",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "core-skills",
-      "paraphrasing"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I applied to three programs, but each rejection makes me wonder whether I should give up.' Which counselor response is the BEST paraphrase?",
-    "opts": [
-      "You sound discouraged and hurt.",
-      "You have made several efforts, and the rejections are causing you to question whether continuing is worthwhile.",
-      "You should apply to more programs before deciding.",
-      "What did the rejection letters say?"
-    ],
-    "ans": 1,
-    "exp": "A paraphrase restates the central content and meaning of the client's message concisely. A reflection of feeling would focus primarily on emotion.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-003",
-    "family": "reflection-of-feeling",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "core-skills",
-      "reflection-of-feeling"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client states, 'I keep agreeing to extra work even though I am exhausted, and then I resent everyone.' Which response BEST reflects feeling?",
-    "opts": [
-      "You are saying yes to more work than you can manage.",
-      "You seem torn between wanting to help and feeling frustrated when your own limits are ignored.",
-      "Have you tried using a calendar?",
-      "Your coworkers may not realize how much you are doing."
-    ],
-    "ans": 1,
-    "exp": "A reflection of feeling identifies the emotional experience embedded in the client's statement while remaining tentative and client-centered.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-004",
-    "family": "minimal-encourager-use",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "core-skills",
-      "attending"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client pauses after describing a difficult conversation with a parent. Which counselor response is MOST likely to encourage continued exploration without directing the content?",
-    "opts": [
-      "Tell me exactly what your parent did wrong.",
-      "Mm-hmm... take your time.",
-      "You need to set firmer boundaries immediately.",
-      "That sounds like projection."
-    ],
-    "ans": 1,
-    "exp": "A minimal encourager communicates attention and invites the client to continue without taking over the direction of the conversation.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-005",
-    "family": "open-question-client-agency",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "core-skills",
-      "open-questions"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Which question is MOST consistent with an open, client-centered counseling style?",
-    "opts": [
-      "Do you agree that your supervisor is the problem?",
-      "Why did you ignore the warning signs?",
-      "What changes would feel most meaningful to you right now?",
-      "Have you stopped having panic attacks?"
-    ],
-    "ans": 2,
-    "exp": "Open questions invite exploration and support client agency. The other options are leading, judgmental, or narrowly closed.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-006",
-    "family": "immediacy-therapeutic-relationship",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "core-skills",
-      "immediacy"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client becomes quiet whenever the counselor asks about anger and then changes the subject. Which use of immediacy is MOST appropriate?",
-    "opts": [
-      "I notice that when anger comes up, it seems harder for us to stay with the topic. What is that experience like for you right now?",
-      "You are avoiding anger because you are resistant to treatment.",
-      "Let us stop discussing anger until your next session.",
-      "Your childhood is probably the reason you change the subject."
+      "Explain the new modality, including relevant risks, benefits, alternatives, privacy considerations, and emergency procedures, and document the discussion",
+      "Assume the original signature covers any future service change",
+      "Require the client to accept telehealth or terminate services",
+      "Begin telehealth and discuss its limits only if a problem occurs"
     ],
     "ans": 0,
-    "exp": "Immediacy respectfully addresses what is happening in the counseling relationship or present interaction and invites the client's perspective.",
+    "exp": "Informed consent is an ongoing process. A material change in service delivery should be discussed in understandable terms and documented before implementation.",
     "status": "approved"
   },
   {
-    "id": "csi-007",
-    "family": "therapeutic-silence",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-002",
+    "family": "minimum-necessary-employer-disclosure",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "core-skills",
-      "silence"
+      "confidentiality",
+      "release-of-information",
+      "records"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "After a client says, 'I never told anyone that before,' the client begins to cry and looks down. What is the BEST initial counselor response?",
+    "nce2027TaskRefs": [
+      "2A.5",
+      "6.11",
+      "6.19"
+    ],
+    "q": "An adult client asks the counselor to support a leave request by sending information to the employer. The client signs a written authorization. What should the counselor do FIRST before sending information?",
     "opts": [
-      "Ask a new question to reduce discomfort.",
-      "Offer a brief, supportive presence and allow silence while monitoring the client's cues.",
-      "Immediately interpret the tears as unresolved grief.",
-      "Tell the client to stop crying so the session can continue."
-    ],
-    "ans": 1,
-    "exp": "Purposeful silence can communicate presence and allow emotional processing. The counselor should remain attentive rather than rushing to fill the space.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-008",
-    "family": "summarization-transition",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "core-skills",
-      "summarization"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Near the end of a session, a client has discussed conflict with a partner, fear of abandonment, and a wish to communicate more directly. What is the BEST use of summarization?",
-    "opts": [
-      "You should decide whether to stay in the relationship.",
-      "Your partner is clearly causing the problem.",
-      "You have described feeling afraid of losing the relationship, withdrawing during conflict, and wanting to try a more direct way of communicating. What feels most important to carry into the week?",
-      "Why do you think you fear abandonment?"
-    ],
-    "ans": 2,
-    "exp": "A summary organizes key themes and can help the client identify a next step while preserving collaboration.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-009",
-    "family": "mi-double-sided-reflection",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "motivational-interviewing",
-      "ambivalence"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'Drinking helps me relax after work, but I hate missing my children's activities.' Which response is the BEST double-sided reflection?",
-    "opts": [
-      "You need to stop drinking before your family gives up on you.",
-      "Part of you values the relief alcohol provides, and another part is troubled by what it costs you with your children.",
-      "Why continue drinking if you know it is harmful?",
-      "You are clearly ready to enter treatment today."
-    ],
-    "ans": 1,
-    "exp": "A double-sided reflection acknowledges both sustain talk and change talk without argument, judgment, or premature direction.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-010",
-    "family": "mi-rolling-with-resistance",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "motivational-interviewing",
-      "resistance"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client referred by an employer says, 'I do not think I need counseling, and I am only here because I was told to come.' What is the MOST appropriate motivational interviewing response?",
-    "opts": [
-      "You must admit there is a problem before we can continue.",
-      "It sounds like this was not your choice. What, if anything, would make this time useful for you?",
-      "Your employer is probably right about you.",
-      "Let me explain why you are in denial."
-    ],
-    "ans": 1,
-    "exp": "Motivational interviewing emphasizes autonomy, accurate reflection, and collaboration rather than confrontation or labeling.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-011",
-    "family": "mi-eliciting-change-talk",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "motivational-interviewing",
-      "change-talk"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client is considering reducing cannabis use but is uncertain about making a change. Which question is MOST likely to evoke change talk?",
-    "opts": [
-      "Why have you failed to stop before?",
-      "What are the best things about continuing exactly as you are?",
-      "If you decided to make one small change, what benefit might matter most to you?",
-      "Would you agree that cannabis is ruining your life?"
-    ],
-    "ans": 2,
-    "exp": "The question invites the client to articulate personally meaningful reasons and possibilities for change without imposing a conclusion.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-012",
-    "family": "mi-supporting-self-efficacy",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "motivational-interviewing",
-      "self-efficacy"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I have tried to manage my anxiety before, and nothing worked.' Which counselor response BEST supports self-efficacy in motivational interviewing?",
-    "opts": [
-      "That is not true; you can do anything if you try hard enough.",
-      "What did you learn from the times you made even a small improvement, and what strengths helped then?",
-      "You should stop talking about past failures.",
-      "Your anxiety will improve once you follow my instructions."
-    ],
-    "ans": 1,
-    "exp": "Supporting self-efficacy includes helping the client identify prior successes, strengths, and realistic sources of confidence.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-013",
-    "family": "cbt-automatic-thought-assessment",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "cognitive-behavioral",
-      "automatic-thoughts"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I made one mistake in the presentation, so everyone thinks I am incompetent.' Which counselor intervention BEST reflects cognitive therapy?",
-    "opts": [
-      "Ask the client to identify evidence supporting and contradicting the conclusion and consider alternative explanations.",
-      "Tell the client to stop thinking about the presentation.",
-      "Interpret the mistake as a symbol of childhood conflict.",
-      "Encourage the client to avoid future presentations."
+      "Clarify the purpose and scope of the authorization, discuss possible consequences, and identify the minimum information needed",
+      "Send the complete counseling record because written authorization permits any disclosure",
+      "Send only the diagnosis without considering the purpose of the request",
+      "Contact the employer for additional details without discussing that contact with the client"
     ],
     "ans": 0,
-    "exp": "Cognitive therapy uses guided discovery to examine automatic thoughts, evidence, assumptions, and alternative interpretations.",
+    "exp": "A signed authorization does not eliminate the need to clarify purpose and scope. Counselors should disclose only information reasonably necessary for the authorized purpose, consistent with applicable requirements.",
     "status": "approved"
   },
   {
-    "id": "csi-014",
-    "family": "cbt-behavioral-experiment",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-003",
+    "family": "subpoena-records-response",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "cognitive-behavioral",
-      "behavioral-experiment"
+      "confidentiality",
+      "records",
+      "legal-process"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client believes, 'If I ask a question in class, everyone will notice that I am stupid.' After identifying the prediction, which next step is MOST consistent with a behavioral experiment?",
+    "nce2027TaskRefs": [
+      "2A.5",
+      "6.11",
+      "6.19"
+    ],
+    "q": "A counselor receives an attorney-issued subpoena for a former client's record. The client has not authorized disclosure, and the counselor has not received a court order. What is the BEST initial response?",
     "opts": [
-      "Ask the client to repeat a positive affirmation until the belief disappears.",
-      "Collaboratively plan a low-risk question, identify what would count as evidence, and review the outcome afterward.",
-      "Tell the client the thought is irrational and should be ignored.",
-      "Avoid class participation until confidence improves."
-    ],
-    "ans": 1,
-    "exp": "A behavioral experiment tests a specific prediction through planned action and later review of observable results.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-015",
-    "family": "cognitive-restructuring-versus-suppression",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "cognitive-behavioral",
-      "cognitive-restructuring"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Which intervention BEST distinguishes cognitive restructuring from thought suppression?",
-    "opts": [
-      "Teaching the client to eliminate unwanted thoughts immediately.",
-      "Helping the client examine a thought's accuracy and usefulness, then develop a more balanced alternative.",
-      "Encouraging the client to distract from every distressing thought.",
-      "Asking the client to avoid situations that trigger negative thinking."
-    ],
-    "ans": 1,
-    "exp": "Cognitive restructuring evaluates and modifies unhelpful cognitions; it does not require eliminating thoughts or avoiding triggers.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-016",
-    "family": "rebt-disputing-absolutistic-beliefs",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "rebt",
-      "irrational-beliefs"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I must be liked by everyone, and it is awful when anyone disapproves of me.' Which REBT intervention is MOST consistent with the approach?",
-    "opts": [
-      "Explore and dispute the rigid demand, catastrophizing, and global self-rating while developing flexible preferences.",
-      "Encourage the client to seek approval from more people.",
-      "Interpret the statement only as a transference reaction.",
-      "Avoid discussing beliefs because emotions should be accepted without examination."
+      "Preserve confidentiality, consult applicable law and qualified legal or organizational resources, and respond through appropriate legal channels",
+      "Release the complete record immediately because any subpoena overrides confidentiality",
+      "Destroy the records to protect the client from disclosure",
+      "Ignore the subpoena without documenting or seeking guidance"
     ],
     "ans": 0,
-    "exp": "REBT targets rigid demands, catastrophizing, and other irrational beliefs through active disputation and development of more flexible beliefs.",
+    "exp": "A subpoena is not necessarily the same as a court order. The counselor should protect confidentiality, preserve records, and seek appropriate legal or organizational guidance under applicable law and policy.",
     "status": "approved"
   },
   {
-    "id": "csi-017",
-    "family": "act-cognitive-defusion",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-004",
+    "family": "scope-of-competence-specialty-case",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "acceptance-commitment-therapy",
-      "defusion"
+      "competence",
+      "supervision",
+      "referral"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I am having the thought that I will fail,' and practices noticing the sentence as a mental event rather than a fact. Which ACT process is illustrated?",
+    "nce2027TaskRefs": [
+      "1A.1",
+      "1A.2",
+      "1A.8"
+    ],
+    "q": "A counselor has general grief-counseling coursework but no supervised experience treating complicated bereavement. A prospective client presents with needs beyond the counselor's current ability. What should the counselor do FIRST?",
     "opts": [
-      "Cognitive defusion",
-      "Systematic desensitization",
-      "Free association",
-      "Response cost"
+      "Assess current competence and arrange qualified supervision, consultation, training, or referral as needed",
+      "Accept the case because graduate coursework alone establishes competence",
+      "Ask the client to waive concerns about the counselor's experience",
+      "Use the counselor's usual uncomplicated-grief intervention without further assessment"
     ],
     "ans": 0,
-    "exp": "Cognitive defusion changes the client's relationship to thoughts by helping them be observed as mental events rather than literal truths.",
+    "exp": "Competence depends on education, training, supervised experience, and current ability. The counselor should protect the client through supervision, consultation, additional preparation, or referral.",
     "status": "approved"
   },
   {
-    "id": "csi-018",
-    "family": "act-values-committed-action",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-005",
+    "family": "countertransference-objectivity-management",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "acceptance-commitment-therapy",
-      "values"
+      "countertransference",
+      "self-awareness",
+      "consultation"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client feels anxious about reconnecting with friends but identifies friendship as an important value. Which ACT-consistent intervention is BEST?",
-    "opts": [
-      "Wait until anxiety disappears before taking action.",
-      "Help the client choose a small, values-consistent step while making room for the anxiety that may be present.",
-      "Challenge the client to prove the anxiety is irrational.",
-      "Tell the client that values are less important than symptom elimination."
+    "nce2027TaskRefs": [
+      "1B.1",
+      "1B.2",
+      "1A.2"
     ],
-    "ans": 1,
-    "exp": "ACT emphasizes values-guided action and willingness to experience difficult internal events rather than requiring symptoms to disappear first.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-019",
-    "family": "behavioral-activation-depression",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "cognitive-behavioral",
-      "behavioral-activation"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A depressed client has stopped hobbies, avoids friends, and spends most days in bed. Which intervention has the MOST direct behavioral-activation focus?",
+    "q": "A counselor notices intense personal reactions toward a client that are beginning to affect clinical judgment. Which response is MOST appropriate?",
     "opts": [
-      "Develop a gradual schedule of meaningful, manageable activities and monitor mood and follow-through.",
-      "Encourage the client to wait for motivation before acting.",
-      "Interpret withdrawal only as unconscious resistance.",
-      "Ask the client to avoid all difficult emotions."
+      "Monitor the impact, seek supervision or consultation, and take steps to protect the client from impaired care",
+      "Disclose the counselor's entire personal history so the client understands the reaction",
+      "Continue treatment without addressing the reaction because it is private",
+      "Terminate immediately without arranging continuity of care"
     ],
     "ans": 0,
-    "exp": "Behavioral activation increases engagement with valued or reinforcing activities through realistic, planned steps rather than waiting for mood to improve first.",
+    "exp": "Counselors should monitor their reactions and use supervision, consultation, or other corrective action when objectivity or service quality may be affected.",
     "status": "approved"
   },
   {
-    "id": "csi-020",
-    "family": "systematic-desensitization",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-006",
+    "family": "gift-cultural-context-boundary",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "behavioral",
-      "systematic-desensitization"
+      "boundaries",
+      "culture",
+      "ethical-decision-making"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client with a dog phobia learns relaxation skills and works through a graded hierarchy from viewing a picture of a dog to standing near a calm dog. Which intervention is illustrated?",
+    "nce2027TaskRefs": [
+      "1B.2",
+      "1A.8",
+      "6.1"
+    ],
+    "q": "A current client offers the counselor an expensive handmade item with strong cultural meaning and says refusing it would be insulting. What should the counselor do FIRST?",
     "opts": [
-      "Systematic desensitization",
-      "Exposure and response prevention",
-      "Paradoxical intention",
-      "Response cost"
+      "Explore the meaning of the gift and evaluate value, cultural context, boundaries, clinical impact, and relevant policy before deciding",
+      "Accept the gift immediately because cultural meaning eliminates all boundary concerns",
+      "Reject the gift automatically because counselors may never accept gifts",
+      "Ask the client to exchange the item for cash so the value is easier to document"
     ],
     "ans": 0,
-    "exp": "Systematic desensitization combines relaxation or an incompatible response with gradual exposure through a fear hierarchy.",
+    "exp": "Gift decisions require contextual ethical judgment. Cultural meaning matters, but so do value, exploitation risk, therapeutic impact, boundaries, and applicable policy.",
     "status": "approved"
   },
   {
-    "id": "csi-021",
-    "family": "erp-response-prevention",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-007",
+    "family": "planned-practice-closure-continuity",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "behavioral",
-      "ocd"
+      "termination",
+      "continuity-of-care",
+      "records"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "During treatment for obsessive-compulsive symptoms, a client touches a public doorknob and then delays the usual hand-washing ritual while anxiety rises and gradually falls. Which intervention is being used?",
+    "nce2027TaskRefs": [
+      "3B.3",
+      "3B.4",
+      "3B.6"
+    ],
+    "q": "A counselor plans to retire in three months. Which action BEST protects current clients?",
     "opts": [
-      "Exposure and response prevention",
-      "Aversion therapy",
-      "Token economy",
-      "Free association"
+      "Provide timely notice, discuss termination, arrange appropriate continuity or referrals, and protect records",
+      "Stop scheduling immediately without explaining the closure",
+      "Transfer every client and record to a colleague without client involvement",
+      "Continue practicing after the counselor's credential or authorization has ended"
     ],
     "ans": 0,
-    "exp": "Exposure and response prevention involves exposure to an obsessional trigger while preventing the associated compulsion.",
+    "exp": "Planned closure should minimize abandonment through notice, collaborative termination, continuity arrangements, and appropriate records management.",
     "status": "approved"
   },
   {
-    "id": "csi-022",
-    "family": "shaping-successive-approximations",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-008",
+    "family": "telemental-health-client-location-jurisdiction",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "behavioral",
-      "shaping"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor reinforces a socially anxious client first for making eye contact, then for greeting a peer, and later for starting a brief conversation. This is an example of:",
-    "opts": [
-      "Extinction",
-      "Shaping",
-      "Flooding",
-      "Projection"
-    ],
-    "ans": 1,
-    "exp": "Shaping reinforces successive approximations—small behaviors that increasingly resemble the desired target behavior.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-023",
-    "family": "negative-reinforcement-differential",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "behavioral",
-      "reinforcement"
+      "telehealth",
+      "jurisdiction",
+      "competence"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A student skips class to avoid anxiety about speaking. The immediate relief makes skipping more likely in the future. This pattern is BEST described as:",
-    "opts": [
-      "Positive reinforcement",
-      "Negative reinforcement",
-      "Response cost",
-      "Punishment by presentation"
+    "nce2027TaskRefs": [
+      "2A.7",
+      "6.1",
+      "6.9"
     ],
-    "ans": 1,
-    "exp": "Negative reinforcement increases a behavior because it removes or reduces an aversive experience; here, skipping temporarily reduces anxiety.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-024",
-    "family": "token-economy-implementation",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "behavioral",
-      "token-economy"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor is helping a residential program implement a token economy. Which plan is MOST likely to be effective and ethical?",
+    "q": "During a telehealth appointment, a client says they are temporarily staying in another state. What should the counselor do before the next session?",
     "opts": [
-      "Define observable target behaviors, establish clear earning and exchange rules, use consistent reinforcement, and monitor effects.",
-      "Award tokens whenever staff feel a resident is trying hard.",
-      "Change the rules daily so residents remain surprised.",
-      "Remove essential services when residents do not earn tokens."
+      "Verify applicable requirements for providing services where the client is physically located and address any needed authorization or referral",
+      "Assume the counselor's home-jurisdiction credential applies wherever the client travels",
+      "Ask the client not to disclose location during future sessions",
+      "Continue because a telehealth consent form eliminates jurisdictional questions"
     ],
     "ans": 0,
-    "exp": "A token economy requires clear observable behaviors, consistent contingencies, meaningful reinforcers, and ongoing monitoring. Basic rights and essential care should not be used as contingencies.",
+    "exp": "Telehealth practice may be governed by requirements in the jurisdiction where the client is located. Counselors should verify applicable authorization and practice requirements before continuing.",
     "status": "approved"
   },
   {
-    "id": "csi-025",
-    "family": "solution-focused-miracle-question",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-009",
+    "family": "colleague-fraud-reporting-pathway",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "solution-focused",
-      "miracle-question"
+      "ethics",
+      "professional-responsibility",
+      "reporting"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor asks, 'Suppose a miracle happened tonight and this problem was resolved. What would be the first small sign tomorrow that tells you life is different?' Which approach is MOST associated with this question?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "1B.2",
+      "5.3",
+      "6.19"
+    ],
+    "q": "A counselor has credible reason to believe a colleague is knowingly falsifying documentation for reimbursement. Informal efforts to address the concern have failed. What is the BEST next step?",
     "opts": [
-      "Solution-focused brief therapy",
-      "Classical psychoanalysis",
-      "REBT",
-      "Structural family therapy"
+      "Use appropriate supervisory, compliance, licensing, or professional reporting channels while protecting client confidentiality",
+      "Post allegations on social media so clients can decide for themselves",
+      "Ignore the conduct to preserve collegial relationships",
+      "Discuss confidential client details with coworkers to gather support"
     ],
     "ans": 0,
-    "exp": "The miracle question is a hallmark solution-focused intervention that helps clients describe preferred, observable future outcomes.",
+    "exp": "Serious unresolved misconduct should be addressed through authorized reporting channels. The counselor should protect confidentiality and follow applicable law, policy, and ethical procedures.",
     "status": "approved"
   },
   {
-    "id": "csi-026",
-    "family": "solution-focused-exception-question",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-010",
+    "family": "forensic-treatment-role-conflict",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "solution-focused",
-      "exceptions"
+      "dual-roles",
+      "forensic-role",
+      "objectivity"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says conflict with a roommate is constant. Which question BEST seeks an exception in solution-focused brief therapy?",
+    "nce2027TaskRefs": [
+      "1B.2",
+      "1A.1",
+      "5.3"
+    ],
+    "q": "A family currently receiving therapy asks the counselor to complete a custody evaluation for court. What is the BEST response?",
     "opts": [
-      "Why is your roommate so difficult?",
-      "When was there a time, even briefly, when the conflict was less intense, and what was different then?",
-      "What childhood event caused you to choose this roommate?",
-      "Would you agree that the relationship is unhealthy?"
-    ],
-    "ans": 1,
-    "exp": "Exception questions identify times when the problem is absent or less severe and explore behaviors or conditions that can be built upon.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-027",
-    "family": "solution-focused-scaling",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "solution-focused",
-      "scaling"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client rates confidence about job interviewing as 4 on a 0-to-10 scale. Which follow-up BEST reflects solution-focused scaling?",
-    "opts": [
-      "Why is your confidence not a 10?",
-      "What keeps it from being a 0, and what would a move from 4 to 5 look like?",
-      "You should practice interviews until you feel fully confident.",
-      "Does the number mean you have social anxiety disorder?"
-    ],
-    "ans": 1,
-    "exp": "Solution-focused scaling explores existing strengths and concrete indicators of a small, achievable improvement.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-028",
-    "family": "narrative-externalization",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "narrative",
-      "externalization"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor asks, 'When does Anxiety try to take control of your day, and what helps you push back?' Which narrative practice is illustrated?",
-    "opts": [
-      "Externalizing the problem",
-      "Interpretation",
-      "Flooding",
-      "Classical conditioning"
+      "Decline the forensic evaluator role and refer the family to an independent qualified evaluator",
+      "Accept because the counselor already knows the family's history",
+      "Evaluate only the parent who pays the counselor's fee",
+      "Write a custody recommendation without conducting an independent assessment"
     ],
     "ans": 0,
-    "exp": "Externalizing separates the person from the problem, allowing the client to examine the problem's influence without defining the client by it.",
+    "exp": "Treating and forensic roles can create conflicting obligations and compromise objectivity. An independent qualified evaluator is generally the more appropriate option.",
     "status": "approved"
   },
   {
-    "id": "csi-029",
-    "family": "narrative-unique-outcomes",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-011",
+    "family": "records-access-third-party-protection",
+    "domain": "Professional Practice and Ethics",
     "tags": [
-      "narrative",
-      "unique-outcomes"
+      "records",
+      "confidentiality",
+      "client-rights"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client describes a dominant story of being a failure. Which counselor question BEST seeks a unique outcome in narrative therapy?",
-    "opts": [
-      "What evidence proves you have always failed?",
-      "Can you recall a recent time when you acted in a way that did not fit the failure story?",
-      "Why do you insist on negative thinking?",
-      "Would it help to avoid situations where failure is possible?"
+    "nce2027TaskRefs": [
+      "2A.5",
+      "6.11",
+      "6.19"
     ],
-    "ans": 1,
-    "exp": "A unique-outcome question identifies an experience that does not fit the problem-saturated narrative and can support development of an alternative story.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-030",
-    "family": "reality-therapy-wdep",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "reality-therapy",
-      "wdep"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor asks what a client wants, what the client is doing now, whether the behavior is working, and what specific plan the client is willing to try. This sequence is BEST known as:",
+    "q": "A client requests a copy of the counseling record, which includes confidential information provided by another family member. What should the counselor consider FIRST?",
     "opts": [
-      "WDEP",
-      "OARS",
-      "ABC model",
-      "BASIC ID"
+      "Applicable law, client access rights, potential harm, and protection of third-party confidentiality",
+      "Whether the agency can respond more conveniently by releasing every page",
+      "Whether the family member paid counseling fees",
+      "Whether the counselor would prefer to provide only a verbal summary"
     ],
     "ans": 0,
-    "exp": "WDEP refers to Wants, Doing, Evaluation, and Planning, a common framework in Reality Therapy.",
+    "exp": "Record-access decisions require attention to applicable law, client rights, possible harm, and information that may require protection because it concerns another person.",
     "status": "approved"
   },
   {
-    "id": "csi-031",
-    "family": "gestalt-empty-chair",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "gestalt",
-      "empty-chair"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client speaks to an empty chair as though a deceased parent were present, then moves to the other chair and responds from the parent's perspective. Which approach is MOST associated with this technique?",
-    "opts": [
-      "Gestalt therapy",
-      "Trait-and-factor career counseling",
-      "Behavioral contracting",
-      "Solution-focused brief therapy"
-    ],
-    "ans": 0,
-    "exp": "Empty-chair dialogue is a Gestalt experiential technique used to facilitate present-focused exploration of internal conflicts or unfinished business.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-032",
-    "family": "person-centered-core-conditions",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "person-centered",
-      "core-conditions"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Which set includes the three core conditions most associated with person-centered counseling?",
-    "opts": [
-      "Congruence, unconditional positive regard, and empathic understanding",
-      "Interpretation, transference, and resistance",
-      "Reinforcement, punishment, and extinction",
-      "Hierarchy, coalition, and boundary making"
-    ],
-    "ans": 0,
-    "exp": "Rogers emphasized counselor congruence, unconditional positive regard, and empathic understanding as conditions that facilitate constructive change.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-033",
-    "family": "psychoanalytic-transference",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "psychodynamic",
-      "transference"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client begins reacting to the counselor as though the counselor will criticize and abandon the client in the same way a parent did. Which concept is MOST relevant?",
-    "opts": [
-      "Transference",
-      "Counterconditioning",
-      "Response cost",
-      "Cognitive defusion"
-    ],
-    "ans": 0,
-    "exp": "Transference involves redirecting feelings, expectations, or relational patterns from earlier significant relationships toward the counselor.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-034",
-    "family": "countertransference-management",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "psychodynamic",
-      "countertransference"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor notices unusually strong protectiveness toward a client whose experiences resemble the counselor's own history. What is the MOST appropriate response?",
-    "opts": [
-      "Ignore the reaction because it proves empathy.",
-      "Monitor the reaction, seek supervision or consultation as needed, and prevent it from distorting treatment.",
-      "Disclose the counselor's entire personal history to the client.",
-      "Transfer all decisions to the client without clinical discussion."
-    ],
-    "ans": 1,
-    "exp": "Strong counselor reactions can affect objectivity. Reflection, supervision, consultation, and appropriate boundaries help protect the client and treatment.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-035",
-    "family": "group-linking",
-    "domain": "Counseling Skills and Interventions",
+    "id": "ppe-012",
+    "family": "minor-group-consent-assent-confidentiality",
+    "domain": "Professional Practice and Ethics",
     "tags": [
       "group-counseling",
-      "linking"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "In a counseling group, one member describes fear of disappointing family, and another mentions a similar fear of failing as a parent. Which leader intervention BEST demonstrates linking?",
-    "opts": [
-      "Ask both members to stop comparing experiences.",
-      "Point out the shared theme and invite them to respond directly to one another.",
-      "Interpret both members as dependent.",
-      "Move immediately to a new topic."
-    ],
-    "ans": 1,
-    "exp": "Linking connects members around shared themes and shifts interaction from leader-centered discussion to member-to-member engagement.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-036",
-    "family": "group-blocking-harmful-behavior",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "group-counseling",
-      "blocking"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A group member pressures another member to disclose trauma details and criticizes the member for declining. What should the group leader do FIRST?",
-    "opts": [
-      "Allow the exchange because conflict always promotes growth.",
-      "Block the coercive behavior, protect the member's boundaries, and then process the group's reaction as appropriate.",
-      "Ask the targeted member to disclose for group cohesion.",
-      "Remove the targeted member from the group without discussion."
-    ],
-    "ans": 1,
-    "exp": "Blocking stops harmful or counterproductive behavior and protects group safety before further processing occurs.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-037",
-    "family": "group-monopolizing-member",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "group-counseling",
-      "process-intervention"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A group member frequently gives long, detailed stories and leaves little time for others. Which leader response is MOST appropriate?",
-    "opts": [
-      "Publicly shame the member for taking too much time.",
-      "Allow the member to use the full session to avoid interruption.",
-      "Respectfully interrupt, reflect a central theme, and invite other members to respond to that theme.",
-      "Ask the group to vote the member out."
-    ],
-    "ans": 2,
-    "exp": "The leader can protect group process while validating the member by respectfully focusing the material and inviting member-to-member interaction.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-038",
-    "family": "yalom-universality",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "group-counseling",
-      "yalom-factors"
-    ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A group member says, 'I thought I was the only one who felt this way, and hearing others describe it makes me feel less alone.' Which therapeutic factor is MOST evident?",
-    "opts": [
-      "Universality",
-      "Transference",
-      "Immediacy",
-      "Paradoxical intention"
-    ],
-    "ans": 0,
-    "exp": "Universality refers to the relief and connection members may experience when they recognize that others share similar concerns.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-039",
-    "family": "structural-family-enactment",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "family-systems",
-      "structural-family-therapy"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A structural family therapist asks a parent and teenager to demonstrate their usual argument about homework during the session so interaction patterns can be observed and reshaped. Which technique is illustrated?",
-    "opts": [
-      "Enactment",
-      "Free association",
-      "Miracle question",
-      "Aversion therapy"
-    ],
-    "ans": 0,
-    "exp": "Enactment brings a family's typical interaction into the session so the therapist can observe and help restructure patterns.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-040",
-    "family": "structural-family-boundary-making",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "family-systems",
-      "structural-family-therapy"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A therapist observes that a parent routinely relies on a child for emotional support during adult conflicts. Which structural family intervention is MOST relevant?",
-    "opts": [
-      "Boundary making to clarify more appropriate generational roles",
-      "Thought stopping to eliminate family conflict",
-      "Free association to uncover hidden wishes",
-      "Systematic desensitization for attachment"
-    ],
-    "ans": 0,
-    "exp": "Boundary making in structural family therapy addresses overly diffuse or rigid boundaries and helps reorganize interactions and roles.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-041",
-    "family": "family-circular-questioning",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "family-systems",
-      "circular-questioning"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A family therapist asks a father, 'When your daughter withdraws after an argument, how does your spouse usually respond?' Which systemic technique is being used?",
-    "opts": [
-      "Circular questioning",
-      "Behavioral rehearsal",
-      "Interpretation",
-      "Scaling"
-    ],
-    "ans": 0,
-    "exp": "Circular questions explore reciprocal interaction patterns by asking one person about relationships and responses among others.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-042",
-    "family": "bowen-triangulation",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "family-systems",
-      "bowen"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "During parental conflict, a teenager is repeatedly drawn in to carry messages and calm both parents. In Bowen family systems theory, this pattern is BEST described as:",
-    "opts": [
-      "Triangulation",
-      "Externalization",
-      "Shaping",
-      "Corrective emotional experience"
-    ],
-    "ans": 0,
-    "exp": "Triangulation occurs when a third person is drawn into tension between two people, often temporarily stabilizing but maintaining the broader pattern.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-043",
-    "family": "strategic-paradoxical-directive",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "family-systems",
-      "strategic-family-therapy"
-    ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A therapist instructs a couple to schedule a brief argument at a specific time each evening rather than trying to suppress all conflict. Which strategic intervention is MOST closely illustrated?",
-    "opts": [
-      "Prescribing the symptom",
-      "Reflecting feeling",
-      "Systematic desensitization",
-      "Token economy"
-    ],
-    "ans": 0,
-    "exp": "Prescribing the symptom is a paradoxical directive that may alter a client's relationship to a problematic pattern and reveal interactional control.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-044",
-    "family": "crisis-deescalation-priority",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "crisis-intervention",
-      "de-escalation"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client arrives highly agitated, pacing, speaking loudly, and clenching fists after receiving upsetting news. There is no immediate evidence of a weapon. What should the counselor do FIRST?",
-    "opts": [
-      "Use a calm tone, maintain appropriate space, assess immediate safety, and support de-escalation.",
-      "Challenge the client to explain the behavior logically.",
-      "Block the exit so the client cannot leave.",
-      "Begin a detailed developmental assessment."
-    ],
-    "ans": 0,
-    "exp": "In acute agitation, the counselor prioritizes safety, calm communication, appropriate physical space, and de-escalation before routine exploration.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-045",
-    "family": "safety-plan-collaborative",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "crisis-intervention",
-      "safety-planning"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client with elevated but not imminent suicide risk agrees to collaborative safety planning. Which component is MOST appropriate to include?",
-    "opts": [
-      "Warning signs, internal coping strategies, supportive contacts, professional or emergency resources, and steps to reduce access to lethal means as appropriate.",
-      "A promise that the client will never have suicidal thoughts again.",
-      "Only the counselor's personal phone number, without other resources.",
-      "A requirement that the client handle all future crises alone."
-    ],
-    "ans": 0,
-    "exp": "A collaborative safety plan identifies warning signs, coping steps, social and professional supports, emergency options, and appropriate means-safety measures.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-046",
-    "family": "career-transferable-skills-analysis",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "career-counseling",
-      "transferable-skills"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client leaving military service wants to identify capabilities that may apply to civilian roles. Which counseling intervention is MOST appropriate?",
-    "opts": [
-      "Conduct a skills analysis that connects demonstrated abilities with interests, values, occupational information, and the client's goals.",
-      "Tell the client to choose the highest-paying occupation.",
-      "Avoid discussing prior experience because it is not relevant to civilian work.",
-      "Select a career based only on a personality label."
-    ],
-    "ans": 0,
-    "exp": "Career counseling can integrate transferable skills with the client's interests, values, goals, and reliable occupational information.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-047",
-    "family": "career-decision-ambivalence",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "career-counseling",
-      "decision-making"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client is choosing between a stable job that offers financial security and a lower-paying training program aligned with long-term interests. Which counselor response BEST supports ethical career decision-making?",
-    "opts": [
-      "Choose the stable job because counselors should prioritize income.",
-      "Help the client clarify values, examine relevant information and constraints, and make a self-directed informed decision.",
-      "Tell the client to ignore family and financial considerations.",
-      "Delay all discussion until the client can make a risk-free choice."
-    ],
-    "ans": 1,
-    "exp": "The counselor supports informed self-determination by helping the client clarify values, gather relevant information, consider constraints, and make the decision.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-048",
-    "family": "consultation-role-clarity",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "consultation",
-      "indirect-client-care"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A school counselor consults with a teacher about a student's classroom behavior. Which action BEST establishes an effective consultation relationship?",
-    "opts": [
-      "Clarify the consultation question, roles, limits of confidentiality, desired outcomes, and how progress will be reviewed.",
-      "Assume the teacher will implement any suggestion without discussion.",
-      "Share unrelated student information to give the teacher more context.",
-      "Take over classroom discipline responsibilities indefinitely."
-    ],
-    "ans": 0,
-    "exp": "Effective consultation begins with a clear, collaborative agreement about the problem, roles, confidentiality limits, goals, and follow-up.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-049",
-    "family": "treatment-rupture-repair",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "therapeutic-alliance",
-      "client-feedback"
-    ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I do not think you understand me, and I leave sessions feeling worse.' What should the counselor do NEXT?",
-    "opts": [
-      "Defend the current approach because the counselor has more training.",
-      "Invite specific feedback, acknowledge the possible rupture, explore the client's experience, and collaboratively reconsider goals or approach.",
-      "Tell the client that discomfort proves the counseling is working.",
-      "End treatment immediately without discussing alternatives."
-    ],
-    "ans": 1,
-    "exp": "Client feedback can identify a rupture or mismatch. A collaborative response acknowledges the concern, seeks understanding, and adjusts care or refers when indicated.",
-    "status": "approved"
-  },
-  {
-    "id": "csi-050",
-    "family": "informed-consent-new-intervention",
-    "domain": "Counseling Skills and Interventions",
-    "tags": [
-      "treatment-implementation",
+      "minors",
       "informed-consent"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor proposes a new intervention that has potential benefits and foreseeable emotional discomfort. What should occur before implementing it?",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.2",
+      "4.13"
+    ],
+    "q": "Before starting a counseling group for middle-school students, what should the counselor do FIRST?",
     "opts": [
-      "Explain the relevant purpose, process, potential benefits and risks, alternatives, and the client's opportunity to ask questions and choose whether to proceed.",
-      "Begin the intervention without discussion because it is evidence based.",
-      "Tell the client that discomfort is unavoidable and consent is unnecessary.",
-      "Ask the client to sign a form without explaining its contents."
+      "Screen prospective members, obtain required permission and assent, and explain the group's purpose and realistic limits of confidentiality",
+      "Promise that no one outside the group will ever learn anything discussed",
+      "Allow students to join without orientation to keep the group inclusive",
+      "Provide teachers with the names and presenting concerns of every member"
     ],
     "ans": 0,
-    "exp": "Informed consent is an ongoing process. Before a material change in treatment, the counselor should provide understandable information and support the client's voluntary decision-making.",
+    "exp": "Ethical group preparation includes screening, required consent or permission and assent, clear expectations, and realistic discussion of confidentiality limits.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-013",
+    "family": "serious-threat-duty-protect-assessment",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "risk",
+      "confidentiality-limits",
+      "emergency-response"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client communicates a serious threat toward an identifiable person. What should the counselor do FIRST?",
+    "opts": [
+      "Conduct a focused risk assessment and follow applicable duty-to-protect, emergency, and organizational procedures",
+      "Promise secrecy before assessing the threat",
+      "Wait until the next appointment to see whether the client remains angry",
+      "Contact media outlets to warn the public"
+    ],
+    "ans": 0,
+    "exp": "Threat situations require immediate, focused assessment and action consistent with applicable law, ethical obligations, organizational procedure, and clinical judgment.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-014",
+    "family": "social-media-boundary-client-request",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "technology",
+      "boundaries",
+      "social-media"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "1B.2",
+      "6.1",
+      "6.16"
+    ],
+    "q": "A current client sends the counselor a friend request on a personal social-media account. What is the MOST appropriate initial response?",
+    "opts": [
+      "Address the request through the counseling relationship and apply the counselor's informed-consent and boundary policy",
+      "Accept the request to demonstrate warmth and availability",
+      "Ignore the request permanently without discussing it",
+      "Create a secret account to monitor the client's posts"
+    ],
+    "ans": 0,
+    "exp": "Social-media contact can affect privacy, boundaries, and the counseling relationship. Counselors should address it transparently in line with their policy and informed consent.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-015",
+    "family": "ai-tool-confidentiality-evaluation",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "technology",
+      "ai",
+      "confidentiality"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "1A.7",
+      "6.9",
+      "6.16",
+      "6.19"
+    ],
+    "q": "A counselor considers using a consumer artificial-intelligence tool to draft session summaries. What should the counselor do BEFORE entering any client information?",
+    "opts": [
+      "Evaluate privacy, security, consent, competence, legal, ethical, and organizational-policy considerations and determine whether use is appropriate",
+      "Enter de-identified-looking notes without evaluating the tool because no name is included",
+      "Use the tool first and obtain consent only if the summary is helpful",
+      "Assume any paid artificial-intelligence tool is appropriate for counseling records"
+    ],
+    "ans": 0,
+    "exp": "AI tools can create confidentiality, privacy, security, documentation, competence, and policy concerns. Counselors should evaluate the tool and applicable obligations before use.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-016",
+    "family": "mandated-client-reporting-limits",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "mandated-clients",
+      "informed-consent",
+      "confidentiality"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.5",
+      "6.1"
+    ],
+    "q": "At intake, a court-referred client asks, “Will you tell probation everything I say?” What is the counselor's BEST initial response?",
+    "opts": [
+      "Explain the counselor's role, confidentiality limits, what may be reported, and how the client can participate in treatment goals",
+      "Promise that nothing will ever be reported to the referral source",
+      "Tell the client the court can receive every counseling detail without limitation",
+      "Avoid discussing reporting until the first progress report is due"
+    ],
+    "ans": 0,
+    "exp": "Mandated counseling requires early, clear discussion of the counselor's role, confidentiality limits, reporting requirements, and opportunities for collaborative goals.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-017",
+    "family": "professional-interpreter-confidentiality-role",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "interpreters",
+      "confidentiality",
+      "accessibility"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.2",
+      "2B.11",
+      "4.8",
+      "5.7"
+    ],
+    "q": "A client uses a professional interpreter during counseling. Which counselor behavior is MOST appropriate?",
+    "opts": [
+      "Address the client directly, explain confidentiality and roles, and check understanding throughout the session",
+      "Speak only to the interpreter because the interpreter controls the conversation",
+      "Assume interpretation is exact and avoid checking the client's understanding",
+      "Ask a minor family member to replace the interpreter for sensitive topics"
+    ],
+    "ans": 0,
+    "exp": "Qualified interpretation should preserve client-centered communication, informed consent, and confidentiality. The counselor communicates with the client rather than treating the interpreter as the client.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-018",
+    "family": "values-imposition-management",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "values",
+      "self-awareness",
+      "client-autonomy"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "1B.1",
+      "1B.2",
+      "1A.2"
+    ],
+    "q": "A counselor realizes that recommendations about a client's divorce are based more on the counselor's personal values than on the client's goals. What should the counselor do?",
+    "opts": [
+      "Examine the value conflict, recenter client autonomy and welfare, and seek consultation or referral if objectivity cannot be maintained",
+      "Explain why the counselor's values are healthier than the client's",
+      "Continue the recommendations but avoid mentioning the value conflict",
+      "Ask the client's spouse to choose the counseling goals"
+    ],
+    "ans": 0,
+    "exp": "Counselors should manage personal values rather than impose them. Self-awareness, consultation, and referral when necessary protect client autonomy and welfare.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-019",
+    "family": "consultation-confidentiality-minimum-information",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "consultation",
+      "confidentiality",
+      "case-management"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "1A.2",
+      "6.11",
+      "6.19"
+    ],
+    "q": "A counselor wants to consult with a colleague about a difficult case. Which action BEST protects confidentiality?",
+    "opts": [
+      "Share only information reasonably necessary for the consultation and follow applicable consent, law, ethics, and organizational requirements",
+      "Send the colleague the complete record because consultation automatically permits disclosure",
+      "Discuss the case in a public setting if the client's name is omitted",
+      "Record the consultation under another client's name"
+    ],
+    "ans": 0,
+    "exp": "Consultation can support competent care, but counselors still protect confidential information and disclose only what is appropriate and necessary under applicable requirements.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-020",
+    "family": "emergency-service-disruption-plan",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "continuity-of-care",
+      "emergencies",
+      "professional-practice"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3B.3",
+      "3B.4",
+      "3B.6",
+      "6.1"
+    ],
+    "q": "A counselor works in an area prone to severe storms that can close the office for several days. Which preparation BEST supports continuity of care?",
+    "opts": [
+      "Maintain a plan for client communication, records protection, urgent needs, coverage or referral, and restoration of services",
+      "Wait for an emergency to occur before deciding how clients will be contacted",
+      "Tell clients they are responsible for finding care whenever the office closes",
+      "Store the only copy of all client contact information in an unlocked paper notebook"
+    ],
+    "ans": 0,
+    "exp": "Professional continuity planning should address foreseeable service disruption, communication, records protection, urgent needs, and appropriate coverage or referral.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-021",
+    "family": "online-records-security-incident-response",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "electronic-records",
+      "security",
+      "documentation"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "6.16",
+      "6.19",
+      "6.20"
+    ],
+    "q": "A counselor discovers that a laptop containing unencrypted client records may have been stolen. What should the counselor do FIRST?",
+    "opts": [
+      "Follow the organization's incident-response process, secure remaining access, document the event, and obtain appropriate privacy, legal, and technical guidance",
+      "Wait to see whether the laptop is returned before taking any action",
+      "Notify every contact in the counselor's address book regardless of whether they are clients",
+      "Delete the practice schedule so no one can investigate the incident"
+    ],
+    "ans": 0,
+    "exp": "A possible records-security incident requires prompt action under applicable policy and law, including containment, documentation, assessment, and appropriate guidance or notifications.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-022",
+    "family": "termination-insufficient-progress-referral",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "termination",
+      "referral",
+      "continuity-of-care"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "1A.1",
+      "3B.4",
+      "3B.6"
+    ],
+    "q": "A client has not improved after a reasonable treatment trial, and the counselor determines a specialized service is needed. What is the MOST appropriate next step?",
+    "opts": [
+      "Discuss the concern with the client, offer an appropriate referral or coordination plan, and support continuity of care",
+      "Continue the same intervention indefinitely to avoid upsetting the client",
+      "Terminate by voicemail without discussing alternatives",
+      "Tell the client the lack of improvement proves unwillingness to change"
+    ],
+    "ans": 0,
+    "exp": "When treatment is not meeting needs, counselors should reassess, discuss options, and support appropriate referral or coordination rather than abandon or blame the client.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-023",
+    "family": "bartering-boundary-context-evaluation",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "boundaries",
+      "bartering",
+      "ethical-decision-making"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "1B.2",
+      "6.1"
+    ],
+    "q": "A client who owns a repair business offers to fix the counselor's car in exchange for several sessions because the client has temporarily lost insurance. What should the counselor do FIRST?",
+    "opts": [
+      "Evaluate the request for exploitation risk, power differences, client need, alternatives, cultural and community context, and applicable policy before deciding",
+      "Accept immediately because the client proposed the arrangement",
+      "Reject the request without considering whether a sliding fee or referral could help",
+      "Allow the arrangement but avoid documenting it to preserve privacy"
+    ],
+    "ans": 0,
+    "exp": "Bartering can create boundary and exploitation concerns. Counselors should make a contextual, documented decision and consider alternatives that protect the client's welfare.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-024",
+    "family": "supervisee-client-safety-intervention",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "supervision",
+      "client-welfare",
+      "competence"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "1A.2",
+      "1B.2",
+      "3B.4"
+    ],
+    "q": "A clinical supervisor learns that a supervisee is using an intervention beyond the supervisee's training with a high-risk client. What should the supervisor do FIRST?",
+    "opts": [
+      "Intervene to protect client welfare, assess the situation, provide corrective supervision, and arrange additional support or transfer of care as needed",
+      "Wait until the end of the supervision term to avoid embarrassing the supervisee",
+      "Assume the supervisee's informed-consent form resolves competence concerns",
+      "Discuss the supervisee's error with unrelated clients as a teaching example"
+    ],
+    "ans": 0,
+    "exp": "Supervision prioritizes client welfare. The supervisor should promptly assess and correct unsafe practice while providing appropriate guidance, support, and documentation.",
+    "status": "approved"
+  },
+  {
+    "id": "ppe-025",
+    "family": "records-retention-disposal-confidentiality",
+    "domain": "Professional Practice and Ethics",
+    "tags": [
+      "records",
+      "confidentiality",
+      "practice-closure"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3B.6",
+      "6.11",
+      "6.19"
+    ],
+    "q": "A counselor is preparing to dispose of records that have reached the end of the applicable retention period. Which action BEST protects confidentiality?",
+    "opts": [
+      "Use a secure disposal method consistent with applicable law, ethical requirements, and organizational policy",
+      "Place paper records in ordinary trash after removing the clients' names from the first page",
+      "Give electronic records to a friend who can recycle the devices",
+      "Post a public notice containing client names so clients can claim records"
+    ],
+    "ans": 0,
+    "exp": "Records disposal should protect confidential information through secure methods and follow applicable retention, notice, and organizational requirements.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-001",
+    "family": "biopsychosocial-intake-multisource",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "intake",
+      "assessment",
+      "case-conceptualization"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.4",
+      "2B.4"
+    ],
+    "q": "At an initial appointment, a client presents with anxiety, missed work, recent housing instability, and chronic pain. Which approach BEST supports a comprehensive intake?",
+    "opts": [
+      "Assess presenting concerns, risk, medical and substance factors, functioning, supports, culture, stressors, client goals, and relevant history",
+      "Focus only on the symptom the client mentions first",
+      "Delay all assessment until the client has attended several sessions",
+      "Use a single screening score as the complete basis for diagnosis and planning"
+    ],
+    "ans": 0,
+    "exp": "A comprehensive intake integrates presenting concerns with risk, functioning, history, health, supports, context, culture, and client goals rather than relying on one symptom or measure.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-002",
+    "family": "suicide-risk-plan-intent-means-protective-factors",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "suicide-risk",
+      "assessment",
+      "safety"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client reports suicidal thoughts and says, “I have thought about how I might do it.” What should the counselor assess NEXT?",
+    "opts": [
+      "Plan specificity, intent, access to means, timeframe, prior behavior, protective factors, supports, and need for a higher level of care",
+      "Only whether the client can promise not to attempt suicide",
+      "Whether the client is willing to discuss childhood experiences",
+      "The client's preferred counseling theory before asking additional safety questions"
+    ],
+    "ans": 0,
+    "exp": "Risk assessment considers the full clinical picture, including ideation, plan, intent, means, timing, history, protective factors, supports, and level-of-care needs.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-003",
+    "family": "violence-risk-identifiable-target",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "violence-risk",
+      "assessment",
+      "safety"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client says, “Tomorrow I am going to make my supervisor pay,” and describes the supervisor's work schedule and a firearm kept in the car. What is the counselor's FIRST priority?",
+    "opts": [
+      "Conduct an immediate focused violence-risk assessment and initiate action consistent with applicable emergency, duty-to-protect, and organizational procedures",
+      "Redirect the conversation to anger-management skills without further questions",
+      "Assume the statement is only venting because the client is in counseling",
+      "Wait until the following session to see if the client still feels angry"
+    ],
+    "ans": 0,
+    "exp": "A specific threat, target information, timing, and weapon access warrant immediate focused assessment and action under applicable law, policy, and clinical judgment.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-004",
+    "family": "child-abuse-reporting-assessment-procedure",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "mandated-reporting",
+      "child-safety",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "5.1"
+    ],
+    "q": "During intake, a child describes injuries that may have resulted from caregiver abuse. What should the counselor do FIRST?",
+    "opts": [
+      "Assess immediate safety and follow applicable mandated-reporting, emergency, documentation, and organizational procedures",
+      "Promise the child that no adult will be told",
+      "Investigate independently by confronting the caregiver before seeking guidance",
+      "Wait until the child provides physical evidence at a later session"
+    ],
+    "ans": 0,
+    "exp": "Possible child abuse requires attention to immediate safety and applicable reporting and organizational requirements. Counselors should document and seek appropriate support rather than conducting an unauthorized investigation.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-005",
+    "family": "mental-status-medical-red-flags",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "mental-status-exam",
+      "medical-referral",
+      "differential-diagnosis"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.5",
+      "2B.7",
+      "2B.12"
+    ],
+    "q": "A client with no prior psychiatric history becomes suddenly disoriented, cannot sustain attention, reports visual hallucinations, and has a fever. What should the counselor do?",
+    "opts": [
+      "Arrange urgent medical evaluation because an acute medical condition or delirium must be considered",
+      "Assume schizophrenia because hallucinations are present",
+      "Begin exposure therapy for the visual experiences",
+      "Schedule a routine counseling appointment after the fever resolves"
+    ],
+    "ans": 0,
+    "exp": "Sudden onset, impaired attention, disorientation, and fever may indicate a medical emergency such as delirium. Urgent medical evaluation takes priority over routine counseling treatment.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-006",
+    "family": "substance-withdrawal-level-of-care",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "substance-use",
+      "withdrawal",
+      "level-of-care"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.3",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client reports stopping heavy daily alcohol use yesterday and now has tremor, sweating, agitation, and confusion. Which action is MOST appropriate?",
+    "opts": [
+      "Arrange urgent medical evaluation for possible severe withdrawal and assess immediate safety",
+      "Begin a weekly relapse-prevention group next month",
+      "Tell the client to drive home, rest, and drink water",
+      "Focus only on the reasons the client began drinking"
+    ],
+    "ans": 0,
+    "exp": "Alcohol withdrawal can become life-threatening. Medical evaluation and safety assessment take priority when severe symptoms are present.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-007",
+    "family": "assessment-norms-cultural-linguistic-fit",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "testing",
+      "culture",
+      "assessment-limits"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.10",
+      "2B.11",
+      "2B.13"
+    ],
+    "q": "A counselor considers using a standardized measure whose norm group did not include people with the client's language background. What should the counselor do?",
+    "opts": [
+      "Explain limitations, consider whether the measure is appropriate, and integrate multiple sources of assessment information",
+      "Treat the resulting score as an exact description of the client",
+      "Adjust the score upward or downward without evidence",
+      "Avoid all assessment because no measure can be perfect"
+    ],
+    "ans": 0,
+    "exp": "Responsible assessment considers whether measures are appropriate for the client's language, culture, and presenting concerns. Results should be interpreted with stated limitations and integrated with other information.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-008",
+    "family": "test-retest-reliability",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "reliability",
+      "measurement"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "Which evidence BEST supports test-retest reliability for an assessment instrument?",
+    "opts": [
+      "The same instrument produces similar scores for the same group across two administrations when the construct is expected to be stable",
+      "Two raters agree on categorical interview ratings",
+      "Items on a single administration correlate with one another",
+      "Scores predict a future outcome"
+    ],
+    "ans": 0,
+    "exp": "Test-retest reliability estimates the stability of scores over time when the measured construct is expected to remain relatively stable.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-009",
+    "family": "interrater-kappa-categorical",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "reliability",
+      "inter-rater-agreement"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "Two clinicians independently classify intake interviews as low, moderate, or high risk. Which statistic is MOST appropriate for evaluating agreement on these categorical ratings?",
+    "opts": [
+      "Cohen's kappa",
+      "Kuder-Richardson Formula 20",
+      "Pearson product-moment correlation",
+      "Standard error of measurement"
+    ],
+    "ans": 0,
+    "exp": "Cohen's kappa estimates agreement between raters on categorical classifications while accounting for chance agreement.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-010",
+    "family": "kr20-dichotomous-internal-consistency",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "reliability",
+      "internal-consistency"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "A counselor develops a 30-item right-or-wrong knowledge test. Item difficulty varies across the test. Which coefficient is MOST appropriate for estimating internal consistency?",
+    "opts": [
+      "Kuder-Richardson Formula 20 (KR-20)",
+      "Cohen's kappa",
+      "Test-retest reliability",
+      "Spearman-Brown prophecy formula"
+    ],
+    "ans": 0,
+    "exp": "KR-20 estimates internal consistency for dichotomously scored items and does not require all item difficulties to be equal.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-011",
+    "family": "concurrent-validity-current-criterion",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "validity",
+      "measurement"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "A newly developed depression screen correlates highly with an established depression measure administered during the same appointment. What type of validity is demonstrated?",
+    "opts": [
+      "Concurrent validity",
+      "Predictive validity",
+      "Inter-rater reliability",
+      "Face validity"
+    ],
+    "ans": 0,
+    "exp": "Concurrent validity concerns the relationship between a measure and a relevant criterion assessed at approximately the same time.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-012",
+    "family": "predictive-validity-future-outcome",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "validity",
+      "measurement"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "A career-interest inventory is evaluated by comparing scores with occupational satisfaction ratings collected two years later. What type of validity is MOST directly examined?",
+    "opts": [
+      "Predictive validity",
+      "Concurrent validity",
+      "Content validity",
+      "Inter-rater reliability"
+    ],
+    "ans": 0,
+    "exp": "Predictive validity concerns how well assessment results forecast a later relevant criterion or outcome.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-013",
+    "family": "standard-error-measurement-calculation",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "measurement",
+      "statistics"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "An assessment has a standard deviation of 10 and a reliability coefficient of .84. What is the approximate standard error of measurement?",
+    "opts": [
+      "4",
+      "1.6",
+      "8.4",
+      "16"
+    ],
+    "ans": 0,
+    "exp": "The standard error of measurement equals SD × sqrt(1 − reliability): 10 × sqrt(.16) = 4.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-014",
+    "family": "percentile-rank-interpretation",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "assessment",
+      "norms",
+      "statistics"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.13"
+    ],
+    "q": "A client scores at the 84th percentile on a normally distributed test with a mean of 100 and standard deviation of 15. What score is the BEST approximation?",
+    "opts": [
+      "115",
+      "85",
+      "100",
+      "130"
+    ],
+    "ans": 0,
+    "exp": "The 84th percentile is approximately one standard deviation above the mean. A score one standard deviation above 100 is 115.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-015",
+    "family": "diagnostic-cultural-formulation",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "diagnosis",
+      "culture",
+      "assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.5",
+      "2B.11",
+      "2B.12"
+    ],
+    "q": "A client reports hearing the voice of a deceased relative during a culturally recognized mourning ritual and does not show distress, impairment, disorganization, or loss of reality testing. What is the BEST assessment approach?",
+    "opts": [
+      "Explore the cultural meaning, frequency, distress, functioning, and broader mental-status context before drawing diagnostic conclusions",
+      "Diagnose a psychotic disorder based on the reported experience alone",
+      "Tell the client cultural beliefs cannot be discussed in counseling",
+      "Assume the experience is harmless without asking about functioning or safety"
+    ],
+    "ans": 0,
+    "exp": "Assessment of unusual experiences should consider cultural context as well as distress, impairment, frequency, reality testing, safety, and other clinical information. A single report is not enough to establish a diagnosis.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-016",
+    "family": "collateral-information-consent-scope",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "collateral-information",
+      "consent",
+      "assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.5",
+      "2B.4",
+      "6.11"
+    ],
+    "q": "A counselor wants collateral information from a client's psychiatrist because medication changes may affect assessment. What should the counselor do FIRST?",
+    "opts": [
+      "Discuss the purpose and scope with the client and obtain appropriate authorization before purposeful coordination, unless an applicable exception applies",
+      "Contact the psychiatrist because health professionals automatically share all records",
+      "Ask the client's family to provide the psychiatrist's records",
+      "Avoid coordination even if it would materially improve safety and care"
+    ],
+    "ans": 0,
+    "exp": "When coordination would benefit care, counselors generally discuss it with the client, obtain appropriate authorization, and share only information needed for the stated purpose, subject to applicable exceptions.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-017",
+    "family": "minor-intake-consent-assent-confidentiality",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "minors",
+      "intake",
+      "informed-consent"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.2",
+      "2A.5"
+    ],
+    "q": "A parent brings a 15-year-old to counseling. Before beginning an intake interview, what should the counselor do?",
+    "opts": [
+      "Explain the counseling role, obtain required permission and assent, and discuss confidentiality and its limits in developmentally appropriate language",
+      "Tell the adolescent the parent will receive a full transcript of every session",
+      "Interview the adolescent without explaining confidentiality because minors cannot participate in consent",
+      "Ask the parent to answer every question while the adolescent remains silent"
+    ],
+    "ans": 0,
+    "exp": "Counselors should obtain required permission and seek the minor's assent while explaining confidentiality and its limits in a developmentally appropriate manner.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-018",
+    "family": "telehealth-intake-emergency-preparation",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "telehealth",
+      "intake",
+      "emergency-planning"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.7",
+      "2B.2",
+      "4.10",
+      "6.1"
+    ],
+    "q": "Before conducting an initial telehealth intake with a client, which information is MOST important to obtain and periodically confirm?",
+    "opts": [
+      "The client's current physical location, emergency contact, local emergency resources, and a plan for disconnection or crisis",
+      "Only the client's preferred video background",
+      "The client's social-media passwords",
+      "A guarantee that no emergency will occur during telehealth"
+    ],
+    "ans": 0,
+    "exp": "Telehealth intake should include practical emergency planning, such as current location, emergency contacts, local resources, and a plan for technology failure or crisis.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-019",
+    "family": "level-of-care-imminent-risk",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "level-of-care",
+      "risk",
+      "safety-planning"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "3B.1"
+    ],
+    "q": "A client reports active suicidal intent, access to a lethal means, inability to identify a supportive person, and unwillingness to use a safety plan. What should guide the counselor's next decision?",
+    "opts": [
+      "The client's immediate risk level and need for the least restrictive setting that can safely meet current needs",
+      "The counselor's preference for providing all care in outpatient sessions",
+      "The client's wish to avoid discussing safety",
+      "Whether the client can schedule a routine appointment next month"
+    ],
+    "ans": 0,
+    "exp": "Level-of-care decisions prioritize current safety and clinical need. When imminent risk is high and outpatient safety planning is not feasible, a higher level of care may be necessary under applicable procedures.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-020",
+    "family": "screening-positive-followup-assessment",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "screening",
+      "assessment",
+      "clinical-judgment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.8",
+      "2B.12",
+      "2B.13"
+    ],
+    "q": "A client scores above the cutoff on a brief depression screening instrument. What should the counselor do NEXT?",
+    "opts": [
+      "Use the result as one data point and conduct a fuller clinical assessment of symptoms, functioning, safety, context, and differential considerations",
+      "Diagnose major depressive disorder solely from the screening score",
+      "Discard the result because screeners are never useful",
+      "Begin medication management without additional assessment"
+    ],
+    "ans": 0,
+    "exp": "A positive screen identifies a need for further assessment; it is not by itself a complete diagnosis or treatment plan.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-021",
+    "family": "mse-thought-process-versus-content",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "mental-status-exam",
+      "thought-process",
+      "thought-content"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.5",
+      "2B.12"
+    ],
+    "q": "During a mental-status examination, a client jumps rapidly from one loosely connected idea to another, making it difficult to follow the conversation. Which MSE area is MOST directly being assessed?",
+    "opts": [
+      "Thought process",
+      "Thought content",
+      "Orientation",
+      "Appearance"
+    ],
+    "ans": 0,
+    "exp": "Thought process concerns the organization and flow of thinking, such as loose associations or flight of ideas. Thought content concerns what the person believes, fears, or thinks about.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-022",
+    "family": "protective-factors-not-no-risk",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "suicide-risk",
+      "protective-factors",
+      "assessment"
+    ],
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.7",
+      "4.10"
+    ],
+    "q": "A client with suicidal ideation identifies strong religious beliefs and a close relationship with a sibling. How should the counselor use this information?",
+    "opts": [
+      "Treat these as possible protective factors while continuing to assess ideation, plan, intent, means, history, and current stressors",
+      "Conclude there is no risk because protective factors are present",
+      "Avoid asking about suicidal intent because the client has a sibling",
+      "Use the factors to replace a safety assessment"
+    ],
+    "ans": 0,
+    "exp": "Protective factors can inform risk formulation, but they do not eliminate the need to assess the full pattern of suicidal risk and safety needs.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-023",
+    "family": "functional-impairment-diagnostic-assessment",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "diagnosis",
+      "functioning",
+      "assessment"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "A client reports occasional anxiety before public speaking but continues to perform well at work and does not avoid speaking opportunities. In diagnostic assessment, why is functional impact important?",
+    "opts": [
+      "It helps distinguish a clinically significant disorder from an expected or nonimpairing experience",
+      "It proves that anxiety cannot be present unless the client misses work",
+      "It replaces assessment of symptoms and duration",
+      "It allows the counselor to diagnose based on job title"
+    ],
+    "ans": 0,
+    "exp": "Diagnosis considers symptom pattern, duration, distress, impairment, differential factors, and context. Functional impact helps determine clinical significance but is not the only consideration.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-024",
+    "family": "intake-client-goals-shared-agenda",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "intake",
+      "client-goals",
+      "collaboration"
+    ],
+    "difficulty": "easy",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.4",
+      "3A.1"
+    ],
+    "q": "At the end of a detailed intake interview, what should the counselor do to support collaborative assessment and planning?",
+    "opts": [
+      "Summarize the counselor's understanding, invite corrections, clarify the client's priorities and goals, and discuss next assessment or treatment steps",
+      "Withhold all impressions until termination so the counselor remains neutral",
+      "Tell the client that only the counselor decides which concerns matter",
+      "Provide a diagnosis without explaining how it relates to the client's concerns"
+    ],
+    "ans": 0,
+    "exp": "Collaborative intake includes checking understanding, inviting feedback, identifying client priorities, and discussing how assessment findings may guide next steps.",
+    "status": "approved"
+  },
+  {
+    "id": "iad-025",
+    "family": "diagnostic-uncertainty-provisional-formulation",
+    "domain": "Intake, Assessment, and Diagnosis",
+    "tags": [
+      "diagnostic-uncertainty",
+      "assessment",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.5",
+      "2B.6",
+      "2B.12"
+    ],
+    "q": "At the first appointment, a client presents with insomnia, irritability, concentration problems, recent trauma exposure, daily cannabis use, and a new thyroid medication. The available information does not yet establish one clear diagnosis. What is the BEST approach?",
+    "opts": [
+      "Document diagnostic uncertainty as appropriate, gather additional assessment information, consider medical and substance-related contributors, and avoid premature conclusions",
+      "Select the most familiar diagnosis and begin treatment without further assessment",
+      "Tell the client no counseling can occur until every symptom disappears",
+      "Ignore the medication and substance-use information because the client requested counseling"
+    ],
+    "ans": 0,
+    "exp": "When information is incomplete, counselors should gather additional data, consider differential and medical or substance-related contributors, document uncertainty appropriately, and avoid premature diagnostic conclusions.",
     "status": "approved"
   }
 ]
