@@ -74,10 +74,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client pauses after describing a difficult conversation with a parent. Which counselor response is MOST likely to encourage continued exploration without directing the content?",
     "opts": [
-      "Tell me exactly what your parent did wrong.",
+      "Ask the client to explain the parent's behavior in chronological order",
       "Mm-hmm... take your time.",
-      "You need to set firmer boundaries immediately.",
-      "That sounds like projection."
+      "Reflect that the pause may mean the client is not ready to continue",
+      "Ask whether the client would prefer to move to a different topic"
     ],
     "ans": 1,
     "exp": "A minimal encourager communicates attention and invites the client to continue without taking over the direction of the conversation.",
@@ -117,9 +117,9 @@
     "q": "A client becomes quiet whenever the counselor asks about anger and then changes the subject. Which use of immediacy is MOST appropriate?",
     "opts": [
       "I notice that when anger comes up, it seems harder for us to stay with the topic. What is that experience like for you right now?",
-      "You are avoiding anger because you are resistant to treatment.",
-      "Let us stop discussing anger until your next session.",
-      "Your childhood is probably the reason you change the subject."
+      "It sounds as though anger may be connected to something you are not ready to acknowledge",
+      "Would it be easier to discuss the anger after we have explored your family history?",
+      "What happened in childhood that taught you to avoid anger?"
     ],
     "ans": 0,
     "exp": "Immediacy respectfully addresses what is happening in the counseling relationship or present interaction and invites the client's perspective.",
@@ -264,9 +264,9 @@
     "q": "A client says, 'I made one mistake in the presentation, so everyone thinks I am incompetent.' Which counselor intervention BEST reflects cognitive therapy?",
     "opts": [
       "Ask the client to identify evidence supporting and contradicting the conclusion and consider alternative explanations.",
-      "Tell the client to stop thinking about the presentation.",
-      "Interpret the mistake as a symbol of childhood conflict.",
-      "Encourage the client to avoid future presentations."
+      "Explain that the client is overgeneralizing and should replace the thought with a positive one",
+      "Explore whether the presentation mistake reflects an unresolved need for parental approval",
+      "Encourage the client to avoid future presentations until confidence improves"
     ],
     "ans": 0,
     "exp": "Cognitive therapy uses guided discovery to examine automatic thoughts, evidence, assumptions, and alternative interpretations.",
@@ -475,8 +475,8 @@
     "opts": [
       "Positive reinforcement",
       "Negative reinforcement",
-      "Response cost",
-      "Punishment by presentation"
+      "Positive punishment",
+      "Extinction"
     ],
     "ans": 1,
     "exp": "Negative reinforcement increases a behavior because it removes or reduces an aversive experience; here, skipping temporarily reduces anxiety.",
@@ -684,8 +684,8 @@
     "q": "A client begins reacting to the counselor as though the counselor will criticize and abandon the client in the same way a parent did. Which concept is MOST relevant?",
     "opts": [
       "Transference",
-      "Counterconditioning",
-      "Response cost",
+      "Countertransference",
+      "Projection",
       "Cognitive defusion"
     ],
     "ans": 0,
@@ -915,9 +915,9 @@
     "q": "A client arrives highly agitated, pacing, speaking loudly, and clenching fists after receiving upsetting news. There is no immediate evidence of a weapon. What should the counselor do FIRST?",
     "opts": [
       "Use a calm tone, maintain appropriate space, assess immediate safety, and support de-escalation.",
-      "Challenge the client to explain the behavior logically.",
-      "Block the exit so the client cannot leave.",
-      "Begin a detailed developmental assessment."
+      "Ask the client to identify the cognitive distortion driving the agitation before intervening",
+      "Move closer and use firm physical guidance to direct the client to a chair",
+      "Continue the planned intake questions to preserve session structure"
     ],
     "ans": 0,
     "exp": "In acute agitation, the counselor prioritizes safety, calm communication, appropriate physical space, and de-escalation before routine exploration.",
