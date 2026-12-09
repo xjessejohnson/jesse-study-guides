@@ -1,1 +1,1086 @@
-[]
+[
+  {
+    "id": "acf-051",
+    "family": "persistent-depressive-disorder-duration",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "depression",
+      "diagnosis",
+      "duration"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports depressed mood most days, low energy, poor self-esteem, and hopelessness for the past three years. The client denies any symptom-free period lasting longer than two months and has never had a manic or hypomanic episode. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Persistent depressive disorder",
+      "Major depressive disorder, single episode",
+      "Cyclothymic disorder",
+      "Adjustment disorder with depressed mood"
+    ],
+    "ans": 0,
+    "exp": "A chronic depressed mood with associated symptoms for at least two years and no symptom-free interval longer than two months is consistent with persistent depressive disorder when full criteria are met.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-052",
+    "family": "bipolar-two-hypomania-major-depression",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "bipolar",
+      "diagnosis",
+      "hypomania"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client describes several periods of elevated energy, decreased need for sleep, increased talkativeness, and unusually high productivity that lasted four to five days and did not cause marked impairment or hospitalization. The client has also had a major depressive episode. There is no history of mania. Which diagnosis is MOST consistent with this history?",
+    "opts": [
+      "Bipolar I disorder",
+      "Bipolar II disorder",
+      "Cyclothymic disorder",
+      "Major depressive disorder with mixed features"
+    ],
+    "ans": 1,
+    "exp": "Bipolar II disorder requires at least one hypomanic episode and at least one major depressive episode, without a history of a manic episode.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-053",
+    "family": "cyclothymic-versus-bipolar-two",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "bipolar",
+      "diagnosis",
+      "cyclothymia"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "For more than two years, a client has experienced many periods of hypomanic symptoms and many periods of depressive symptoms that have not met full criteria for hypomania or a major depressive episode. Symptoms have been present much of the time, with no symptom-free period longer than two months. Which diagnosis is MOST consistent?",
+    "opts": [
+      "Persistent depressive disorder",
+      "Bipolar II disorder",
+      "Cyclothymic disorder",
+      "Generalized anxiety disorder"
+    ],
+    "ans": 2,
+    "exp": "Cyclothymic disorder involves chronic fluctuating hypomanic and depressive symptoms that do not meet full episode criteria, present for at least two years in adults.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-054",
+    "family": "ocd-versus-ocpd-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "obsessive-compulsive",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client is preoccupied with order, productivity, and rules, delegates poorly because others will not do tasks exactly right, and views these habits as necessary and appropriate. The client does not report intrusive unwanted thoughts or repetitive rituals intended to reduce anxiety. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Obsessive-compulsive disorder",
+      "Generalized anxiety disorder",
+      "Hoarding disorder",
+      "Obsessive-compulsive personality disorder"
+    ],
+    "ans": 3,
+    "exp": "Obsessive-compulsive personality disorder involves a pervasive pattern of perfectionism and control that is often experienced as consistent with the person's standards. OCD involves obsessions and compulsions that are typically unwanted or distressing.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-055",
+    "family": "body-dysmorphic-versus-eating-disorder",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "body-dysmorphic-disorder",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client spends several hours each day checking a perceived facial flaw in mirrors, comparing appearance with others, and avoiding social events. Weight or body-fat concerns are not central to the preoccupation. Which diagnosis should the counselor consider MOST strongly?",
+    "opts": [
+      "Body dysmorphic disorder",
+      "Bulimia nervosa",
+      "Social anxiety disorder",
+      "Delusional disorder"
+    ],
+    "ans": 0,
+    "exp": "Body dysmorphic disorder involves preoccupation with one or more perceived appearance defects and repetitive behaviors or mental acts in response. The concern is not better explained by weight or body-fat concerns characteristic of an eating disorder.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-056",
+    "family": "trichotillomania-behavioral-pattern",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "obsessive-compulsive-related",
+      "trichotillomania"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client repeatedly pulls hair from the scalp when feeling tense, has made several unsuccessful efforts to stop, and now has noticeable hair loss. The behavior is not caused by a dermatologic condition or another mental disorder. Which diagnosis is MOST consistent?",
+    "opts": [
+      "Excoriation disorder",
+      "Trichotillomania",
+      "Obsessive-compulsive personality disorder",
+      "Somatic symptom disorder"
+    ],
+    "ans": 1,
+    "exp": "Trichotillomania involves recurrent hair pulling that results in hair loss and repeated attempts to decrease or stop the behavior.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-057",
+    "family": "excoriation-disorder-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "obsessive-compulsive-related",
+      "excoriation"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client repeatedly picks at minor skin irregularities until lesions develop, has tried unsuccessfully to stop, and feels embarrassed about visible scarring. The behavior is not due to substance effects or a medical condition. Which diagnosis is MOST consistent?",
+    "opts": [
+      "Illness anxiety disorder",
+      "Trichotillomania",
+      "Excoriation disorder",
+      "Body dysmorphic disorder"
+    ],
+    "ans": 2,
+    "exp": "Excoriation disorder involves recurrent skin picking that results in lesions, repeated attempts to stop, and clinically significant distress or impairment.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-058",
+    "family": "dissociative-amnesia-versus-forgetting",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "dissociation",
+      "trauma",
+      "memory"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "After a traumatic event, a client cannot recall important autobiographical details of the event despite intact attention and no evidence of head injury, intoxication, or ordinary forgetfulness. Which diagnosis should be considered if full criteria are met?",
+    "opts": [
+      "Major neurocognitive disorder",
+      "Delirium",
+      "Posttraumatic stress disorder only",
+      "Dissociative amnesia"
+    ],
+    "ans": 3,
+    "exp": "Dissociative amnesia involves an inability to recall important autobiographical information, usually of a traumatic or stressful nature, that is inconsistent with ordinary forgetting.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-059",
+    "family": "schizoaffective-timing-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychotic-disorders",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client has had a major mood episode during most of an illness that also includes delusions and hallucinations. The client has also experienced at least two weeks of delusions or hallucinations without prominent mood symptoms. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Schizoaffective disorder",
+      "Major depressive disorder with psychotic features",
+      "Bipolar disorder with psychotic features",
+      "Brief psychotic disorder"
+    ],
+    "ans": 0,
+    "exp": "Schizoaffective disorder requires a period of psychosis without a major mood episode, along with mood episodes present for the majority of the illness. Psychotic features in mood disorders occur only during mood episodes.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-060",
+    "family": "brief-psychotic-duration",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychotic-disorders",
+      "duration"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client develops delusions, disorganized speech, and markedly disorganized behavior two weeks after a severe stressor. Symptoms resolve completely within three weeks, and there is no evidence of substance use or a medical cause. Which diagnosis is MOST consistent?",
+    "opts": [
+      "Schizophreniform disorder",
+      "Brief psychotic disorder",
+      "Schizophrenia",
+      "Acute stress disorder"
+    ],
+    "ans": 1,
+    "exp": "Brief psychotic disorder involves one or more psychotic symptoms lasting at least one day but less than one month, followed by full return to prior functioning.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-061",
+    "family": "schizophreniform-duration",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychotic-disorders",
+      "duration"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client has had delusions, hallucinations, disorganized speech, and marked social withdrawal for four months. There is no mood episode, substance effect, or medical explanation. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Brief psychotic disorder",
+      "Schizophrenia",
+      "Schizophreniform disorder",
+      "Delusional disorder"
+    ],
+    "ans": 2,
+    "exp": "Schizophreniform disorder has schizophrenia-like symptoms lasting at least one month but less than six months. Schizophrenia requires a longer duration.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-062",
+    "family": "delusional-disorder-functioning",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "psychotic-disorders",
+      "delusions"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "For more than one month, a client has held a fixed belief that a neighbor is secretly in love with them. Apart from behavior directly related to this belief, functioning is not markedly impaired, and behavior is not obviously bizarre. Which diagnosis is MOST consistent?",
+    "opts": [
+      "Obsessive-compulsive disorder",
+      "Schizophrenia",
+      "Schizophreniform disorder",
+      "Delusional disorder"
+    ],
+    "ans": 3,
+    "exp": "Delusional disorder involves one or more delusions for at least one month without the broader symptom pattern and marked functional decline typical of schizophrenia-spectrum disorders.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-063",
+    "family": "substance-induced-psychosis-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-related",
+      "psychosis",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client with no psychosis history develops paranoia and auditory hallucinations shortly after escalating stimulant use. Symptoms lessen during a sustained period of abstinence. What is the MOST appropriate diagnostic consideration?",
+    "opts": [
+      "Substance-induced psychotic disorder",
+      "Schizophrenia",
+      "Delusional disorder",
+      "Panic disorder"
+    ],
+    "ans": 0,
+    "exp": "When psychotic symptoms develop during or soon after substance use and improve with abstinence, a substance-induced psychotic disorder should be considered before assuming a primary psychotic disorder.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-064",
+    "family": "adult-adhd-differential-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "attention-deficit-hyperactivity",
+      "assessment",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "An adult client reports current difficulty organizing work, sustaining attention, and completing tasks. The symptoms began only after a recent promotion, occur mainly during periods of severe anxiety, and there is no childhood history of similar difficulties. What should the counselor do NEXT?",
+    "opts": [
+      "Assume attention-deficit/hyperactivity disorder because current symptoms are present",
+      "Assess anxiety, sleep, stressors, substance use, medical factors, and developmental history before drawing diagnostic conclusions",
+      "Conclude that the client has a learning disorder because work performance has declined",
+      "Begin stimulant-focused psychoeducation without additional assessment"
+    ],
+    "ans": 1,
+    "exp": "Attention problems can result from anxiety, sleep disruption, stress, substances, medical factors, and other conditions. ADHD assessment requires developmental history and evidence that symptoms are not better explained by another condition.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-065",
+    "family": "specific-learning-disorder-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "learning-disorders",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A child has received targeted reading instruction for a school year but continues to read slowly, make frequent decoding errors, and perform substantially below age expectations. Hearing and vision concerns have been addressed. Which assessment conclusion is MOST appropriate?",
+    "opts": [
+      "The reading difficulty is best explained by oppositional behavior unless the child requests help",
+      "The child should be diagnosed with intellectual disability solely because reading is below grade level",
+      "The pattern supports considering a specific learning disorder after integrating developmental, educational, and standardized assessment data",
+      "A diagnosis can be made without considering quality of instruction or functional impact"
+    ],
+    "ans": 2,
+    "exp": "Specific learning disorder assessment considers persistent difficulty despite intervention, academic performance, developmental history, and functional impact while ruling out better explanations.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-066",
+    "family": "intellectual-disability-adaptive-functioning",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "neurodevelopmental",
+      "adaptive-functioning"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A school-aged child has low intellectual-test scores and substantial difficulty with communication, self-care, and practical daily living skills that began during development. Which additional factor is essential when considering intellectual disability?",
+    "opts": [
+      "A history of refusing classroom tasks",
+      "A co-occurring anxiety disorder",
+      "Academic difficulty in one subject only",
+      "Evidence of adaptive-functioning deficits across conceptual, social, or practical domains"
+    ],
+    "ans": 3,
+    "exp": "Intellectual disability involves deficits in intellectual functioning and adaptive functioning with onset during the developmental period. Test scores alone are not sufficient.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-067",
+    "family": "conduct-disorder-limited-prosocial-emotions",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "child-adolescent",
+      "conduct-disorder"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A teenager has repeatedly engaged in aggression and serious rule violations and shows little remorse after hurting others, appears unconcerned about performance, and displays shallow affect across settings. Which clinical feature should the counselor assess further because it may qualify a conduct-disorder presentation?",
+    "opts": [
+      "Limited prosocial emotions",
+      "Separation anxiety",
+      "Social communication deficits",
+      "Somatic preoccupation"
+    ],
+    "ans": 0,
+    "exp": "Limited prosocial emotions is a specifier that may apply to conduct disorder when traits such as lack of remorse, callousness, unconcern about performance, or shallow affect are persistent across relationships and settings.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-068",
+    "family": "disinhibited-social-engagement-pattern",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "attachment",
+      "child-adolescent"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A young child with a history of severe insufficient care readily approaches unfamiliar adults, leaves with strangers without checking back, and shows little hesitation in new settings. Which diagnosis should be considered if full criteria are met?",
+    "opts": [
+      "Reactive attachment disorder",
+      "Disinhibited social engagement disorder",
+      "Separation anxiety disorder",
+      "Selective mutism"
+    ],
+    "ans": 1,
+    "exp": "Disinhibited social engagement disorder involves culturally inappropriate, overly familiar behavior with unfamiliar adults following a history of severely insufficient care. Reactive attachment disorder involves withdrawal from caregivers.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-069",
+    "family": "separation-anxiety-developmental-context",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "anxiety",
+      "child-adolescent",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "An 11-year-old refuses school because of persistent fear that a parent will die in an accident, worries excessively when away from the parent, and has recurrent nightmares about separation. The pattern has continued for several months and exceeds developmental expectations. Which diagnosis is MOST consistent?",
+    "opts": [
+      "Specific phobia",
+      "Social anxiety disorder",
+      "Separation anxiety disorder",
+      "Oppositional defiant disorder"
+    ],
+    "ans": 2,
+    "exp": "Separation anxiety disorder involves developmentally inappropriate and excessive fear or anxiety concerning separation from attachment figures, with associated worries, avoidance, or physical symptoms.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-070",
+    "family": "selective-mutism-versus-social-anxiety",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "child-adolescent",
+      "anxiety",
+      "communication"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A child speaks freely with family at home but consistently does not speak at school despite using the same language in both settings. The child communicates nonverbally and appears distressed when expected to answer aloud. Which diagnosis is MOST consistent if the pattern persists and impairs functioning?",
+    "opts": [
+      "Language disorder",
+      "Autism spectrum disorder",
+      "Social anxiety disorder only",
+      "Selective mutism"
+    ],
+    "ans": 3,
+    "exp": "Selective mutism involves consistent failure to speak in specific social situations despite speaking in other situations. Social anxiety may be related, but the defining feature is the context-specific failure to speak.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-071",
+    "family": "somatic-symptom-versus-illness-anxiety",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "somatic",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client has chronic gastrointestinal pain that has been medically evaluated. The client spends substantial time monitoring symptoms, repeatedly seeks reassurance, and experiences significant disruption in work and relationships. Which diagnosis is MOST consistent with the available information?",
+    "opts": [
+      "Somatic symptom disorder",
+      "Illness anxiety disorder",
+      "Factitious disorder",
+      "Conversion disorder"
+    ],
+    "ans": 0,
+    "exp": "Somatic symptom disorder involves distressing somatic symptoms together with excessive thoughts, feelings, or behaviors related to those symptoms. Illness anxiety disorder usually involves absent or mild physical symptoms.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-072",
+    "family": "functional-neurological-symptom-disorder",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "somatic",
+      "functional-neurological"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "After a stressful event, a client develops weakness in one leg that is inconsistent with recognized neurologic patterns on medical examination. The symptom causes significant impairment and is not intentionally produced. Which diagnosis should be considered?",
+    "opts": [
+      "Factitious disorder imposed on self",
+      "Functional neurological symptom disorder",
+      "Malingering",
+      "Somatic symptom disorder"
+    ],
+    "ans": 1,
+    "exp": "Functional neurological symptom disorder involves one or more symptoms of altered voluntary motor or sensory function with clinical evidence of incompatibility with recognized medical conditions. The symptom is not intentionally produced.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-073",
+    "family": "factitious-versus-malingering-motivation",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "factitious",
+      "differential-diagnosis",
+      "ethics"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client appears to exaggerate symptoms during an evaluation for workers' compensation and states that receiving financial benefits is the main reason for pursuing the claim. Which concept BEST differentiates this pattern from factitious disorder?",
+    "opts": [
+      "The symptoms occur in a medical setting",
+      "The client may have distress",
+      "An external incentive is present",
+      "The client seeks attention"
+    ],
+    "ans": 2,
+    "exp": "Malingering involves intentional production or exaggeration of symptoms motivated by external incentives, such as financial compensation. Factitious disorder involves deception without an obvious external reward.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-074",
+    "family": "gambling-disorder-recovery-chasing",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "behavioral-addictions",
+      "gambling"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client repeatedly returns to gambling after losses in an effort to win back money, conceals the extent of gambling from family, and has borrowed money to relieve desperate financial situations caused by gambling. Which diagnosis should the counselor consider?",
+    "opts": [
+      "Adjustment disorder",
+      "Obsessive-compulsive disorder",
+      "Manic episode",
+      "Gambling disorder"
+    ],
+    "ans": 3,
+    "exp": "Chasing losses, concealment, and relying on others to relieve financial crises caused by gambling are features associated with gambling disorder when the full diagnostic pattern is present.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-075",
+    "family": "cannabis-induced-anxiety-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-related",
+      "anxiety",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports sudden panic-like episodes that began after increasing use of high-potency cannabis. The episodes occur most often shortly after use and were absent before the change in substance use. What is the counselor's BEST next step?",
+    "opts": [
+      "Assess the timing, dose, pattern of use, medical factors, and other anxiety symptoms before concluding the client has a primary panic disorder",
+      "Diagnose panic disorder because the episodes include palpitations",
+      "Assume cannabis cannot contribute to anxiety because it is used for relaxation",
+      "Begin exposure treatment before discussing substance use"
+    ],
+    "ans": 0,
+    "exp": "Substances can cause or worsen anxiety symptoms. Assessment should examine the temporal relationship to use and consider medical and psychiatric differentials before assigning a primary anxiety diagnosis.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-076",
+    "family": "opioid-use-disorder-medication-referral",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-related",
+      "opioid-use",
+      "referral"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Treatment Planning",
+    "q": "A client with opioid use disorder asks whether counseling alone is the only legitimate treatment because a family member calls medication treatment 'replacing one drug with another.' Which counselor response is MOST appropriate?",
+    "opts": [
+      "Agree that medication treatment is never appropriate if the client is motivated",
+      "Explain that evidence-informed treatment planning may include counseling and referral for medication evaluation, while respecting the client's informed choices",
+      "Tell the client that counseling cannot be helpful until all medication is discontinued",
+      "Require the family member to approve the treatment plan"
+    ],
+    "ans": 1,
+    "exp": "Counselors should provide accurate, nonstigmatizing information and support informed treatment choices. Medication evaluation may be an important component of evidence-informed care for opioid use disorder.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-077",
+    "family": "stimulant-intoxication-versus-anxiety",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-related",
+      "stimulants",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client arrives for intake with marked agitation, dilated pupils, chest discomfort, rapid speech, and suspiciousness after reporting recent cocaine use. What should the counselor prioritize?",
+    "opts": [
+      "Assume the symptoms are solely a panic attack and continue the routine intake",
+      "Begin insight-oriented exploration of childhood conflict",
+      "Assess immediate medical and psychiatric safety and obtain urgent evaluation as indicated",
+      "Ask the client to drive home and return when calmer"
+    ],
+    "ans": 2,
+    "exp": "Recent stimulant use with agitation, cardiovascular symptoms, and suspiciousness can require urgent safety and medical assessment. Routine counseling should not delay appropriate evaluation.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-078",
+    "family": "tobacco-cessation-mi-stage-matched",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "substance-related",
+      "motivational-interviewing",
+      "tobacco"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Provision of Counseling Interventions",
+    "q": "A client says, 'I know smoking is affecting my breathing, but cigarettes are the only thing that calms me down. I am not ready to quit.' Which initial counseling response BEST fits the client's stage of change?",
+    "opts": [
+      "Confront the client about denial and require a written commitment",
+      "Set a quit date immediately because the health risk is established",
+      "Provide a detailed relapse-prevention plan before discussing motivation",
+      "Explore ambivalence, elicit the client's reasons for and concerns about change, and ask permission to discuss options"
+    ],
+    "ans": 3,
+    "exp": "The client recognizes concerns but remains ambivalent, which is consistent with contemplation. A motivational, autonomy-supportive response is more appropriate than prematurely moving to action planning.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-079",
+    "family": "prolonged-grief-disorder-differential",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "grief",
+      "diagnosis",
+      "duration"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "Fourteen months after the death of a spouse, an adult client experiences intense yearning most days, avoids reminders, feels life is meaningless, and has substantial social and occupational impairment. The symptoms exceed cultural expectations and have persisted despite support. Which diagnosis should be considered?",
+    "opts": [
+      "Prolonged grief disorder",
+      "Acute stress disorder",
+      "Adjustment disorder only",
+      "Normal bereavement without further assessment"
+    ],
+    "ans": 0,
+    "exp": "For adults, prolonged grief disorder may be considered when persistent, impairing grief symptoms continue at least 12 months after a death and exceed cultural, social, or religious expectations.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-080",
+    "family": "complicated-grief-versus-major-depression",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "grief",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A bereaved client reports longing for the deceased and intense sadness that comes in waves when reminded of the loss. The client retains the capacity for positive emotion and does not express pervasive worthlessness unrelated to the death. Which interpretation is MOST appropriate?",
+    "opts": [
+      "The presence of sadness confirms major depressive disorder",
+      "The presentation may reflect grief and requires assessment of impairment and risk rather than automatic diagnosis of major depression",
+      "The client should be diagnosed with prolonged grief disorder regardless of time since the death",
+      "Positive emotion rules out any need for clinical assessment"
+    ],
+    "ans": 1,
+    "exp": "Grief and major depression can overlap. The counselor should assess timing, impairment, risk, symptom pattern, cultural context, and the client's needs rather than treating sadness alone as diagnostic.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-081",
+    "family": "sleep-hygiene-versus-insomnia-cbt",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "sleep",
+      "insomnia",
+      "behavioral-intervention"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Treatment Planning",
+    "q": "A client with chronic insomnia spends ten hours in bed trying to compensate for poor sleep, naps for two hours most afternoons, and increasingly associates the bed with frustration and worry. Which intervention principle is MOST consistent with behavioral treatment for insomnia?",
+    "opts": [
+      "Recommend progressively longer daytime naps after poor nights",
+      "Encourage the client to remain in bed until sleep occurs, regardless of wakefulness",
+      "Strengthen the bed-sleep association by using stimulus-control and scheduling strategies",
+      "Ask the client to monitor the clock more closely to estimate sleep efficiency"
+    ],
+    "ans": 2,
+    "exp": "Behavioral treatment for insomnia commonly uses stimulus-control and sleep-scheduling principles to strengthen the association between bed and sleep and reduce patterns that perpetuate insomnia.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-082",
+    "family": "nightmare-disorder-versus-ptsd",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "sleep",
+      "trauma",
+      "differential-diagnosis"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports recurrent dysphoric dreams that are vividly recalled on waking and cause distress, but does not report trauma exposure, daytime intrusion symptoms, avoidance, or hyperarousal. Which condition should the counselor consider before assuming posttraumatic stress disorder?",
+    "opts": [
+      "Panic disorder",
+      "Acute stress disorder",
+      "Dissociative identity disorder",
+      "Nightmare disorder"
+    ],
+    "ans": 3,
+    "exp": "Recurrent distressing dreams can occur in nightmare disorder without the broader trauma exposure and symptom clusters required for PTSD.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-083",
+    "family": "paraphilic-disorder-distress-harm",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "sexual-health",
+      "diagnostic-principles",
+      "ethics"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "An adult client describes an atypical sexual interest but reports no distress, impairment, nonconsenting behavior, or risk of harm. Which principle BEST guides the counselor's diagnostic reasoning?",
+    "opts": [
+      "An atypical interest alone does not establish a mental disorder",
+      "Any atypical interest should be diagnosed as a paraphilic disorder",
+      "The counselor should avoid discussing sexual concerns in assessment",
+      "A diagnosis is required whenever a client seeks counseling"
+    ],
+    "ans": 0,
+    "exp": "Diagnostic reasoning distinguishes an atypical sexual interest from a disorder. Distress, impairment, acting on urges involving nonconsenting persons, or risk of harm may be relevant to whether a disorder is present.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-084",
+    "family": "gender-dysphoria-affirming-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "gender-diversity",
+      "affirming-care",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A transgender client seeks counseling for anxiety following family rejection and asks for help deciding whether to disclose identity at work. Which counselor approach is MOST appropriate?",
+    "opts": [
+      "Focus treatment on changing the client's gender identity to reduce conflict",
+      "Explore the client's goals, minority stress, safety, supports, and options without treating gender identity itself as pathology",
+      "Advise immediate disclosure because openness is always safest",
+      "Avoid discussing identity to keep counseling neutral"
+    ],
+    "ans": 1,
+    "exp": "Affirming counseling recognizes the impact of minority stress, supports informed self-determination, and assesses safety and context without pathologizing gender identity.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-085",
+    "family": "sexual-dysfunction-medical-ruleout",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "sexual-health",
+      "medical-referral",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports a sudden onset of sexual-function changes after beginning a new medication. The client is distressed and assumes the problem is entirely psychological. What should the counselor do FIRST?",
+    "opts": [
+      "Begin exposure-based treatment without discussing medical factors",
+      "Assume the concern is caused by relationship dissatisfaction",
+      "Explore psychosocial factors while encouraging appropriate medical or prescribing-provider consultation about possible medication effects",
+      "Tell the client to stop prescribed medication immediately"
+    ],
+    "ans": 2,
+    "exp": "Sexual-function concerns can involve medical, medication, relational, psychological, and cultural factors. Counselors should stay within scope and support appropriate medical consultation rather than assuming one cause.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-086",
+    "family": "chronic-illness-adjustment-autonomy",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "chronic-illness",
+      "adjustment",
+      "integrated-care"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Treatment Planning",
+    "q": "A client with a progressive neurological condition says, 'Everyone keeps telling me to stay positive, but I am angry about losing independence.' Which response is MOST therapeutically appropriate?",
+    "opts": [
+      "Focus only on symptom elimination because grief is not relevant to chronic illness",
+      "Reframe the condition immediately as an opportunity for personal growth",
+      "Discourage discussion of anger because acceptance is the treatment goal",
+      "Acknowledge the loss and anger, assess coping and supports, and explore the client's values and desired adaptations"
+    ],
+    "ans": 3,
+    "exp": "Adjustment to chronic illness may involve grief, anger, changing roles, and practical adaptation. A validating, collaborative approach supports coping without imposing positivity or a fixed emotional response.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-087",
+    "family": "caregiver-burden-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "caregiving",
+      "older-adults",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client caring for a parent with dementia reports exhaustion, irritability, missed work, and guilt about considering respite care. Which assessment focus is MOST appropriate?",
+    "opts": [
+      "Assess caregiver strain, mood, safety, available supports, practical resources, and the client's beliefs about caregiving",
+      "Assume guilt means the client should provide all care without assistance",
+      "Focus only on the parent's diagnosis because the caregiver is not the client",
+      "Encourage the client to make an immediate permanent placement decision without exploring options"
+    ],
+    "ans": 0,
+    "exp": "Caregiving can affect mood, health, work, relationships, and safety. Assessment should consider burden, supports, resources, beliefs, and the client's goals rather than treating help-seeking as failure.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-088",
+    "family": "elder-abuse-safety-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "older-adults",
+      "abuse",
+      "safety"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "An older adult client reports that an adult child controls all finances, threatens to stop providing transportation, and becomes angry when the client asks questions about bank accounts. What should the counselor do FIRST?",
+    "opts": [
+      "Tell the client to confront the adult child alone that evening",
+      "Assess immediate safety, decision-making capacity as relevant, coercion, supports, and applicable reporting or protective-resource options",
+      "Assume family financial involvement is normal and avoid further assessment",
+      "Transfer all counseling records to the adult child because the child manages finances"
+    ],
+    "ans": 1,
+    "exp": "Possible financial exploitation or coercive control requires careful safety assessment and attention to applicable law, client capacity, confidentiality, and protective resources.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-089",
+    "family": "cultural-idiom-distress-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "culture",
+      "assessment",
+      "cultural-formulation"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client describes feeling 'spiritually heavy' and believes family conflict has disrupted balance. The counselor is unfamiliar with this expression. What is the BEST initial response?",
+    "opts": [
+      "Avoid discussing the belief because spiritual concerns are not clinical",
+      "Translate the phrase directly into a psychotic symptom",
+      "Ask how the client understands the experience and how it affects daily functioning before applying a diagnostic label",
+      "Correct the client's explanation using the counselor's cultural framework"
+    ],
+    "ans": 2,
+    "exp": "Culturally responsive assessment explores the client's meaning, context, functioning, and preferences. Unfamiliar cultural or spiritual language should not be automatically pathologized.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-090",
+    "family": "racial-trauma-contextual-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "culture",
+      "trauma",
+      "minority-stress"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports hypervigilance and sleep disturbance after repeated racial harassment at work but is reluctant to discuss details because prior providers minimized the experiences. Which counselor response is MOST appropriate?",
+    "opts": [
+      "Focus immediately on exposure to the workplace without assessing current safety",
+      "Explain that workplace events should be ignored because they are outside counseling",
+      "Assume the client has paranoia without exploring the context",
+      "Acknowledge the potential impact of the experiences, invite the client's perspective, assess safety and symptoms, and avoid prematurely minimizing or labeling the response"
+    ],
+    "ans": 3,
+    "exp": "Assessment should recognize the possible effects of discrimination and racial trauma, center the client's perspective, and evaluate safety, symptoms, supports, and functional impact without invalidation.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-091",
+    "family": "career-indecision-information-gathering",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "decision-making",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Provision of Counseling Interventions",
+    "q": "A client has narrowed career options to two fields but remains stuck because each option satisfies different values. Which counselor intervention is MOST likely to support an informed decision without imposing a choice?",
+    "opts": [
+      "Help the client clarify values, examine realistic occupational information, and compare how each option fits the client's priorities",
+      "Choose the field with the higher median salary",
+      "Tell the client to delay all decisions until uncertainty disappears",
+      "Interpret indecision as resistance and confront it"
+    ],
+    "ans": 0,
+    "exp": "Career decision-making can integrate self-knowledge, values, interests, constraints, and reliable occupational information. The counselor supports the client's process rather than selecting an occupation.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-092",
+    "family": "super-life-roles-salience",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "super",
+      "life-roles"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Provision of Counseling Interventions",
+    "q": "A client declines a promotion that would require extensive travel because parenting and community roles are currently more important than occupational advancement. Which Super concept BEST helps explain this decision?",
+    "opts": [
+      "Occupational foreclosure",
+      "The salience of multiple life roles",
+      "Holland differentiation",
+      "Circumscription"
+    ],
+    "ans": 1,
+    "exp": "Super's life-span, life-space theory emphasizes that people occupy multiple roles and that the salience of those roles may change across life stages and circumstances.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-093",
+    "family": "holland-consistency-profile",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "holland",
+      "riasec"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Provision of Counseling Interventions",
+    "q": "A career inventory yields a Social-Artistic-Enterprising profile. Which interpretation BEST reflects Holland's concept of consistency?",
+    "opts": [
+      "The profile proves the client should enter a helping profession",
+      "The profile is invalid because it includes three codes",
+      "The profile may be relatively consistent because adjacent types on the hexagon share related interests",
+      "The profile indicates low differentiation regardless of score pattern"
+    ],
+    "ans": 2,
+    "exp": "Holland's consistency refers to the degree of relatedness among a person's interest types. Adjacent types on the RIASEC hexagon are more consistent than distant types.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-094",
+    "family": "krumboltz-learning-experiences-career",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "career",
+      "krumboltz",
+      "learning-theory"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Provision of Counseling Interventions",
+    "q": "A client avoids science careers because a middle-school teacher repeatedly told the client they were not 'a math person.' Which career-development intervention is MOST consistent with Krumboltz's learning theory?",
+    "opts": [
+      "Use a single interest inventory as the sole basis for career choice",
+      "Focus only on inherited personality traits",
+      "Assume early feedback permanently determines occupational fit",
+      "Explore how past learning experiences shaped beliefs and create new learning experiences that test current assumptions"
+    ],
+    "ans": 3,
+    "exp": "Krumboltz emphasized how learning experiences, environmental conditions, and task-approach skills shape career beliefs and choices. New experiences can modify limiting generalizations.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-095",
+    "family": "burnout-versus-depression-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "workplace",
+      "burnout",
+      "differential-assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports emotional exhaustion, cynicism about work, and reduced effectiveness after months of excessive workload. The client continues to enjoy time with family and hobbies and does not report pervasive depressed mood or loss of interest across settings. What is the MOST appropriate assessment approach?",
+    "opts": [
+      "Assess occupational stress and functioning while also screening for depression, anxiety, sleep, substance use, and safety rather than assuming a single explanation",
+      "Diagnose major depressive disorder based solely on work exhaustion",
+      "Assume burnout cannot coexist with a mental health condition",
+      "Tell the client to resign before conducting further assessment"
+    ],
+    "ans": 0,
+    "exp": "Burnout is not itself a DSM diagnosis and can overlap with depression, anxiety, sleep problems, and other concerns. A broad assessment avoids premature conclusions.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-096",
+    "family": "moral-injury-versus-ptsd-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "trauma",
+      "moral-injury",
+      "assessment"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "A client reports guilt, shame, and spiritual conflict after acting in a way that violated deeply held moral beliefs during a crisis. The client does not report fear-based intrusion symptoms or avoidance tied to a traumatic threat. What is the counselor's BEST assessment approach?",
+    "opts": [
+      "Diagnose PTSD because the event was emotionally painful",
+      "Explore moral, spiritual, relational, and cultural meanings while assessing mood, safety, functioning, and trauma symptoms without assuming PTSD",
+      "Avoid discussing beliefs because they are outside counseling",
+      "Treat guilt as proof that the client intended harm"
+    ],
+    "ans": 1,
+    "exp": "Moral injury is not synonymous with PTSD. Counselors should assess the client's meaning-making, distress, safety, functioning, and relevant symptom patterns without imposing a diagnosis.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-097",
+    "family": "acute-panic-medical-triage",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "panic",
+      "medical-referral",
+      "safety"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "During an initial session, a 58-year-old client with no panic history reports crushing chest pressure, shortness of breath, nausea, and pain radiating to the left arm. The client believes it is anxiety. What should the counselor do FIRST?",
+    "opts": [
+      "Diagnose panic disorder because the client labels the experience anxiety",
+      "Begin paced breathing and continue the intake if symptoms lessen",
+      "Activate emergency medical evaluation because a potentially serious medical condition must be ruled out",
+      "Ask the client to schedule a routine primary-care visit next month"
+    ],
+    "ans": 2,
+    "exp": "New chest pressure, radiating pain, shortness of breath, and nausea can indicate a medical emergency. The counselor should prioritize emergency response rather than assume a panic episode.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-098",
+    "family": "diabetes-hypoglycemia-emergency-recognition",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "medical-referral",
+      "diabetes",
+      "safety"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "During a session, a client with diabetes becomes sweaty, shaky, confused, and increasingly irritable after reporting that they skipped lunch. What should the counselor do FIRST?",
+    "opts": [
+      "Schedule a longer session for the following week",
+      "Interpret the irritability as resistance to treatment",
+      "Ask the client to analyze the trigger for the mood change",
+      "Follow emergency and medical-response procedures for possible hypoglycemia and do not continue routine counseling until safety is addressed"
+    ],
+    "ans": 3,
+    "exp": "Sweating, shakiness, confusion, and irritability in a client with diabetes may indicate hypoglycemia. Immediate safety and appropriate medical response take priority.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-099",
+    "family": "postpartum-psychosis-emergency-assessment",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "perinatal",
+      "psychosis",
+      "safety"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "One week after giving birth, a client reports sleeping very little, hearing a voice that says the baby has special powers, and feeling compelled to leave home at night with the infant. What is the counselor's MOST appropriate immediate response?",
+    "opts": [
+      "Arrange emergency psychiatric and medical evaluation and assess immediate safety for the client and infant",
+      "Normalize the experiences as ordinary adjustment to parenthood",
+      "Schedule weekly supportive counseling and monitor symptoms",
+      "Encourage the client to avoid discussing the thoughts to reduce anxiety"
+    ],
+    "ans": 0,
+    "exp": "Psychotic symptoms, markedly reduced sleep, and potentially unsafe behavior shortly after childbirth require urgent assessment and emergency psychiatric or medical evaluation.",
+    "status": "approved"
+  },
+  {
+    "id": "acf-100",
+    "family": "telehealth-crisis-location-verification",
+    "domain": "Areas of Clinical Focus",
+    "tags": [
+      "telehealth",
+      "crisis",
+      "safety-planning"
+    ],
+    "difficulty": "difficult",
+    "nce2027Focus": "Intake and Assessment",
+    "q": "At the start of a telehealth session, a client reports escalating suicidal thoughts but says they are traveling and does not want to share the current location. Which counselor response is MOST appropriate?",
+    "opts": [
+      "Continue the session without location information to preserve rapport",
+      "Explain the need to confirm current location and emergency-response information as part of safety planning, assess risk, and follow applicable emergency procedures",
+      "End the video call because telehealth cannot address suicidal thoughts",
+      "Ask the client to contact emergency services independently before any risk assessment"
+    ],
+    "ans": 1,
+    "exp": "In telehealth crisis work, current location and emergency resources are central to an effective safety response. The counselor should explain the purpose, assess risk, and follow applicable law, ethics, policy, and emergency procedures.",
+    "status": "approved"
+  }
+]
