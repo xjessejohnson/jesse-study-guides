@@ -628,7 +628,7 @@
       "Address the client directly, use clear language, pause for interpretation, and check understanding",
       "Speak only to the interpreter throughout the session",
       "Ask the interpreter to make clinical decisions for the client",
-      "Assume translation is exact without checking the client’s understanding"
+      "Assume translation is exact without checking the client's understanding"
     ],
     "ans": 0,
     "exp": "The counselor should maintain the therapeutic relationship with the client, clarify roles and confidentiality, and check understanding.",
