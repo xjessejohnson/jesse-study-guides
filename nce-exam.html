@@ -116,7 +116,53 @@
     .map-item.current { color: #10151f; border-color: var(--violet); background: var(--violet); }
     .map-item.answered { color: var(--blue); border-color: rgba(98,214,255,.55); }
     .map-item.flagged { box-shadow: inset 0 -3px var(--amber); }
-    .map-item:disabled { cursor: not-allowed; opacity: .38; }
+    .map-item.locked, .map-item.restricted {
+      cursor: not-allowed;
+      opacity: .62;
+    }
+    .map-item.locked {
+      border-color: rgba(255,156,167,.48);
+      color: #ffd5da;
+      background: rgba(125,38,54,.24);
+    }
+    .map-item.restricted {
+      border-color: rgba(255,211,106,.44);
+      color: #ffe6a5;
+      background: rgba(94,70,20,.19);
+    }
+    .map-item.locked:hover, .map-item.restricted:hover {
+      border-color: var(--amber);
+      background: rgba(94,70,20,.30);
+    }
+    .button[aria-disabled="true"] {
+      cursor: not-allowed;
+      opacity: .62;
+    }
+    .button[aria-disabled="true"]:hover {
+      border-color: var(--amber);
+      background: rgba(94,70,20,.30);
+    }
+    .lock-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 0 0 20px;
+      padding: 13px 15px;
+      border: 1px solid rgba(255,211,106,.52);
+      border-radius: 12px;
+      color: #ffe8ad;
+      background: rgba(94,70,20,.21);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .lock-banner strong { display: block; color: #fff0bf; font: 700 12px/1.25 var(--display); letter-spacing: .04em; }
+    .lock-banner span[aria-hidden="true"] { color: var(--amber); font-size: 18px; line-height: 1; }
+    .notice-card { width: min(560px, 100%); }
+    .notice-card .modal-body { padding: 24px 22px; }
+    .notice-card h2 { margin: 0; color: #fff3c6; font: 700 clamp(23px,4vw,30px)/1.16 var(--display); letter-spacing: -.035em; }
+    .notice-kicker { color: var(--amber); font: 700 11px/1.2 var(--display); letter-spacing: .09em; text-transform: uppercase; }
+    .notice-card p { margin: 13px 0 0; color: #dce7f2; line-height: 1.58; }
+    .notice-card .button { margin-top: 21px; min-width: 140px; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 22px 0; }
     .stat { padding: 15px; border: 1px solid rgba(174,189,206,.15); border-radius: 12px; background: rgba(7,12,19,.35); text-align: center; }
@@ -220,6 +266,17 @@
   <div class="modal" id="session-modal" role="dialog" aria-modal="true" aria-labelledby="session-title"><div class="modal-card"><div class="modal-header"><h2 id="session-title">Manage session</h2><button class="icon-button" type="button" data-close="session-modal" aria-label="Close session menu">×</button></div><div class="modal-body"><p>Choose how to proceed with your current saved session.</p><div class="mode-cards"><button class="mode-card" id="session-finish" type="button"><strong>End and show results</strong><span>Grade scored questions answered so far and review missed or unanswered items.</span></button><button class="mode-card" id="session-restart" type="button"><strong>Restart and choose mode</strong><span>Discard the current saved session and return to mode selection.</span></button></div><button class="button" type="button" data-close="session-modal">KEEP WORKING</button></div></div></div>
 
   <div class="modal" id="break-modal" role="dialog" aria-modal="true" aria-labelledby="break-title"><div class="modal-card"><div class="modal-body break-card"><h2 id="break-title">Scheduled midpoint break</h2><p id="break-copy">Your exam timer is paused. Select Return to Exam when you are ready.</p><div class="clock" id="break-clock">15:00</div><button class="button button-primary" type="button" id="return-button">RETURN TO EXAM</button></div></div></div>
+
+  <div class="modal" id="navigation-notice-modal" role="dialog" aria-modal="true" aria-labelledby="navigation-notice-title" aria-describedby="navigation-notice-message">
+    <div class="modal-card notice-card">
+      <div class="modal-body">
+        <div class="notice-kicker">Exam Simulation Navigation</div>
+        <h2 id="navigation-notice-title">Navigation unavailable</h2>
+        <p id="navigation-notice-message"></p>
+        <button class="button button-primary" type="button" data-close="navigation-notice-modal">UNDERSTOOD</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title"><div class="modal-card"><div class="modal-header"><h2 id="copyright-title">Copyright and disclaimer</h2><button class="icon-button" type="button" data-close="copyright-modal" aria-label="Close copyright information">×</button></div><div class="modal-body"><p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p><p>Original questions, explanations, code, and layouts are independently created educational materials for personal, noncommercial study. Jesse's Study Guides is not affiliated with, endorsed by, or sponsored by NBCC, CCE, CACREP, or Pearson VUE. NCE and third-party marks belong to their respective owners.</p><p>Questions or corrections: <a href="mailto:xjessejohnson@gmail.com"><u>xjessejohnson@gmail.com</u></a>.</p></div></div></div>
 
@@ -510,9 +567,17 @@
       const showDomain = mode === "study";
       const mapButtons = form.map((item, index) => {
         const locked = questionLocked(index);
-        return `<button type="button" class="map-item ${index === current ? "current" : ""} ${answers[item.id] != null ? "answered" : ""} ${flagged[item.id] ? "flagged" : ""}" data-jump="${index}" ${locked ? "disabled" : ""} aria-label="Question ${index + 1}${locked ? ", locked" : ""}">${index + 1}</button>`;
+        const restricted = mode === "exam" && !firstHalfLocked && index >= 100;
+        const unavailable = locked || restricted;
+        const reason = locked
+          ? "locked after the scheduled midpoint break"
+          : restricted
+            ? "available after Questions 1–100 and the scheduled midpoint break"
+            : "";
+        return `<button type="button" class="map-item ${index === current ? "current" : ""} ${answers[item.id] != null ? "answered" : ""} ${flagged[item.id] ? "flagged" : ""} ${locked ? "locked" : ""} ${restricted ? "restricted" : ""}" data-jump="${index}" data-locked="${locked}" data-restricted="${restricted}" aria-disabled="${unavailable}" aria-label="Question ${index + 1}${reason ? `, ${reason}` : ""}" title="${reason || `Go to Question ${index + 1}`}">${index + 1}</button>`;
       }).join("");
-      const previousDisabled = current === 0 || questionLocked(current - 1);
+      const previousAtStart = current === 0;
+      const previousLocked = !previousAtStart && questionLocked(current - 1);
       const atMidpoint = mode === "exam" && current === 99 && !firstHalfLocked;
       const finalQuestion = current === form.length - 1;
       const navigation = finalQuestion
@@ -527,13 +592,14 @@
           <div class="question-meta">Question ${current + 1} of ${form.length}${showDomain ? ` <span class="domain-tag">${escapeHtml(question.domain)}</span>` : ""}</div>
           <div class="map-wrap"><button type="button" class="button" id="map-button" aria-expanded="false" aria-controls="question-map">QUESTION MAP</button><div class="map" id="question-map"><div class="map-grid">${mapButtons}</div></div></div>
         </div>
+        ${mode === "exam" && firstHalfLocked ? `<div class="lock-banner" role="status"><span aria-hidden="true">🔒</span><div><strong>FIRST HALF SUBMITTED</strong>Questions 1–100 are locked for this Exam Simulation. Continue with Questions 101–200.</div></div>` : ""}
         <h2 class="question-stem" id="question-heading" tabindex="-1">${escapeHtml(question.q)}</h2>
         <div class="options" role="group" aria-labelledby="question-heading">
           ${question.opts.map((option, index) => `<button type="button" class="option ${selected === index ? "selected" : ""} ${revealed[question.id] ? (index === question.ans ? "correct" : selected === index ? "wrong" : "") : ""}" data-option="${index}" aria-pressed="${selected === index}" ${revealed[question.id] ? "disabled" : ""}><span class="option-key" aria-hidden="true">${"ABCD"[index]}</span><span>${escapeHtml(option)}</span></button>`).join("")}
         </div>
         ${revealed[question.id] ? `<div class="feedback"><strong>${selected === question.ans ? "Correct." : `Best response: ${escapeHtml(question.opts[question.ans])}`}</strong><br>${escapeHtml(question.exp)}</div>` : ""}
         <div class="actions">
-          <button type="button" class="button" id="previous-button" ${previousDisabled ? "disabled" : ""}>← PREVIOUS</button>
+          <button type="button" class="button" id="previous-button" ${previousAtStart ? "disabled" : previousLocked ? 'aria-disabled="true" title="Questions 1–100 are locked after the midpoint break."' : ""}>← PREVIOUS</button>
           ${mode === "study" && !revealed[question.id] ? '<button type="button" class="button button-primary" id="submit-button">SUBMIT ANSWER</button>' : ""}
           <button type="button" class="button" id="flag-button">${flagged[question.id] ? "UNFLAG" : "FLAG FOR REVIEW"}</button>
           ${navigation}
@@ -547,7 +613,16 @@
         renderQuestion();
         save();
       }));
-      $("previous-button").addEventListener("click", () => goTo(current - 1));
+      $("previous-button").addEventListener("click", () => {
+        if (previousLocked) {
+          showNavigationNotice(
+            "First half locked",
+            "Questions 1–100 were submitted before the scheduled midpoint break. In Exam Simulation, first-half responses can no longer be reviewed or changed. Continue with Questions 101–200."
+          );
+          return;
+        }
+        goTo(current - 1);
+      });
       $("flag-button").addEventListener("click", () => { flagged[question.id] = !flagged[question.id]; renderQuestion(); save(); announce(flagged[question.id] ? "Question flagged for review." : "Question flag removed."); });
       const submit = $("submit-button");
       if (submit) submit.addEventListener("click", () => {
@@ -563,13 +638,44 @@
       const midpoint = $("midpoint-button");
       if (midpoint) midpoint.addEventListener("click", promptMidpointBreak);
       $("map-button").addEventListener("click", event => { event.stopPropagation(); const map = $("question-map"); const open = map.classList.toggle("open"); $("map-button").setAttribute("aria-expanded", String(open)); });
-      document.querySelectorAll("[data-jump]").forEach(button => button.addEventListener("click", event => { event.stopPropagation(); goTo(Number(button.dataset.jump)); }));
+      document.querySelectorAll("[data-jump]").forEach(button => button.addEventListener("click", event => {
+        event.stopPropagation();
+        goTo(Number(button.dataset.jump));
+      }));
+    }
+
+    function showNavigationNotice(title, message) {
+      closeMap();
+      $("navigation-notice-title").textContent = title;
+      $("navigation-notice-message").textContent = message;
+      openModal("navigation-notice-modal");
+      announce(`${title}. ${message}`);
     }
 
     function goTo(index) {
-      if (!Number.isInteger(index) || index < 0 || index >= form.length || questionLocked(index)) return;
+      if (!Number.isInteger(index) || index < 0 || index >= form.length) return;
       closeMap();
-      if (mode === "exam" && !firstHalfLocked && current <= 99 && index >= 100) { promptMidpointBreak(); return; }
+
+      if (questionLocked(index)) {
+        showNavigationNotice(
+          "First half locked",
+          "Questions 1–100 were submitted before the scheduled midpoint break. In Exam Simulation, first-half responses can no longer be reviewed or changed. Continue with Questions 101–200."
+        );
+        return;
+      }
+
+      if (mode === "exam" && !firstHalfLocked && index >= 100) {
+        if (current === 99) {
+          promptMidpointBreak();
+        } else {
+          showNavigationNotice(
+            "Second half not available yet",
+            "In Exam Simulation, complete or review Questions 1–100 before beginning the scheduled midpoint break. Questions 101–200 become available after the break."
+          );
+        }
+        return;
+      }
+
       current = index;
       renderQuestion();
       save();
@@ -803,7 +909,7 @@
         }
       }
       if (event.key === "Escape") {
-        const closable = ["session-modal", "privacy-modal", "copyright-modal"];
+        const closable = ["navigation-notice-modal", "session-modal", "privacy-modal", "copyright-modal"];
         const open = closable.find(id => $(id).classList.contains("open"));
         if (open) closeModal(open);
         else if ($("site-menu").classList.contains("open")) closeMenu();
