@@ -135,9 +135,9 @@
     "q": "A client wants treatment for trauma-related symptoms. Which baseline indicator BEST supports monitoring functional change?",
     "opts": [
       "Weekly frequency of avoided activities and sleep disruption paired with impact on valued roles.",
-      "A detailed narrative of every traumatic event.",
-      "The counselor estimate of severity after intake.",
-      "A general commitment to feel safer."
+      "Use the counselor's overall impression of improvement as the sole baseline measure",
+      "Require a detailed retelling of the trauma at every review to compare emotional intensity",
+      "Set a broad goal of feeling safer without defining observable indicators"
     ],
     "ans": 0,
     "exp": "Functional, repeatable indicators provide a usable baseline.",
@@ -150,10 +150,10 @@
     "difficulty": "difficult",
     "q": "A client has a therapist, prescriber, and school counselor. An authorized release is in place. What should coordination FIRST clarify?",
     "opts": [
-      "Which provider has the highest status.",
+      "Determine which provider has final authority over the client's treatment decisions",
       "Each provider role, the purpose of contact, and the minimum information needed for the agreed care task.",
-      "Whether every provider wants the entire record.",
-      "Whether the client should stop seeing one provider."
+      "Send all providers the complete record so no relevant information is omitted",
+      "Ask the providers to decide which services the client should discontinue before contacting the client"
     ],
     "ans": 1,
     "exp": "Purposeful coordination requires role clarity and limited relevant exchange.",
@@ -166,10 +166,10 @@
     "difficulty": "difficult",
     "q": "A counselor considers a trauma-processing group for clients with varied stability. What is MOST important before enrollment?",
     "opts": [
-      "Admit everyone and let members decide after disclosure begins.",
-      "Exclude all people with trauma histories.",
+      "Enroll all interested clients and let members decide after disclosure begins.",
+      "Exclude anyone with a trauma history to prevent possible group distress",
       "Assess goals, readiness, current safety, ability to use group norms, and fit with the group purpose.",
-      "Use diagnosis alone to decide membership."
+      "Use diagnosis as the sole admission criterion because it reliably establishes group readiness"
     ],
     "ans": 2,
     "exp": "Group planning includes individual screening for readiness, safety, and fit.",
@@ -182,9 +182,9 @@
     "difficulty": "difficult",
     "q": "A client says homework conflicts with family and community obligations. What should the counselor do?",
     "opts": [
-      "Keep assignments unchanged to preserve fidelity.",
+      "Keep the assignment unchanged because treatment fidelity takes priority over the client's circumstances",
       "Eliminate all homework because culture and structured practice conflict.",
-      "Ask family to complete tasks without client consent.",
+      "Ask family members to complete the assignments so the client can remain on schedule",
       "Revisit the formulation and adapt tasks collaboratively so goals remain meaningful and feasible in context."
     ],
     "ans": 3,
@@ -216,8 +216,8 @@
     "opts": [
       "Tell the client the referral source can receive anything requested.",
       "Review the reporting agreement, applicable limits, and the specific information to be disclosed before providing an update.",
-      "Promise confidentiality from the referral source.",
-      "Send a broad summary and explain afterward."
+      "Promise the client that no information will be shared despite the mandate",
+      "Send a comprehensive progress summary first and explain the scope afterward"
     ],
     "ans": 1,
     "exp": "Transparency supports informed participation and appropriate disclosure.",
@@ -233,7 +233,7 @@
       "Omit strengths because they minimize depression.",
       "List strengths only in the closing summary.",
       "Add strengths as active resources for coping, goal attainment, and relapse prevention when the client wants them included.",
-      "Replace all symptom targets with strengths."
+      "Replace all measurable treatment objectives with a general list of positive qualities"
     ],
     "ans": 2,
     "exp": "Strengths can support interventions and maintenance planning.",
