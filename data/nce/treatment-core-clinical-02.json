@@ -6,8 +6,8 @@
     "difficulty": "difficult",
     "q": "A client goal is to feel more in control of panic symptoms. Which objective BEST evaluates progress?",
     "opts": [
+      "Use an agreed coping response during three planned exposures weekly and record distress ratings for four weeks.",
       "Attend one counseling session each week for four weeks and report whether panic feels more manageable.",
-      "Use an agreed coping response during three planned exposures each week and record distress ratings before and after each exposure for four weeks.",
       "Identify three causes of panic and discuss each cause during counseling within one month.",
       "Report a general reduction in anxiety by the end of treatment without specifying a baseline or measurement method."
     ],
@@ -23,7 +23,7 @@
     "q": "A client presents with eviction risk, escalating panic, and job-search concerns. Which sequence is BEST?",
     "opts": [
       "Prioritize job applications immediately because obtaining employment is likely to resolve both housing instability and panic.",
-      "Address immediate housing and safety needs first through collaborative stabilization and resource linkage, while sequencing panic treatment and employment goals with the client.",
+      "Address immediate safety and housing stabilization while collaboratively sequencing panic and employment goals.",
       "Focus exclusively on panic symptoms until the client feels calm enough to address housing and employment.",
       "Develop simultaneous weekly objectives for all three concerns without ranking urgency or assessing immediate risk."
     ],
@@ -40,7 +40,7 @@
     "opts": [
       "Accept the standardized score as the most reliable indicator and explain that the client's perception may lag behind measurable improvement.",
       "Discontinue the measure and rely exclusively on the client's global impression of functioning.",
-      "Explore the difference between symptom scores and lived functioning, clarify domains and time frames, reassess safety and impairment, and revise the plan collaboratively if needed.",
+      "Explore the discrepancy, review what each measure captures, reassess functioning and safety, and adjust care if indicated.",
       "Repeat the same scale immediately and use the second score to decide whether the client is accurately reporting progress."
     ],
     "ans": 2,
@@ -57,7 +57,7 @@
       "Continue the current intervention unchanged because a positive therapeutic alliance is sufficient evidence that treatment is working.",
       "Change the diagnosis immediately because the absence of improvement after six sessions rules out the original formulation.",
       "End treatment and refer elsewhere without first reviewing the client's goals, barriers, or response to the intervention.",
-      "Review the case formulation, intervention fit and dose, barriers, measurable goals, and client feedback; then consider modification, consultation, or referral."
+      "Review intervention dose, barriers, target specificity, and client feedback before deciding whether to modify, consult, or refer."
     ],
     "ans": 3,
     "exp": "Lack of progress calls for systematic review rather than automatic continuation or termination.",
@@ -70,7 +70,7 @@
     "difficulty": "difficult",
     "q": "A client requests an approach with limited evidence and declines the counselor recommended intervention. What is BEST?",
     "opts": [
-      "Explain the evidence limitations, likely benefits and risks, alternatives, and the client's reasons for preferring the approach, then develop an informed plan together.",
+      "Discuss client preferences, available evidence, risks, alternatives, and practical constraints to reach an informed shared plan.",
       "Insist on the counselor's preferred intervention because professional expertise takes precedence over client preference.",
       "Agree to provide the requested approach without discussing its limited evidence because respecting autonomy requires compliance.",
       "Decline to continue counseling unless the client accepts the intervention originally recommended."
@@ -87,8 +87,8 @@
     "q": "A client has intermittent suicidal thoughts and access to a firearm but denies current intent. Which plan element is MOST appropriate?",
     "opts": [
       "Ask the client to sign a no-suicide contract and document that the client has promised not to act.",
+      "Collaboratively discuss feasible temporary means-safety steps along with warning signs, coping actions, supports, and emergency resources.",
       "Avoid discussing firearm access further because the client denies current intent and has agreed to attend counseling.",
-      "Collaboratively assess access and immediacy, develop feasible temporary steps to reduce access to lethal means, and include warning signs, coping strategies, supports, and emergency options in the safety plan.",
       "Require permanent firearm surrender as a condition of treatment before exploring the client's circumstances or available safety options."
     ],
     "ans": 1,
