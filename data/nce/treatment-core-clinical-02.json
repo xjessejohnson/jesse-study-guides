@@ -1,0 +1,802 @@
+[
+  {
+    "id": "tcc2-001",
+    "family": "objective-panic-exposure",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client goal is to feel more in control of panic symptoms. Which objective BEST evaluates progress?",
+    "opts": [
+      "Use an agreed coping response during three planned exposures weekly and record distress ratings for four weeks.",
+      "Understand panic more fully.",
+      "Resolve the causes of anxiety.",
+      "Feel less anxious as counseling continues."
+    ],
+    "ans": 0,
+    "exp": "The best objective specifies behavior, frequency, measurement, and a time frame.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-002",
+    "family": "sequencing-safety-housing-employment",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client presents with eviction risk, escalating panic, and job-search concerns. Which sequence is BEST?",
+    "opts": [
+      "Begin job-search work because employment will solve the other concerns.",
+      "Address immediate safety and housing stabilization while collaboratively sequencing panic and employment goals.",
+      "Treat panic first and defer practical resource needs.",
+      "Work on every concern equally from the first session."
+    ],
+    "ans": 1,
+    "exp": "Planning prioritizes stabilization while retaining client goals.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-003",
+    "family": "outcome-measure-discrepancy",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A symptom scale suggests improvement, but the client says daily functioning feels worse. What should occur NEXT?",
+    "opts": [
+      "Use the scale as decisive because standardized measures are objective.",
+      "Discontinue measurement because client report is always more accurate.",
+      "Explore the discrepancy, review what each measure captures, reassess functioning and safety, and adjust care if indicated.",
+      "Assume the client is minimizing progress."
+    ],
+    "ans": 2,
+    "exp": "Measures inform rather than replace clinical and client-centered assessment.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-004",
+    "family": "review-no-progress-strong-alliance",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client has attended six sessions with no meaningful change, but the alliance is strong. What is MOST appropriate?",
+    "opts": [
+      "Continue unchanged because a strong alliance predicts improvement.",
+      "Replace the diagnosis because no change proves it is wrong.",
+      "Terminate because six sessions should be sufficient.",
+      "Review intervention dose, barriers, target specificity, and client feedback before deciding whether to modify, consult, or refer."
+    ],
+    "ans": 3,
+    "exp": "Lack of progress calls for systematic review rather than automatic continuation or termination.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-005",
+    "family": "evidence-client-preference-integration",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client requests an approach with limited evidence and declines the counselor recommended intervention. What is BEST?",
+    "opts": [
+      "Discuss client preferences, available evidence, risks, alternatives, and practical constraints to reach an informed shared plan.",
+      "Require the recommended intervention because evidence overrides preference.",
+      "Provide the requested approach without discussing limitations.",
+      "End counseling because the client declined the recommendation."
+    ],
+    "ans": 0,
+    "exp": "Shared planning integrates evidence, values, risks, and alternatives.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-006",
+    "family": "safety-plan-means-collaboration",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client has intermittent suicidal thoughts and access to a firearm but denies current intent. Which plan element is MOST appropriate?",
+    "opts": [
+      "Require permanent disposal before counseling can continue.",
+      "Collaboratively discuss feasible temporary means-safety steps along with warning signs, coping actions, supports, and emergency resources.",
+      "Avoid access questions because intent is denied.",
+      "Rely on a no-suicide promise."
+    ],
+    "ans": 1,
+    "exp": "Safety planning should address relevant access in a practical collaborative manner.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-007",
+    "family": "termination-attachment-transition",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client has met treatment goals but says counseling is the only stable support. What is BEST?",
+    "opts": [
+      "Set an immediate final date to reinforce independence.",
+      "Continue indefinitely because the client feels attached.",
+      "Explore the meaning of ending, review gains and supports, and develop a graduated transition or follow-up plan.",
+      "Avoid discussing termination until the client raises it again."
+    ],
+    "ans": 2,
+    "exp": "Termination planning should address attachment, supports, and continuity.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-008",
+    "family": "specialty-referral-access-barriers",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client needs specialty treatment, but the nearest program has a waitlist and the client lacks transportation. What should the counselor do?",
+    "opts": [
+      "Wait without support because specialty care is the only option.",
+      "Continue beyond competence until the program opens.",
+      "Tell the client to solve transportation before further discussion.",
+      "Discuss the referral need, identify interim supports and accessible alternatives, and coordinate transition steps as authorized."
+    ],
+    "ans": 3,
+    "exp": "Referral planning should address access barriers and continuity.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-009",
+    "family": "baseline-functional-trauma",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client wants treatment for trauma-related symptoms. Which baseline indicator BEST supports monitoring functional change?",
+    "opts": [
+      "Weekly frequency of avoided activities and sleep disruption paired with impact on valued roles.",
+      "A detailed narrative of every traumatic event.",
+      "The counselor estimate of severity after intake.",
+      "A general commitment to feel safer."
+    ],
+    "ans": 0,
+    "exp": "Functional, repeatable indicators provide a usable baseline.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-010",
+    "family": "care-coordination-role-clarity",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client has a therapist, prescriber, and school counselor. An authorized release is in place. What should coordination FIRST clarify?",
+    "opts": [
+      "Which provider has the highest status.",
+      "Each provider role, the purpose of contact, and the minimum information needed for the agreed care task.",
+      "Whether every provider wants the entire record.",
+      "Whether the client should stop seeing one provider."
+    ],
+    "ans": 1,
+    "exp": "Purposeful coordination requires role clarity and limited relevant exchange.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-011",
+    "family": "group-trauma-readiness-screen",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A counselor considers a trauma-processing group for clients with varied stability. What is MOST important before enrollment?",
+    "opts": [
+      "Admit everyone and let members decide after disclosure begins.",
+      "Exclude all people with trauma histories.",
+      "Assess goals, readiness, current safety, ability to use group norms, and fit with the group purpose.",
+      "Use diagnosis alone to decide membership."
+    ],
+    "ans": 2,
+    "exp": "Group planning includes individual screening for readiness, safety, and fit.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-012",
+    "family": "cultural-adaptation-homework",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client says homework conflicts with family and community obligations. What should the counselor do?",
+    "opts": [
+      "Keep assignments unchanged to preserve fidelity.",
+      "Eliminate all homework because culture and structured practice conflict.",
+      "Ask family to complete tasks without client consent.",
+      "Revisit the formulation and adapt tasks collaboratively so goals remain meaningful and feasible in context."
+    ],
+    "ans": 3,
+    "exp": "Adaptation can preserve treatment aims while improving fit.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-013",
+    "family": "adverse-response-exposure-review",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client becomes more dysregulated after beginning an exposure hierarchy. What is the BEST next action?",
+    "opts": [
+      "Assess safety and the intervention process, including pacing, preparation, consent, and fit, then modify care as indicated.",
+      "Continue at the same pace because distress confirms learning.",
+      "Stop all treatment because distress proves exposure is harmful.",
+      "Interpret dysregulation as noncompliance."
+    ],
+    "ans": 0,
+    "exp": "Adverse response warrants assessment and adjustment rather than automatic escalation.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-014",
+    "family": "mandated-reporting-transparency",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A referral source requests progress updates about a mandated client. The client asks what will be shared. What should occur?",
+    "opts": [
+      "Tell the client the referral source can receive anything requested.",
+      "Review the reporting agreement, applicable limits, and the specific information to be disclosed before providing an update.",
+      "Promise confidentiality from the referral source.",
+      "Send a broad summary and explain afterward."
+    ],
+    "ans": 1,
+    "exp": "Transparency supports informed participation and appropriate disclosure.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-015",
+    "family": "strengths-active-resources",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A plan lists only symptoms despite client spiritual supports and a supportive friend. What revision BEST improves it?",
+    "opts": [
+      "Omit strengths because they minimize depression.",
+      "List strengths only in the closing summary.",
+      "Add strengths as active resources for coping, goal attainment, and relapse prevention when the client wants them included.",
+      "Replace all symptom targets with strengths."
+    ],
+    "ans": 2,
+    "exp": "Strengths can support interventions and maintenance planning.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-016",
+    "family": "service-disruption-continuity",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A counselor must take an unexpected leave for several weeks. Which action BEST protects clients?",
+    "opts": [
+      "Wait until returning to determine whether notice was needed.",
+      "Ask an untrained relative to answer client calls.",
+      "Close the website and let clients infer the absence.",
+      "Activate a transition plan with notice when possible, continuity options, emergency information, and record protection."
+    ],
+    "ans": 3,
+    "exp": "Service disruptions require continuity and confidentiality planning.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-017",
+    "family": "plain-language-treatment-goals",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client says the plan goal of “reducing maladaptive cognitions” is confusing. What is BEST?",
+    "opts": [
+      "Rewrite goals in clear client-centered language and confirm understanding and agreement.",
+      "Keep technical language because plans are clinical documents.",
+      "Remove goals from the plan.",
+      "Ask the client to study the terminology."
+    ],
+    "ans": 0,
+    "exp": "Shared plain language supports collaboration and informed participation.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-018",
+    "family": "reassessment-new-mood-symptoms",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client treated for anxiety develops periods of elevated mood and little sleep. What should the counselor do?",
+    "opts": [
+      "Increase anxiety homework.",
+      "Reassess safety, possible contributors, the presenting problem, and treatment fit rather than assume the plan remains sufficient.",
+      "Ignore the change until the scheduled review.",
+      "Terminate because new symptoms invalidate treatment."
+    ],
+    "ans": 1,
+    "exp": "Material changes warrant reassessment and possible coordination.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-019",
+    "family": "level-care-functional-impairment",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client has moderate symptoms but is missing work, unable to complete daily tasks, and has limited support. Which factor is MOST relevant?",
+    "opts": [
+      "The symptom label alone.",
+      "The counselor preference for a familiar setting.",
+      "Functional impairment and available supports alongside risk and clinical needs.",
+      "The client age alone."
+    ],
+    "ans": 2,
+    "exp": "Level-of-care decisions consider function and supports in addition to symptoms and risk.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-020",
+    "family": "lapse-relapse-maintenance-plan",
+    "domain": "Treatment Planning",
+    "difficulty": "difficult",
+    "q": "A client who reduced alcohol use drinks heavily once after months of progress. What is the BEST response?",
+    "opts": [
+      "Conclude treatment failed and restart intake.",
+      "Tell the client all progress is lost.",
+      "Avoid discussing it to prevent shame.",
+      "Review what preceded the lapse, reinforce recovery actions, and update the maintenance plan without treating it as total failure."
+    ],
+    "ans": 3,
+    "exp": "A lapse can provide information for relapse-prevention planning.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-021",
+    "family": "cultural-humility-eye-contact",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A counselor does not understand why a client declines direct eye contact. What response BEST reflects cultural humility?",
+    "opts": [
+      "Ask respectfully how the client understands the behavior and remain open to correction rather than assigning meaning.",
+      "Explain eye contact is necessary for trust.",
+      "Assume the behavior indicates trauma.",
+      "Avoid the topic so culture is not overemphasized."
+    ],
+    "ans": 0,
+    "exp": "Cultural humility uses curiosity and avoids premature interpretation.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-022",
+    "family": "values-conflict-parenting",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A counselor strongly disagrees with a client lawful parenting choice. What is the BEST response?",
+    "opts": [
+      "Use counseling to persuade the client to adopt healthier values.",
+      "Monitor personal reactions, focus on client goals and welfare, and seek consultation if objectivity may be affected.",
+      "Avoid parenting discussion.",
+      "End abruptly because disagreement is unethical."
+    ],
+    "ans": 1,
+    "exp": "Counselors manage personal values rather than impose them.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-023",
+    "family": "empathy-resilience-fatigue",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client says, “I am tired of being called resilient when I feel exhausted.” Which response is MOST empathic?",
+    "opts": [
+      "Resilience is a compliment, so try to accept it.",
+      "What coping skill will you use this week?",
+      "Being seen as strong may also leave you feeling unseen in how depleted you are.",
+      "You should tell people not to use that word."
+    ],
+    "ans": 2,
+    "exp": "The response reflects tension and personal meaning without minimizing.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-024",
+    "family": "advocacy-consent-client-example",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A clinic policy creates access barriers. What should occur before using an individual client example in advocacy?",
+    "opts": [
+      "Use it without permission because advocacy benefits clients.",
+      "Avoid advocacy because policy is never a counseling concern.",
+      "Publish the record after removing a first name.",
+      "Obtain appropriate client permission and consider whether the example is necessary to the advocacy goal."
+    ],
+    "ans": 3,
+    "exp": "Advocacy should protect confidentiality and use information only as authorized.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-025",
+    "family": "immediacy-interpretation-repair",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A counselor senses tension after offering an interpretation. Which use of immediacy is BEST?",
+    "opts": [
+      "Ask how the interpretation landed and whether it fits the client experience.",
+      "Explain the interpretation in more detail before response.",
+      "Avoid mentioning tension.",
+      "Assign a worksheet instead."
+    ],
+    "ans": 0,
+    "exp": "Immediacy addresses the counseling relationship in the present moment.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-026",
+    "family": "self-care-messaging-boundaries",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A counselor responds to nonurgent client messages late at night and feels resentful. What should occur FIRST?",
+    "opts": [
+      "Continue responding to prevent abandonment.",
+      "Review boundaries, workload, and supports, then make a plan for consistent communication practices.",
+      "Stop responding without explaining expectations.",
+      "Ask clients to manage the counselor stress."
+    ],
+    "ans": 1,
+    "exp": "Self-care includes sustainable boundaries that protect competent practice.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-027",
+    "family": "nonjudgmental-accountability",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client admits repeatedly breaking agreements with a partner. Which response BEST balances acceptance and accountability?",
+    "opts": [
+      "Reassure the client agreements do not matter.",
+      "Tell the client to disclose every detail regardless of safety.",
+      "Explore the pattern, impact, and repair or change the client wants without condemning character.",
+      "State that dishonesty makes counseling impossible."
+    ],
+    "ans": 2,
+    "exp": "A nonjudgmental stance supports responsibility without condemnation.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-028",
+    "family": "accessibility-low-vision-worksheets",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client with low vision finds written worksheets difficult. What should the counselor do?",
+    "opts": [
+      "Require worksheets because consistency is necessary.",
+      "Ask a family member to complete them.",
+      "Stop structured interventions entirely.",
+      "Discuss accessible alternatives that support the treatment task and client access."
+    ],
+    "ans": 3,
+    "exp": "Accessibility planning should be collaborative and clinically appropriate.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-029",
+    "family": "self-disclosure-divorce-question",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client asks whether the counselor experienced divorce. What principle should guide the response?",
+    "opts": [
+      "Consider whether limited disclosure has a clear client benefit, potential risks, and fits boundaries and treatment purpose.",
+      "Disclose fully to demonstrate authenticity.",
+      "Refuse every personal question without discussion.",
+      "Ask why the question is inappropriate."
+    ],
+    "ans": 0,
+    "exp": "Self-disclosure is evaluated for client benefit, risks, timing, and boundaries.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-030",
+    "family": "consultation-not-competence-substitute",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A counselor is new to a specialty population and receives one consultation. Which statement is MOST accurate?",
+    "opts": [
+      "One consultation makes the counselor competent for any concern.",
+      "Consultation can support care but does not by itself establish competence when training, supervision, or referral is needed.",
+      "Consultation is unnecessary if the client consents.",
+      "Referral is always required whenever questions arise."
+    ],
+    "ans": 1,
+    "exp": "Consultation is important but does not replace needed competence development.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-031",
+    "family": "diversity-client-led-relevance",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client says cultural identity is not important to treatment, while relatives say it is central. What is the BEST stance?",
+    "opts": [
+      "Insist it be discussed because relatives view it as important.",
+      "Exclude culture permanently because the client initially declined it.",
+      "Follow the client lead while remaining open to exploring identity if the client sees it as relevant.",
+      "Adopt the family interpretation as more accurate."
+    ],
+    "ans": 2,
+    "exp": "Respect for diversity includes following the client meaning rather than imposing relevance.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-032",
+    "family": "therapeutic-presence-agitation",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client becomes highly agitated and the counselor feels personal anxiety rising. What response BEST reflects therapeutic presence?",
+    "opts": [
+      "Match the client intensity to show understanding.",
+      "Leave without explanation.",
+      "Continue the planned intervention without acknowledging agitation.",
+      "Regulate the counselor response, communicate calm attention, and focus on immediate safety and client needs."
+    ],
+    "ans": 3,
+    "exp": "Therapeutic presence includes regulated attentive engagement during distress.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-033",
+    "family": "inclusive-language-assessment-repair",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A counselor realizes an assessment question assumed a heterosexual partner. What should the counselor do?",
+    "opts": [
+      "Acknowledge the assumption briefly, correct the language, and invite client-preferred terms without making the client educate the counselor.",
+      "Ignore the error because it was unintentional.",
+      "Overapologize and shift focus to counselor feelings.",
+      "Ask the client to explain all identity terminology."
+    ],
+    "ans": 0,
+    "exp": "Correcting assumptions and using preferred terms supports respectful care.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-034",
+    "family": "advocacy-testimony-role-limits",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client asks a counselor to testify that an employer discriminated, but the counselor lacks firsthand knowledge. What is BEST?",
+    "opts": [
+      "Agree because advocacy requires supporting the client account.",
+      "Clarify role and knowledge limits while discussing appropriate advocacy, documentation, or referral options.",
+      "Refuse to discuss discrimination.",
+      "Contact the employer without client permission."
+    ],
+    "ans": 1,
+    "exp": "Advocacy remains bounded by competence, evidence, role, and confidentiality.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-035",
+    "family": "cultural-feedback-repair",
+    "domain": "Core Counseling Attributes",
+    "difficulty": "difficult",
+    "q": "A client says a counselor comment felt dismissive of the client immigration experience. What should occur FIRST?",
+    "opts": [
+      "Explain supportive intent means the client should not feel dismissed.",
+      "Change subjects to avoid discomfort.",
+      "Thank the client, acknowledge the impact, seek clarification, and repair collaboratively.",
+      "Ask for a written complaint before discussing it."
+    ],
+    "ans": 2,
+    "exp": "Cultural humility includes openness to feedback and repair.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-036",
+    "family": "delirium-acute-change",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "An older adult becomes suddenly confused, has fluctuating alertness, and cannot sustain attention after infection. What should be prioritized?",
+    "opts": [
+      "Routine cognitive screening for chronic dementia.",
+      "A personality-disorder assessment.",
+      "Weekly supportive counseling without referral.",
+      "Prompt medical evaluation for possible delirium."
+    ],
+    "ans": 3,
+    "exp": "Acute fluctuating confusion and impaired attention may indicate delirium requiring medical evaluation.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-037",
+    "family": "moral-injury-meaning-assessment",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client reports shame and spiritual conflict after actions violating moral beliefs but no intrusion or hyperarousal. What is MOST appropriate?",
+    "opts": [
+      "Assess moral, spiritual, and meaning-related distress while screening for trauma symptoms and safety.",
+      "Assume PTSD because the event occurred during deployment.",
+      "Avoid it because guilt is not a counseling concern.",
+      "Focus solely on personality traits."
+    ],
+    "ans": 0,
+    "exp": "Assessment should explore meaning and safety without assuming one diagnosis.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-038",
+    "family": "chest-pain-emergency-triage",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "During intake, a client with no panic history reports chest pressure, nausea, shortness of breath, and arm pain. What should occur FIRST?",
+    "opts": [
+      "Use breathing exercises to see whether symptoms resolve.",
+      "Arrange emergency medical evaluation because a medical cause must be considered.",
+      "Diagnose panic disorder from sudden onset.",
+      "Complete intake before referral."
+    ],
+    "ans": 1,
+    "exp": "Potential acute medical emergencies take priority over routine counseling assessment.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-039",
+    "family": "cannabis-anxiety-differential",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "Panic-like episodes began after increased cannabis use but sometimes occur on nonuse days. Which approach is BEST?",
+    "opts": [
+      "Assume symptoms are entirely cannabis-induced.",
+      "Diagnose panic disorder because some occur on nonuse days.",
+      "Assess timing, dose, withdrawal, baseline anxiety, medical factors, and impairment before deciding whether symptoms are substance-related or primary.",
+      "Require abrupt cessation without discussing safety or readiness."
+    ],
+    "ans": 2,
+    "exp": "Substance-related and primary anxiety concerns may overlap.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-040",
+    "family": "adult-attention-developmental-course",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "An adult reports chronic disorganization and recent work anxiety. What information is MOST useful for differential assessment?",
+    "opts": [
+      "Whether the client prefers solitary work.",
+      "Whether one deadline was missed.",
+      "Whether anxiety is currently more distressing.",
+      "Whether attention difficulties were present across settings before recent stress and caused persistent impairment."
+    ],
+    "ans": 3,
+    "exp": "Developmental course and cross-setting impairment help distinguish attention concerns from recent stress effects.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-041",
+    "family": "autism-trauma-masking-assessment",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "An adult reports lifelong social exhaustion and rehearsing conversational scripts, along with trauma history. Which approach is BEST?",
+    "opts": [
+      "Explore developmental history, sensory and social patterns, masking, trauma effects, culture, and current functioning.",
+      "Attribute all social difficulty to trauma.",
+      "Diagnose autism from eye-contact rehearsal alone.",
+      "Avoid diagnostic discussion because adult history is unreliable."
+    ],
+    "ans": 0,
+    "exp": "A broad differential assessment avoids relying on one feature or one history element.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-042",
+    "family": "somatic-validation-integrated-care",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client with recurrent gastrointestinal pain says prior providers implied the pain was imaginary. Which response is BEST?",
+    "opts": [
+      "Explain unexplained symptoms are psychological.",
+      "Validate distress and functional impact, avoid dismissing symptoms, and support coping and authorized coordination as appropriate.",
+      "Assure the client medical evaluation is never useful.",
+      "Focus only on hidden childhood causes."
+    ],
+    "ans": 1,
+    "exp": "Counseling can address coping without dismissing physical experience.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-043",
+    "family": "tics-versus-compulsions",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client repeatedly blinks and clears the throat after a rising physical urge, with relief after movement but no feared consequence. What focus is MOST appropriate?",
+    "opts": [
+      "Diagnose OCD because repetitive behavior is always compulsive.",
+      "Begin response prevention without assessment.",
+      "Assess tic-related phenomena rather than assume compulsions are present.",
+      "Interpret the behavior as attention seeking."
+    ],
+    "ans": 2,
+    "exp": "Tics often involve premonitory urges and relief; assessment should clarify the behavior.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-044",
+    "family": "adolescent-eating-caregiver-role",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "An adolescent with restriction and weight-gain fear is medically stable and has supportive caregivers. What is MOST important for planning?",
+    "opts": [
+      "Exclude caregivers because privacy always outweighs family involvement.",
+      "Use individual body-image work only.",
+      "Wait for instability before specialized treatment.",
+      "Consider evidence-informed care, medical monitoring, safety, and caregiver involvement while addressing consent and confidentiality."
+    ],
+    "ans": 3,
+    "exp": "Planning should integrate development, monitoring, and appropriate caregiver support.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-045",
+    "family": "sleep-breathing-mood-referral",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client seeking help for low mood reports loud snoring, gasping, morning headaches, and severe fatigue. What is MOST appropriate?",
+    "opts": [
+      "Encourage appropriate medical evaluation while continuing mood and functioning assessment.",
+      "Treat fatigue only as depression.",
+      "Diagnose sleep apnea without medical evaluation.",
+      "Recommend more caffeine."
+    ],
+    "ans": 0,
+    "exp": "The pattern may indicate a sleep-related breathing condition requiring medical assessment.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-046",
+    "family": "caregiver-burden-assessment",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client caring for a parent with dementia reports fatigue, irritability, guilt about breaks, and withdrawal. What focus is BEST?",
+    "opts": [
+      "Conclude guilt proves OCD.",
+      "Assess caregiver burden, supports, sleep, safety, depressive symptoms, and practical resources.",
+      "Encourage more caregiving to reduce guilt.",
+      "Avoid practical concerns because counseling is emotional only."
+    ],
+    "ans": 1,
+    "exp": "Caregiver strain can involve mood, health, supports, and resource needs.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-047",
+    "family": "telehealth-crisis-current-location",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "During telehealth, a client says, “I do not think I can keep myself safe tonight,” and the address may be outdated. What should occur FIRST?",
+    "opts": [
+      "Explore causes before logistical questions.",
+      "Tell the client to end the call and contact a crisis service alone.",
+      "Confirm current physical location while conducting immediate safety assessment and using emergency procedures as indicated.",
+      "Assume the intake address is current."
+    ],
+    "ans": 2,
+    "exp": "Current location is essential when responding to a telehealth crisis.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-048",
+    "family": "prolonged-grief-pattern-assessment",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "Fourteen months after a spouse death, a client reports persistent yearning, preoccupation, avoidance, and inability to reengage. What is MOST appropriate?",
+    "opts": [
+      "Assume all grief after one year is major depression.",
+      "Encourage avoiding all reminders.",
+      "Determine whether universal stages were completed.",
+      "Assess prolonged-grief features and functional impairment while considering culture and differential concerns."
+    ],
+    "ans": 3,
+    "exp": "Persistent grief-related impairment warrants careful assessment rather than rigid assumptions.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-049",
+    "family": "postpartum-psychosis-safety",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client two weeks postpartum reports almost no sleep, unusually high energy, and hearing a voice giving instructions about the baby. What should occur FIRST?",
+    "opts": [
+      "Assess immediate safety and arrange urgent psychiatric or emergency evaluation as indicated.",
+      "Normalize it as infant-care sleep disruption.",
+      "Schedule routine supportive counseling next week.",
+      "Focus first on parenting skills."
+    ],
+    "ans": 0,
+    "exp": "Psychotic symptoms in the postpartum period require urgent safety and clinical assessment.",
+    "status": "approved"
+  },
+  {
+    "id": "tcc2-050",
+    "family": "hypoglycemia-session-emergency",
+    "domain": "Areas of Clinical Focus",
+    "difficulty": "difficult",
+    "q": "A client with diabetes becomes sweaty, shaky, confused, and unable to answer after missing lunch. What is MOST appropriate?",
+    "opts": [
+      "Assume anxiety and continue grounding.",
+      "Follow emergency procedures and facilitate immediate appropriate medical assistance.",
+      "Ask the client to drive home and eat.",
+      "Explore eating-disorder history before acting."
+    ],
+    "ans": 1,
+    "exp": "The presentation may indicate hypoglycemia or another acute medical emergency.",
+    "status": "approved"
+  }
+]
