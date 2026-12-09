@@ -34,10 +34,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A client signs a release allowing coordination with a primary-care clinician about medication adherence. The physician's office requests the counselor's complete psychotherapy record. Which response BEST follows the release?",
     "opts": [
-      "Send the complete record because the client authorized coordination with the physician.",
+      "Send the entire psychotherapy record because the signed release permits communication with the physician",
       "Provide only information reasonably related to the authorized coordination and clarify the scope if the request exceeds it.",
-      "Decline all communication because psychotherapy records should never be shared with physicians.",
-      "Send the diagnostic assessment but omit any information about treatment progress."
+      "Decline all coordination because psychotherapy information may never be shared with medical providers",
+      "Provide the complete intake assessment but withhold progress notes regardless of the release's scope"
     ],
     "ans": 1,
     "exp": "Authorization for coordination does not automatically justify sending an entire record. The counselor should disclose only information relevant to the authorized purpose and clarify scope when needed.",
@@ -56,10 +56,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A group member tells the counselor that another member shared a participant's disclosure outside the group. The affected participant has not yet raised the issue. What should the group leader do FIRST?",
     "opts": [
-      "Immediately announce the alleged breach to the entire group and identify the member who reportedly disclosed it.",
-      "Wait for the affected participant to complain before addressing the issue.",
+      "Convene the full group immediately and identify the member alleged to have disclosed information before verifying what occurred",
+      "Take no action unless the affected participant independently raises a complaint",
       "Privately gather sufficient information, assess possible harm and safety concerns, and plan an ethically appropriate response consistent with group agreements.",
-      "Remove the alleged disclosing member from the group without discussing the circumstances."
+      "Remove the alleged member from the group immediately without assessing the circumstances or consulting policy"
     ],
     "ans": 2,
     "exp": "The leader should first assess what occurred, potential impact, and any immediate safety concerns. A public accusation or abrupt exclusion may create additional harm and is not the necessary first step.",
@@ -101,9 +101,9 @@
     "q": "In a remote community with few behavioral-health providers, a client proposes repairing the counselor's fence in exchange for counseling because the client has limited cash income. The counselor's practice policy does not address bartering. What is the MOST ethical initial response?",
     "opts": [
       "Explore the client's needs and alternatives, assess risks of exploitation and role conflict, consult as needed, and decide only within applicable law and policy.",
-      "Accept immediately because the arrangement improves access to care.",
-      "Reject the proposal automatically because any noncash exchange is unethical.",
-      "Accept the arrangement if the client signs a statement accepting all boundary risks."
+      "Accept the work immediately because the client's limited income makes bartering inherently appropriate",
+      "Decline automatically because all bartering is prohibited in professional counseling",
+      "Accept if the client signs a waiver stating that the counselor has no responsibility for possible boundary problems"
     ],
     "ans": 0,
     "exp": "Bartering requires contextual analysis rather than an automatic answer. The counselor must consider access, value, exploitation risk, role conflict, competence, law, policy, and consultation.",
@@ -122,10 +122,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A client has not paid for several sessions. The client is making progress but has a history of crisis-level depression. The counselor is considering ending services for nonpayment. What should the counselor do BEFORE terminating?",
     "opts": [
-      "Stop scheduling immediately because continuing services waives the debt.",
+      "End services immediately because nonpayment is sufficient reason without further clinical assessment",
       "Discuss the financial issue, assess clinical and safety implications, explore feasible options, and plan an appropriate transition if termination is necessary.",
-      "Continue treatment indefinitely without discussing payment so the client does not feel rejected.",
-      "Tell the client that the debt must be resolved before any discussion of treatment can occur."
+      "Continue indefinitely without addressing payment because discussing fees could damage the alliance",
+      "Require full payment before assessing whether interruption of care could create risk"
     ],
     "ans": 1,
     "exp": "Financial arrangements should be addressed transparently. Before terminating, the counselor should consider client welfare, risk, alternatives, and continuity rather than abruptly end services.",
@@ -144,10 +144,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A client identifies an inaccurate date in a signed progress note and asks the counselor to erase the original entry. The error does not change the clinical formulation. Which action BEST preserves record integrity?",
     "opts": [
-      "Delete the original note and replace it with a corrected version without indicating a change.",
-      "Refuse to address the error because signed notes can never be corrected.",
+      "Delete the original entry and replace it with a corrected note so the chart contains only accurate information",
+      "Refuse any correction because signed records cannot be amended under any circumstances",
       "Add a dated correction or addendum that identifies the error and the accurate information while preserving the original record.",
-      "Ask the client to write the correction in the chart without counselor documentation."
+      "Ask the client to edit the electronic record directly to avoid altering the counselor's documentation"
     ],
     "ans": 2,
     "exp": "Records should be accurate, but corrections should preserve the integrity of the original documentation. A dated addendum or correction is generally preferable to undisclosed alteration.",
@@ -254,9 +254,9 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor becomes curious after a client mentions a public social-media post about a recent crisis but does not ask the counselor to view it. The counselor can easily locate the account. What is the MOST appropriate action?",
     "opts": [
-      "Review the account because it is public and could provide useful clinical information.",
-      "Ask a mutual acquaintance to summarize the post.",
-      "Send the client a friend request so the counselor can view the post transparently.",
+      "Review the public account because publicly available information is automatically appropriate for clinical use",
+      "Ask a mutual acquaintance to verify the post before deciding whether to discuss it",
+      "Send a follow request and explain afterward that it was intended for clinical purposes",
       "Ask the client during session whether the client wants to discuss the post or share relevant information, rather than searching without consent."
     ],
     "ans": 3,
