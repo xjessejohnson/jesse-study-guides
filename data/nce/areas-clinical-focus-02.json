@@ -311,10 +311,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A child has received targeted reading instruction for a school year but continues to read slowly, make frequent decoding errors, and perform substantially below age expectations. Hearing and vision concerns have been addressed. Which assessment conclusion is MOST appropriate?",
     "opts": [
-      "The reading difficulty is best explained by oppositional behavior unless the child requests help",
-      "The child should be diagnosed with intellectual disability solely because reading is below grade level",
+      "Attribute the difficulty to limited motivation because the child has already received targeted instruction",
+      "Conclude intellectual disability from reading performance without assessing adaptive functioning",
       "The pattern supports considering a specific learning disorder after integrating developmental, educational, and standardized assessment data",
-      "A diagnosis can be made without considering quality of instruction or functional impact"
+      "Repeat the same intervention indefinitely before considering a comprehensive evaluation"
     ],
     "ans": 2,
     "exp": "Specific learning disorder assessment considers persistent difficulty despite intervention, academic performance, developmental history, and functional impact while ruling out better explanations.",
@@ -332,9 +332,9 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A school-aged child has low intellectual-test scores and substantial difficulty with communication, self-care, and practical daily living skills that began during development. Which additional factor is essential when considering intellectual disability?",
     "opts": [
-      "A history of refusing classroom tasks",
-      "A co-occurring anxiety disorder",
-      "Academic difficulty in one subject only",
+      "A low score on one intellectual test, regardless of confidence interval or testing conditions",
+      "Difficulty in a single academic subject without broader functional limitations",
+      "A co-occurring emotional disorder that accounts for the child's daily living needs",
       "Evidence of adaptive-functioning deficits across conceptual, social, or practical domains"
     ],
     "ans": 3,
@@ -482,10 +482,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client appears to exaggerate symptoms during an evaluation for workers' compensation and states that receiving financial benefits is the main reason for pursuing the claim. Which concept BEST differentiates this pattern from factitious disorder?",
     "opts": [
-      "The symptoms occur in a medical setting",
-      "The client may have distress",
+      "The behavior occurs in a setting where medical documentation is required",
+      "The client reports distress while describing the symptoms",
       "An external incentive is present",
-      "The client seeks attention"
+      "The client appears to want reassurance from the evaluator"
     ],
     "ans": 2,
     "exp": "Malingering involves intentional production or exaggeration of symptoms motivated by external incentives, such as financial compensation. Factitious disorder involves deception without an obvious external reward.",
@@ -634,10 +634,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A bereaved client reports longing for the deceased and intense sadness that comes in waves when reminded of the loss. The client retains the capacity for positive emotion and does not express pervasive worthlessness unrelated to the death. Which interpretation is MOST appropriate?",
     "opts": [
-      "The presence of sadness confirms major depressive disorder",
+      "Diagnose a depressive disorder because intense sadness is present, even though symptoms are tied to reminders of the loss",
       "The presentation may reflect grief and requires assessment of impairment and risk rather than automatic diagnosis of major depression",
-      "The client should be diagnosed with prolonged grief disorder regardless of time since the death",
-      "Positive emotion rules out any need for clinical assessment"
+      "Diagnose prolonged grief disorder based on yearning alone without considering duration or impairment",
+      "Rule out clinically significant distress because the client can still experience positive emotions"
     ],
     "ans": 1,
     "exp": "Grief and major depression can overlap. The counselor should assess timing, impairment, risk, symptom pattern, cultural context, and the client's needs rather than treating sadness alone as diagnostic.",
@@ -656,10 +656,10 @@
     "nce2027Focus": "Treatment Planning",
     "q": "A client with chronic insomnia spends ten hours in bed trying to compensate for poor sleep, naps for two hours most afternoons, and increasingly associates the bed with frustration and worry. Which intervention principle is MOST consistent with behavioral treatment for insomnia?",
     "opts": [
-      "Recommend progressively longer daytime naps after poor nights",
-      "Encourage the client to remain in bed until sleep occurs, regardless of wakefulness",
+      "Increase time in bed and add daytime naps to compensate for reduced nighttime sleep",
+      "Encourage the client to remain in bed during prolonged wakefulness to avoid reinforcing avoidance",
       "Strengthen the bed-sleep association by using stimulus-control and scheduling strategies",
-      "Ask the client to monitor the clock more closely to estimate sleep efficiency"
+      "Have the client check the clock at regular intervals to identify the exact onset of sleep"
     ],
     "ans": 2,
     "exp": "Behavioral treatment for insomnia commonly uses stimulus-control and sleep-scheduling principles to strengthen the association between bed and sleep and reduce patterns that perpetuate insomnia.",
