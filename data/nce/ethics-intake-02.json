@@ -12,10 +12,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor receives a portal message from a person claiming to be an adult client's spouse and asking whether the client attended the last appointment. The message contains details that appear to match the client's history, but no authorization is in the record. What is the counselor's BEST response?",
     "opts": [
-      "Reply that no information can be discussed and invite the sender to have the client contact the counselor directly.",
-      "Confirm only the appointment date because the sender already knows the client.",
-      "Ask the sender to provide more personal details before confirming whether the client is in treatment.",
-      "Call the client and disclose the request so the client can decide whether the spouse was truthful."
+      "Acknowledge receipt without confirming or denying treatment or attendance, and invite the client to provide authorization if they wish information shared.",
+      "Confirm the appointment date but withhold the reason for treatment because scheduling information is not clinical information.",
+      "Ask the sender to verify the client's date of birth and address before answering the attendance question.",
+      "Tell the sender that the client is receiving services but that further details require a signed release."
     ],
     "ans": 0,
     "exp": "The counselor should not confirm client status or disclose information without appropriate authorization. Asking for more identifying information can itself extend the disclosure problem.",
@@ -78,10 +78,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A parent of a 16-year-old client requests the counselor's complete notes and states that the parent paid for treatment. The adolescent previously disclosed fear that the parent would react angrily to discussion of sexual identity. What should the counselor do FIRST?",
     "opts": [
-      "Release the complete record because the parent is financially responsible.",
-      "Deny the request because minors always control their counseling records.",
-      "Provide a verbal summary of every session so the parent does not receive written records.",
-      "Review applicable law, the consent arrangement, the adolescent's rights, potential harm, and agency policy before responding."
+      "Release only the progress notes because the parent paid for treatment, while withholding process notes.",
+      "Explain that the adolescent's preference automatically overrides every parental access right, regardless of applicable law.",
+      "Provide the parent with a clinical summary now and review legal requirements afterward.",
+      "Determine the governing law and consent arrangement, assess the adolescent's rights and potential harm, and follow applicable policy before deciding what may be disclosed."
     ],
     "ans": 3,
     "exp": "Access to a minor's records is context- and jurisdiction-dependent. The counselor should review applicable law, consent arrangements, possible harm, and policy rather than assume either automatic disclosure or automatic denial.",
@@ -166,10 +166,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor learns from an adult client that a neighbor sometimes leaves a young child unsupervised for several hours. The client is unsure of the child's age, frequency, and immediate safety. The counselor is uncertain whether the information meets the jurisdiction's reporting threshold. What should the counselor do FIRST?",
     "opts": [
-      "Immediately file a report without obtaining any additional information.",
-      "Promise the client that no report will be made because the information is secondhand.",
-      "Tell the client to confront the neighbor before the counselor takes any action.",
-      "Clarify relevant facts as clinically appropriate and promptly consult applicable law, policy, or an appropriate reporting resource."
+      "Make an immediate report based solely on the secondhand account, without assessing whether the child may be in immediate danger or checking the applicable threshold.",
+      "Take no action unless the client personally witnesses the neglect, because secondhand information cannot trigger a reporting duty.",
+      "Clarify clinically relevant details and promptly consult the jurisdiction's reporting requirements or designated resource, acting within required timelines if the threshold is met.",
+      "Ask the client to investigate the neighbor's caregiving before the counselor considers any reporting obligation."
     ],
     "ans": 3,
     "exp": "When the reporting obligation is uncertain, the counselor should obtain relevant information within the clinical context and promptly consult applicable law, policy, or authorized resources. This avoids both delay and unsupported assumptions.",
@@ -188,10 +188,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A supervisee tells a supervisor that the supervisee has begun using a trauma-processing method after watching online demonstrations but has not received training or supervision in that method. The supervisee reports that a client became markedly dysregulated during the first attempt. What should the supervisor do FIRST?",
     "opts": [
-      "Assess the client's current safety and care needs, direct the supervisee to stop practicing beyond competence, and arrange appropriate supervision or referral.",
-      "Direct the supervisee to continue using the method so the client can habituate.",
-      "Ask the supervisee to obtain the client's written waiver for the lack of training.",
-      "Wait for another session to determine whether the dysregulation resolves on its own."
+      "Have the supervisee repeat the technique with a more detailed script while monitoring the client's reaction.",
+      "Assess the client's immediate condition and safety, stop use of the method until competence and supervision are established, and arrange qualified care or referral as needed.",
+      "Obtain a signed acknowledgment that the supervisee has not completed formal training, then continue if the client agrees.",
+      "Transfer supervisory responsibility to the client by asking the client to decide whether the method should continue."
     ],
     "ans": 0,
     "exp": "Client protection is immediate. The supervisor should assess safety, stop unsupported practice beyond competence, and ensure qualified supervision, consultation, or referral.",
@@ -210,10 +210,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor is unexpectedly hospitalized and cannot communicate with clients for several weeks. Which prior practice-management arrangement would BEST protect client continuity and confidentiality?",
     "opts": [
-      "Giving a family member unrestricted passwords to all client records.",
-      "A written plan authorizing a qualified professional to access limited practice information, notify clients appropriately, and facilitate continuity under defined safeguards.",
-      "Leaving a generic voicemail telling all callers that the practice is closed.",
-      "Asking the counselor's most stable client to notify other clients of the hospitalization."
+      "Designate a trusted relative to access the full electronic record so that the family can manage all client communications.",
+      "Rely on the counselor's personal email password being shared with a colleague, without defining limits or duties.",
+      "Prepare a written continuity plan naming an appropriately qualified professional, defining limited authorized access, client notification, records safeguards, and referral procedures.",
+      "Use an automatic out-of-office message as the sole plan because it avoids disclosing the counselor's health information."
     ],
     "ans": 1,
     "exp": "A professional transition plan can support continuity while limiting access to authorized, necessary information. Family or clients should not be given unrestricted access to confidential records.",
@@ -232,10 +232,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A client has limited English proficiency and appears to nod in agreement while the counselor explains fees, telehealth limits, and confidentiality. A qualified interpreter is available by video. What should the counselor do?",
     "opts": [
-      "Proceed without an interpreter because the client has not requested one.",
-      "Ask the client's adult child to translate because the client may feel more comfortable with family.",
-      "Use the interpreter, communicate directly with the client, and check the client's understanding of material terms before proceeding.",
-      "Provide the consent form in English and rely on the client's signature as evidence of understanding."
+      "Continue with the English explanation and ask the client to sign only the sections they understand.",
+      "Use a family member to interpret sensitive terms because familiarity is more important than interpreter qualifications.",
+      "Give the client a translated form but do not use an interpreter or check comprehension because the written translation is sufficient.",
+      "Use the qualified interpreter, address the client directly, explain material terms in accessible language, and verify understanding before obtaining informed consent."
     ],
     "ans": 2,
     "exp": "Meaningful informed consent requires communication the client can understand. Qualified language access and teach-back or similar checks support understanding while keeping the client at the center of communication.",
