@@ -69,8 +69,8 @@
     "opts": [
       "Preserve confidentiality, consult applicable law and qualified legal or organizational resources, and respond through appropriate legal channels",
       "Release the complete record immediately because any subpoena overrides confidentiality",
-      "Destroy the records to protect the client from disclosure",
-      "Ignore the subpoena without documenting or seeking guidance"
+      "Send the record to the attorney but ask that it not be shared further",
+      "Ignore the subpoena unless the client independently asks about it"
     ],
     "ans": 0,
     "exp": "A subpoena is not necessarily the same as a court order. The counselor should protect confidentiality, preserve records, and seek appropriate legal or organizational guidance under applicable law and policy.",
@@ -146,9 +146,9 @@
     "q": "A current client offers the counselor an expensive handmade item with strong cultural meaning and says refusing it would be insulting. What should the counselor do FIRST?",
     "opts": [
       "Explore the meaning of the gift and evaluate value, cultural context, boundaries, clinical impact, and relevant policy before deciding",
-      "Accept the gift immediately because cultural meaning eliminates all boundary concerns",
-      "Reject the gift automatically because counselors may never accept gifts",
-      "Ask the client to exchange the item for cash so the value is easier to document"
+      "Accept the gift because refusing it could damage rapport, then document the decision",
+      "Decline the gift automatically because any acceptance creates a prohibited dual relationship",
+      "Ask the client to leave the gift with reception until treatment ends"
     ],
     "ans": 0,
     "exp": "Gift decisions require contextual ethical judgment. Cultural meaning matters, but so do value, exploitation risk, therapeutic impact, boundaries, and applicable policy.",
@@ -328,9 +328,9 @@
     "q": "A client communicates a serious threat toward an identifiable person. What should the counselor do FIRST?",
     "opts": [
       "Conduct a focused risk assessment and follow applicable duty-to-protect, emergency, and organizational procedures",
-      "Promise secrecy before assessing the threat",
-      "Wait until the next appointment to see whether the client remains angry",
-      "Contact media outlets to warn the public"
+      "Notify the identifiable person immediately before clarifying the nature or immediacy of the threat",
+      "Document the statement and wait to determine whether the client repeats it",
+      "Ask the client to sign a promise not to contact the person"
     ],
     "ans": 0,
     "exp": "Threat situations require immediate, focused assessment and action consistent with applicable law, ethical obligations, organizational procedure, and clinical judgment.",
@@ -435,8 +435,8 @@
     "opts": [
       "Address the client directly, explain confidentiality and roles, and check understanding throughout the session",
       "Speak only to the interpreter because the interpreter controls the conversation",
-      "Assume interpretation is exact and avoid checking the client's understanding",
-      "Ask a minor family member to replace the interpreter for sensitive topics"
+      "Ask the interpreter to summarize the client's statements at the end rather than pause during the session",
+      "Direct questions to the client's accompanying family member to confirm the interpretation"
     ],
     "ans": 0,
     "exp": "Qualified interpretation should preserve client-centered communication, informed consent, and confidentiality. The counselor communicates with the client rather than treating the interpreter as the client.",
