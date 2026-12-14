@@ -140,15 +140,15 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A depressed client has stopped exercising, seeing friends, and cooking because 'nothing feels worthwhile.' Which initial behavioral-activation intervention is MOST appropriate?",
+    "q": "A client experiencing major depressive symptoms reports spending most evenings alone and has gradually stopped participating in activities that previously provided a sense of accomplishment. The client acknowledges that avoiding these activities provides temporary relief from feelings of failure but recognizes that isolation has worsened their mood. Which intervention should the counselor implement FIRST?",
     "opts": [
-      "Wait to schedule activities until the client reports greater motivation.",
-      "Challenge the client to identify childhood origins of low motivation.",
-      "Collaboratively select a small, feasible, potentially rewarding activity and monitor the connection among activity, mood, and avoidance.",
-      "Assign a demanding daily exercise plan to demonstrate commitment."
+      "Develop a structured activity schedule that gradually increases the client's participation in previously avoided activities, using the client's perceived level of difficulty to guide progression.",
+      "Explore the client's underlying beliefs about personal failure and develop cognitive restructuring strategies before introducing changes in daily behavior.",
+      "Encourage the client to resume previously enjoyed activities independently and evaluate whether increased participation improves depressive symptoms.",
+      "Establish a daily routine focused on completing essential responsibilities before introducing activities intended to improve enjoyment or personal satisfaction."
     ],
-    "ans": 2,
-    "exp": "Behavioral activation begins with feasible, values-consistent or reinforcing actions and tracks their effects. Motivation often follows action rather than preceding it.",
+    "ans": 0,
+    "exp": "Behavioral activation addresses withdrawal and avoidance by collaboratively scheduling manageable activities and gradually increasing engagement. Grading activities to the client's perceived difficulty supports follow-through and allows the counselor and client to monitor changes in mood and functioning. Cognitive restructuring may also be useful, but delaying behavioral engagement is not necessary.",
     "status": "approved"
   },
   {
