@@ -846,15 +846,15 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Intake and Assessment",
-    "q": "A client reports trauma symptoms but becomes markedly detached and confused whenever the intake interview approaches the event details. Which assessment approach is MOST appropriate?",
+    "q": "During an initial intake, a client reports trauma-related symptoms but becomes detached and loses orientation when asked to describe the event. The client can still discuss current concerns and daily functioning. What should the counselor do NEXT?",
     "opts": [
-      "Proceed with a detailed chronological trauma narrative to obtain complete diagnostic information.",
-      "Avoid asking any trauma-related questions until all symptoms resolve.",
-      "Prioritize present safety, orientation, stabilization, and paced assessment while gathering only information the client can tolerate.",
-      "Conclude that the client is malingering because the account is incomplete."
+      "Continue the intake with broad questions about symptom frequency and history, returning to the event details once the client has answered the remaining assessment questions.",
+      "Pause event-specific questioning, reorient the client to the present, assess immediate safety, and collaboratively pace further assessment around the client's current capacity.",
+      "Use a standardized trauma-symptom checklist to complete diagnostic screening, postponing discussion of the client's current functioning until the client can provide a coherent event narrative.",
+      "Use a brief grounding exercise and then resume the chronological trauma interview so the counselor can distinguish avoidance from dissociation."
     ],
-    "ans": 2,
-    "exp": "Trauma assessment should be paced to the client's stability and capacity. Immediate safety, orientation, and stabilization take precedence over exhaustive event detail when dissociation escalates.",
+    "ans": 1,
+    "exp": "When trauma-related questioning triggers detachment and disorientation, the counselor should pause detailed event exploration, restore present orientation, assess immediate safety, and proceed at a pace the client can tolerate. Essential assessment of current symptoms and functioning can continue without requiring a complete trauma narrative. Grounding does not automatically mean the client is ready to resume detailed exposure to the event.",
     "status": "approved"
   },
   {
