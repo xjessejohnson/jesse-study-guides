@@ -86,13 +86,13 @@
     "difficulty": "difficult",
     "q": "A client has intermittent suicidal thoughts and access to a firearm but denies current intent. Which plan element is MOST appropriate?",
     "opts": [
-      "Ask the client to sign a no-suicide contract and document that the client has promised not to act.",
-      "Collaboratively discuss feasible temporary means-safety steps along with warning signs, coping actions, supports, and emergency resources.",
-      "Avoid discussing firearm access further because the client denies current intent and has agreed to attend counseling.",
-      "Require permanent firearm surrender as a condition of treatment before exploring the client's circumstances or available safety options."
+      "Document the denial of current intent and focus on coping strategies, revisiting firearm access only if suicidal thoughts become more frequent.",
+      "Collaboratively discuss feasible temporary means-safety steps, alongside warning signs, coping actions, supports, and emergency resources.",
+      "Complete a safety plan but defer discussion of firearm access because the client denies current intent.",
+      "Require permanent firearm surrender as a condition of outpatient care before exploring the client's circumstances or available safety options."
     ],
     "ans": 1,
-    "exp": "Safety planning should address relevant access in a practical collaborative manner.",
+    "exp": "Access to a firearm remains clinically relevant even when current intent is denied. A collaborative safety plan should address feasible, temporary means-safety steps along with warning signs, coping strategies, supports, and emergency resources. Neither a denial of intent nor a no-harm promise replaces direct assessment and practical planning.",
     "status": "approved"
   },
   {
