@@ -817,15 +817,15 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client wants to ask a supervisor for a manageable workload but becomes vague and apologetic when practicing. Which counselor intervention BEST uses behavioral rehearsal?",
+    "q": "A client plans to ask a supervisor to redistribute several assignments but repeatedly softens the request during counseling practice. The client says, “I guess I could maybe take something off my plate, if that’s okay.” Which counselor intervention BEST demonstrates behavioral rehearsal?",
     "opts": [
-      "Provide a lecture about the importance of assertiveness.",
-      "Role-play the conversation, offer specific feedback, repeat the practice with a clearer request, and plan how the client will use the skill in context.",
-      "Interpret the client’s apologizing as unresolved dependency.",
-      "Ask the client to avoid speaking with the supervisor until feeling completely confident."
+      "Explore the client’s expectation of the supervisor’s reaction and use cognitive restructuring to evaluate whether that expectation is realistic before deciding how to proceed.",
+      "Ask the client to write a concise request between sessions and identify which parts communicate a clear boundary, then review the draft at the next appointment.",
+      "Have the client complete one role-play of the conversation, affirm the effort, and encourage the client to try the request with the supervisor before the next session.",
+      "Model a direct, respectful request, have the client practice the conversation, provide specific feedback on wording and delivery, and repeat the role-play before planning its use at work."
     ],
-    "ans": 1,
-    "exp": "Behavioral rehearsal includes practice, feedback, refinement, and generalization to a real setting. It goes beyond advice or insight alone.",
+    "ans": 3,
+    "exp": "Behavioral rehearsal uses modeled or simulated practice, specific feedback, repeated performance, and planning for generalization to the real situation. The fourth option includes these core elements. Cognitive restructuring and written preparation may support assertiveness work, but they do not provide the same active rehearsal. A single role-play without focused feedback or a chance to refine the behavior offers less skills shaping.",
     "status": "approved"
   },
   {
