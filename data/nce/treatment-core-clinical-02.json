@@ -198,7 +198,7 @@
     "difficulty": "difficult",
     "q": "A client becomes more dysregulated after beginning an exposure hierarchy. What is the BEST next action?",
     "opts": [
-      "Assess safety and the intervention process, including pacing, preparation, consent, and fit, then modify care as indicated.",
+      "Assess safety, pacing, preparation, consent, and fit; modify the intervention as needed.",
       "Continue at the same pace because distress confirms learning.",
       "Stop all treatment because distress proves exposure is harmful.",
       "Interpret dysregulation as noncompliance."
@@ -232,7 +232,7 @@
     "opts": [
       "Omit strengths because they minimize depression.",
       "List strengths only in the closing summary.",
-      "Add strengths as active resources for coping, goal attainment, and relapse prevention when the client wants them included.",
+      "Use strengths as coping resources and support goals or relapse prevention, with client agreement.",
       "Replace all measurable treatment objectives with a general list of positive qualities"
     ],
     "ans": 2,
@@ -279,7 +279,7 @@
     "q": "A client treated for anxiety develops periods of elevated mood and little sleep. What should the counselor do?",
     "opts": [
       "Increase anxiety homework.",
-      "Reassess safety, possible contributors, the presenting problem, and treatment fit rather than assume the plan remains sufficient.",
+      "Reassess safety, possible causes, and treatment fit rather than assuming the current plan remains adequate.",
       "Ignore the change until the scheduled review.",
       "Terminate because new symptoms invalidate treatment."
     ],
@@ -313,7 +313,7 @@
       "Conclude treatment failed and restart intake.",
       "Tell the client all progress is lost.",
       "Avoid discussing it to prevent shame.",
-      "Review what preceded the lapse, reinforce recovery actions, and update the maintenance plan without treating it as total failure."
+      "Review triggers, reinforce recovery efforts, and update the maintenance plan without treating the lapse as total failure."
     ],
     "ans": 3,
     "exp": "A lapse can provide information for relapse-prevention planning.",
@@ -326,7 +326,7 @@
     "difficulty": "difficult",
     "q": "A counselor does not understand why a client declines direct eye contact. What response BEST reflects cultural humility?",
     "opts": [
-      "Ask respectfully how the client understands the behavior and remain open to correction rather than assigning meaning.",
+      "Ask respectfully about the client's meaning and remain open to correction rather than assuming.",
       "Explain eye contact is necessary for trust.",
       "Assume the behavior indicates trauma.",
       "Avoid the topic so culture is not overemphasized."
@@ -343,7 +343,7 @@
     "q": "A counselor strongly disagrees with a client lawful parenting choice. What is the BEST response?",
     "opts": [
       "Use counseling to persuade the client to adopt healthier values.",
-      "Monitor personal reactions, focus on client goals and welfare, and seek consultation if objectivity may be affected.",
+      "Monitor personal reactions, center client goals, and seek consultation if objectivity is affected.",
       "Avoid parenting discussion.",
       "End abruptly because disagreement is unethical."
     ],
@@ -454,7 +454,7 @@
     "difficulty": "difficult",
     "q": "A client asks whether the counselor experienced divorce. What principle should guide the response?",
     "opts": [
-      "Consider whether limited disclosure has a clear client benefit, potential risks, and fits boundaries and treatment purpose.",
+      "Consider client benefit, potential risks, boundaries, and relevance to treatment before disclosing.",
       "Disclose fully to demonstrate authenticity.",
       "Refuse every personal question without discussion.",
       "Ask why the question is inappropriate."
@@ -505,7 +505,7 @@
       "Match the client intensity to show understanding.",
       "Leave without explanation.",
       "Continue the planned intervention without acknowledging agitation.",
-      "Regulate the counselor response, communicate calm attention, and focus on immediate safety and client needs."
+      "Regulate your response, remain calm, and prioritize immediate safety and client needs."
     ],
     "ans": 3,
     "exp": "Therapeutic presence includes regulated attentive engagement during distress.",
@@ -616,7 +616,7 @@
     "opts": [
       "Assume symptoms are entirely cannabis-induced.",
       "Diagnose panic disorder because some occur on nonuse days.",
-      "Assess timing, dose, withdrawal, baseline anxiety, medical factors, and impairment before deciding whether symptoms are substance-related or primary.",
+      "Assess use patterns, withdrawal, baseline anxiety, medical factors, and impairment before determining the cause.",
       "Require abrupt cessation without discussing safety or readiness."
     ],
     "ans": 2,
