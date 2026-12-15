@@ -797,13 +797,13 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "An adolescent required to attend counseling says, 'My parents made me come. I am not talking about anything.' Which initial response is MOST likely to support engagement?",
     "opts": [
-      "Acknowledge the lack of choice, clarify confidentiality and its limits, and ask whether there is anything the adolescent would find useful to address during the time together.",
-      "Explain that participation is required and silence will be reported to the parents.",
-      "Tell the adolescent that counseling cannot work without a positive attitude.",
-      "Begin interpreting the adolescent’s resistance as fear of change."
+      "Acknowledge the lack of choice, explain confidentiality and its limits in developmentally appropriate language, and invite the adolescent to identify anything that might make the time useful.",
+      "Ask what the parents said was wrong and use those concerns to establish the initial counseling goals before inviting the adolescent’s perspective.",
+      "Validate the adolescent’s frustration and offer a choice of topics, postponing the confidentiality discussion until the adolescent is more willing to participate.",
+      "Explain that attendance is expected, then use the adolescent’s silence to explore what consequences they anticipate if they speak openly."
     ],
     "ans": 0,
-    "exp": "An autonomy-supportive approach acknowledges the mandate while clarifying limits and inviting a personally meaningful agenda. It is more likely to build alliance than coercion or premature interpretation.",
+    "exp": "The counselor should acknowledge the adolescent’s limited choice while establishing a transparent, developmentally appropriate understanding of confidentiality and its limits. Inviting the adolescent to identify a personally useful focus supports autonomy and collaboration. Beginning with the parents’ agenda, postponing confidentiality, or probing silence before establishing safety may weaken engagement.",
     "status": "approved"
   },
   {
