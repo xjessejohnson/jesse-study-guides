@@ -358,13 +358,13 @@
     "difficulty": "difficult",
     "q": "A client says, “I am tired of being called resilient when I feel exhausted.” Which response is MOST empathic?",
     "opts": [
-      "Resilience is a compliment, so try to accept it.",
-      "What coping skill will you use this week?",
       "Being seen as strong may also leave you feeling unseen in how depleted you are.",
-      "You should tell people not to use that word."
+      "What do you think people are hoping to communicate when they describe you as resilient?",
+      "You have clearly managed a great deal; what has helped you keep going despite the exhaustion?",
+      "Would it be useful to identify ways to let others know what kind of support you need right now?"
     ],
-    "ans": 2,
-    "exp": "The response reflects tension and personal meaning without minimizing.",
+    "ans": 0,
+    "exp": "The response directly reflects the client's emotional experience and the possible mismatch between others' praise and the client's felt exhaustion. It communicates understanding without correcting, reassuring, shifting immediately to strengths, or moving prematurely into problem-solving.",
     "status": "approved"
   },
   {
