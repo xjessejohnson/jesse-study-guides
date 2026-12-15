@@ -351,7 +351,7 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Intake and Assessment",
-    "q": "A teenager has repeatedly engaged in aggression and serious rule violations and shows little remorse after hurting others, appears unconcerned about performance, and displays shallow affect across settings. Which clinical feature should the counselor assess further because it may qualify a conduct-disorder presentation?",
+    "q": "A teenager has repeatedly engaged in aggression and serious rule violations. For more than 12 months, across multiple relationships and settings, the teenager has shown little remorse after hurting others, appears unconcerned about performance, and displays shallow affect. Which clinical feature should the counselor assess further because it may qualify a conduct-disorder presentation?",
     "opts": [
       "Limited prosocial emotions",
       "Conduct disorder, childhood-onset type, without further specifier",
@@ -359,7 +359,7 @@
       "Intermittent explosive disorder with limited remorse"
     ],
     "ans": 0,
-    "exp": "Limited prosocial emotions is a specifier that may apply to conduct disorder when traits such as lack of remorse, callousness, unconcern about performance, or shallow affect are persistent across relationships and settings.",
+    "exp": "The limited prosocial emotions specifier may apply to conduct disorder when at least two characteristics—such as lack of remorse, callousness, unconcern about performance, or shallow affect—are persistent for at least 12 months and evident in multiple relationships and settings.",
     "status": "approved"
   },
   {
@@ -416,7 +416,7 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Intake and Assessment",
-    "q": "A child speaks freely with family at home but consistently does not speak at school despite using the same language in both settings. The child communicates nonverbally and appears distressed when expected to answer aloud. Which diagnosis is MOST consistent if the pattern persists and impairs functioning?",
+    "q": "A child speaks freely with family at home but consistently does not speak at school despite understanding and using the same language in both settings. The pattern has lasted more than one month, excluding the first month of school, and interferes with participation. The child communicates nonverbally and appears distressed when expected to answer aloud. Which diagnosis is MOST consistent?",
     "opts": [
       "Language disorder, involving persistent difficulty acquiring and using language across contexts",
       "Autism spectrum disorder, when social-communication differences and restricted or repetitive patterns are also present",
@@ -424,7 +424,7 @@
       "Selective mutism"
     ],
     "ans": 3,
-    "exp": "Selective mutism involves consistent failure to speak in specific social situations despite speaking in other situations. Social anxiety may be related, but the defining feature is the context-specific failure to speak.",
+    "exp": "Selective mutism involves consistent failure to speak in specific social situations despite speaking in other situations. The pattern must persist for at least one month, beyond the first month of school, and interfere with educational or social communication. Language unfamiliarity or a communication disorder should not better explain it.",
     "status": "approved"
   },
   {
@@ -480,7 +480,7 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Intake and Assessment",
-    "q": "A client appears to exaggerate symptoms during an evaluation for workers' compensation and states that receiving financial benefits is the main reason for pursuing the claim. Which concept BEST differentiates this pattern from factitious disorder?",
+    "q": "During a workers' compensation evaluation, a client admits deliberately exaggerating symptoms to increase the likelihood of receiving financial benefits. Which concept BEST describes this behavior?",
     "opts": [
       "The behavior occurs in a setting where medical documentation is required",
       "The client reports distress while describing the symptoms",
@@ -488,7 +488,7 @@
       "The client appears to want reassurance from the evaluator"
     ],
     "ans": 2,
-    "exp": "Malingering involves intentional production or exaggeration of symptoms motivated by external incentives, such as financial compensation. Factitious disorder involves deception without an obvious external reward.",
+    "exp": "Malingering involves intentional feigning or exaggeration of symptoms for an external incentive, such as financial compensation. Factitious disorder involves deception without an obvious external reward.",
     "status": "approved"
   },
   {
