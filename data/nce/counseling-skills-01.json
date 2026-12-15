@@ -578,13 +578,13 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A counselor asks, 'When does Anxiety try to take control of your day, and what helps you push back?' Which narrative practice is illustrated?",
     "opts": [
-      "Explore how the problem influences the client's choices and daily life.",
+      "Externalize anxiety by treating it as separate from the client and exploring its influence.",
       "Interpret the client's anxiety as an unconscious wish.",
       "Expose the client to feared situations until anxiety declines.",
       "Pair relaxation with the trigger to reduce the response."
     ],
     "ans": 0,
-    "exp": "Externalizing separates the person from the problem, allowing the client to examine the problem's influence without defining the client by it.",
+    "exp": "The counselor gives anxiety a separate identity rather than defining the client by the problem. This externalizing practice allows the client to examine the problem's influence and identify ways of responding differently.",
     "status": "approved"
   },
   {
