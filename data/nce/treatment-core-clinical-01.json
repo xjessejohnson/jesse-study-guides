@@ -1025,7 +1025,7 @@
       "2B.6",
       "2B.11"
     ],
-    "q": "A child speaks freely at home but consistently does not speak at school despite understanding the language and communicating nonverbally with peers. The pattern has persisted for more than one month and impairs school participation. Which diagnosis should be considered?",
+    "q": "A child speaks freely at home but consistently does not speak at school despite understanding the language and communicating nonverbally with peers. The pattern has persisted for more than one month, is not limited to the first month of school, and impairs school participation. Which diagnosis should be considered?",
     "opts": [
       "Selective mutism",
       "Autism spectrum disorder based on these facts alone",
@@ -1033,7 +1033,7 @@
       "Expressive language disorder"
     ],
     "ans": 0,
-    "exp": "Selective mutism involves a consistent failure to speak in specific social situations despite speaking in other situations, with clinically significant interference and appropriate duration.",
+    "exp": "Selective mutism involves a consistent failure to speak in specific social situations despite speaking in other situations. The pattern must persist for at least one month, beyond the first month of school, and interfere with educational or social communication. Language unfamiliarity or a communication disorder should not better explain it.",
     "status": "approved"
   },
   {
