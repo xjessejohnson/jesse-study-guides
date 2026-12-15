@@ -290,10 +290,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "An adult client reports current difficulty organizing work, sustaining attention, and completing tasks. The symptoms began only after a recent promotion, occur mainly during periods of severe anxiety, and there is no childhood history of similar difficulties. What should the counselor do NEXT?",
     "opts": [
-      "Assume attention-deficit/hyperactivity disorder because current symptoms are present",
-      "Assess anxiety, sleep, stressors, substance use, medical factors, and developmental history before drawing diagnostic conclusions",
-      "Conclude that the client has a learning disorder because work performance has declined",
-      "Begin stimulant-focused psychoeducation without additional assessment"
+      "Assume ADHD because the client currently reports attention problems.",
+      "Assess anxiety, sleep, stress, substance use, medical factors, and developmental history before diagnosing.",
+      "Conclude that the promotion revealed an underlying learning disorder.",
+      "Begin stimulant education before completing a broader assessment."
     ],
     "ans": 1,
     "exp": "Attention problems can result from anxiety, sleep disruption, stress, substances, medical factors, and other conditions. ADHD assessment requires developmental history and evidence that symptoms are not better explained by another condition.",
@@ -525,10 +525,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client reports sudden panic-like episodes that began after increasing use of high-potency cannabis. The episodes occur most often shortly after use and were absent before the change in substance use. What is the counselor's BEST next step?",
     "opts": [
-      "Assess the timing, dose, pattern of use, medical factors, and other anxiety symptoms before concluding the client has a primary panic disorder",
-      "Diagnose panic disorder because the episodes include palpitations",
-      "Assume cannabis cannot contribute to anxiety because it is used for relaxation",
-      "Begin exposure treatment before discussing substance use"
+      "Assess the timing of cannabis use, symptoms, dose, and possible medical or anxiety-related causes.",
+      "Diagnose panic disorder based on the reported palpitations.",
+      "Rule out cannabis because the client uses it to relax.",
+      "Begin exposure work before assessing substance use."
     ],
     "ans": 0,
     "exp": "Substances can cause or worsen anxiety symptoms. Assessment should examine the temporal relationship to use and consider medical and psychiatric differentials before assigning a primary anxiety diagnosis.",
@@ -547,10 +547,10 @@
     "nce2027Focus": "Treatment Planning",
     "q": "A client with opioid use disorder asks whether counseling alone is the only legitimate treatment because a family member calls medication treatment 'replacing one drug with another.' Which counselor response is MOST appropriate?",
     "opts": [
-      "Agree that medication treatment is never appropriate if the client is motivated",
-      "Explain that evidence-informed treatment planning may include counseling and referral for medication evaluation, while respecting the client's informed choices",
-      "Tell the client that counseling cannot be helpful until all medication is discontinued",
-      "Require the family member to approve the treatment plan"
+      "Agree that medication treatment substitutes one addiction for another.",
+      "Explain that treatment may combine counseling with medication evaluation, guided by informed client choice.",
+      "Recommend stopping medication before counseling can be effective.",
+      "Ask the family to approve the treatment plan."
     ],
     "ans": 1,
     "exp": "Counselors should provide accurate, nonstigmatizing information and support informed treatment choices. Medication evaluation may be an important component of evidence-informed care for opioid use disorder.",
@@ -591,10 +591,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'I know smoking is affecting my breathing, but cigarettes are the only thing that calms me down. I am not ready to quit.' Which initial counseling response BEST fits the client's stage of change?",
     "opts": [
-      "Confront the client about denial and require a written commitment",
-      "Set a quit date immediately because the health risk is established",
-      "Provide a detailed relapse-prevention plan before discussing motivation",
-      "Explore ambivalence, elicit the client's reasons for and concerns about change, and ask permission to discuss options"
+      "Confront the client about denial and request a firm quit commitment.",
+      "Set a quit date before exploring the client's readiness.",
+      "Begin relapse-prevention planning without assessing motivation.",
+      "Explore ambivalence and the client's reasons for and concerns about change."
     ],
     "ans": 3,
     "exp": "The client recognizes concerns but remains ambivalent, which is consistent with contemplation. A motivational, autonomy-supportive response is more appropriate than prematurely moving to action planning.",
@@ -722,10 +722,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A transgender client seeks counseling for anxiety following family rejection and asks for help deciding whether to disclose identity at work. Which counselor approach is MOST appropriate?",
     "opts": [
-      "Focus treatment on changing the client's gender identity to reduce conflict",
-      "Explore the client's goals, minority stress, safety, supports, and options without treating gender identity itself as pathology",
-      "Advise immediate disclosure because openness is always safest",
-      "Avoid discussing identity to keep counseling neutral"
+      "Focus treatment on changing gender identity to reduce family conflict.",
+      "Explore goals, minority stress, safety, and supports without pathologizing identity.",
+      "Recommend immediate workplace disclosure as the healthiest option.",
+      "Avoid identity concerns to remain neutral."
     ],
     "ans": 1,
     "exp": "Affirming counseling recognizes the impact of minority stress, supports informed self-determination, and assesses safety and context without pathologizing gender identity.",
@@ -766,10 +766,10 @@
     "nce2027Focus": "Treatment Planning",
     "q": "A client with a progressive neurological condition says, 'Everyone keeps telling me to stay positive, but I am angry about losing independence.' Which response is MOST therapeutically appropriate?",
     "opts": [
-      "Focus only on symptom elimination because grief is not relevant to chronic illness",
-      "Reframe the condition immediately as an opportunity for personal growth",
-      "Discourage discussion of anger because acceptance is the treatment goal",
-      "Acknowledge the loss and anger, assess coping and supports, and explore the client's values and desired adaptations"
+      "Focus on symptom reduction rather than the client's emotional response.",
+      "Reframe the illness as an opportunity for growth.",
+      "Present acceptance as the goal and redirect anger.",
+      "Acknowledge the loss, assess supports, and explore desired adaptations."
     ],
     "ans": 3,
     "exp": "Adjustment to chronic illness may involve grief, anger, changing roles, and practical adaptation. A validating, collaborative approach supports coping without imposing positivity or a fixed emotional response.",
@@ -832,10 +832,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client describes feeling 'spiritually heavy' and believes family conflict has disrupted balance. The counselor is unfamiliar with this expression. What is the BEST initial response?",
     "opts": [
-      "Avoid discussing the belief because spiritual concerns are not clinical",
-      "Translate the phrase directly into a psychotic symptom",
-      "Ask how the client understands the experience and how it affects daily functioning before applying a diagnostic label",
-      "Correct the client's explanation using the counselor's cultural framework"
+      "Set aside the belief because spiritual concerns are not clinical.",
+      "Interpret the phrase as evidence of psychosis.",
+      "Ask what the experience means to the client and how it affects daily life.",
+      "Explain the experience using the counselor's cultural framework."
     ],
     "ans": 2,
     "exp": "Culturally responsive assessment explores the client's meaning, context, functioning, and preferences. Unfamiliar cultural or spiritual language should not be automatically pathologized.",
@@ -854,10 +854,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client reports hypervigilance and sleep disturbance after repeated racial harassment at work but is reluctant to discuss details because prior providers minimized the experiences. Which counselor response is MOST appropriate?",
     "opts": [
-      "Focus immediately on exposure to the workplace without assessing current safety",
-      "Explain that workplace events should be ignored because they are outside counseling",
-      "Assume the client has paranoia without exploring the context",
-      "Acknowledge the potential impact of the experiences, invite the client's perspective, assess safety and symptoms, and avoid prematurely minimizing or labeling the response"
+      "Begin exposure to the workplace before assessing current safety.",
+      "Redirect the client because workplace events are not counseling concerns.",
+      "Consider paranoia without first exploring the reported context.",
+      "Acknowledge the experiences and assess their impact, safety, and symptoms."
     ],
     "ans": 3,
     "exp": "Assessment should recognize the possible effects of discrimination and racial trauma, center the client's perspective, and evaluate safety, symptoms, supports, and functional impact without invalidation.",
@@ -876,10 +876,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client has narrowed career options to two fields but remains stuck because each option satisfies different values. Which counselor intervention is MOST likely to support an informed decision without imposing a choice?",
     "opts": [
-      "Help the client clarify values, examine realistic occupational information, and compare how each option fits the client's priorities",
-      "Choose the field with the higher median salary",
-      "Tell the client to delay all decisions until uncertainty disappears",
-      "Interpret indecision as resistance and confront it"
+      "Clarify values, review occupational information, and compare each option with the client's priorities.",
+      "Recommend the field with the higher median salary.",
+      "Delay the decision until the client feels completely certain.",
+      "Confront the client for resisting a decision."
     ],
     "ans": 0,
     "exp": "Career decision-making can integrate self-knowledge, values, interests, constraints, and reliable occupational information. The counselor supports the client's process rather than selecting an occupation.",
@@ -920,10 +920,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A career inventory yields a Social-Artistic-Enterprising profile. Which interpretation BEST reflects Holland's concept of consistency?",
     "opts": [
-      "The profile proves the client should enter a helping profession",
-      "The profile is invalid because it includes three codes",
-      "The profile may be relatively consistent because adjacent types on the hexagon share related interests",
-      "The profile indicates low differentiation regardless of score pattern"
+      "Conclude that the profile requires a helping profession.",
+      "Invalidate the profile because it includes three interest types.",
+      "Interpret adjacent RIASEC types as relatively consistent.",
+      "Conclude low differentiation without reviewing score patterns."
     ],
     "ans": 2,
     "exp": "Holland's consistency refers to the degree of relatedness among a person's interest types. Adjacent types on the RIASEC hexagon are more consistent than distant types.",
@@ -942,10 +942,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client avoids science careers because a middle-school teacher repeatedly told the client they were not 'a math person.' Which career-development intervention is MOST consistent with Krumboltz's learning theory?",
     "opts": [
-      "Use a single interest inventory as the sole basis for career choice",
-      "Focus only on inherited personality traits",
-      "Assume early feedback permanently determines occupational fit",
-      "Explore how past learning experiences shaped beliefs and create new learning experiences that test current assumptions"
+      "Use one interest inventory to determine the client's career path.",
+      "Focus only on inherited personality traits.",
+      "Assume early feedback permanently determines career fit.",
+      "Explore past learning and create experiences that test current career beliefs."
     ],
     "ans": 3,
     "exp": "Krumboltz emphasized how learning experiences, environmental conditions, and task-approach skills shape career beliefs and choices. New experiences can modify limiting generalizations.",
@@ -964,10 +964,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client reports emotional exhaustion, cynicism about work, and reduced effectiveness after months of excessive workload. The client continues to enjoy time with family and hobbies and does not report pervasive depressed mood or loss of interest across settings. What is the MOST appropriate assessment approach?",
     "opts": [
-      "Assess occupational stress and functioning while also screening for depression, anxiety, sleep, substance use, and safety rather than assuming a single explanation",
-      "Diagnose major depressive disorder based solely on work exhaustion",
-      "Assume burnout cannot coexist with a mental health condition",
-      "Tell the client to resign before conducting further assessment"
+      "Assess work stress and functioning while screening for other relevant concerns.",
+      "Diagnose depression based only on occupational exhaustion.",
+      "Assume burnout cannot occur alongside a mental health condition.",
+      "Recommend resignation before completing an assessment."
     ],
     "ans": 0,
     "exp": "Burnout is not itself a DSM diagnosis and can overlap with depression, anxiety, sleep problems, and other concerns. A broad assessment avoids premature conclusions.",
@@ -986,10 +986,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client reports guilt, shame, and spiritual conflict after acting in a way that violated deeply held moral beliefs during a crisis. The client does not report fear-based intrusion symptoms or avoidance tied to a traumatic threat. What is the counselor's BEST assessment approach?",
     "opts": [
-      "Diagnose PTSD because the event was emotionally painful",
-      "Explore moral, spiritual, relational, and cultural meanings while assessing mood, safety, functioning, and trauma symptoms without assuming PTSD",
-      "Avoid discussing beliefs because they are outside counseling",
-      "Treat guilt as proof that the client intended harm"
+      "Diagnose PTSD because the event caused significant emotional pain.",
+      "Explore moral and cultural meanings while assessing safety, functioning, and relevant symptoms.",
+      "Avoid beliefs because they are outside the counseling role.",
+      "Treat guilt as proof of intentional harm."
     ],
     "ans": 1,
     "exp": "Moral injury is not synonymous with PTSD. Counselors should assess the client's meaning-making, distress, safety, functioning, and relevant symptom patterns without imposing a diagnosis.",
@@ -1030,10 +1030,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "During a session, a client with diabetes becomes sweaty, shaky, confused, and increasingly irritable after reporting that they skipped lunch. What should the counselor do FIRST?",
     "opts": [
-      "Schedule a longer session for the following week",
-      "Interpret the irritability as resistance to treatment",
-      "Ask the client to analyze the trigger for the mood change",
-      "Follow emergency and medical-response procedures for possible hypoglycemia and do not continue routine counseling until safety is addressed"
+      "Schedule a longer counseling session for the following week.",
+      "Interpret the irritability as resistance to treatment.",
+      "Explore emotional triggers before addressing physical symptoms.",
+      "Follow emergency procedures for possible hypoglycemia and address safety first."
     ],
     "ans": 3,
     "exp": "Sweating, shakiness, confusion, and irritability in a client with diabetes may indicate hypoglycemia. Immediate safety and appropriate medical response take priority.",
@@ -1052,10 +1052,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "One week after giving birth, a client reports sleeping very little, hearing a voice that says the baby has special powers, and feeling compelled to leave home at night with the infant. What is the counselor's MOST appropriate immediate response?",
     "opts": [
-      "Arrange emergency psychiatric and medical evaluation and assess immediate safety for the client and infant",
-      "Normalize the experiences as ordinary adjustment to parenthood",
-      "Schedule weekly supportive counseling and monitor symptoms",
-      "Encourage the client to avoid discussing the thoughts to reduce anxiety"
+      "Arrange urgent psychiatric and medical evaluation and assess safety for both client and infant.",
+      "Normalize the experiences as routine adjustment to parenthood.",
+      "Schedule weekly counseling and monitor symptoms.",
+      "Encourage the client to keep the experiences private."
     ],
     "ans": 0,
     "exp": "Psychotic symptoms, markedly reduced sleep, and potentially unsafe behavior shortly after childbirth require urgent assessment and emergency psychiatric or medical evaluation.",
@@ -1074,10 +1074,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "At the start of a telehealth session, a client reports escalating suicidal thoughts but says they are traveling and does not want to share the current location. Which counselor response is MOST appropriate?",
     "opts": [
-      "Continue the session without location information to preserve rapport",
-      "Explain the need to confirm current location and emergency-response information as part of safety planning, assess risk, and follow applicable emergency procedures",
-      "End the video call because telehealth cannot address suicidal thoughts",
-      "Ask the client to contact emergency services independently before any risk assessment"
+      "Continue without location information to preserve rapport.",
+      "Explain the need for current location, assess risk, and follow emergency procedures.",
+      "End the call because telehealth cannot address suicidal thoughts.",
+      "Ask the client to contact emergency services before assessing risk."
     ],
     "ans": 1,
     "exp": "In telehealth crisis work, current location and emergency resources are central to an effective safety response. The counselor should explain the purpose, assess risk, and follow applicable law, ethics, policy, and emergency procedures.",
