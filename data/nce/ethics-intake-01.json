@@ -871,13 +871,13 @@
     ],
     "q": "Two clinicians independently classify intake interviews as low, moderate, or high risk. Which statistic is MOST appropriate for evaluating agreement on these categorical ratings?",
     "opts": [
-      "Cohen's kappa",
+      "Weighted Cohen's kappa",
       "Kuder-Richardson Formula 20",
       "Pearson product-moment correlation",
       "Standard error of measurement"
     ],
     "ans": 0,
-    "exp": "Cohen's kappa estimates agreement between raters on categorical classifications while accounting for chance agreement.",
+    "exp": "Weighted Cohen's kappa is appropriate for agreement between two raters using ordered categories such as low, moderate, and high because it can distinguish partial disagreement from more substantial disagreement. Unweighted Cohen's kappa is commonly used for nominal categories.",
     "status": "approved"
   },
   {
