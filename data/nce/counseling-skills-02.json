@@ -973,10 +973,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'You keep asking about my childhood when I came here because I cannot sleep.' Which counselor response is MOST likely to repair the alliance?",
     "opts": [
-      "It sounds as though my focus has not matched what you hoped to work on. Can you help me understand what would feel most useful about the sleep problem right now?",
-      "Childhood experiences are important, so we need to continue this line of questioning.",
-      "You are avoiding deeper work by focusing on sleep.",
-      "Let us stop therapy until you are ready to address childhood issues."
+      "I may have missed your priority. What would feel most useful to address about your sleep today?",
+      "Childhood experiences matter, so I want to continue exploring them.",
+      "You may be avoiding deeper work by focusing on sleep.",
+      "We can pause therapy until you feel ready to discuss childhood."
     ],
     "ans": 0,
     "exp": "Rupture repair begins by acknowledging the mismatch, inviting feedback, and collaboratively revisiting priorities rather than defending the intervention or interpreting resistance.",
@@ -996,7 +996,7 @@
     "q": "A client says, 'My health is my top priority,' but also reports repeatedly skipping medical appointments because of work. Which counselor statement BEST uses therapeutic confrontation?",
     "opts": [
       "You are being hypocritical about your health.",
-      "I hear that health matters deeply to you, and I also notice that work has repeatedly taken the place of appointments. How do you make sense of that gap?",
+      "You value your health, yet work has repeatedly displaced medical appointments. How do you understand that gap?",
       "You should schedule all appointments before accepting more work.",
       "Your employer is clearly the only reason you are not taking care of yourself."
     ],
