@@ -23,15 +23,15 @@
   },
   {
     "id": "csi-052",
-    "family": "mi-aff{irm}ation-versus-praise",
+    "family": "mi-affirmation-versus-praise",
     "domain": "Counseling Skills and Interventions",
     "tags": [
       "motivational-interviewing",
-      "aff{irm}ations"
+      "affirmations"
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I was tempted to drink after the argument, but I called my sister instead.' Which response is the BEST motivational interviewing aff{irm}ation?",
+    "q": "A client says, 'I was tempted to drink after the argument, but I called my sister instead.' Which response is the BEST motivational interviewing affirmation?",
     "opts": [
       "That was the correct decision; you should be proud of yourself.",
       "You resisted a difficult urge and used a support that matters to you.",
@@ -39,7 +39,7 @@
       "How many days have you gone without drinking?"
     ],
     "ans": 1,
-    "exp": "An MI aff{irm}ation identifies a client strength or effort without imposing the counselor's evaluation. The best response recognizes coping, agency, and use of support.",
+    "exp": "An MI affirmation identifies a client strength or effort without imposing the counselor's evaluation. The best response recognizes coping, agency, and use of support.",
     "status": "approved"
   },
   {
@@ -140,15 +140,15 @@
     ],
     "difficulty": "difficult",
     "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client experiencing major depressive symptoms reports spending most evenings alone and has gradually stopped participating in activities that previously provided a sense of accomplishment. The client acknowledges that avoiding these activities provides temporary relief from feelings of failure but recognizes that isolation has worsened their mood. Which intervention should the counselor implement FIRST?",
+    "q": "After assessment, a client with major depressive symptoms has no acute safety concern but spends most evenings alone and has stopped activities that once provided accomplishment. Avoiding these activities brings temporary relief but has worsened isolation. Which intervention is the BEST initial treatment focus?",
     "opts": [
-      "Develop a structured activity schedule that gradually increases the client's participation in previously avoided activities, using the client's perceived level of difficulty to guide progression.",
-      "Explore the client's underlying beliefs about personal failure and develop cognitive restructuring strategies before introducing changes in daily behavior.",
-      "Encourage the client to resume previously enjoyed activities independently and evaluate whether increased participation improves depressive symptoms.",
-      "Establish a daily routine focused on completing essential responsibilities before introducing activities intended to improve enjoyment or personal satisfaction."
+      "Collaboratively schedule manageable activities and gradually increase engagement while tracking mood and follow-through.",
+      "Explore beliefs about failure and complete cognitive restructuring before changing daily behavior.",
+      "Resume enjoyable activities without planning, then see whether mood improves.",
+      "Focus on essential responsibilities and postpone rewarding activities until symptoms improve."
     ],
     "ans": 0,
-    "exp": "Behavioral activation addresses withdrawal and avoidance by collaboratively scheduling manageable activities and gradually increasing engagement. Grading activities to the client's perceived difficulty supports follow-through and allows the counselor and client to monitor changes in mood and functioning. Cognitive restructuring may also be useful, but delaying behavioral engagement is not necessary.",
+    "exp": "Behavioral activation addresses withdrawal and avoidance by collaboratively scheduling manageable, meaningful activities and gradually increasing engagement. Tracking participation and mood helps evaluate the plan. Cognitive restructuring may also help, but it need not delay behavioral activation when immediate safety has been assessed.",
     "status": "approved"
   },
   {
@@ -167,10 +167,10 @@
       "Delay exposure until anticipatory anxiety disappears.",
       "Leave the situation whenever anxiety becomes moderately intense.",
       "Increase use of the medication bottle to make exposure feel safer.",
-      "Gradually reduce safety behaviors while remaining in the situation and observing the outcome."
+      "Gradually reduce nonmedical safety behaviors, such as repeated exit checking, while following prescribed medication guidance and remaining in the situation."
     ],
     "ans": 3,
-    "exp": "Safety behaviors can prevent disconf{irm}ation of feared outcomes. Planned, gradual reduction can strengthen learning while maintaining appropriate clinical and medical safeguards.",
+    "exp": "Safety behaviors can limit disconfirmation of feared outcomes. The counselor can collaboratively reduce nonmedical safety behaviors while preserving appropriate medication use and medical safeguards. Exposure should be planned and paced rather than requiring the client to abandon prescribed treatment.",
     "status": "approved"
   },
   {
@@ -910,7 +910,7 @@
       "Provide repeated reassurance so the client can complete the exposure.",
       "Collaboratively identify reassurance seeking as part of the ritual pattern and practice reducing it while remaining with uncertainty.",
       "End the exposure because the client still feels anxious.",
-      "Replace the exposure with positive aff{irm}ations about cleanliness."
+      "Replace the exposure with positive affirmations about cleanliness."
     ],
     "ans": 1,
     "exp": "Reassurance seeking can function as a compulsion. ERP targets ritual reduction while helping the client tolerate uncertainty and observe anxiety change over time.",
