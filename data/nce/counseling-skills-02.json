@@ -77,10 +77,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client acknowledges that gambling has caused financial problems but says, 'I am not ready to stop; it is the only thing that calms me down.' Which counselor response is MOST consistent with motivational interviewing?",
     "opts": [
-      "Develop a detailed abstinence plan so the client has it when ready.",
-      "Focus on coping skills only and avoid discussing gambling further.",
-      "Explain the long-term financial consequences until the client agrees to change.",
-      "Reflect the ambivalence and ask what concerns, if any, the client has about continuing as things are."
+      "Prepare an abstinence plan for when the client feels ready.",
+      "Teach coping skills without revisiting the gambling concern.",
+      "Explain the financial consequences until the client agrees to stop.",
+      "Reflect the ambivalence and ask what concerns the client has about continuing."
     ],
     "ans": 3,
     "exp": "When readiness is low, MI uses empathy and strategic evocation rather than premature planning, persuasion, or avoidance of the discrepancy.",
@@ -99,10 +99,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "After receiving one critical comment on a report, a client concludes, 'My supervisor thinks I am incompetent, and I will probably be fired.' Which counselor intervention BEST reflects guided discovery?",
     "opts": [
-      "Ask what evidence supports the prediction, what evidence does not, and what other explanations might fit the comment.",
-      "Ask the client to replace the thought with, 'My supervisor thinks I am competent.'",
-      "Explain that catastrophizing is irrational and should be stopped.",
-      "Encourage the client to avoid requesting feedback from the supervisor."
+      "Examine evidence for and against the prediction and consider other explanations.",
+      "Replace the thought with a positive statement about the supervisor's opinion.",
+      "Label the thought as catastrophizing and tell the client to stop it.",
+      "Avoid asking the supervisor for feedback."
     ],
     "ans": 0,
     "exp": "Guided discovery helps clients examine evidence and generate alternatives collaboratively. Direct replacement, labeling, and avoidance are less consistent with the approach.",
@@ -120,10 +120,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client believes, 'If I ask one question in the staff meeting, everyone will think I am unprepared.' Which plan is the BEST behavioral experiment?",
     "opts": [
-      "Teach relaxation and ask the client to imagine speaking during the meeting.",
-      "Have the client ask a planned question, record the predicted reactions and actual observable reactions, then review the result.",
-      "Ask the client to repeat positive self-statements before every meeting.",
-      "Encourage the client to wait until confidence improves before speaking."
+      "Practice relaxation while imagining speaking at the meeting.",
+      "Ask the planned question, record the predicted response, and compare it with what occurs.",
+      "Repeat positive statements before each staff meeting.",
+      "Wait to speak until confidence improves."
     ],
     "ans": 1,
     "exp": "A behavioral experiment tests a specific prediction through planned action and observation. The other interventions may be useful in some contexts but do not directly test the belief.",
@@ -164,10 +164,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client with panic symptoms agrees to enter a grocery store but insists on keeping an anxiety medication bottle in hand and repeatedly checking the nearest exit. Which counselor adjustment is MOST likely to strengthen exposure learning, assuming medical safety has been assessed?",
     "opts": [
-      "Postpone all exposure until the client reports no anticipatory anxiety.",
-      "Encourage the client to leave immediately whenever anxiety rises above a moderate level.",
-      "Ask the client to use the medication bottle more often so the exposure feels easier.",
-      "Gradually reduce the safety behaviors while helping the client remain in the feared situation long enough to observe what occurs."
+      "Delay exposure until anticipatory anxiety disappears.",
+      "Leave the situation whenever anxiety becomes moderately intense.",
+      "Increase use of the medication bottle to make exposure feel safer.",
+      "Gradually reduce safety behaviors while remaining in the situation and observing the outcome."
     ],
     "ans": 3,
     "exp": "Safety behaviors can prevent disconf{irm}ation of feared outcomes. Planned, gradual reduction can strengthen learning while maintaining appropriate clinical and medical safeguards.",
@@ -185,10 +185,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'The thought I am a failure keeps showing up, so I must prove it wrong before I can apply for jobs.' Which response MOST reflects cognitive defusion?",
     "opts": [
-      "Notice that your mind is producing the 'I am a failure' story, and see whether you can make room for it while taking one step toward a valued goal.",
-      "Let us list objective evidence that you are not a failure.",
-      "Replace the thought with a more positive statement each time it appears.",
-      "Avoid job applications until the thought is no longer distressing."
+      "Notice the mind telling the 'I am a failure' story, then take a valued step with it present.",
+      "List evidence that proves the client is not a failure.",
+      "Replace the thought with a positive statement each time it appears.",
+      "Delay applications until the thought feels less distressing."
     ],
     "ans": 0,
     "exp": "Defusion changes the client's relationship to a thought rather than requiring the thought to be disproven or eliminated before action.",
@@ -229,10 +229,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client with intense emotion dysregulation says, 'I know I should not text my ex all night, but when I feel abandoned, I cannot stand it.' Which response BEST reflects a dialectical stance?",
     "opts": [
-      "You are responsible for your behavior, so you need to stop texting.",
-      "Your fear is understandable, and the behavior also has consequences we can work together to change.",
-      "It makes sense that the fear of abandonment feels overwhelming, and we also need a plan for getting through those moments without actions that create more suffering.",
-      "Let us focus only on understanding where the fear began."
+      "Tell the client to stop texting because the behavior is harmful.",
+      "Validate the fear and work together on a plan to change the behavior.",
+      "Recognize the fear as understandable while planning safer responses to it.",
+      "Explore the origins of the fear before addressing current behavior."
     ],
     "ans": 2,
     "exp": "DBT balances validation of the client's current experience with a clear orientation toward behavior change and skills use.",
@@ -271,10 +271,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client engaged in self-harm after receiving a critical message from a parent. Which question is MOST useful early in a behavior chain analysis?",
     "opts": [
-      "What vulnerabilities, events, thoughts, emotions, urges, and actions occurred between receiving the message and harming yourself?",
-      "What diagnosis best explains why you self-harmed?",
-      "Why did you choose such an ineffective coping strategy?",
-      "What punishment would make self-harm less likely next time?"
+      "Map the vulnerabilities, trigger, thoughts, emotions, urges, and actions before self-harm.",
+      "Choose a diagnosis that best explains the self-harm.",
+      "Ask why the client used such an ineffective coping strategy.",
+      "Identify a punishment that might prevent another episode."
     ],
     "ans": 0,
     "exp": "Chain analysis identifies prompting events, vulnerabilities, links, consequences, and points for intervention without relying on blame or a single diagnostic explanation.",
@@ -314,10 +314,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'My manager is impossible,' then gives several examples that vary substantially in severity. The counselor wants to understand the client's experience before offering an interpretation. Which intervention is BEST?",
     "opts": [
-      "Your manager represents your critical parent.",
-      "You are projecting your anger onto your manager.",
-      "Help me understand what made each of those situations feel impossible to you.",
-      "You need to confront the manager immediately."
+      "Interpret the manager as a stand-in for a critical parent.",
+      "Suggest the client is projecting anger onto the manager.",
+      "Ask what made each situation feel impossible to the client.",
+      "Advise the client to confront the manager immediately."
     ],
     "ans": 2,
     "exp": "Clarification seeks additional meaning and detail before the counselor advances an interpretation. The other responses impose an explanatory frame or prematurely direct action.",
@@ -336,10 +336,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client becomes convinced the counselor is disappointed after the counselor asks about missed homework, despite the counselor’s neutral tone. Which response MOST appropriately explores possible transference without treating it as established fact?",
     "opts": [
-      "You are transferring feelings about your father onto me.",
-      "You need to complete the homework before we discuss feelings about the session.",
-      "I was not disappointed, so there is nothing to discuss.",
-      "I wonder whether my question felt familiar in a way that led you to expect disappointment from me."
+      "State that the client is transferring feelings about a parent onto the counselor.",
+      "Require homework completion before discussing the client's reaction.",
+      "Explain that the counselor was neutral and there is no reason for concern.",
+      "Ask whether the counselor's question brought up familiar expectations of disappointment."
     ],
     "ans": 3,
     "exp": "The response tentatively explores the present relationship and possible prior relational expectations. It avoids declaring an interpretation as fact or dismissing the client’s experience.",
@@ -358,10 +358,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client describes being 'the anxious one' in every relationship. The counselor learns that the client recently attended a difficult social event and remained for an hour despite anxiety. Which narrative response BEST develops a unique outcome?",
     "opts": [
-      "What does that hour at the event suggest about the influence anxiety has over you, and what made that response possible?",
-      "What childhood event caused you to become anxious?",
-      "How can you ensure you never feel anxious at another event?",
-      "Would medication eliminate the anxious part of your personality?"
+      "What did staying at the event show about anxiety's influence, and what helped you stay?",
+      "Explore which childhood experience first caused the client's anxiety.",
+      "Ask how the client can prevent anxiety at future events.",
+      "Suggest medication to eliminate the anxious part of the client's personality."
     ],
     "ans": 0,
     "exp": "Narrative work can identify exceptions to the problem-saturated story and explore the client’s authorship, values, and actions that supported the exception.",
@@ -380,10 +380,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client reports being described as 'aggressive' at work for behavior that is praised as assertive in male colleagues. Which intervention MOST reflects feminist therapy principles?",
     "opts": [
-      "Focus exclusively on changing the client’s communication style to fit the workplace.",
-      "Explore how gendered expectations and workplace power dynamics may shape the client’s experience while identifying client-defined options for action.",
-      "Avoid discussing social context so the counselor remains neutral.",
-      "Interpret the client’s concern as evidence of unresolved family conflict."
+      "Focus only on changing the client's communication style to fit workplace norms.",
+      "Explore gender expectations and workplace power while identifying the client's options.",
+      "Avoid social context to maintain counselor neutrality.",
+      "Interpret the concern as unresolved family conflict."
     ],
     "ans": 1,
     "exp": "Feminist therapy attends to power, gender, and sociocultural context while maintaining the client’s agency. It does not assume social context is the only factor or prescribe one response.",
@@ -402,10 +402,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "After the counselor suggests an individual boundary-setting strategy, a client says, 'That sounds easy for someone who does not have my family expectations.' Which response BEST demonstrates broaching?",
     "opts": [
-      "I did not mean to offend you; let us return to the boundary worksheet.",
-      "Most families eventually accept healthy boundaries.",
-      "You are right that I may be overlooking how culture and family obligations shape the choices available to you. Can we explore that together?",
-      "Your family expectations are preventing progress, so you may need to distance yourself."
+      "Acknowledge the impact, then return to the boundary worksheet.",
+      "Explain that families usually accept healthy boundaries over time.",
+      "Recognize that cultural and family expectations may shape the client's choices and explore them together.",
+      "Recommend distance from the family to support progress."
     ],
     "ans": 2,
     "exp": "Broaching directly and respectfully acknowledges cultural difference and invites exploration of its relevance to counseling, rather than becoming defensive or imposing a solution.",
@@ -424,10 +424,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client repeatedly asks the counselor, 'Do you think I should leave my partner?' The counselor wants to remain genuine without directing the client’s decision. Which response BEST reflects person-centered congruence?",
     "opts": [
-      "I think leaving is clearly the healthiest choice.",
-      "Let us make a list of reasons you should stay and reasons you should leave.",
-      "I cannot have any reaction to what you tell me because counseling must be neutral.",
-      "I notice I have reactions as I hear how painful this has been, and I also do not want my view to replace your own process of deciding what fits your values and safety needs."
+      "Tell the client that leaving is clearly the healthiest choice.",
+      "Compare reasons to stay with reasons to leave.",
+      "Explain that counselors should not have personal reactions.",
+      "Share a genuine reaction while making clear the decision remains the client's."
     ],
     "ans": 3,
     "exp": "Congruence involves genuine, appropriate presence. The best response acknowledges the counselor’s humanity while preserving client autonomy and avoiding directive advice.",
@@ -490,10 +490,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "One partner criticizes when feeling ignored; the other withdraws to avoid conflict. The more one criticizes, the more the other withdraws. Which therapist focus is MOST consistent with emotionally focused couples therapy?",
     "opts": [
-      "Determine which partner’s behavior caused the relationship problem.",
-      "Teach the withdrawing partner to win arguments through more forceful communication.",
-      "Help both partners identify the negative interactional cycle and the vulnerable attachment emotions that organize it.",
-      "Assign each partner an individual thought record before discussing the relationship."
+      "Identify which partner caused the relationship problem.",
+      "Teach the withdrawing partner to argue more forcefully.",
+      "Help the couple identify their negative cycle and underlying attachment emotions.",
+      "Assign individual thought records before discussing the relationship."
     ],
     "ans": 2,
     "exp": "Emotionally focused couples therapy conceptualizes distress through attachment-related emotions and recurring negative cycles rather than locating blame in one partner.",
@@ -512,10 +512,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "During group, members give advice to a participant who appears increasingly quiet. The leader notices several members become uncomfortable when emotion rises. Which intervention BEST shifts the group to productive here-and-now process?",
     "opts": [
-      "We should move to the next member because this discussion is uncomfortable.",
-      "Jordan, choose which piece of advice you will follow before we continue.",
-      "Advice is not allowed in this group, so nobody may speak for the next five minutes.",
-      "Let us pause. I notice advice is coming quickly while Jordan has become quieter. What is happening for each of you in the room right now?"
+      "Move to the next member because the discussion feels uncomfortable.",
+      "Ask Jordan to choose which advice to follow.",
+      "Prohibit advice for the rest of the session.",
+      "Pause, name the advice-giving and withdrawal, and invite members to discuss what is happening."
     ],
     "ans": 3,
     "exp": "The leader names an observable process and invites member awareness and interaction. The response protects the participant without imposing a simplistic rule or avoiding the process.",
@@ -556,10 +556,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "After a member discloses a traumatic loss, the group is silent for several seconds. The leader feels anxious about the silence. What should the leader do FIRST?",
     "opts": [
-      "Immediately ask a new member to share a similar experience.",
-      "Allow brief space while attending to the group, then invite members to notice what the disclosure and silence are bringing up.",
+      "Ask another member to share a similar experience immediately.",
+      "Allow a brief pause, observe the group, then invite reflection on the disclosure and silence.",
       "Interpret the silence as resistance to grief work.",
-      "Explain that silence is unhelpful and require verbal responses."
+      "Require verbal responses because silence is unhelpful."
     ],
     "ans": 1,
     "exp": "Silence may reflect reflection, emotion, uncertainty, or disconnection. The leader should tolerate it briefly and use it thoughtfully rather than automatically filling or pathologizing it.",
@@ -665,10 +665,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client with suicidal ideation denies immediate intent but reports escalating urges when alone at night. Which intervention is MOST appropriate as part of ongoing risk management after a focused risk assessment?",
     "opts": [
-      "Obtain a promise that the client will not attempt suicide and end the session.",
-      "Tell the client to avoid thinking about suicide because discussing it increases risk.",
-      "Collaboratively develop a specific safety plan that identifies warning signs, internal coping strategies, supports, professional resources, and steps to reduce access to lethal means when appropriate.",
-      "Require the client to call the counselor before every distressing thought."
+      "Ask the client to promise not to attempt suicide.",
+      "Tell the client not to think about suicide.",
+      "Create a safety plan with warning signs, coping steps, supports, resources, and means-safety steps.",
+      "Require the client to call the counselor before each distressing thought."
     ],
     "ans": 2,
     "exp": "A collaborative safety plan is more specific and actionable than a no-harm promise. It should be informed by the risk assessment, client circumstances, and applicable procedures.",
@@ -687,10 +687,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client becomes visibly agitated in session, is pacing, speaking rapidly, and says, 'I cannot think straight.' There is no immediate evidence of weapon access or intent to harm. Which counselor response is MOST appropriate initially?",
     "opts": [
-      "Ask the client to provide a complete account of every event that led to the agitation.",
-      "Tell the client to leave the office until calm.",
-      "Challenge the client’s thinking errors immediately to restore logic.",
-      "Use a calm tone, reduce stimulation, orient to the present, offer simple choices, and assess safety as the client regains regulation."
+      "Ask for a detailed account of every event that caused the agitation.",
+      "Tell the client to leave until calm.",
+      "Challenge thinking errors immediately.",
+      "Stay calm, reduce stimulation, offer simple choices, and assess safety."
     ],
     "ans": 3,
     "exp": "Early de-escalation emphasizes calm presence, environmental and physiological regulation, simple choices, and safety assessment. Detailed processing and cognitive work can follow when the client is more regulated.",
@@ -709,10 +709,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client begins trauma-focused treatment but becomes detached, confused, and unable to recall the discussion whenever the narrative reaches a particular event. Which treatment adjustment is MOST appropriate?",
     "opts": [
-      "Return to stabilization and grounding, assess readiness and dissociation, and titrate trauma processing within the client’s capacity.",
-      "Increase exposure intensity so the client habituates more quickly.",
-      "Conclude that the client is unwilling to improve and terminate treatment.",
-      "Avoid discussing any trauma-related material for the remainder of counseling."
+      "Return to stabilization, assess dissociation and readiness, and pace trauma work accordingly.",
+      "Increase exposure intensity to speed habituation.",
+      "End treatment because the client is unwilling to improve.",
+      "Avoid all trauma-related discussion for the rest of counseling."
     ],
     "ans": 0,
     "exp": "Trauma work should be paced according to regulation, dissociation, readiness, and safety. The appropriate response is neither forced intensification nor permanent avoidance.",
@@ -731,10 +731,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A bereaved client keeps a deceased parent’s voicemail recordings and says listening to them helps the client feel connected. A family member insists this prevents 'moving on.' Which counselor response is MOST appropriate?",
     "opts": [
-      "Advise deleting the recordings to complete detachment from the deceased.",
-      "Explore the meaning and effect of the practice for the client, including whether it supports or interferes with functioning, within the client’s cultural and personal context.",
-      "Explain that healthy grief requires ending all continuing bonds.",
-      "Tell the family member to decide when the client is ready to stop listening."
+      "Recommend deleting the recordings to support detachment.",
+      "Explore whether listening supports connection or interferes with functioning, in the client's context.",
+      "Explain that healthy grief requires ending continuing bonds.",
+      "Let the family decide when the client should stop listening."
     ],
     "ans": 1,
     "exp": "Contemporary grief work can recognize continuing bonds. The counselor should explore meaning, functioning, and cultural context rather than impose a universal timeline or detachment requirement.",
@@ -819,10 +819,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client plans to ask a supervisor to redistribute several assignments but repeatedly softens the request during counseling practice. The client says, “I guess I could maybe take something off my plate, if that’s okay.” Which counselor intervention BEST demonstrates behavioral rehearsal?",
     "opts": [
-      "Explore the client’s expectation of the supervisor’s reaction and use cognitive restructuring to evaluate whether that expectation is realistic before deciding how to proceed.",
-      "Ask the client to write a concise request between sessions and identify which parts communicate a clear boundary, then review the draft at the next appointment.",
-      "Have the client complete one role-play of the conversation, affirm the effort, and encourage the client to try the request with the supervisor before the next session.",
-      "Model a direct, respectful request, have the client practice the conversation, provide specific feedback on wording and delivery, and repeat the role-play before planning its use at work."
+      "Explore the client's prediction about the supervisor's reaction before planning the request.",
+      "Have the client draft a concise request and review it next session.",
+      "Role-play the request once, affirm the effort, and encourage use at work.",
+      "Model a clear request, have the client practice, give feedback, and repeat the role-play."
     ],
     "ans": 3,
     "exp": "Behavioral rehearsal uses modeled or simulated practice, specific feedback, repeated performance, and planning for generalization to the real situation. The fourth option includes these core elements. Cognitive restructuring and written preparation may support assertiveness work, but they do not provide the same active rehearsal. A single role-play without focused feedback or a chance to refine the behavior offers less skills shaping.",
@@ -863,10 +863,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client in recovery drinks once after four months of abstinence and says, 'I ruined everything, so I might as well keep drinking.' Which counselor response BEST supports relapse prevention?",
     "opts": [
-      "Explain that one use episode proves the recovery plan failed.",
-      "Avoid examining the lapse so the client does not feel ashamed.",
-      "Tell the client to begin the entire recovery process again without discussing what happened.",
-      "Explore the lapse without judgment, identify triggers and protective factors, and revise the plan to reduce the chance that the lapse becomes a sustained return to use."
+      "Explain that one use episode means recovery has failed.",
+      "Avoid discussing the lapse to prevent shame.",
+      "Restart the recovery process without exploring what happened.",
+      "Review the lapse without judgment, identify triggers, and revise the prevention plan."
     ],
     "ans": 3,
     "exp": "Relapse prevention treats a lapse as important information for learning and plan revision. Shame, all-or-nothing thinking, and avoidance can increase risk of escalation.",
@@ -885,10 +885,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client who injects drugs says abstinence feels unrealistic but wants to reduce overdose risk and avoid sharing equipment. Which counselor response is MOST appropriate?",
     "opts": [
-      "Collaboratively address the client’s stated goals, provide or connect the client to evidence-informed risk-reduction resources, and continue exploring readiness for change.",
-      "Refuse to discuss safety unless the client commits to abstinence.",
-      "Tell the client that reducing risk is equivalent to endorsing substance use.",
-      "Focus only on the client’s childhood experiences because practical safety information is outside counseling."
+      "Support the client's safety goals with harm-reduction resources and continued change discussions.",
+      "Refuse safety planning unless the client agrees to abstinence.",
+      "Explain that reducing risk endorses substance use.",
+      "Focus only on childhood experiences rather than practical safety."
     ],
     "ans": 0,
     "exp": "Harm reduction meets clients where they are and supports concrete risk reduction while preserving opportunities for ongoing treatment and change.",
@@ -951,10 +951,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client facing eviction says, 'Everything is falling apart. I do not know how I am getting through each day.' Which counselor question BEST uses a solution-focused coping question?",
     "opts": [
-      "What is wrong with the way you have handled the situation?",
-      "Why have you not solved the housing problem yet?",
-      "Who is to blame for the eviction?",
-      "Given how overwhelming this is, what have you done that has helped you make it through even one difficult day so far?"
+      "What have you done wrong in handling the situation?",
+      "Why have you not solved the housing problem?",
+      "Who is responsible for the eviction?",
+      "What has helped you get through even one difficult day?"
     ],
     "ans": 3,
     "exp": "Coping questions identify survival, resilience, and existing capacities even when the client is in severe distress. They do not deny the seriousness of the situation.",
@@ -1017,10 +1017,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client asks whether the counselor has ever experienced panic attacks. The counselor believes a brief answer could reduce isolation but is unsure. What should guide the decision to disclose?",
     "opts": [
-      "Whether the disclosure would meet the counselor’s own need to be understood.",
-      "Whether the client insists on receiving a detailed personal history.",
-      "Whether a brief, purposeful disclosure is likely to serve the client’s goals, preserve boundaries, and be followed by a return to the client’s experience.",
-      "Whether the counselor can guarantee the disclosure will make the client feel better."
+      "Whether disclosure meets the counselor's need to be understood.",
+      "Whether the client requests a detailed personal history.",
+      "Whether a brief disclosure may help the client while preserving boundaries and focus.",
+      "Whether the counselor can guarantee the client will feel better."
     ],
     "ans": 2,
     "exp": "Intentional self-disclosure should be brief, clinically purposeful, boundary-aware, and centered on likely benefit to the client rather than the counselor’s needs.",
@@ -1039,10 +1039,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A counselor plans to provide psychoeducation about anxiety to a client who prefers learning through stories and family discussion rather than written worksheets. Which approach is MOST appropriate?",
     "opts": [
-      "Use the standard worksheet because consistent delivery is more important than client preference.",
-      "Provide all available information at once so the client has complete knowledge.",
-      "Avoid psychoeducation because cultural preferences make it impossible.",
-      "Ask how the client prefers to learn, connect information to the client’s experience, check understanding, and adapt the format when feasible."
+      "Use the standard worksheet regardless of the client's learning preference.",
+      "Provide all available information in one session.",
+      "Avoid psychoeducation because preferences differ.",
+      "Ask how the client prefers to learn, connect information to experience, and check understanding."
     ],
     "ans": 3,
     "exp": "Effective psychoeducation is collaborative, understandable, and responsive to the client’s preferences, language, culture, and readiness. Adaptation does not require abandoning accuracy.",
@@ -1083,10 +1083,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client presents with social anxiety, strong cultural concerns about bringing shame to family, and a wish to participate more fully in school. The counselor is considering exposure-based work. Which plan BEST reflects an integrative, client-centered intervention approach?",
     "opts": [
-      "Begin exposure exercises immediately because social anxiety has a standard treatment.",
-      "Collaboratively develop a formulation that includes anxiety, family and cultural meanings, strengths, safety, goals, and readiness; then tailor exposure and other supports accordingly.",
-      "Avoid discussing family or culture so the intervention remains objective.",
-      "Use only supportive counseling because structured interventions are culturally insensitive."
+      "Begin exposure immediately because social anxiety has a standard treatment.",
+      "Develop a formulation with the client that considers culture, strengths, safety, goals, and readiness before tailoring exposure.",
+      "Avoid family and cultural context to remain objective.",
+      "Use supportive counseling only because structured interventions are culturally insensitive."
     ],
     "ans": 1,
     "exp": "Appropriate intervention selection integrates evidence, client goals, culture and context, strengths, readiness, risk, and the counselor’s competence. It avoids both rigid standardization and unsupported avoidance of structured care.",
