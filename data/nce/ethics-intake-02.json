@@ -169,10 +169,10 @@
       "Report immediately based only on the secondhand account, without clarifying possible danger or legal requirements.",
       "Take no action unless the client personally witnesses the neglect, because secondhand information cannot trigger a reporting duty.",
       "Ask the client to investigate the neighbor's caregiving before the counselor considers any reporting obligation.",
-      "Clarify relevant facts and promptly consult applicable law, policy, or a reporting resource."
+      "Promptly consult applicable reporting law and policy, assess immediate danger, and make a report if the reasonable-suspicion threshold is met, even when information is secondhand."
     ],
     "ans": 3,
-    "exp": "When the reporting obligation is uncertain, the counselor should obtain relevant information within the clinical context and promptly consult applicable law, policy, or authorized resources. This avoids both delay and unsupported assumptions.",
+    "exp": "Reporting thresholds vary by jurisdiction, and a report may be required based on reasonable suspicion rather than firsthand observation or proof. The counselor should promptly follow applicable law and policy, assess immediate danger, and avoid delaying a required report while attempting to investigate independently.",
     "status": "approved"
   },
   {
@@ -540,13 +540,13 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A client with worsening eating-disorder symptoms declines the counselor's recommendation for urgent medical evaluation. The client appears able to understand the recommendation and consequences, and no immediate emergency threshold is apparent. What should the counselor do NEXT?",
     "opts": [
-      "Document the discussion, reassess risk and capacity, explore barriers, and plan safety follow-up.",
+      "Document the informed refusal, reassess medical risk and decision-making capacity as indicated, explore barriers, and plan safety follow-up.",
       "End counseling immediately because the client declined the recommendation.",
       "Force the client to obtain medical care despite no emergency authority or threshold.",
       "Avoid documenting the refusal because it could harm the therapeutic relationship."
     ],
     "ans": 0,
-    "exp": "When a capable client declines a recommendation and no emergency authority applies, the counselor should document informed refusal, reassess risk, address barriers, consider alternatives, and continue appropriate care and safety planning.",
+    "exp": "When a client with decision-making capacity declines a recommendation and no emergency authority applies, the counselor should document the discussion and informed refusal, reassess risk, explore barriers and alternatives, and continue appropriate care and safety planning.",
     "status": "approved"
   },
   {
