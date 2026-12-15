@@ -536,10 +536,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says conflict with a roommate is constant. Which question BEST seeks an exception in solution-focused brief therapy?",
     "opts": [
-      "Why is your roommate so difficult?",
-      "When was there a time, even briefly, when the conflict was less intense, and what was different then?",
-      "What childhood event caused you to choose this roommate?",
-      "Would you agree that the relationship is unhealthy?"
+      "Why does your roommate make conflict so difficult?",
+      "When has the conflict been less intense, and what was different then?",
+      "What earlier experiences might explain your choice of roommate?",
+      "Would you describe the relationship as unhealthy overall?"
     ],
     "ans": 1,
     "exp": "Exception questions identify times when the problem is absent or less severe and explore behaviors or conditions that can be built upon.",
@@ -557,10 +557,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client rates confidence about job interviewing as 4 on a 0-to-10 scale. Which follow-up BEST reflects solution-focused scaling?",
     "opts": [
-      "Why is your confidence not a 10?",
-      "What keeps it from being a 0, and what would a move from 4 to 5 look like?",
-      "You should practice interviews until you feel fully confident.",
-      "Does the number mean you have social anxiety disorder?"
+      "What keeps your confidence from being lower, and what would a move to five look like?",
+      "Why have you not reached a higher confidence score yet?",
+      "Practice interviews until you feel completely confident.",
+      "Does this score suggest that you have social anxiety?"
     ],
     "ans": 1,
     "exp": "Solution-focused scaling explores existing strengths and concrete indicators of a small, achievable improvement.",
@@ -578,10 +578,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A counselor asks, 'When does Anxiety try to take control of your day, and what helps you push back?' Which narrative practice is illustrated?",
     "opts": [
-      "Externalizing the problem",
-      "Interpretation",
-      "Flooding",
-      "Classical conditioning"
+      "Explore how the problem influences the client's choices and daily life.",
+      "Interpret the client's anxiety as an unconscious wish.",
+      "Expose the client to feared situations until anxiety declines.",
+      "Pair relaxation with the trigger to reduce the response."
     ],
     "ans": 0,
     "exp": "Externalizing separates the person from the problem, allowing the client to examine the problem's influence without defining the client by it.",
@@ -599,10 +599,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client describes a dominant story of being a failure. Which counselor question BEST seeks a unique outcome in narrative therapy?",
     "opts": [
-      "What evidence proves you have always failed?",
-      "Can you recall a recent time when you acted in a way that did not fit the failure story?",
-      "Why do you insist on negative thinking?",
-      "Would it help to avoid situations where failure is possible?"
+      "What experiences confirm that you have always been unsuccessful?",
+      "Can you recall a recent action that did not fit the failure story?",
+      "Why do you continue to describe yourself so negatively?",
+      "Would avoiding difficult situations help prevent further failure?"
     ],
     "ans": 1,
     "exp": "A unique-outcome question identifies an experience that does not fit the problem-saturated narrative and can support development of an alternative story.",
@@ -704,10 +704,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A counselor notices unusually strong protectiveness toward a client whose experiences resemble the counselor's own history. What is the MOST appropriate response?",
     "opts": [
-      "Ignore the reaction because it proves empathy.",
-      "Monitor the reaction, seek supervision or consultation as needed, and prevent it from distorting treatment.",
-      "Disclose the counselor's entire personal history to the client.",
-      "Transfer all decisions to the client without clinical discussion."
+      "Assume the reaction reflects empathy and requires no further attention.",
+      "Monitor the reaction and seek supervision to protect treatment objectivity.",
+      "Share personal history to explain the counselor's strong reaction.",
+      "Let the client make all clinical decisions without guidance."
     ],
     "ans": 1,
     "exp": "Strong counselor reactions can affect objectivity. Reflection, supervision, consultation, and appropriate boundaries help protect the client and treatment.",
@@ -725,10 +725,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "In a counseling group, one member describes fear of disappointing family, and another mentions a similar fear of failing as a parent. Which leader intervention BEST demonstrates linking?",
     "opts": [
-      "Ask both members to stop comparing experiences.",
-      "Point out the shared theme and invite them to respond directly to one another.",
-      "Interpret both members as dependent.",
-      "Move immediately to a new topic."
+      "Ask members to avoid comparing their family experiences.",
+      "Highlight the shared concern and invite the members to respond to each other.",
+      "Explain that both members show the same dependency pattern.",
+      "Change topics before the group begins comparing experiences."
     ],
     "ans": 1,
     "exp": "Linking connects members around shared themes and shifts interaction from leader-centered discussion to member-to-member engagement.",
@@ -746,10 +746,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A group member pressures another member to disclose trauma details and criticizes the member for declining. What should the group leader do FIRST?",
     "opts": [
-      "Allow the exchange because conflict always promotes growth.",
-      "Block the coercive behavior, protect the member's boundaries, and then process the group's reaction as appropriate.",
-      "Ask the targeted member to disclose for group cohesion.",
-      "Remove the targeted member from the group without discussion."
+      "Allow the disagreement because confrontation promotes group growth.",
+      "Stop the pressure, protect the member's choice, and address the group process.",
+      "Ask the member to disclose more to strengthen group cohesion.",
+      "Remove the member who declined to share from the group."
     ],
     "ans": 1,
     "exp": "Blocking stops harmful or counterproductive behavior and protects group safety before further processing occurs.",
@@ -767,10 +767,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A group member frequently gives long, detailed stories and leaves little time for others. Which leader response is MOST appropriate?",
     "opts": [
-      "Publicly shame the member for taking too much time.",
-      "Allow the member to use the full session to avoid interruption.",
-      "Respectfully interrupt, reflect a central theme, and invite other members to respond to that theme.",
-      "Ask the group to vote the member out."
+      "Tell the member publicly that the stories are taking too much time.",
+      "Allow the member to continue so the person feels fully heard.",
+      "Summarize the central theme and invite other members to respond.",
+      "Ask the group to decide whether the member should remain."
     ],
     "ans": 2,
     "exp": "The leader can protect group process while validating the member by respectfully focusing the material and inviting member-to-member interaction.",
@@ -935,10 +935,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client with elevated but not imminent suicide risk agrees to collaborative safety planning. Which component is MOST appropriate to include?",
     "opts": [
-      "Warning signs, internal coping strategies, supportive contacts, professional or emergency resources, and steps to reduce access to lethal means as appropriate.",
-      "A promise that the client will never have suicidal thoughts again.",
-      "Only the counselor's personal phone number, without other resources.",
-      "A requirement that the client handle all future crises alone."
+      "Include warning signs, coping steps, supports, emergency contacts, and means-safety steps.",
+      "Ask the client to promise not to experience suicidal thoughts again.",
+      "List only the counselor's phone number for future crises.",
+      "Require the client to manage future crises without outside help."
     ],
     "ans": 0,
     "exp": "A collaborative safety plan identifies warning signs, coping steps, social and professional supports, emergency options, and appropriate means-safety measures.",
@@ -956,10 +956,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client leaving military service wants to identify capabilities that may apply to civilian roles. Which counseling intervention is MOST appropriate?",
     "opts": [
-      "Conduct a skills analysis that connects demonstrated abilities with interests, values, occupational information, and the client's goals.",
-      "Tell the client to choose the highest-paying occupation.",
-      "Avoid discussing prior experience because it is not relevant to civilian work.",
-      "Select a career based only on a personality label."
+      "Connect demonstrated skills with interests, values, occupational information, and client goals.",
+      "Recommend the occupation with the highest available salary.",
+      "Set aside military experience because it does not transfer to civilian work.",
+      "Choose a career based only on a personality assessment."
     ],
     "ans": 0,
     "exp": "Career counseling can integrate transferable skills with the client's interests, values, goals, and reliable occupational information.",
@@ -977,10 +977,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client is choosing between a stable job that offers financial security and a lower-paying training program aligned with long-term interests. Which counselor response BEST supports ethical career decision-making?",
     "opts": [
-      "Choose the stable job because counselors should prioritize income.",
-      "Help the client clarify values, examine relevant information and constraints, and make a self-directed informed decision.",
-      "Tell the client to ignore family and financial considerations.",
-      "Delay all discussion until the client can make a risk-free choice."
+      "Recommend the stable job because financial security should come first.",
+      "Clarify values, review constraints, and support an informed client decision.",
+      "Encourage the client to disregard family and financial responsibilities.",
+      "Wait until the client can identify a risk-free option."
     ],
     "ans": 1,
     "exp": "The counselor supports informed self-determination by helping the client clarify values, gather relevant information, consider constraints, and make the decision.",
@@ -998,10 +998,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A school counselor consults with a teacher about a student's classroom behavior. Which action BEST establishes an effective consultation relationship?",
     "opts": [
-      "Clarify the consultation question, roles, limits of confidentiality, desired outcomes, and how progress will be reviewed.",
-      "Assume the teacher will implement any suggestion without discussion.",
-      "Share unrelated student information to give the teacher more context.",
-      "Take over classroom discipline responsibilities indefinitely."
+      "Clarify the concern, roles, confidentiality limits, goals, and follow-up plan.",
+      "Assume the teacher will use every recommendation without further discussion.",
+      "Share unrelated student details to provide a complete picture.",
+      "Take responsibility for managing the teacher's classroom indefinitely."
     ],
     "ans": 0,
     "exp": "Effective consultation begins with a clear, collaborative agreement about the problem, roles, confidentiality limits, goals, and follow-up.",
@@ -1019,10 +1019,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'I do not think you understand me, and I leave sessions feeling worse.' What should the counselor do NEXT?",
     "opts": [
-      "Defend the current approach because the counselor has more training.",
-      "Invite specific feedback, acknowledge the possible rupture, explore the client's experience, and collaboratively reconsider goals or approach.",
-      "Tell the client that discomfort proves the counseling is working.",
-      "End treatment immediately without discussing alternatives."
+      "Defend the current approach because the counselor has specialized training.",
+      "Invite feedback, acknowledge the rupture, and reconsider goals and approach together.",
+      "Explain that feeling worse is necessary for therapeutic progress.",
+      "End counseling immediately without discussing other options."
     ],
     "ans": 1,
     "exp": "Client feedback can identify a rupture or mismatch. A collaborative response acknowledges the concern, seeks understanding, and adjusts care or refers when indicated.",
@@ -1040,10 +1040,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A counselor proposes a new intervention that has potential benefits and foreseeable emotional discomfort. What should occur before implementing it?",
     "opts": [
-      "Explain the relevant purpose, process, potential benefits and risks, alternatives, and the client's opportunity to ask questions and choose whether to proceed.",
-      "Begin the intervention without discussion because it is evidence based.",
-      "Tell the client that discomfort is unavoidable and consent is unnecessary.",
-      "Ask the client to sign a form without explaining its contents."
+      "Explain the intervention, risks, benefits, alternatives, and the client's right to decide.",
+      "Begin because evidence-based interventions do not require further discussion.",
+      "Tell the client that discomfort is unavoidable and consent is optional.",
+      "Request a signature without reviewing the information with the client."
     ],
     "ans": 0,
     "exp": "Informed consent is an ongoing process. Before a material change in treatment, the counselor should provide understandable information and support the client's voluntary decision-making.",
