@@ -744,13 +744,13 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client reports a sudden onset of sexual-function changes after beginning a new medication. The client is distressed and assumes the problem is entirely psychological. What should the counselor do FIRST?",
     "opts": [
-      "Begin exposure-based treatment without discussing medical factors",
-      "Assume the concern is caused by relationship dissatisfaction",
-      "Explore psychosocial factors while encouraging appropriate medical or prescribing-provider consultation about possible medication effects",
-      "Tell the client to stop prescribed medication immediately"
+      "Explore relationship context and performance anxiety first, reserving medication consultation for symptoms that continue after psychosocial intervention.",
+      "Explain that medication may contribute and recommend discussing a possible dose change with the prescriber, postponing exploration of other factors until the medication is reviewed.",
+      "Assess the timing of symptoms, medication changes, health factors, and psychosocial context while encouraging consultation with the prescribing provider and avoiding assumptions about the cause.",
+      "Recommend pausing sexual activity until the medication course is completed, then reassess whether the concern has resolved."
     ],
     "ans": 2,
-    "exp": "Sexual-function concerns can involve medical, medication, relational, psychological, and cultural factors. Counselors should stay within scope and support appropriate medical consultation rather than assuming one cause.",
+    "exp": "A sudden change after starting a medication warrants assessment of the timeline and other relevant medical and psychosocial factors. The counselor should not assume the cause, recommend medication changes, or delay appropriate consultation. Encourage the client to discuss possible adverse effects with the prescribing provider while continuing a scope-appropriate psychosocial assessment.",
     "status": "approved"
   },
   {
