@@ -564,7 +564,7 @@
     ],
     "q": "A client has not improved after a reasonable treatment trial, and the counselor determines a specialized service is needed. What is the MOST appropriate next step?",
     "opts": [
-      "Discuss the concern with the client, offer an appropriate referral or coordination plan, and support continuity of care",
+      "Discuss the concern, offer referral or care coordination, and plan for continuity of services",
       "Continue the same intervention indefinitely to avoid upsetting the client",
       "Terminate by voicemail without discussing alternatives",
       "Tell the client the lack of improvement proves unwillingness to change"
@@ -589,7 +589,7 @@
     ],
     "q": "A client who owns a repair business offers to fix the counselor's car in exchange for several sessions because the client has temporarily lost insurance. What should the counselor do FIRST?",
     "opts": [
-      "Evaluate the request for exploitation risk, power differences, client need, alternatives, cultural and community context, and applicable policy before deciding",
+      "Assess exploitation risk, power differences, client needs, alternatives, cultural context, and applicable policy before deciding",
       "Accept immediately because the client proposed the arrangement",
       "Reject the request without considering whether a sliding fee or referral could help",
       "Allow the arrangement but avoid documenting it to preserve privacy"
@@ -615,7 +615,7 @@
     ],
     "q": "A clinical supervisor learns that a supervisee is using an intervention beyond the supervisee's training with a high-risk client. What should the supervisor do FIRST?",
     "opts": [
-      "Intervene to protect client welfare, assess the situation, provide corrective supervision, and arrange additional support or transfer of care as needed",
+      "Protect the client, assess the concern, correct the practice, and arrange support or transfer if needed",
       "Wait until the end of the supervision term to avoid embarrassing the supervisee",
       "Assume the supervisee's informed-consent form resolves competence concerns",
       "Discuss the supervisee's error with unrelated clients as a teaching example"
@@ -693,7 +693,7 @@
     ],
     "q": "A client reports suicidal thoughts and says, “I have thought about how I might do it.” What should the counselor assess NEXT?",
     "opts": [
-      "Plan specificity, intent, access to means, timeframe, prior behavior, protective factors, supports, and need for a higher level of care",
+      "Assess plan, intent, access to means, timeframe, history, protective factors, and need for higher care",
       "Only whether the client can promise not to attempt suicide",
       "Whether the client is willing to discuss childhood experiences",
       "The client's preferred counseling theory before asking additional safety questions"
@@ -847,7 +847,7 @@
     ],
     "q": "Which evidence BEST supports test-retest reliability for an assessment instrument?",
     "opts": [
-      "The same instrument produces similar scores for the same group across two administrations when the construct is expected to be stable",
+      "Similar scores across two administrations when the measured trait is expected to remain stable",
       "Two raters agree on categorical interview ratings",
       "Items on a single administration correlate with one another",
       "Scores predict a future outcome"
@@ -1044,7 +1044,7 @@
     ],
     "q": "A counselor wants collateral information from a client's psychiatrist because medication changes may affect assessment. What should the counselor do FIRST?",
     "opts": [
-      "Discuss the purpose and scope with the client and obtain appropriate authorization before purposeful coordination, unless an applicable exception applies",
+      "Clarify the purpose and obtain client authorization before coordinating, unless an exception applies",
       "Contact the psychiatrist because health professionals automatically share all records",
       "Ask the client's family to provide the psychiatrist's records",
       "Avoid coordination even if it would materially improve safety and care"
@@ -1150,7 +1150,7 @@
     ],
     "q": "A client scores above the cutoff on a brief depression screening instrument. What should the counselor do NEXT?",
     "opts": [
-      "Use the result as one data point and conduct a fuller clinical assessment of symptoms, functioning, safety, context, and differential considerations",
+      "Treat the score as one data point and assess symptoms, functioning, safety, context, and alternatives",
       "Diagnose major depressive disorder solely from the screening score",
       "Discard the result because screeners are never useful",
       "Begin medication management without additional assessment"
