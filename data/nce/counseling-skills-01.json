@@ -11,10 +11,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'Since the layoff, I feel useless, and at home everyone acts as though I should already be over it.' Which response BEST demonstrates accurate empathy?",
     "opts": [
-      "Many people lose jobs, so you should try not to take it personally.",
-      "It sounds as though the layoff affected your sense of worth, and feeling misunderstood at home makes the loss heavier.",
-      "Your family is probably trying to motivate you.",
-      "What job-search steps have you completed this week?"
+      "Many people lose jobs; focusing on the future may help you move forward.",
+      "The layoff has shaken your sense of worth, and feeling misunderstood at home adds to the hurt.",
+      "Your family may be trying to encourage you in the way they know.",
+      "What has been most difficult about looking for work since the layoff?"
     ],
     "ans": 1,
     "exp": "Accurate empathy reflects the client's emotional experience and personal meaning without minimizing, advising, or defending others.",
@@ -32,10 +32,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'I applied to three programs, but each rejection makes me wonder whether I should give up.' Which counselor response is the BEST paraphrase?",
     "opts": [
-      "You sound discouraged and hurt.",
-      "You have made several efforts, and the rejections are causing you to question whether continuing is worthwhile.",
-      "You should apply to more programs before deciding.",
-      "What did the rejection letters say?"
+      "You sound discouraged by the repeated rejections.",
+      "You have made several attempts, and the setbacks have you questioning whether to continue.",
+      "Would applying to more programs help you feel more hopeful?",
+      "What feedback, if any, have the programs provided?"
     ],
     "ans": 1,
     "exp": "A paraphrase restates the central content and meaning of the client's message concisely. A reflection of feeling would focus primarily on emotion.",
@@ -53,10 +53,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client states, 'I keep agreeing to extra work even though I am exhausted, and then I resent everyone.' Which response BEST reflects feeling?",
     "opts": [
-      "You are saying yes to more work than you can manage.",
-      "You seem torn between wanting to help and feeling frustrated when your own limits are ignored.",
-      "Have you tried using a calendar?",
-      "Your coworkers may not realize how much you are doing."
+      "You are taking on more work than you can manage.",
+      "You want to be helpful, but resentment builds when your own limits are overlooked.",
+      "Would a planning tool help you manage the extra assignments?",
+      "Your coworkers may not understand how much you have taken on."
     ],
     "ans": 1,
     "exp": "A reflection of feeling identifies the emotional experience embedded in the client's statement while remaining tentative and client-centered.",
@@ -116,10 +116,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client becomes quiet whenever the counselor asks about anger and then changes the subject. Which use of immediacy is MOST appropriate?",
     "opts": [
-      "I notice that when anger comes up, it seems harder for us to stay with the topic. What is that experience like for you right now?",
-      "It sounds as though anger may be connected to something you are not ready to acknowledge",
-      "Would it be easier to discuss the anger after we have explored your family history?",
-      "What happened in childhood that taught you to avoid anger?"
+      "I notice anger is harder to discuss when it comes up between us. What do you notice?",
+      "It may feel difficult to put your anger into words right now.",
+      "Would another topic feel safer to explore before returning to anger?",
+      "What do you remember learning about expressing anger in your family?"
     ],
     "ans": 0,
     "exp": "Immediacy respectfully addresses what is happening in the counseling relationship or present interaction and invites the client's perspective.",
@@ -137,10 +137,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "After a client says, 'I never told anyone that before,' the client begins to cry and looks down. What is the BEST initial counselor response?",
     "opts": [
-      "Ask a new question to reduce discomfort.",
-      "Offer a brief, supportive presence and allow silence while monitoring the client's cues.",
-      "Immediately interpret the tears as unresolved grief.",
-      "Tell the client to stop crying so the session can continue."
+      "Would you like to tell me what the tears mean?",
+      "I can stay with you; we do not have to rush this moment.",
+      "Do the tears seem connected to something from earlier in your life?",
+      "Let's move to another topic so you can regain composure."
     ],
     "ans": 1,
     "exp": "Purposeful silence can communicate presence and allow emotional processing. The counselor should remain attentive rather than rushing to fill the space.",
@@ -158,10 +158,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "Near the end of a session, a client has discussed conflict with a partner, fear of abandonment, and a wish to communicate more directly. What is the BEST use of summarization?",
     "opts": [
-      "You should decide whether to stay in the relationship.",
-      "Your partner is clearly causing the problem.",
-      "You have described feeling afraid of losing the relationship, withdrawing during conflict, and wanting to try a more direct way of communicating. What feels most important to carry into the week?",
-      "Why do you think you fear abandonment?"
+      "Would you like to decide whether this relationship is worth continuing?",
+      "Your partner's behavior seems to be the main source of the conflict.",
+      "You have described fear of loss, withdrawing during conflict, and wanting more direct communication. What stands out?",
+      "What earlier experiences might explain your fear of abandonment?"
     ],
     "ans": 2,
     "exp": "A summary organizes key themes and can help the client identify a next step while preserving collaboration.",
@@ -179,10 +179,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'Drinking helps me relax after work, but I hate missing my children's activities.' Which response is the BEST double-sided reflection?",
     "opts": [
-      "You need to stop drinking before your family gives up on you.",
-      "Part of you values the relief alcohol provides, and another part is troubled by what it costs you with your children.",
-      "Why continue drinking if you know it is harmful?",
-      "You are clearly ready to enter treatment today."
+      "Your drinking is putting your relationship with your children at risk.",
+      "Alcohol gives you relief, while missing time with your children concerns you.",
+      "What makes it difficult to stop drinking after work?",
+      "It sounds like you are ready to enter treatment now."
     ],
     "ans": 1,
     "exp": "A double-sided reflection acknowledges both sustain talk and change talk without argument, judgment, or premature direction.",
@@ -200,10 +200,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client referred by an employer says, 'I do not think I need counseling, and I am only here because I was told to come.' What is the MOST appropriate motivational interviewing response?",
     "opts": [
-      "You must admit there is a problem before we can continue.",
-      "It sounds like this was not your choice. What, if anything, would make this time useful for you?",
-      "Your employer is probably right about you.",
-      "Let me explain why you are in denial."
+      "Before we continue, can you acknowledge that counseling is necessary?",
+      "It sounds like attending was not your choice. What might make this time useful?",
+      "Your employer may have noticed concerns that are difficult for you to see.",
+      "Could we explore what led your employer to recommend counseling?"
     ],
     "ans": 1,
     "exp": "Motivational interviewing emphasizes autonomy, accurate reflection, and collaboration rather than confrontation or labeling.",
@@ -221,10 +221,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client is considering reducing cannabis use but is uncertain about making a change. Which question is MOST likely to evoke change talk?",
     "opts": [
-      "Why have you failed to stop before?",
-      "What are the best things about continuing exactly as you are?",
-      "If you decided to make one small change, what benefit might matter most to you?",
-      "Would you agree that cannabis is ruining your life?"
+      "What has made it difficult for you to stop using cannabis?",
+      "What do you enjoy most about continuing your current pattern?",
+      "If you made one small change, what benefit might matter most to you?",
+      "Would you agree that cannabis is causing serious problems in your life?"
     ],
     "ans": 2,
     "exp": "The question invites the client to articulate personally meaningful reasons and possibilities for change without imposing a conclusion.",
@@ -242,10 +242,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'I have tried to manage my anxiety before, and nothing worked.' Which counselor response BEST supports self-efficacy in motivational interviewing?",
     "opts": [
-      "That is not true; you can do anything if you try hard enough.",
-      "What did you learn from the times you made even a small improvement, and what strengths helped then?",
-      "You should stop talking about past failures.",
-      "Your anxiety will improve once you follow my instructions."
+      "Past attempts show that you have not found the right approach yet.",
+      "What helped during times of even slight improvement, and what strengths did you use?",
+      "Would it help to focus on what you can control now?",
+      "Following a structured plan may help you manage anxiety more effectively."
     ],
     "ans": 1,
     "exp": "Supporting self-efficacy includes helping the client identify prior successes, strengths, and realistic sources of confidence.",
@@ -284,10 +284,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client believes, 'If I ask a question in class, everyone will notice that I am stupid.' After identifying the prediction, which next step is MOST consistent with a behavioral experiment?",
     "opts": [
-      "Ask the client to repeat a positive affirmation until the belief disappears.",
-      "Collaboratively plan a low-risk question, identify what would count as evidence, and review the outcome afterward.",
-      "Tell the client the thought is irrational and should be ignored.",
-      "Avoid class participation until confidence improves."
+      "Ask the client to repeat a positive statement before each class.",
+      "Plan a low-risk question, identify the prediction, and review what actually happens.",
+      "Explain why the prediction is irrational and encourage the client to dismiss it.",
+      "Wait until the client feels confident before trying to participate."
     ],
     "ans": 1,
     "exp": "A behavioral experiment tests a specific prediction through planned action and later review of observable results.",
@@ -305,10 +305,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "Which intervention BEST distinguishes cognitive restructuring from thought suppression?",
     "opts": [
-      "Teaching the client to eliminate unwanted thoughts immediately.",
-      "Helping the client examine a thought's accuracy and usefulness, then develop a more balanced alternative.",
-      "Encouraging the client to distract from every distressing thought.",
-      "Asking the client to avoid situations that trigger negative thinking."
+      "Teach the client to stop unwanted thoughts as soon as they appear.",
+      "Examine the thought's evidence and usefulness, then develop a balanced alternative.",
+      "Encourage distraction whenever a distressing thought occurs.",
+      "Avoid situations that tend to trigger negative thinking."
     ],
     "ans": 1,
     "exp": "Cognitive restructuring evaluates and modifies unhelpful cognitions; it does not require eliminating thoughts or avoiding triggers.",
@@ -326,10 +326,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client says, 'I must be liked by everyone, and it is awful when anyone disapproves of me.' Which REBT intervention is MOST consistent with the approach?",
     "opts": [
-      "Explore and dispute the rigid demand, catastrophizing, and global self-rating while developing flexible preferences.",
-      "Encourage the client to seek approval from more people.",
-      "Interpret the statement only as a transference reaction.",
-      "Avoid discussing beliefs because emotions should be accepted without examination."
+      "Identify rigid demands and catastrophizing, then practice more flexible beliefs.",
+      "Encourage the client to seek approval from people who matter most.",
+      "Explore whether the belief reflects a pattern in the counseling relationship.",
+      "Accept the belief without examining how it affects the client's emotions."
     ],
     "ans": 0,
     "exp": "REBT targets rigid demands, catastrophizing, and other irrational beliefs through active disputation and development of more flexible beliefs.",
@@ -368,10 +368,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A client feels anxious about reconnecting with friends but identifies friendship as an important value. Which ACT-consistent intervention is BEST?",
     "opts": [
-      "Wait until anxiety disappears before taking action.",
-      "Help the client choose a small, values-consistent step while making room for the anxiety that may be present.",
-      "Challenge the client to prove the anxiety is irrational.",
-      "Tell the client that values are less important than symptom elimination."
+      "Wait until anxiety is gone before reconnecting with friends.",
+      "Choose a small step toward friendship while allowing anxiety to be present.",
+      "Challenge the thought until the client no longer feels anxious.",
+      "Prioritize symptom reduction before discussing personal values."
     ],
     "ans": 1,
     "exp": "ACT emphasizes values-guided action and willingness to experience difficult internal events rather than requiring symptoms to disappear first.",
@@ -389,10 +389,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A depressed client has stopped hobbies, avoids friends, and spends most days in bed. Which intervention has the MOST direct behavioral-activation focus?",
     "opts": [
-      "Develop a gradual schedule of meaningful, manageable activities and monitor mood and follow-through.",
-      "Encourage the client to wait for motivation before acting.",
-      "Interpret withdrawal only as unconscious resistance.",
-      "Ask the client to avoid all difficult emotions."
+      "Schedule manageable, meaningful activities and track mood and participation.",
+      "Wait for motivation to return before planning activities.",
+      "Explore whether withdrawal reflects unconscious resistance to change.",
+      "Encourage the client to avoid situations that bring up difficult feelings."
     ],
     "ans": 0,
     "exp": "Behavioral activation increases engagement with valued or reinforcing activities through realistic, planned steps rather than waiting for mood to improve first.",
@@ -494,10 +494,10 @@
     "nce2027Focus": "Provision of Counseling Interventions",
     "q": "A counselor is helping a residential program implement a token economy. Which plan is MOST likely to be effective and ethical?",
     "opts": [
-      "Define observable target behaviors, establish clear earning and exchange rules, use consistent reinforcement, and monitor effects.",
-      "Award tokens whenever staff feel a resident is trying hard.",
-      "Change the rules daily so residents remain surprised.",
-      "Remove essential services when residents do not earn tokens."
+      "Define target behaviors, clear token rules, consistent rewards, and review procedures.",
+      "Give tokens whenever staff believe residents are making an effort.",
+      "Change reinforcement rules often to maintain residents' attention.",
+      "Withhold basic services when residents do not earn enough tokens."
     ],
     "ans": 0,
     "exp": "A token economy requires clear observable behaviors, consistent contingencies, meaningful reinforcers, and ongoing monitoring. Basic rights and essential care should not be used as contingencies.",
