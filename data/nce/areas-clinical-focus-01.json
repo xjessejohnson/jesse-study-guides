@@ -294,10 +294,10 @@
     ],
     "q": "During intake, a client says, 'Sometimes I wish I would not wake up,' but denies a current plan or intent. What should the counselor do FIRST?",
     "opts": [
-      "Assume there is no risk because the client denied intent",
-      "Complete a focused suicide-risk assessment that includes ideation, plan, intent, means, protective factors, and level-of-care needs",
-      "Immediately end the session because discussing suicide increases risk",
-      "Promise confidentiality before asking additional questions"
+      "Accept the denial of intent and continue the routine intake.",
+      "Complete a focused suicide-risk assessment, including intent, access to means, protective factors, and safety needs.",
+      "Arrange hospitalization solely because the client expressed a passive death wish.",
+      "Promise privacy before clarifying any safety-related limits."
     ],
     "ans": 1,
     "exp": "Passive death wishes warrant a focused, documented risk assessment. The appropriate response is based on the full risk picture, including protective factors and need for a higher level of care.",
@@ -599,10 +599,10 @@
     ],
     "q": "A client with restrictive eating reports fainting, chest palpitations, and rapid recent weight loss. Which action is MOST appropriate?",
     "opts": [
-      "Assess immediate medical risk and arrange an appropriate urgent medical evaluation or higher level of care",
-      "Begin collaborative meal planning and arrange routine medical follow-up",
-      "Explore body-image beliefs and monitor symptoms before determining medical urgency",
-      "Coordinate outpatient nutrition counseling while continuing the current level of care"
+      "Assess medical stability and arrange urgent evaluation or a higher level of care.",
+      "Begin meal planning and schedule a routine medical appointment.",
+      "Explore body-image concerns before deciding whether medical care is needed.",
+      "Continue outpatient counseling while monitoring the reported symptoms."
     ],
     "ans": 0,
     "exp": "Fainting, palpitations, and rapid weight loss may signal medical instability. Safety and appropriate medical evaluation or level-of-care assessment take priority.",
@@ -739,10 +739,10 @@
     ],
     "q": "An adolescent reveals recent cutting and says, 'It helps me stop feeling numb.' The adolescent denies wanting to die. What should the counselor do FIRST?",
     "opts": [
-      "Conduct a focused assessment of self-harm and suicide risk, including intent, lethality, triggers, functions of the behavior, supports, and immediate safety needs",
-      "Explore the function of the cutting first and defer suicide questions unless the adolescent reports intent",
-      "Develop alternative coping strategies and assess suicide risk at the next appointment",
-      "Ask the adolescent to identify a trusted adult before conducting a fuller risk assessment"
+      "Assess self-harm and suicide risk, including intent, lethality, triggers, function, and immediate safety.",
+      "Explore what the cutting accomplishes before asking about suicide risk.",
+      "Develop alternative coping strategies and reassess safety next session.",
+      "Ask the adolescent to identify a trusted adult before assessing risk."
     ],
     "ans": 0,
     "exp": "Nonsuicidal self-injury and suicidal behavior can overlap. The counselor should assess the behavior's function, suicide risk, safety needs, and appropriate supports rather than relying only on a stated denial of intent.",
@@ -824,10 +824,10 @@
     ],
     "q": "A client with chronic pain says previous providers dismissed the pain as 'all in your head.' The client asks for counseling help with sleep, mood, and activity pacing while continuing medical care. Which response BEST reflects an appropriate counseling approach?",
     "opts": [
-      "Validate the client's experience, clarify counseling's role, and coordinate care as authorized with relevant providers",
-      "Tell the client to stop medical treatment because pain is psychological",
-      "Promise that counseling will eliminate all pain",
-      "Avoid discussing the effects of pain on mood or functioning"
+      "Validate the pain experience, clarify counseling's role, and coordinate care with consent.",
+      "Suggest replacing medical care with counseling for pain management.",
+      "Focus on mood while avoiding discussion of physical symptoms.",
+      "Promise that counseling will substantially reduce the client's pain."
     ],
     "ans": 0,
     "exp": "Counseling can address the emotional, behavioral, and functional effects of chronic pain without dismissing the client's physical experience. Authorized coordination can support integrated care.",
@@ -880,10 +880,10 @@
     ],
     "q": "A client from a collectivist family says that supporting parents and younger siblings is central to choosing a career. Which counseling response is MOST appropriate?",
     "opts": [
-      "Explore how family obligations and personal goals fit the client's values and support an informed choice",
-      "Insist that healthy career choices must be independent of family",
-      "Treat family considerations as evidence of pathology",
-      "Avoid discussing culture because career counseling should be culture-free"
+      "Explore family obligations alongside the client's own career values and goals.",
+      "Encourage the client to make career choices without family input.",
+      "Treat family responsibilities as a barrier to healthy development.",
+      "Keep cultural and family values out of career planning."
     ],
     "ans": 0,
     "exp": "Culturally responsive counseling explores the client's own worldview and values rather than imposing an individualistic standard for decision-making.",
@@ -909,10 +909,10 @@
     ],
     "q": "A client reports anxiety and sleep problems after repeated workplace discrimination related to sexual orientation. What is the counselor's MOST appropriate approach?",
     "opts": [
-      "Provide affirming, nonpathologizing care; explore the impact of minority stress, safety, supports, and the client's goals",
-      "Advise the client to conceal identity as the primary treatment goal",
-      "Interpret the anxiety as evidence that sexual orientation is disordered",
-      "Avoid discussing discrimination to remain neutral"
+      "Offer affirming care and explore minority stress, safety, supports, and client goals.",
+      "Focus on identity concealment as the main way to reduce workplace stress.",
+      "Treat the client's sexual orientation as the source of the anxiety.",
+      "Avoid discussing discrimination to remain professionally neutral."
     ],
     "ans": 0,
     "exp": "An affirming approach recognizes the potential impact of minority stress, avoids pathologizing identity, and supports safety, resilience, and client-defined goals.",
@@ -937,10 +937,10 @@
     ],
     "q": "A recently immigrated client reports loneliness, conflict with family members about changing cultural expectations, and worry about language barriers. Which counselor response BEST demonstrates culturally responsive assessment?",
     "opts": [
-      "Explore the client's migration history, cultural meanings, supports, stressors, and goals without assuming a universal acculturation process",
-      "Assume the client must adopt the dominant culture to improve",
-      "Avoid discussing culture because it could make the client uncomfortable",
-      "Diagnose a personality disorder based on family conflict"
+      "Explore migration, cultural meanings, language needs, supports, and current stressors.",
+      "Encourage the client to adopt the dominant culture to ease adjustment.",
+      "Avoid cultural questions until the client raises the topic independently.",
+      "Interpret family conflict as evidence of a personality disorder."
     ],
     "ans": 0,
     "exp": "Culturally responsive assessment considers migration, language, family, social context, and the client's own meanings rather than imposing a uniform expectation about acculturation.",
@@ -1130,10 +1130,10 @@
     ],
     "q": "A client who recently gave birth reports persistent sadness, guilt, severe sleep disruption beyond infant-care demands, and thoughts that the baby might be better off without the client. What should the counselor do FIRST?",
     "opts": [
-      "Conduct an immediate assessment of safety, suicidal thoughts, thoughts of harm, functioning, supports, and level-of-care needs",
-      "Assure the client that all new parents feel this way",
-      "Focus only on sleep hygiene and postpone risk questions",
-      "Tell the client to avoid discussing the thoughts with anyone"
+      "Assess immediate safety, thoughts of harm, functioning, supports, and level-of-care needs.",
+      "Normalize the symptoms as a common part of becoming a parent.",
+      "Address sleep first and revisit safety concerns at a later session.",
+      "Encourage the client to keep these thoughts private for now."
     ],
     "ans": 0,
     "exp": "Statements suggesting possible self-harm or harm-related concerns require prompt, focused assessment of safety, functioning, supports, and appropriate level of care.",
@@ -1186,10 +1186,10 @@
     ],
     "q": "After a community disaster, a displaced client is tearful, overwhelmed, and unsure where to sleep that night. The client is not currently disoriented or suicidal. What is the counselor's MOST appropriate initial focus?",
     "opts": [
-      "Support stabilization, assess immediate needs and safety, connect the client with practical resources, and avoid forcing detailed trauma processing",
-      "Require a complete recounting of the disaster before offering help",
-      "Interpret the client's distress as evidence of a personality disorder",
-      "Tell the client to wait until symptoms persist for several months"
+      "Address immediate safety and shelter needs, connect resources, and support stabilization.",
+      "Ask the client to recount the disaster in detail before offering assistance.",
+      "Interpret the distress as evidence of an enduring personality problem.",
+      "Wait to intervene until symptoms have lasted several months."
     ],
     "ans": 0,
     "exp": "In an acute disaster context, initial support emphasizes safety, stabilization, practical needs, connection to resources, and client-centered coping rather than forced trauma processing.",
@@ -1214,10 +1214,10 @@
     ],
     "q": "A college student reports gaming most nights until early morning, missing classes, withdrawing from friends, and repeatedly failing to reduce play despite academic consequences. What should the counselor do FIRST?",
     "opts": [
-      "Assess the pattern, functional impairment, co-occurring concerns, sleep, mood, and the client's goals before selecting an intervention",
-      "Label the student as lazy and require abstinence without assessment",
-      "Assume gaming is harmless because it occurs online",
-      "Focus only on study-skills training without discussing gaming"
+      "Assess gaming patterns, impairment, co-occurring concerns, sleep, and client goals.",
+      "Require abstinence before assessing the reasons for continued gaming.",
+      "Assume gaming is harmless because it takes place online.",
+      "Focus on study skills without exploring the gaming pattern."
     ],
     "ans": 0,
     "exp": "The counselor should begin with a comprehensive assessment of the behavior, impairment, contributing factors, co-occurring concerns, and the client's readiness and goals.",
@@ -1242,10 +1242,10 @@
     ],
     "q": "A veteran reports shame and spiritual distress after events during deployment that conflict with deeply held moral beliefs. The client asks whether these concerns can be discussed in counseling. What is the counselor's BEST response?",
     "opts": [
-      "Invite exploration of the client's values and spiritual meaning if the client wishes, while assessing distress, safety, supports, and treatment needs",
-      "Tell the client that spirituality is outside the scope of counseling",
-      "Impose the counselor's own spiritual interpretation",
-      "Avoid discussing the event because shame should be ignored"
+      "Explore the client's moral and spiritual concerns while assessing distress, safety, and supports.",
+      "Explain that spiritual concerns fall outside the counselor's role.",
+      "Offer the counselor's own spiritual explanation for the client's distress.",
+      "Avoid the topic because shame is best left unexamined."
     ],
     "ans": 0,
     "exp": "Counselors can explore a client's spiritual, moral, and cultural meanings when relevant to the client's goals, while maintaining competence, humility, and appropriate referral or consultation when needed.",
@@ -1270,10 +1270,10 @@
     ],
     "q": "A client experiences severe anxiety related to an upcoming immigration hearing and asks the counselor whether they will be deported. The counselor is not qualified to provide legal advice. What is the MOST appropriate response?",
     "opts": [
-      "Acknowledge the distress, clarify the counseling role and limits, assess coping and safety, and offer referral information for qualified legal resources",
-      "Predict the likely legal outcome to reduce anxiety",
-      "Tell the client not to discuss immigration concerns in counseling",
-      "Promise to contact the court and resolve the case"
+      "Acknowledge the distress, clarify role limits, assess coping, and offer qualified legal referrals.",
+      "Predict the hearing's outcome to help reduce the client's anxiety.",
+      "Redirect the client away from immigration concerns during counseling.",
+      "Contact the court and attempt to resolve the client's case."
     ],
     "ans": 0,
     "exp": "The counselor should remain within competence, address the client's emotional needs, clarify role limitations, and facilitate access to appropriate legal or community resources when authorized and relevant.",
@@ -1357,10 +1357,10 @@
     ],
     "q": "A client with limited English proficiency is accompanied by a 13-year-old child who offers to interpret sensitive intake questions. What is the counselor's MOST appropriate response?",
     "opts": [
-      "Seek appropriate qualified language-access services, explain confidentiality and roles, and address the client directly",
-      "Use the child because family interpretation is always preferred",
-      "Speak only to the child throughout treatment",
-      "Cancel services permanently because of the language difference"
+      "Arrange qualified language access, explain confidentiality, and speak directly to the client.",
+      "Use the child to interpret because family members are readily available.",
+      "Direct questions to the child throughout the intake.",
+      "Discontinue services because an interpreter is unavailable today."
     ],
     "ans": 0,
     "exp": "For sensitive clinical communication, appropriate qualified language-access services help protect confidentiality, accuracy, and client-centered communication. The counselor should address the client directly and clarify roles.",
@@ -1386,10 +1386,10 @@
     ],
     "q": "After several sessions, a client says, 'I do not think this is helping, and I feel like you keep missing what matters to me.' What should the counselor do NEXT?",
     "opts": [
-      "Invite specific feedback, acknowledge the possible rupture, reassess goals and treatment fit collaboratively, and adjust care as indicated",
-      "Defend the treatment plan because the counselor is the expert",
-      "Tell the client that progress requires more patience and end the discussion",
-      "Terminate immediately without discussing alternatives"
+      "Invite feedback, acknowledge the rupture, and review goals and treatment fit together.",
+      "Defend the treatment plan and explain why the client should continue.",
+      "Ask the client to be more patient before reconsidering the approach.",
+      "End treatment now without exploring alternatives or referrals."
     ],
     "ans": 0,
     "exp": "Client feedback can identify a therapeutic rupture or mismatch in goals or intervention. The counselor should respond collaboratively, reassess treatment effectiveness, and adjust or refer as appropriate.",
