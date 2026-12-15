@@ -574,7 +574,7 @@
     let lastFocus = null;
     let bankReady = false;
     let startInProgress = false;
-    const SESSION_SCHEMA = "nce-exam-session-v3";
+    const SESSION_SCHEMA = "nce-exam-session-v4";
 
     const $ = id => document.getElementById(id);
     const main = $("exam-main");
@@ -623,12 +623,15 @@
       return QUESTION_BY_ID.get(id);
     }
 
-    function shuffledEntry(question, scored) {
+    function shuffledEntry(question, scored, correctSlot) {
+      const distractorOrder = shuffle([0, 1, 2, 3].filter(index => index !== question.ans));
+      const optOrder = distractorOrder.slice();
+      optOrder.splice(correctSlot, 0, question.ans);
       return {
         id: question.id,
         family: question.family,
         scored,
-        optOrder: shuffle([0, 1, 2, 3])
+        optOrder
       };
     }
 
@@ -732,6 +735,11 @@
     function buildForm() {
       const selected = [];
       const usedFamilies = new Set();
+      // Balance the correct answer position across the complete 200-question form.
+      // Shuffle the slots so positions are unpredictable while each letter is used 50 times.
+      const answerSlots = shuffle(Array.from({ length: EXAM_SIZE }, (_, index) => index % 4));
+      let answerSlotIndex = 0;
+      const nextAnswerSlot = () => answerSlots[answerSlotIndex++];
 
       for (const [domain, required] of Object.entries(SCORED_SAMPLE)) {
         const pool = shuffle(QUESTIONS.filter(question => question.domain === domain && !usedFamilies.has(question.family)));
@@ -739,7 +747,7 @@
 
         for (const question of pool) {
           if (usedFamilies.has(question.family)) continue;
-          selected.push(shuffledEntry(question, true));
+          selected.push(shuffledEntry(question, true, nextAnswerSlot()));
           usedFamilies.add(question.family);
           selectedForDomain++;
           if (selectedForDomain === required) break;
@@ -754,7 +762,7 @@
       const candidates = shuffle(QUESTIONS.filter(question => !usedFamilies.has(question.family)));
       for (const question of candidates) {
         if (usedFamilies.has(question.family)) continue;
-        fieldTest.push(shuffledEntry(question, false));
+        fieldTest.push(shuffledEntry(question, false, nextAnswerSlot()));
         usedFamilies.add(question.family);
         if (fieldTest.length === EXAM_SIZE - SCORED_SIZE) break;
       }
