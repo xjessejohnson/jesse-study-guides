@@ -100,8 +100,8 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "In a remote community with few behavioral-health providers, a client proposes repairing the counselor's fence in exchange for counseling because the client has limited cash income. The counselor's practice policy does not address bartering. What is the MOST ethical initial response?",
     "opts": [
-      "Explore the client's needs and alternatives, assess risks of exploitation and role conflict, consult as needed, and decide only within applicable law and policy.",
-      "Accept the work immediately because the client's limited income makes bartering inherently appropriate",
+      "Explore the client's needs and alternatives, assess exploitation and role-conflict risks, and consult applicable law or policy before deciding.",
+      "Accept immediately because the client's limited income makes bartering inherently appropriate",
       "Decline automatically because all bartering is prohibited in professional counseling",
       "Accept if the client signs a waiver stating that the counselor has no responsibility for possible boundary problems"
     ],
@@ -166,10 +166,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor learns from an adult client that a neighbor sometimes leaves a young child unsupervised for several hours. The client is unsure of the child's age, frequency, and immediate safety. The counselor is uncertain whether the information meets the jurisdiction's reporting threshold. What should the counselor do FIRST?",
     "opts": [
-      "Make an immediate report based solely on the secondhand account, without assessing whether the child may be in immediate danger or checking the applicable threshold.",
+      "Report immediately based only on the secondhand account, without clarifying possible danger or legal requirements.",
       "Take no action unless the client personally witnesses the neglect, because secondhand information cannot trigger a reporting duty.",
       "Ask the client to investigate the neighbor's caregiving before the counselor considers any reporting obligation.",
-      "Clarify relevant facts as clinically appropriate and promptly consult applicable law, policy, or an appropriate reporting resource."
+      "Clarify relevant facts and promptly consult applicable law, policy, or a reporting resource."
     ],
     "ans": 3,
     "exp": "When the reporting obligation is uncertain, the counselor should obtain relevant information within the clinical context and promptly consult applicable law, policy, or authorized resources. This avoids both delay and unsupported assumptions.",
@@ -188,7 +188,7 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A supervisee tells a supervisor that the supervisee has begun using a trauma-processing method after watching online demonstrations but has not received training or supervision in that method. The supervisee reports that a client became markedly dysregulated during the first attempt. What should the supervisor do FIRST?",
     "opts": [
-      "Assess the client's current safety and care needs, direct the supervisee to stop practicing beyond competence, and arrange appropriate supervision or referral.",
+      "Assess the client's safety, stop the out-of-scope intervention, and arrange appropriate supervision or referral.",
       "Have the supervisee repeat the technique with a more detailed script while monitoring the client's reaction.",
       "Obtain a signed acknowledgment that the supervisee has not completed formal training, then continue if the client agrees.",
       "Transfer supervisory responsibility to the client by asking the client to decide whether the method should continue."
@@ -210,10 +210,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor is unexpectedly hospitalized and cannot communicate with clients for several weeks. Which prior practice-management arrangement would BEST protect client continuity and confidentiality?",
     "opts": [
-      "Designate a trusted relative to access the full electronic record so that the family can manage all client communications.",
-      "A written plan authorizing a qualified professional to access limited practice information, notify clients appropriately, and facilitate continuity under defined safeguards.",
-      "Rely on the counselor's personal email password being shared with a colleague, without defining limits or duties.",
-      "Use an automatic out-of-office message as the sole plan because it avoids disclosing the counselor's health information."
+      "Designate a relative to access the full electronic record and manage all client communications.",
+      "Create a written plan for qualified backup access, client notification, and continuity with privacy safeguards.",
+      "Share the counselor's email password with a colleague without defining limits or duties.",
+      "Use an automatic out-of-office message as the sole plan to avoid disclosing health information."
     ],
     "ans": 1,
     "exp": "A professional transition plan can support continuity while limiting access to authorized, necessary information. Family or clients should not be given unrestricted access to confidential records.",
@@ -254,10 +254,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor becomes curious after a client mentions a public social-media post about a recent crisis but does not ask the counselor to view it. The counselor can easily locate the account. What is the MOST appropriate action?",
     "opts": [
-      "Review the public account because publicly available information is automatically appropriate for clinical use",
+      "Review the account because public information is automatically appropriate for clinical use",
       "Ask a mutual acquaintance to verify the post before deciding whether to discuss it",
       "Send a follow request and explain afterward that it was intended for clinical purposes",
-      "Ask the client during session whether the client wants to discuss the post or share relevant information, rather than searching without consent."
+      "Ask the client whether they want to discuss or share the post, rather than searching without consent."
     ],
     "ans": 3,
     "exp": "Public availability does not eliminate boundary, privacy, or trust considerations. Discussing the matter with the client is generally preferable to uninvited searching or obtaining information through others.",
@@ -342,10 +342,10 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A counselor recognizes strong personal discomfort with a client's lawful relationship decision. The counselor remains able to provide competent care but worries the client may notice the reaction. What is the BEST initial step?",
     "opts": [
-      "Immediately refer the client without discussing the issue because any discomfort makes counseling unethical.",
+      "Refer immediately because any discomfort makes counseling unethical.",
       "Explain the counselor's personal values so the client understands the counselor's perspective.",
       "Avoid all discussion of the client's relationship concerns.",
-      "Monitor and manage the reaction, seek consultation if needed, and continue centering the client's goals unless competent, unbiased care cannot be provided."
+      "Manage the reaction, seek consultation if needed, and center the client's goals unless competent care is compromised."
     ],
     "ans": 3,
     "exp": "Personal discomfort does not automatically require referral. Counselors should manage values, seek consultation as appropriate, and protect client autonomy; referral may be indicated if competent, nonimposing care cannot be maintained.",
@@ -364,7 +364,7 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "At intake, a client lists a friend as an emergency contact but does not specify what information may be shared. Months later, the client misses an appointment after reporting escalating suicidal thoughts at the prior session. What should guide the counselor's response?",
     "opts": [
-      "The counselor should assess current risk and use only information reasonably necessary for safety, consistent with applicable law, prior consent, and emergency procedures.",
+      "Assess current risk and use only necessary information, consistent with law, consent, and emergency procedures.",
       "The emergency-contact listing authorizes unrestricted disclosure of the client's full treatment history.",
       "The counselor should never contact the emergency person because no detailed release exists.",
       "The counselor should wait 24 hours before taking any action so the client has time to respond."
@@ -433,7 +433,7 @@
       "Send the entire record to the new provider because continuity of care is beneficial.",
       "Refuse because clients may never review records or summaries before release.",
       "Create a summary that omits the client's stated goals to avoid disagreement.",
-      "Prepare a factual, clinically appropriate summary for the client's review and obtain appropriate authorization before sending it to the new provider."
+      "Prepare a factual summary for the client's review and obtain authorization before sending it."
     ],
     "ans": 3,
     "exp": "A client may request a summary and review it. The counselor should prepare accurate information and obtain appropriate authorization before disclosure to another provider.",
@@ -521,7 +521,7 @@
       "Allow it because headphones prevent all confidentiality risk.",
       "Require the supervisee to speak more quietly while remaining in the coffee shop.",
       "Permit the setting only if the supervisee uses initials instead of client names.",
-      "Direct the supervisee to use a private setting and secure technology because case details can be identifying even without names."
+      "Require a private setting and secure technology because details can identify clients without names."
     ],
     "ans": 3,
     "exp": "Supervision discussions may contain identifying information beyond a client's name. Privacy and secure communication require an appropriate setting and technology.",
@@ -540,7 +540,7 @@
     "nce2027Focus": "Professional Development and Counselor Self-Awareness",
     "q": "A client with worsening eating-disorder symptoms declines the counselor's recommendation for urgent medical evaluation. The client appears able to understand the recommendation and consequences, and no immediate emergency threshold is apparent. What should the counselor do NEXT?",
     "opts": [
-      "Document the discussion, assess ongoing risk and decision-making capacity, explore barriers and alternatives, and continue appropriate safety planning and follow-up.",
+      "Document the discussion, reassess risk and capacity, explore barriers, and plan safety follow-up.",
       "End counseling immediately because the client declined the recommendation.",
       "Force the client to obtain medical care despite no emergency authority or threshold.",
       "Avoid documenting the refusal because it could harm the therapeutic relationship."
@@ -848,10 +848,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "During an initial intake, a client reports trauma-related symptoms but becomes detached and loses orientation when asked to describe the event. The client can still discuss current concerns and daily functioning. What should the counselor do NEXT?",
     "opts": [
-      "Continue the intake with broad questions about symptom frequency and history, returning to the event details once the client has answered the remaining assessment questions.",
-      "Pause event-specific questioning, reorient the client to the present, assess immediate safety, and collaboratively pace further assessment around the client's current capacity.",
-      "Use a standardized trauma-symptom checklist to complete diagnostic screening, postponing discussion of the client's current functioning until the client can provide a coherent event narrative.",
-      "Use a brief grounding exercise and then resume the chronological trauma interview so the counselor can distinguish avoidance from dissociation."
+      "Continue broad assessment of symptoms and history, returning to event details after the remaining questions are answered.",
+      "Pause event-specific questions, reorient the client, assess safety, and pace further assessment collaboratively.",
+      "Complete a standardized trauma checklist first and postpone discussion of current functioning until the client can narrate the event.",
+      "Use grounding, then resume the chronological trauma interview to distinguish avoidance from dissociation."
     ],
     "ans": 1,
     "exp": "When trauma-related questioning triggers detachment and disorientation, the counselor should pause detailed event exploration, restore present orientation, assess immediate safety, and proceed at a pace the client can tolerate. Essential assessment of current symptoms and functioning can continue without requiring a complete trauma narrative. Grounding does not automatically mean the client is ready to resume detailed exposure to the event.",
@@ -1026,7 +1026,7 @@
     "opts": [
       "Contact the partner because collateral information is clinically useful.",
       "Tell the client that refusing collateral contact prevents any further assessment.",
-      "Explore the client's concerns, explain the potential purpose and limits of collateral contact, and obtain appropriate consent before contacting the partner unless a legal or emergency exception applies.",
+      "Explore the client's concerns, explain the purpose and limits, and obtain consent before contacting the partner unless an exception applies.",
       "Ask the partner to call the counselor so the counselor does not technically initiate the contact."
     ],
     "ans": 2,
@@ -1046,10 +1046,10 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client reports feeling anxious before giving occasional work presentations. The client prepares carefully, completes presentations successfully, and does not avoid opportunities or experience significant impairment. Which assessment conclusion is MOST appropriate?",
     "opts": [
-      "The available information supports a disorder because anxiety occurs in a performance setting.",
-      "The counselor should diagnose social anxiety disorder because presentations involve evaluation.",
-      "The counselor should rule out all anxiety concerns because the client performs successfully.",
-      "The available information suggests assessing normal stress responses, severity, avoidance, duration, and impairment before concluding that a disorder is present."
+      "Diagnose a disorder because anxiety occurs in a performance setting.",
+      "Diagnose social anxiety disorder because presentations involve evaluation.",
+      "Rule out all anxiety concerns because the client performs successfully.",
+      "Assess stress, severity, avoidance, duration, and impairment before determining whether a disorder is present."
     ],
     "ans": 3,
     "exp": "Anxiety alone does not establish a disorder. Assessment should consider severity, persistence, avoidance, distress, functional impairment, and context.",
@@ -1068,7 +1068,7 @@
     "nce2027Focus": "Intake and Assessment",
     "q": "A client's symptom score decreases from 24 to 19 over four sessions. The counselor notes that the change exceeds the measure's expected random fluctuation, but the client still reports substantial work impairment. Which interpretation is BEST?",
     "opts": [
-      "The change may be statistically reliable, but the counselor should also consider functioning, client experience, goals, and whether improvement is clinically meaningful.",
+      "The change may be reliable, but also assess functioning, client experience, goals, and clinical significance.",
       "The client has fully recovered because the score improved reliably.",
       "The score change should be ignored because functioning is more important than measurement.",
       "The counselor should end treatment because any reliable improvement indicates success."
