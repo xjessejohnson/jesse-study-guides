@@ -1,14 +1,14 @@
 // Step 3: 12x12 isometric movement prototype. All gameplay logic is kept here.
 (() => {
   const root = document.getElementById('game-root');
-  const SIZE = 12, TILE_W = 66, TILE_H = 36, HEIGHT_STEP = 22, MOVE_POINTS = 4;
+  const SIZE = 12, TILE_W = 74, TILE_H = 40, HEIGHT_STEP = 14, MOVE_POINTS = 4;
   const state = { camera: 0, unit: { r: 5, c: 5 }, selected: false, range: new Map(), moving: false, facing: 'front' };
 
   // Three height levels arranged as stepped terraces. Water is impassable; stairs are walkable.
   const heights = Array.from({length: SIZE}, (_, r) => Array.from({length: SIZE}, (_, c) => {
     const d = Math.max(Math.abs(r - 5.5), Math.abs(c - 5.5));
-    if (d <= 1.5) return 2;
-    if (d <= 3.5) return 1;
+    if (d <= 0.5) return 2;
+    if (d <= 2.5) return 1;
     return 0;
   }));
   const terrain = Array.from({length: SIZE}, (_, r) => Array.from({length: SIZE}, (_, c) => {
@@ -43,6 +43,13 @@
     </section>`;
   document.getElementById('stage-frame').append(stage);
   const message = document.getElementById('message');
+  const rotatePrompt = document.createElement('div');
+  rotatePrompt.className = 'rotate-prompt';
+  rotatePrompt.innerHTML = '<div class="rotate-symbol">↻</div><div class="rotate-title">Turn your device sideways</div><div class="rotate-copy">Licensure Tactics is designed for landscape play. Rotate your phone to see the full battlefield.</div><button class="rotate-action" type="button">Try landscape mode</button>';
+  document.body.append(rotatePrompt);
+  rotatePrompt.querySelector('button').addEventListener('click', async () => {
+    try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (_) { /* Browser requires manual rotation. */ }
+  });
 
   function screenCell(r, c) {
     let rr = r, cc = c;
@@ -51,7 +58,7 @@
   }
   function pos(r, c) {
     const {rr, cc} = screenCell(r, c);
-    return { x: 450 + (cc - rr) * TILE_W / 2, y: 92 + (cc + rr) * TILE_H / 2 - heights[r][c] * HEIGHT_STEP };
+    return { x: 450 + (cc - rr) * TILE_W / 2, y: 40 + (cc + rr) * TILE_H / 2 - heights[r][c] * HEIGHT_STEP };
   }
   function facingAsset() {
     const byCamera = ['front','left','back','right'];
@@ -65,10 +72,11 @@
         const p = pos(r,c), key = r + ',' + c;
         const tile = document.createElement('button');
         tile.type = 'button'; tile.className = 'tile-hit'; tile.setAttribute('aria-label', `Tile row ${r+1}, column ${c+1}, ${terrain[r][c]}, height ${heights[r][c]}`);
-        tile.style.left = (p.x - 58) + 'px'; tile.style.top = (p.y - 72) + 'px';
+        tile.style.left = (p.x - 56) + 'px'; tile.style.top = (p.y - 60) + 'px';
         const art = document.createElement('img'); art.alt = ''; art.draggable = false;
         const kind = terrain[r][c];
-        const tileAsset = kind === 'water' ? 'iso-water' : kind === 'stairs' ? 'iso-stairs' : kind === 'stone' ? 'iso-stone' : kind === 'path' ? 'iso-path' : heights[r][c] === 0 ? 'iso-grass' : heights[r][c] === 1 ? 'iso-cliff-grass' : 'iso-cliff-stone';
+        const lowerNeighbor = neighbors(r,c).some(([nr,nc]) => heights[nr][nc] < heights[r][c]);
+        const tileAsset = kind === 'water' ? 'iso-water' : kind === 'stairs' ? 'iso-stairs' : kind === 'stone' ? 'iso-stone' : kind === 'path' ? 'iso-path' : lowerNeighbor ? (heights[r][c] === 1 ? 'iso-cliff-grass' : 'iso-cliff-stone') : 'iso-grass';
         art.src = '../assets/tiles/' + tileAsset + '.webp'; tile.append(art);
         if (state.selected && state.range.has(key)) tile.classList.add('reachable');
         if (state.selected && state.unit.r === r && state.unit.c === c) tile.classList.add('selected');
@@ -151,9 +159,10 @@
   });
   function resize() {
     const frame=document.getElementById('stage-frame');
-    const scale=Math.min(frame.clientWidth/900,1);
+    const scale=Math.min(frame.clientWidth/900,frame.clientHeight/520);
     stage.style.transform='scale('+scale+')';
-    frame.style.height=(650*scale)+'px';
+    stage.style.left=Math.max(0,(frame.clientWidth-900*scale)/2)+'px';
+    stage.style.top=Math.max(0,(frame.clientHeight-520*scale)/2)+'px';
   }
   if('ResizeObserver' in window) new ResizeObserver(resize).observe(document.getElementById('stage-frame'));
   window.addEventListener('resize',resize);
