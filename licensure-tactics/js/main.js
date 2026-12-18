@@ -23,7 +23,7 @@
   const stage = document.createElement('div'); stage.className = 'stage';
   const map = document.createElement('div'); map.className = 'map-art';
   const board = document.createElement('div'); board.className = 'board';
-  const listener = document.createElement('img'); listener.className = 'listener'; listener.src = 'assets/listener/front-idle.png'; listener.alt = 'The Listener';
+  const listener = document.createElement('img'); listener.className = 'listener'; listener.src = '../assets/front-idle.webp'; listener.alt = 'The Listener';
   stage.append(map, board, listener);
 
   root.innerHTML = `
@@ -35,7 +35,7 @@
       <div class="statusline"><span>Camera: <strong id="camera-label">0°</strong></span><span>Elevation: <strong>3 levels</strong></span><span id="message" class="notice">Tap The Listener to show move range.</span></div>
       <div class="stage-wrap"><div class="stage-frame" id="stage-frame"></div></div>
       <footer class="hud">
-        <div class="hero-card"><img class="hero-avatar" src="assets/listener/portrait.png" alt=""><div><div class="hero-name">The Listener</div><div class="hero-meta">Level 1 · Movement 4 · Height limit 1</div></div></div>
+        <div class="hero-card"><img class="hero-avatar" src="../assets/portrait.webp" alt=""><div><div class="hero-name">The Listener</div><div class="hero-meta">Level 1 · Movement 4 · Height limit 1</div></div></div>
         <div class="instructions">Tap the Listener to show blue move range. Tap a blue tile to move. You may climb one height level, never two. Rotate with Q / E or the buttons.
           <div class="legend"><span><i class="swatch"></i> Reachable</span><span>◆ Grass / path / stone</span><span>▰ Water blocks movement</span></div>
         </div>
@@ -55,7 +55,7 @@
   }
   function facingAsset() {
     const byCamera = ['front','left','back','right'];
-    listener.src = 'assets/listener/' + byCamera[state.camera] + '-idle.png';
+    listener.src = '../assets/' + byCamera[state.camera] + '-idle.webp';
   }
   function render() {
     board.innerHTML = ''; cells.clear();
@@ -69,7 +69,7 @@
         const art = document.createElement('img'); art.alt = ''; art.draggable = false;
         const kind = terrain[r][c];
         const tileAsset = kind === 'water' ? 'iso-water' : kind === 'stairs' ? 'iso-stairs' : kind === 'stone' ? 'iso-stone' : kind === 'path' ? 'iso-path' : heights[r][c] === 0 ? 'iso-grass' : heights[r][c] === 1 ? 'iso-cliff-grass' : 'iso-cliff-stone';
-        art.src = 'assets/tiles/' + tileAsset + '.png'; tile.append(art);
+        art.src = '../assets/tiles/' + tileAsset + '.webp'; tile.append(art);
         if (state.selected && state.range.has(key)) tile.classList.add('reachable');
         if (state.selected && state.unit.r === r && state.unit.c === c) tile.classList.add('selected');
         if (terrain[r][c] === 'water') tile.classList.add('blocked');
@@ -132,7 +132,7 @@
     for(const [nr,nc] of path) {
       state.unit={r:nr,c:nc}; const p=pos(nr,nc);
       listener.style.left=p.x+'px'; listener.style.top=(p.y+6)+'px';
-      listener.src = 'assets/listener/' + ['front','right','back','left'][state.camera] + '-walk-' + walkFrames[frame++ % 4] + '.png';
+      listener.src = '../assets/' + ['front','right','back','left'][state.camera] + '-walk-' + walkFrames[frame++ % 4] + '.webp';
       await new Promise(resolve=>setTimeout(resolve,230));
     }
     listener.classList.remove('walking'); state.moving=false; state.selected=false; state.range.clear();
