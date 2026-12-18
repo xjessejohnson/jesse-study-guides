@@ -35,7 +35,7 @@
       <div class="statusline"><span>Camera: <strong id="camera-label">0°</strong></span><span>Elevation: <strong>3 levels</strong></span><span id="message" class="notice">Tap The Listener to show move range.</span></div>
       <div class="stage-wrap"><div class="stage-frame" id="stage-frame"></div></div>
       <footer class="hud">
-        <div class="hero-card"><img class="hero-avatar" src="assets/listener-front.webp" alt=""><div><div class="hero-name">The Listener</div><div class="hero-meta">Level 1 · Movement 4 · Height limit 1</div></div></div>
+        <div class="hero-card"><img class="hero-avatar" src="assets/listener/portrait.png" alt=""><div><div class="hero-name">The Listener</div><div class="hero-meta">Level 1 · Movement 4 · Height limit 1</div></div></div>
         <div class="instructions">Tap the Listener to show blue move range. Tap a blue tile to move. You may climb one height level, never two. Rotate with Q / E or the buttons.
           <div class="legend"><span><i class="swatch"></i> Reachable</span><span>◆ Grass / path / stone</span><span>▰ Water blocks movement</span></div>
         </div>
