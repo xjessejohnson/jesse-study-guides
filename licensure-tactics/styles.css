@@ -37,9 +37,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1322;color:var(--in
 
 .landscape-hint{display:none}
 @media (orientation:portrait) and (max-width:900px){
-  .landscape-hint{position:absolute;left:10px;right:10px;top:64px;display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13px;color:#d6deea}
-  .landscape-hint span{flex:1}
-  .landscape-hint.gone{display:none}
+  .landscape-hint{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;background:radial-gradient(ellipse at center,#243a50 0%,#09111e 78%);font-size:15px;color:#d6deea}
+  .landscape-hint span{max-width:300px;line-height:1.5}
+  .landscape-hint::before{content:'↻';font-size:64px;line-height:1;color:#f1d58e}
+  .landscape-hint .btn{min-height:48px;padding:0 22px;font-size:15px}
   .hero-card{bottom:max(64px,env(safe-area-inset-bottom))}
 }
 @media (max-width:480px){
