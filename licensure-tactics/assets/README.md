@@ -1,13 +1,10 @@
 # Licensure Tactics assets
 
-The Step 3 art pack is prepared as individual transparent PNG files.
+The game loads its art from the repo-level `/assets` folder (the page reaches it with `../assets/`), not from this folder.
 
-Expected structure:
-- `listener/front-idle.png`, `right-idle.png`, `back-idle.png`, `left-idle.png`
-- `listener/front-walk-1.png` through `front-walk-4.png` (and equivalent right, back, and left sets)
-- `listener/portrait.png`
-- `tiles/iso-grass.png`, `iso-path.png`, `iso-stone.png`, `iso-water.png`
-- `tiles/iso-cliff-grass.png`, `iso-cliff-stone.png`, `iso-waterfall.png`, `iso-stairs.png`
-- `tiles/iso-bridge.png`, `iso-fence.png`, `iso-tree.png`, `iso-bush.png`
+Files the game uses today:
+- Hero sprites: `front-idle.webp`, `back-idle.webp`, `left-idle.webp` and `front|back|left-walk-1.webp` through `-walk-4.webp`. The right-facing view is drawn by mirroring the left sprite.
+- Hero portrait: `portrait.webp`
+- Tiles in `assets/tiles/`: `iso-grass`, `iso-path`, `iso-stone`, `iso-water`, `iso-cliff-grass`, `iso-cliff-stone`, `iso-tree` (all `.webp`)
 
-All art is original and stored as transparent PNGs. Keep the folder names and filenames unchanged.
+Not used yet: `iso-stairs`, `iso-bridge`, `iso-fence`, `iso-bush`, `iso-waterfall`, and the `right-*` sprites. The stairs and bridge art only face one diagonal, so they need extra work before they can survive camera rotation.

@@ -1,173 +1,567 @@
-// Step 3: 12x12 isometric movement prototype. All gameplay logic is kept here.
+// Licensure Tactics: Step 3 movement prototype (canvas renderer).
+// Everything about how the map looks and how taps work lives in this one file.
+//
+// Coordinate notes
+//   r, c      = grid row and column in the map data (world space).
+//   rr, cc    = the same tile after the camera rotation (screen space).
+//   depth     = rr + cc. Tiles with a smaller depth are farther from the viewer and are drawn first.
+//   One tile is drawn as a diamond WD wide and HD tall. One height level is LV pixels tall.
 (() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------ */
+  /* Settings                                                            */
+  /* ------------------------------------------------------------------ */
+  const SIZE = 12;
+  const WD = 100;            // tile diamond width in world pixels
+  const HD = 55;             // tile diamond height (matches the art ratio)
+  const LV = 55;             // height of one level (matches the cliff block art)
+  const MOVE_POINTS = 4;     // tiles the Listener can walk per turn
+  const CLIMB_LIMIT = 1;     // largest height change allowed in one step
+  const START = { r: 8, c: 4 };
+  const ART = '../assets/';  // art lives in the repo-level /assets folder
+  const SPRITE_H = 120;      // Listener height in world pixels
+  const TREE_H = 122;        // tree height in world pixels
+  const FLAT_ART = { g: 'grass', p: 'path', s: 'stone', w: 'water' }; // terrain letter to ground art
+  const STEP_MS = 260;       // time to walk one tile
+
+  /* ------------------------------------------------------------------ */
+  /* Map data                                                            */
+  /* Heights: 0 to 2.  Terrain: g grass, p path, s stone, w water, T tree */
+  /* Water and trees block movement. Every other tile is walkable.       */
+  /* ------------------------------------------------------------------ */
+  const HEIGHT_ROWS = [
+    '222110000000',
+    '222110000000',
+    '222110000000',
+    '111110000000',
+    '111110000000',
+    '000000000000',
+    '000000000000',
+    '000000000000',
+    '000000000120',
+    '000000000110',
+    '000000000000',
+    '000000000000'
+  ];
+  const TERRAIN_ROWS = [
+    'sssggggwgggg',
+    'sssggggwggTg',
+    'sssggggwgggg',
+    'ggggggTwgggg',
+    'gggggggwggTg',
+    'gggggggwgggg',
+    'ggTggppspppg',   // the stone tile in the stream is a ford (stepping stones)
+    'gggggpgwgggg',
+    'gggggpgwggsg',
+    'gTgggpTwgggg',
+    'ggggTggwgggg',
+    'gggggggwgggg'
+  ];
+  const H = HEIGHT_ROWS.map(row => row.split('').map(Number));
+  const T = TERRAIN_ROWS.map(row => row.split('').map(ch => (ch === 'T' ? 'g' : ch)));
+  const TREE = TERRAIN_ROWS.map(row => row.split('').map(ch => ch === 'T'));
+
+  /* ------------------------------------------------------------------ */
+  /* State                                                               */
+  /* ------------------------------------------------------------------ */
+  const state = {
+    camera: 0,                         // 0, 1, 2, 3 = 0, 90, 180, 270 degrees
+    unit: { r: START.r, c: START.c },  // logical tile
+    vis: { r: START.r, c: START.c, z: H[START.r][START.c] }, // drawn position while walking
+    heading: { dr: 1, dc: 0 },         // world direction the Listener faces
+    selected: false,
+    range: new Map(),
+    hover: null,
+    debug: false
+  };
+  let anim = null;
+  let order = [];
+  let bounds = { x: 0, y: 0, w: 1, h: 1 };
+  const view = { s: 1, ox: 0, oy: 0, auto: true };
+  let cw = 1, ch = 1, dpr = 1;
+
+  /* ------------------------------------------------------------------ */
+  /* Elements                                                            */
+  /* ------------------------------------------------------------------ */
   const root = document.getElementById('game-root');
-  const SIZE = 12, TILE_W = 74, TILE_H = 40, HEIGHT_STEP = 14, MOVE_POINTS = 4;
-  const state = { camera: 0, unit: { r: 5, c: 5 }, selected: false, range: new Map(), moving: false, facing: 'front' };
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const toastEl = document.getElementById('message');
+  const cameraLabel = document.getElementById('camera-label');
+  let toastTimer = 0;
 
-  // Three height levels arranged as stepped terraces. Water is impassable; stairs are walkable.
-  const heights = Array.from({length: SIZE}, (_, r) => Array.from({length: SIZE}, (_, c) => {
-    const d = Math.max(Math.abs(r - 5.5), Math.abs(c - 5.5));
-    if (d <= 0.5) return 2;
-    if (d <= 2.5) return 1;
-    return 0;
-  }));
-  const terrain = Array.from({length: SIZE}, (_, r) => Array.from({length: SIZE}, (_, c) => {
-    if ((r === 8 && c >= 8 && c <= 10) || (c === 9 && r >= 8 && r <= 10)) return 'water';
-    if ((r === 7 && c === 8) || (r === 8 && c === 7) || (r === 4 && c === 6)) return 'stairs';
-    if ((r + c) % 9 === 0) return 'stone';
-    if ((r * 3 + c * 5) % 13 === 0) return 'path';
-    return 'grass';
-  }));
-  terrain[8][9] = 'water';
-  const cells = new Map();
-  const stage = document.createElement('div'); stage.className = 'stage';
-  const map = document.createElement('div'); map.className = 'map-art';
-  const board = document.createElement('div'); board.className = 'board';
-  const listener = document.createElement('img'); listener.className = 'listener'; listener.src = '../assets/front-idle.webp'; listener.alt = 'The Listener';
-  stage.append(map, board, listener);
+  function toast(text, sticky) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    if (!sticky) toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
 
-  root.innerHTML = `
-    <section class="game-shell">
-      <header class="topbar">
-        <div><div class="brand">LICENSURE TACTICS</div><div class="subtitle">Practice. Plan. Prevail.</div></div>
-        <div class="top-actions"><button class="control-btn" id="rotate-left" type="button">Q ◀</button><button class="control-btn" id="rotate-right" type="button">E ▶</button></div>
-      </header>
-      <div class="statusline"><span>Camera: <strong id="camera-label">0°</strong></span><span>Elevation: <strong>3 levels</strong></span><span id="message" class="notice">Tap The Listener to show move range.</span></div>
-      <div class="stage-wrap"><div class="stage-frame" id="stage-frame"></div></div>
-      <footer class="hud">
-        <div class="hero-card"><img class="hero-avatar" src="../assets/portrait.webp" alt=""><div><div class="hero-name">The Listener</div><div class="hero-meta">Level 1 · Movement 4 · Height limit 1</div></div></div>
-        <div class="instructions">Tap the Listener to show blue move range. Tap a blue tile to move. You may climb one height level, never two. Rotate with Q / E or the buttons.
-          <div class="legend"><span><i class="swatch"></i> Reachable</span><span>◆ Grass / path / stone</span><span>▰ Water blocks movement</span></div>
-        </div>
-      </footer>
-    </section>`;
-  document.getElementById('stage-frame').append(stage);
-  const message = document.getElementById('message');
-  const rotatePrompt = document.createElement('div');
-  rotatePrompt.className = 'rotate-prompt';
-  rotatePrompt.innerHTML = '<div class="rotate-symbol">↻</div><div class="rotate-title">Turn your device sideways</div><div class="rotate-copy">Licensure Tactics is designed for landscape play. Rotate your phone to see the full battlefield.</div><button class="rotate-action" type="button">Try landscape mode</button>';
-  document.body.append(rotatePrompt);
-  rotatePrompt.querySelector('button').addEventListener('click', async () => {
-    try {
-      if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
-      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
-    } catch (_) { /* Browser requires manual rotation. */ }
-  });
+  /* ------------------------------------------------------------------ */
+  /* Art loading                                                         */
+  /* ------------------------------------------------------------------ */
+  const IMAGES = {};
+  const MISSING = [];
+  function loadImage(key, file) {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => { IMAGES[key] = img; resolve(); };
+      img.onerror = () => { MISSING.push(file); resolve(); };
+      img.src = ART + file;
+    });
+  }
+  function loadAll() {
+    const jobs = [];
+    const tiles = { grass: 'iso-grass', path: 'iso-path', stone: 'iso-stone', water: 'iso-water',
+      'cliff-grass': 'iso-cliff-grass', 'cliff-stone': 'iso-cliff-stone', tree: 'iso-tree' };
+    for (const [key, name] of Object.entries(tiles)) jobs.push(loadImage(key, 'tiles/' + name + '.webp'));
+    // The right-facing art is a back view, so right is drawn by mirroring the clean left profile.
+    for (const dir of ['front', 'back', 'left']) {
+      jobs.push(loadImage(dir + '-idle', dir + '-idle.webp'));
+      for (let n = 1; n <= 4; n++) jobs.push(loadImage(dir + '-walk-' + n, dir + '-walk-' + n + '.webp'));
+    }
+    return Promise.all(jobs);
+  }
 
-  function screenCell(r, c) {
+  /* ------------------------------------------------------------------ */
+  /* Camera rotation helpers                                             */
+  /* ------------------------------------------------------------------ */
+  function rotate(r, c, cam) {
     let rr = r, cc = c;
-    for (let i = 0; i < state.camera; i++) [rr, cc] = [cc, SIZE - 1 - rr];
-    return { rr, cc };
+    for (let i = 0; i < cam; i++) [rr, cc] = [cc, SIZE - 1 - rr];
+    return [rr, cc];
   }
-  function pos(r, c) {
-    const {rr, cc} = screenCell(r, c);
-    return { x: 450 + (cc - rr) * TILE_W / 2, y: 40 + (cc + rr) * TILE_H / 2 - heights[r][c] * HEIGHT_STEP };
-  }
-  function facingAsset() {
-    const byCamera = ['front','left','back','right'];
-    listener.src = '../assets/' + byCamera[state.camera] + '-idle.webp';
-  }
-  function render() {
-    board.innerHTML = ''; cells.clear();
-    for (let sum = 0; sum <= (SIZE - 1) * 2; sum++) {
-      for (let r = 0; r < SIZE; r++) {
-        const c = sum - r; if (c < 0 || c >= SIZE) continue;
-        const p = pos(r,c), key = r + ',' + c;
-        const tile = document.createElement('button');
-        tile.type = 'button'; tile.className = 'tile-hit'; tile.setAttribute('aria-label', `Tile row ${r+1}, column ${c+1}, ${terrain[r][c]}, height ${heights[r][c]}`);
-        tile.style.left = (p.x - 56) + 'px'; tile.style.top = (p.y - 60) + 'px';
-        const art = document.createElement('img'); art.alt = ''; art.draggable = false;
-        const kind = terrain[r][c];
-        const lowerNeighbor = neighbors(r,c).some(([nr,nc]) => heights[nr][nc] < heights[r][c]);
-        const tileAsset = kind === 'water' ? 'iso-water' : kind === 'stairs' ? 'iso-stairs' : kind === 'stone' ? 'iso-stone' : kind === 'path' ? 'iso-path' : lowerNeighbor ? (heights[r][c] === 1 ? 'iso-cliff-grass' : 'iso-cliff-stone') : 'iso-grass';
-        art.src = '../assets/tiles/' + tileAsset + '.webp'; tile.append(art);
-        if (state.selected && state.range.has(key)) tile.classList.add('reachable');
-        if (state.selected && state.unit.r === r && state.unit.c === c) tile.classList.add('selected');
-        if (terrain[r][c] === 'water') tile.classList.add('blocked');
-        tile.addEventListener('click', () => onTile(r,c));
-        board.append(tile); cells.set(key, tile);
+  function rebuildOrder() {
+    order = [];
+    for (let s = 0; s <= 2 * (SIZE - 1); s++) {
+      for (let rr = 0; rr < SIZE; rr++) {
+        const cc = s - rr;
+        if (cc < 0 || cc >= SIZE) continue;
+        const [r, c] = rotate(rr, cc, (4 - state.camera) % 4); // undo the rotation
+        order.push({ r, c, rr, cc, s });
       }
     }
-    const u = pos(state.unit.r,state.unit.c);
-    listener.style.left = u.x + 'px'; listener.style.top = (u.y + 6) + 'px';
-    if (!state.moving) facingAsset();
-    document.getElementById('camera-label').textContent = (state.camera * 90) + '°';
   }
-  function neighbors(r,c) { return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b]) => a>=0 && b>=0 && a<SIZE && b<SIZE); }
-  function getRange(startR,startC) {
-    const dist = new Map([[startR+','+startC,0]]), queue = [[startR,startC]];
+  // World position of the CENTER OF A TILE'S TOP FACE at elevation z (in levels).
+  function worldPos(rr, cc, z) {
+    return { x: (cc - rr) * WD / 2, y: (cc + rr) * HD / 2 - z * LV };
+  }
+  function tileTop(r, c) {
+    const [rr, cc] = rotate(r, c, state.camera);
+    return worldPos(rr, cc, H[r][c]);
+  }
+  function computeBounds() {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const t of order) {
+      const base = worldPos(t.rr, t.cc, 0);
+      const top = worldPos(t.rr, t.cc, H[t.r][t.c]);
+      x0 = Math.min(x0, base.x - WD / 2); x1 = Math.max(x1, base.x + WD / 2);
+      y1 = Math.max(y1, base.y + HD / 2);
+      y0 = Math.min(y0, top.y - HD / 2 - (TREE[t.r][t.c] ? TREE_H : 0));
+    }
+    bounds = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Drawing                                                             */
+  /* ------------------------------------------------------------------ */
+  function artMissing(px, py, name) {
+    ctx.save();
+    ctx.fillStyle = 'rgba(120,120,120,.8)';
+    ctx.beginPath();
+    ctx.moveTo(px, py - HD / 2); ctx.lineTo(px + WD / 2, py); ctx.lineTo(px, py + HD / 2); ctx.lineTo(px - WD / 2, py);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('ART MISSING', px, py - 2); ctx.fillText(name, px, py + 10);
+    ctx.restore();
+  }
+  // Every tile image is scaled so its diamond is exactly WD wide, then its top-face center is placed at (px, py).
+  // All art has a 3 pixel transparent margin, so the usable width is (image width - 6).
+  function drawBlock(key, cube, px, py) {
+    const img = IMAGES[key];
+    if (!img) { artMissing(px, py, key); return; }
+    const k = (WD / (img.width - 6)) * 1.012;
+    const cx = (img.width - 1) / 2;
+    const cy = cube ? 3 + (img.width - 6) * 0.55 / 2 : (img.height - 1) / 2;
+    ctx.drawImage(img, px - cx * k, py - cy * k, img.width * k, img.height * k);
+  }
+  function drawTree(px, py) {
+    const img = IMAGES.tree;
+    if (!img) return;
+    const k = TREE_H / (img.height - 6);
+    ctx.drawImage(img, px - ((img.width - 1) / 2) * k, py + 8 - (img.height - 4) * k, img.width * k, img.height * k);
+  }
+  function diamond(px, py, scale) {
+    const w = WD / 2 * scale, h = HD / 2 * scale;
+    ctx.beginPath();
+    ctx.moveTo(px, py - h); ctx.lineTo(px + w, py); ctx.lineTo(px, py + h); ctx.lineTo(px - w, py);
+    ctx.closePath();
+  }
+  function drawColumn(t, now) {
+    const { r, c, rr, cc } = t;
+    const h = H[r][c], kind = T[r][c];
+    const top = worldPos(rr, cc, h);
+    if (h === 0) {
+      drawBlock(FLAT_ART[kind] || 'grass', false, top.x, top.y);
+    } else {
+      for (let level = 1; level <= h; level++) {
+        const p = worldPos(rr, cc, level);
+        const topmost = level === h;
+        drawBlock(topmost && kind !== 's' ? 'cliff-grass' : 'cliff-stone', true, p.x, p.y);
+      }
+    }
+    // Highlights sit on the top face.
+    const key = r + ',' + c;
+    const pulse = 0.5 + 0.5 * Math.sin(now / 260);
+    if (state.selected && state.range.has(key) && !(r === state.unit.r && c === state.unit.c)) {
+      diamond(top.x, top.y, 0.92);
+      ctx.fillStyle = 'rgba(40,150,255,' + (0.38 + 0.14 * pulse) + ')'; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(150,215,255,.95)'; ctx.stroke();
+    }
+    if (state.selected && r === state.unit.r && c === state.unit.c) {
+      diamond(top.x, top.y, 0.92);
+      ctx.fillStyle = 'rgba(244,212,123,.35)'; ctx.fill();
+      ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,227,155,.95)'; ctx.stroke();
+    }
+    if (state.hover && state.hover.r === r && state.hover.c === c && !anim) {
+      diamond(top.x, top.y, 0.92);
+      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.stroke();
+    }
+    if (TREE[r][c]) drawTree(top.x, top.y);
+    if (state.debug) {
+      ctx.save();
+      ctx.font = '600 13px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 3;
+      const label = r + ',' + c + ' h' + h + (state.range.has(key) ? ' *' : '');
+      ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(label, top.x, top.y + 4);
+      ctx.fillStyle = '#fff'; ctx.fillText(label, top.x, top.y + 4);
+      ctx.restore();
+    }
+  }
+
+  // Heading to sprite. Left and back are real art, right is the left profile mirrored.
+  function spriteFor(walkFrame) {
+    let dr = state.heading.dr, dc = state.heading.dc;
+    for (let i = 0; i < state.camera; i++) [dr, dc] = [dc, -dr];
+    const sx = dc - dr, sy = dc + dr;   // screen direction of the heading
+    let dir = 'front', mirror = false;
+    if (sy > 0 && sx > 0) { dir = 'left'; mirror = true; }  // down right
+    else if (sy > 0) dir = 'front';                         // down left
+    else if (sx < 0) dir = 'left';                          // up left
+    else dir = 'back';                                      // up right
+    return { key: dir + (walkFrame ? '-walk-' + walkFrame : '-idle'), mirror };
+  }
+  function unitScreen() {
+    // Rotation is applied to the interpolated grid position by rotating the float coordinates.
+    let rr = state.vis.r, cc = state.vis.c;
+    for (let i = 0; i < state.camera; i++) [rr, cc] = [cc, SIZE - 1 - rr];
+    const p = worldPos(rr, cc, state.vis.z);
+    return { x: p.x, y: p.y + 6, rr, cc };
+  }
+  function drawUnit(now) {
+    const u = unitScreen();
+    const walkFrame = anim ? 1 + ((anim.i * 2 + (anim.t < 0.5 ? 0 : 1)) % 4) : 0;
+    const { key, mirror } = spriteFor(walkFrame);
+    // soft shadow on the ground
+    ctx.save();
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(u.x, u.y - 2, WD * 0.26, HD * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    const img = IMAGES[key];
+    if (!img) { artMissing(u.x, u.y - 20, key); return; }
+    const k = SPRITE_H / (img.height - 6);
+    ctx.save();
+    ctx.translate(u.x, u.y);
+    if (mirror) ctx.scale(-1, 1);
+    ctx.drawImage(img, -((img.width - 1) / 2) * k, -(img.height - 4) * k, img.width * k, img.height * k);
+    ctx.restore();
+    // Tap area for selecting the unit. Kept smaller than the sprite so the tile behind his head stays tappable.
+    u.rect = { x0: u.x - 0.26 * SPRITE_H, x1: u.x + 0.26 * SPRITE_H, y0: u.y - 0.72 * SPRITE_H, y1: u.y + 6 };
+    state.unitRect = u.rect;
+  }
+  function unitDepth() {
+    if (!anim) return rotate(state.unit.r, state.unit.c, state.camera).reduce((a, b) => a + b, 0);
+    const a = rotate(anim.from.r, anim.from.c, state.camera), b = rotate(anim.to.r, anim.to.c, state.camera);
+    return Math.max(a[0] + a[1], b[0] + b[1]);
+  }
+
+  function draw(now) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.ox, dpr * view.oy);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const depth = unitDepth();
+    let unitDrawn = false;
+    for (let i = 0; i < order.length; i++) {
+      drawColumn(order[i], now);
+      if (!unitDrawn && (i === order.length - 1 || order[i + 1].s > depth)) { drawUnit(now); unitDrawn = true; }
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* View: fit, pan, zoom                                                */
+  /* ------------------------------------------------------------------ */
+  function fit() {
+    const padT = 56, padB = 10, padX = 10;
+    const availW = cw - padX * 2, availH = ch - padT - padB;
+    const s = Math.min(availW / bounds.w, availH / bounds.h, 2);
+    view.s = s;
+    view.ox = padX + (availW - bounds.w * s) / 2 - bounds.x * s;
+    view.oy = padT + (availH - bounds.h * s) / 2 - bounds.y * s;
+    view.auto = true;
+  }
+  function zoomAt(sx, sy, factor) {
+    const s = Math.min(4, Math.max(0.2, view.s * factor));
+    const k = s / view.s;
+    view.ox = sx - (sx - view.ox) * k;
+    view.oy = sy - (sy - view.oy) * k;
+    view.s = s;
+    view.auto = false;
+  }
+  function resize() {
+    const rect = root.getBoundingClientRect();
+    cw = Math.max(1, rect.width); ch = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
+    if (view.auto) fit();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Picking: screen point to tile                                       */
+  /* ------------------------------------------------------------------ */
+  function toWorld(sx, sy) { return { x: (sx - view.ox) / view.s, y: (sy - view.oy) / view.s }; }
+  // Goes from the front of the map to the back, so a tall block in front hides what is behind it.
+  function pick(sx, sy) {
+    const w = toWorld(sx, sy);
+    const ur = state.unitRect;
+    if (ur && w.x >= ur.x0 && w.x <= ur.x1 && w.y >= ur.y0 && w.y <= ur.y1) {
+      return { r: state.unit.r, c: state.unit.c, type: 'unit' };
+    }
+    for (let i = order.length - 1; i >= 0; i--) {
+      const t = order[i];
+      const h = H[t.r][t.c];
+      const p = worldPos(t.rr, t.cc, h);
+      const dx = Math.abs(w.x - p.x);
+      if (dx > WD / 2) continue;
+      const edge = p.y + (HD / 2) * (1 - dx / (WD / 2));       // lower edge of the top face at this x
+      const topEdge = p.y - (HD / 2) * (1 - dx / (WD / 2));    // upper edge of the top face at this x
+      if (w.y >= topEdge && w.y <= edge) return { r: t.r, c: t.c, type: 'tile' };
+      if (h > 0 && w.y > edge && w.y <= edge + h * LV) return { r: t.r, c: t.c, type: 'wall' };
+    }
+    return null;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Movement rules                                                      */
+  /* ------------------------------------------------------------------ */
+  function neighbors(r, c) {
+    return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < SIZE && b < SIZE);
+  }
+  function blocked(r, c) { return T[r][c] === 'w' || TREE[r][c]; }
+  function canStep(r, c, nr, nc) {
+    return !blocked(nr, nc) && Math.abs(H[nr][nc] - H[r][c]) <= CLIMB_LIMIT;
+  }
+  function getRange(sr, sc, limit) {
+    const dist = new Map([[sr + ',' + sc, 0]]);
+    const queue = [[sr, sc]];
     while (queue.length) {
-      const [r,c] = queue.shift(), d = dist.get(r+','+c);
-      if (d >= MOVE_POINTS) continue;
-      for (const [nr,nc] of neighbors(r,c)) {
-        if (terrain[nr][nc] === 'water') continue;
-        // A unit can step up or down one level at a time, but cannot jump two levels.
-        if (Math.abs(heights[nr][nc] - heights[r][c]) > 1) continue;
-        const k = nr+','+nc;
-        if (!dist.has(k)) { dist.set(k,d+1); queue.push([nr,nc]); }
+      const [r, c] = queue.shift();
+      const d = dist.get(r + ',' + c);
+      if (d >= limit) continue;
+      for (const [nr, nc] of neighbors(r, c)) {
+        const k = nr + ',' + nc;
+        if (dist.has(k) || !canStep(r, c, nr, nc)) continue;
+        dist.set(k, d + 1); queue.push([nr, nc]);
       }
     }
     return dist;
   }
-  function onTile(r,c) {
-    if (state.moving) return;
-    if (!state.selected) {
-      if (r !== state.unit.r || c !== state.unit.c) { message.textContent = 'Tap The Listener first to select the unit.'; return; }
-      state.selected = true; state.range = getRange(r,c); message.textContent = 'Blue tiles show reachable destinations.'; render(); return;
-    }
-    const key = r+','+c;
-    if (r === state.unit.r && c === state.unit.c) { state.selected = false; state.range.clear(); message.textContent = 'Unit deselected.'; render(); return; }
-    if (!state.range.has(key)) { message.textContent = 'That tile is out of range, blocked, or two levels away.'; return; }
-    moveTo(r,c);
-  }
-  function findPath(targetR,targetC) {
-    const start = state.unit.r+','+state.unit.c, goal = targetR+','+targetC;
-    const queue = [[state.unit.r,state.unit.c]], prev = new Map([[start,null]]);
-    while(queue.length) {
-      const [r,c] = queue.shift(), k=r+','+c; if(k===goal) break;
-      for(const [nr,nc] of neighbors(r,c)) {
-        const nk=nr+','+nc;
-        if(prev.has(nk) || terrain[nr][nc]==='water' || Math.abs(heights[nr][nc]-heights[r][c])>1) continue;
-        prev.set(nk,k); queue.push([nr,nc]);
+  function findPath(tr, tc) {
+    const start = state.unit.r + ',' + state.unit.c, goal = tr + ',' + tc;
+    const prev = new Map([[start, null]]);
+    const queue = [[state.unit.r, state.unit.c]];
+    while (queue.length) {
+      const [r, c] = queue.shift();
+      if (r + ',' + c === goal) break;
+      for (const [nr, nc] of neighbors(r, c)) {
+        const nk = nr + ',' + nc;
+        if (prev.has(nk) || !canStep(r, c, nr, nc)) continue;
+        prev.set(nk, r + ',' + c); queue.push([nr, nc]);
       }
     }
-    if(!prev.has(goal)) return [];
-    const path=[]; let cur=goal;
-    while(cur && cur!==start){const [r,c]=cur.split(',').map(Number);path.unshift([r,c]);cur=prev.get(cur);}
+    if (!prev.has(goal)) return [];
+    const path = [];
+    let cur = goal;
+    while (cur && cur !== start) { const [r, c] = cur.split(',').map(Number); path.unshift([r, c]); cur = prev.get(cur); }
     return path;
   }
-  async function moveTo(r,c) {
-    const path=findPath(r,c); if(!path.length) return;
-    state.moving=true; listener.classList.add('walking'); message.textContent='The Listener is moving…';
-    const walkFrames = [1,2,3,4]; let frame = 0;
-    for(const [nr,nc] of path) {
-      state.unit={r:nr,c:nc}; const p=pos(nr,nc);
-      listener.style.left=p.x+'px'; listener.style.top=(p.y+6)+'px';
-      listener.src = '../assets/' + ['front','left','back','right'][state.camera] + '-walk-' + walkFrames[frame++ % 4] + '.webp';
-      await new Promise(resolve=>setTimeout(resolve,230));
+  // Warns in the console if any walkable tile can never be reached from the start.
+  function validateMap() {
+    const all = getRange(START.r, START.c, 999);
+    const lost = [];
+    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+      if (!blocked(r, c) && !all.has(r + ',' + c)) lost.push(r + ',' + c);
     }
-    listener.classList.remove('walking'); state.moving=false; state.selected=false; state.range.clear();
-    message.textContent='Movement complete. Tap The Listener to select again.'; render();
+    if (blocked(START.r, START.c)) console.warn('Licensure Tactics: start tile is blocked.');
+    if (lost.length) console.warn('Licensure Tactics: unreachable tiles', lost.join(' '));
+    return lost;
   }
-  function rotate(delta) {
-    if(state.moving) return;
-    state.camera=(state.camera+delta+4)%4;
-    render(); message.textContent='Camera rotated to '+(state.camera*90)+'°. Facing adjusted.';
+
+  function startMove(path) {
+    state.selected = false; state.range.clear();
+    anim = { path, i: 0, t: 0, t0: 0, from: { r: state.unit.r, c: state.unit.c }, to: { r: path[0][0], c: path[0][1] }, fresh: true };
+    toast('The Listener is moving…', true);
   }
-  document.getElementById('rotate-left').addEventListener('click',()=>rotate(-1));
-  document.getElementById('rotate-right').addEventListener('click',()=>rotate(1));
-  window.addEventListener('keydown', e => {
-    if(e.key.toLowerCase()==='q'){e.preventDefault();rotate(-1);}
-    if(e.key.toLowerCase()==='e'){e.preventDefault();rotate(1);}
+  function updateAnim(now) {
+    if (!anim) return;
+    if (anim.fresh) {
+      anim.t0 = now; anim.fresh = false;
+      state.heading = { dr: anim.to.r - anim.from.r, dc: anim.to.c - anim.from.c };
+    }
+    anim.t = Math.min(1, (now - anim.t0) / STEP_MS);
+    const e = anim.t;
+    const fz = H[anim.from.r][anim.from.c], tz = H[anim.to.r][anim.to.c];
+    state.vis.r = anim.from.r + (anim.to.r - anim.from.r) * e;
+    state.vis.c = anim.from.c + (anim.to.c - anim.from.c) * e;
+    state.vis.z = fz + (tz - fz) * e + Math.sin(Math.PI * e) * (tz !== fz ? 0.22 : 0.06);
+    if (anim.t >= 1) {
+      state.unit = { r: anim.to.r, c: anim.to.c };
+      state.vis = { r: anim.to.r, c: anim.to.c, z: tz };
+      anim.i++;
+      if (anim.i >= anim.path.length) {
+        anim = null;
+        toast('Movement complete. Tap The Listener to move again.');
+      } else {
+        anim.from = { r: state.unit.r, c: state.unit.c };
+        anim.to = { r: anim.path[anim.i][0], c: anim.path[anim.i][1] };
+        anim.t0 = now; anim.t = 0;
+        state.heading = { dr: anim.to.r - anim.from.r, dc: anim.to.c - anim.from.c };
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Input                                                               */
+  /* ------------------------------------------------------------------ */
+  function onTap(sx, sy) {
+    if (anim) return;
+    const hit = pick(sx, sy);
+    if (!hit) { if (state.selected) { state.selected = false; state.range.clear(); toast('Unit deselected.'); } return; }
+    const onUnit = hit.r === state.unit.r && hit.c === state.unit.c;
+    if (onUnit) {
+      state.selected = !state.selected;
+      if (state.selected) { state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS); toast('Blue tiles show where The Listener can walk.'); }
+      else { state.range.clear(); toast('Unit deselected.'); }
+      return;
+    }
+    if (!state.selected) { toast('Tap The Listener first to select the unit.'); return; }
+    if (hit.type === 'wall') { toast('That is a cliff face. Tap the top of a tile.'); return; }
+    const key = hit.r + ',' + hit.c;
+    if (state.range.has(key)) { startMove(findPath(hit.r, hit.c)); return; }
+    if (T[hit.r][hit.c] === 'w') toast('Water blocks movement.');
+    else if (TREE[hit.r][hit.c]) toast('A tree is in the way.');
+    else toast('Out of range, or more than one level higher or lower.');
+  }
+  function rotateCamera(delta) {
+    if (anim) return;
+    const before = unitScreen();
+    state.camera = (state.camera + delta + 4) % 4;
+    rebuildOrder(); computeBounds();
+    if (view.auto) fit();
+    else { const after = unitScreen(); view.ox += (before.x - after.x) * view.s; view.oy += (before.y - after.y) * view.s; }
+    cameraLabel.textContent = (state.camera * 90) + '°';
+    toast('Camera rotated to ' + (state.camera * 90) + '°.');
+  }
+
+  const pointers = new Map();
+  let gesture = null;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.offsetX, y: e.offsetY });
+    gesture = { moved: false, start: { x: e.offsetX, y: e.offsetY }, time: performance.now(), pinch: null };
+    if (pointers.size === 2) {
+      const [a, b] = [...pointers.values()];
+      gesture.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), s: view.s };
+      gesture.moved = true;
+    }
   });
-  function resize() {
-    const frame=document.getElementById('stage-frame');
-    const scale=Math.min(frame.clientWidth/900,frame.clientHeight/520);
-    stage.style.transform='scale('+scale+')';
-    stage.style.left=Math.max(0,(frame.clientWidth-900*scale)/2)+'px';
-    stage.style.top=Math.max(0,(frame.clientHeight-520*scale)/2)+'px';
+  canvas.addEventListener('pointermove', e => {
+    const p = pointers.get(e.pointerId);
+    if (!p) { // hover (mouse only)
+      if (e.pointerType === 'mouse') { const h = pick(e.offsetX, e.offsetY); state.hover = h && h.type !== 'wall' ? h : null; }
+      return;
+    }
+    const nx = e.offsetX, ny = e.offsetY;
+    if (pointers.size === 2 && gesture && gesture.pinch) {
+      pointers.set(e.pointerId, { x: nx, y: ny });
+      const [a, b] = [...pointers.values()];
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      const target = gesture.pinch.s * (dist / gesture.pinch.dist);
+      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, target / view.s);
+      return;
+    }
+    if (gesture && !gesture.moved && Math.hypot(nx - gesture.start.x, ny - gesture.start.y) > 8) gesture.moved = true;
+    if (gesture && gesture.moved) { view.ox += nx - p.x; view.oy += ny - p.y; view.auto = false; }
+    pointers.set(e.pointerId, { x: nx, y: ny });
+  });
+  function endPointer(e, cancelled) {
+    const had = pointers.delete(e.pointerId);
+    if (!had || !gesture) return;
+    if (!cancelled && !gesture.moved && pointers.size === 0 && performance.now() - gesture.time < 600) onTap(e.offsetX, e.offsetY);
+    if (pointers.size === 0) gesture = null;
   }
-  if('ResizeObserver' in window) new ResizeObserver(resize).observe(document.getElementById('stage-frame'));
-  window.addEventListener('resize',resize);
-  render(); resize();
+  canvas.addEventListener('pointerup', e => endPointer(e, false));
+  canvas.addEventListener('pointercancel', e => endPointer(e, true));
+  canvas.addEventListener('pointerleave', () => { state.hover = null; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+
+  document.getElementById('rotate-left').addEventListener('click', () => rotateCamera(-1));
+  document.getElementById('rotate-right').addEventListener('click', () => rotateCamera(1));
+  document.getElementById('fit').addEventListener('click', fit);
+  const help = document.getElementById('help-panel');
+  document.getElementById('help').addEventListener('click', () => { help.hidden = !help.hidden; });
+  document.getElementById('help-close').addEventListener('click', () => { help.hidden = true; });
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k === 'q') { e.preventDefault(); rotateCamera(-1); }
+    else if (k === 'e') { e.preventDefault(); rotateCamera(1); }
+    else if (k === 'f') fit();
+    else if (k === 'd') state.debug = !state.debug;
+  });
+
+  // Phone in portrait: a small, dismissible hint. Landscape gives a larger map.
+  const hint = document.getElementById('landscape-hint');
+  document.getElementById('hint-close').addEventListener('click', () => hint.classList.add('gone'));
+  document.getElementById('hint-landscape').addEventListener('click', async () => {
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+    } catch (_) { /* The browser needs a manual rotation. */ }
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Start                                                               */
+  /* ------------------------------------------------------------------ */
+  function loop(now) {
+    updateAnim(now);
+    draw(now);
+    requestAnimationFrame(loop);
+  }
+  rebuildOrder(); computeBounds(); resize();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(root);
+  window.addEventListener('resize', resize);
+  toast('Loading art…', true);
+  loadAll().then(() => {
+    if (MISSING.length) { console.warn('Licensure Tactics: missing art', MISSING); toast('Some art is missing: ' + MISSING.length + ' file(s). Check the console.'); }
+    else toast('Tap The Listener to show move range.');
+    validateMap();
+  });
+  requestAnimationFrame(loop);
+
+  // Small hook so tests and the debug overlay can read the game state.
+  window.LT = { state, view, pick, tileTop, getRange, validateMap,
+    tileScreen(r, c) { const p = tileTop(r, c); return { x: p.x * view.s + view.ox, y: p.y * view.s + view.oy }; },
+    unitScreen() { const u = unitScreen(); return { x: u.x * view.s + view.ox, y: (u.y - 40) * view.s + view.oy }; },
+    isMoving() { return !!anim; }, MISSING };
 })();
