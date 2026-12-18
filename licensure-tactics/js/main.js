@@ -21,9 +21,9 @@
   terrain[8][9] = 'water';
   const cells = new Map();
   const stage = document.createElement('div'); stage.className = 'stage';
-  const map = document.createElement('img'); map.className = 'map-art'; map.src = 'assets/isometric-map-art.webp'; map.alt = 'Isometric fantasy battlefield with grass terraces, stone, water and stairs';
+  const map = document.createElement('div'); map.className = 'map-art';
   const board = document.createElement('div'); board.className = 'board';
-  const listener = document.createElement('img'); listener.className = 'listener'; listener.src = 'assets/listener-front.webp'; listener.alt = 'The Listener';
+  const listener = document.createElement('img'); listener.className = 'listener'; listener.src = 'assets/listener/front-idle.png'; listener.alt = 'The Listener';
   stage.append(map, board, listener);
 
   root.innerHTML = `
@@ -55,7 +55,7 @@
   }
   function facingAsset() {
     const byCamera = ['front','left','back','right'];
-    listener.src = 'assets/listener-' + byCamera[state.camera] + '.webp';
+    listener.src = 'assets/listener/' + byCamera[state.camera] + '-idle.png';
   }
   function render() {
     board.innerHTML = ''; cells.clear();
@@ -65,7 +65,11 @@
         const p = pos(r,c), key = r + ',' + c;
         const tile = document.createElement('button');
         tile.type = 'button'; tile.className = 'tile-hit'; tile.setAttribute('aria-label', `Tile row ${r+1}, column ${c+1}, ${terrain[r][c]}, height ${heights[r][c]}`);
-        tile.style.left = (p.x - TILE_W/2) + 'px'; tile.style.top = (p.y - TILE_H/2) + 'px';
+        tile.style.left = (p.x - 58) + 'px'; tile.style.top = (p.y - 72) + 'px';
+        const art = document.createElement('img'); art.alt = ''; art.draggable = false;
+        const kind = terrain[r][c];
+        const tileAsset = kind === 'water' ? 'iso-water' : kind === 'stairs' ? 'iso-stairs' : kind === 'stone' ? 'iso-stone' : kind === 'path' ? 'iso-path' : heights[r][c] === 0 ? 'iso-grass' : heights[r][c] === 1 ? 'iso-cliff-grass' : 'iso-cliff-stone';
+        art.src = 'assets/tiles/' + tileAsset + '.png'; tile.append(art);
         if (state.selected && state.range.has(key)) tile.classList.add('reachable');
         if (state.selected && state.unit.r === r && state.unit.c === c) tile.classList.add('selected');
         if (terrain[r][c] === 'water') tile.classList.add('blocked');
@@ -75,7 +79,7 @@
     }
     const u = pos(state.unit.r,state.unit.c);
     listener.style.left = u.x + 'px'; listener.style.top = (u.y + 6) + 'px';
-    facingAsset();
+    if (!state.moving) facingAsset();
     document.getElementById('camera-label').textContent = (state.camera * 90) + '°';
   }
   function neighbors(r,c) { return [[r-1,c],[r+1,c],[r,c-1],[r,c+1]].filter(([a,b]) => a>=0 && b>=0 && a<SIZE && b<SIZE); }
@@ -124,9 +128,11 @@
   async function moveTo(r,c) {
     const path=findPath(r,c); if(!path.length) return;
     state.moving=true; listener.classList.add('walking'); message.textContent='The Listener is moving…';
+    const walkFrames = [1,2,3,4]; let frame = 0;
     for(const [nr,nc] of path) {
       state.unit={r:nr,c:nc}; const p=pos(nr,nc);
       listener.style.left=p.x+'px'; listener.style.top=(p.y+6)+'px';
+      listener.src = 'assets/listener/' + ['front','right','back','left'][state.camera] + '-walk-' + walkFrames[frame++ % 4] + '.png';
       await new Promise(resolve=>setTimeout(resolve,230));
     }
     listener.classList.remove('walking'); state.moving=false; state.selected=false; state.range.clear();
