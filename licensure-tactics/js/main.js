@@ -531,8 +531,6 @@
   });
 
   // Phone in portrait: a small, dismissible hint. Landscape gives a larger map.
-  const hint = document.getElementById('landscape-hint');
-  document.getElementById('hint-close').addEventListener('click', () => hint.classList.add('gone'));
   document.getElementById('hint-landscape').addEventListener('click', async () => {
     try {
       if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
