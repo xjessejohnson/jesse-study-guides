@@ -214,12 +214,12 @@
     // Highlights sit on the top face.
     const key = r + ',' + c;
     const pulse = 0.5 + 0.5 * Math.sin(now / 260);
-    if (state.selected && state.range.has(key) && !(r === state.unit.r && c === state.unit.c)) {
+    if (!anim && state.range.has(key) && !(r === state.unit.r && c === state.unit.c)) {
       diamond(top.x, top.y, 0.92);
       ctx.fillStyle = 'rgba(40,150,255,' + (0.38 + 0.14 * pulse) + ')'; ctx.fill();
       ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(150,215,255,.95)'; ctx.stroke();
     }
-    if (state.selected && r === state.unit.r && c === state.unit.c) {
+    if (r === state.unit.r && c === state.unit.c) {
       diamond(top.x, top.y, 0.92);
       ctx.fillStyle = 'rgba(244,212,123,.35)'; ctx.fill();
       ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(255,227,155,.95)'; ctx.stroke();
@@ -409,7 +409,7 @@
   }
 
   function startMove(path) {
-    state.selected = false; state.range.clear();
+    state.range.clear();
     anim = { path, i: 0, t: 0, t0: 0, from: { r: state.unit.r, c: state.unit.c }, to: { r: path[0][0], c: path[0][1] }, fresh: true };
     toast('The Listener is moving…', true);
   }
@@ -431,7 +431,8 @@
       anim.i++;
       if (anim.i >= anim.path.length) {
         anim = null;
-        toast('Movement complete. Tap The Listener to move again.');
+        state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS);
+        toast('Movement complete. Choose another blue tile.');
       } else {
         anim.from = { r: state.unit.r, c: state.unit.c };
         anim.to = { r: anim.path[anim.i][0], c: anim.path[anim.i][1] };
@@ -447,21 +448,19 @@
   function onTap(sx, sy) {
     if (anim) return;
     const hit = pick(sx, sy);
-    if (!hit) { if (state.selected) { state.selected = false; state.range.clear(); toast('Unit deselected.'); } return; }
+    if (!hit) return;
+    if (hit.type === 'wall') { toast('That is a cliff face. Tap the top of a tile.'); return; }
     const onUnit = hit.r === state.unit.r && hit.c === state.unit.c;
-    if (onUnit) {
-      state.selected = !state.selected;
-      if (state.selected) { state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS); toast('Blue tiles show where The Listener can walk.'); }
-      else { state.range.clear(); toast('Unit deselected.'); }
+    if (onUnit) return;
+    const key = hit.r + ',' + hit.c;
+    if (state.range.has(key)) {
+      const path = findPath(hit.r, hit.c);
+      if (path.length) startMove(path);
       return;
     }
-    if (!state.selected) { toast('Tap The Listener first to select the unit.'); return; }
-    if (hit.type === 'wall') { toast('That is a cliff face. Tap the top of a tile.'); return; }
-    const key = hit.r + ',' + hit.c;
-    if (state.range.has(key)) { startMove(findPath(hit.r, hit.c)); return; }
     if (T[hit.r][hit.c] === 'w') toast('Water blocks movement.');
     else if (TREE[hit.r][hit.c]) toast('A tree is in the way.');
-    else toast('Out of range, or more than one level higher or lower.');
+    else toast('That tile is outside the blue movement range.');
   }
   function rotateCamera(delta) {
     if (anim) return;
@@ -546,13 +545,13 @@
     draw(now);
     requestAnimationFrame(loop);
   }
-  rebuildOrder(); computeBounds(); resize();
+  rebuildOrder(); computeBounds(); state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS); resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(root);
   window.addEventListener('resize', resize);
   toast('Loading art…', true);
   loadAll().then(() => {
     if (MISSING.length) { console.warn('Licensure Tactics: missing art', MISSING); toast('Some art is missing: ' + MISSING.length + ' file(s). Check the console.'); }
-    else toast('Tap The Listener to show move range.');
+    else { state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS); toast('Choose any blue tile to move.'); }
     validateMap();
   });
   requestAnimationFrame(loop);
