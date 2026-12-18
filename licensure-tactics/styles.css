@@ -1,1 +1,40 @@
-/* Licensure Tactics styles. */
+/* Licensure Tactics — Step 3 prototype. Mobile-first controls, no build step. */
+:root{color-scheme:dark;--ink:#101a2c;--panel:#17243a;--gold:#e9c879;--blue:#46a8ff;--mint:#75d7a4}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b1322;color:#f5f3eb;font-family:Arial,sans-serif}
+body{padding:12px}
+#game-root{max-width:1120px;margin:0 auto}
+.game-shell{border:1px solid #7d693d;border-radius:16px;background:linear-gradient(145deg,#17243a,#0c1423);box-shadow:0 18px 48px #0009;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid #5d512f;background:#111c30}
+.brand{font-family:Georgia,serif;font-size:clamp(20px,4vw,30px);color:#f1d58e;letter-spacing:.04em}
+.subtitle{font-size:12px;color:#b9c5d8;margin-top:3px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.control-btn{border:1px solid #a88b4b;border-radius:9px;background:#1c2d49;color:#f4dfaa;padding:9px 12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.control-btn:active{transform:translateY(1px);background:#2c466d}
+.statusline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 16px;color:#cbd6e8;font-size:13px}
+.statusline strong{color:#f2d48c}
+.stage-wrap{padding:0 12px 12px}
+.stage-frame{position:relative;width:100%;aspect-ratio:900/650;overflow:hidden;border:1px solid #78653d;border-radius:12px;background:#18283b;touch-action:pan-y}
+.stage{position:absolute;left:0;top:0;width:900px;height:650px;transform-origin:top left;overflow:hidden;background:#17283b}
+.map-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.98;pointer-events:none}
+.board{position:absolute;inset:0}
+.tile-hit{position:absolute;width:66px;height:36px;border:1px solid #182a27aa;background:#172c2055;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:pointer;padding:0;touch-action:manipulation}
+.tile-hit:focus-visible{outline:3px solid white;outline-offset:2px}
+.tile-hit.reachable{background:#168bff68;border:2px solid #79c9ff;filter:drop-shadow(0 0 5px #2b9cff)}
+.tile-hit.selected{background:#f4d47b66;border:2px solid #ffe39b}
+.tile-hit.blocked{background:#e35e5e22}
+.listener{position:absolute;width:76px;height:92px;object-fit:contain;transform:translate(-50%,-78%);transform-origin:50% 80%;z-index:20;pointer-events:none;filter:drop-shadow(0 5px 4px #06101caa)}
+.listener.walking{animation:step-bob .24s ease-in-out infinite alternate}
+@keyframes step-bob{from{margin-top:0;transform:translate(-50%,-78%) scale(1)}to{margin-top:-5px;transform:translate(-50%,-78%) scale(1.015)}}
+.tile-label{position:absolute;font-size:10px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;z-index:2}
+.hud{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #4f5e73;background:#101a2b}
+.hero-card{display:flex;align-items:center;gap:10px}
+.hero-avatar{width:48px;height:48px;object-fit:contain;background:#25344d;border:1px solid #8b7444;border-radius:9px}
+.hero-name{font-weight:700;color:#f4d994}
+.hero-meta{font-size:12px;color:#b9c8dc;margin-top:3px}
+.instructions{font-size:12px;line-height:1.5;color:#c8d3e3;max-width:520px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.swatch{width:12px;height:12px;border-radius:3px;display:inline-block;background:#168bff}
+.notice{color:#f2d48c}
+@media(max-width:620px){body{padding:6px}.topbar{padding:10px 12px}.stage-wrap{padding:0 6px 8px}.statusline{padding:8px 12px}.hud{padding:10px 12px}.control-btn{padding:8px 10px}.instructions{font-size:11px}}
