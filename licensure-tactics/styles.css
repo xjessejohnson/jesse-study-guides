@@ -25,7 +25,7 @@ body{padding:12px}
 .tile-hit.reachable::after{background:#168bff55;border:2px solid #79c9ff;outline:2px solid #79c9ff;filter:drop-shadow(0 0 5px #2b9cff)}
 .tile-hit.selected::after{background:#f4d47b55;border:2px solid #ffe39b}
 .tile-hit.blocked::after{background:#e35e5e18}
-.listener{position:absolute;width:88px;height:110px;object-fit:contain;transform:translate(-50%,-78%);transform-origin:50% 80%;z-index:20;pointer-events:none;filter:drop-shadow(0 5px 4px #06101caa)}
+.listener{position:absolute;width:88px;height:110px;object-fit:contain;transform:translate(-50%,-78%);transform-origin:50% 80%;z-index:20;pointer-events:none;filter:drop-shadow(0 5px 4px #06101caa);transition:left .22s linear,top .22s linear}
 .listener.walking{animation:step-bob .24s ease-in-out infinite alternate}
 @keyframes step-bob{from{margin-top:0;transform:translate(-50%,-78%) scale(1)}to{margin-top:-5px;transform:translate(-50%,-78%) scale(1.015)}}
 .tile-label{position:absolute;font-size:10px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;z-index:2}
