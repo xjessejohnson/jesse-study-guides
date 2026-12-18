@@ -48,7 +48,10 @@
   rotatePrompt.innerHTML = '<div class="rotate-symbol">↻</div><div class="rotate-title">Turn your device sideways</div><div class="rotate-copy">Licensure Tactics is designed for landscape play. Rotate your phone to see the full battlefield.</div><button class="rotate-action" type="button">Try landscape mode</button>';
   document.body.append(rotatePrompt);
   rotatePrompt.querySelector('button').addEventListener('click', async () => {
-    try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (_) { /* Browser requires manual rotation. */ }
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
+      if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+    } catch (_) { /* Browser requires manual rotation. */ }
   });
 
   function screenCell(r, c) {
