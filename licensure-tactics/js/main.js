@@ -132,7 +132,7 @@
     for(const [nr,nc] of path) {
       state.unit={r:nr,c:nc}; const p=pos(nr,nc);
       listener.style.left=p.x+'px'; listener.style.top=(p.y+6)+'px';
-      listener.src = '../assets/' + ['front','right','back','left'][state.camera] + '-walk-' + walkFrames[frame++ % 4] + '.webp';
+      listener.src = '../assets/' + ['front','left','back','right'][state.camera] + '-walk-' + walkFrames[frame++ % 4] + '.webp';
       await new Promise(resolve=>setTimeout(resolve,230));
     }
     listener.classList.remove('walking'); state.moving=false; state.selected=false; state.range.clear();
