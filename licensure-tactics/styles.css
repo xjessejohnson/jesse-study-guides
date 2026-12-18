@@ -16,14 +16,16 @@ body{padding:12px}
 .stage-wrap{padding:0 12px 12px}
 .stage-frame{position:relative;width:100%;aspect-ratio:900/650;overflow:hidden;border:1px solid #78653d;border-radius:12px;background:#18283b;touch-action:pan-y}
 .stage{position:absolute;left:0;top:0;width:900px;height:650px;transform-origin:top left;overflow:hidden;background:#17283b}
-.map-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.98;pointer-events:none}
+.map-art{position:absolute;inset:0;background:radial-gradient(ellipse at center,#314a54 0%,#17283b 70%);pointer-events:none}
 .board{position:absolute;inset:0}
-.tile-hit{position:absolute;width:66px;height:36px;border:1px solid #182a27aa;background:#172c2055;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);cursor:pointer;padding:0;touch-action:manipulation}
+.tile-hit{position:absolute;width:116px;height:100px;border:0;background:transparent;cursor:pointer;padding:0;touch-action:manipulation;z-index:1}
+.tile-hit img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.tile-hit::after{content:'';position:absolute;inset:20% 10%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);pointer-events:none}
 .tile-hit:focus-visible{outline:3px solid white;outline-offset:2px}
-.tile-hit.reachable{background:#168bff68;border:2px solid #79c9ff;filter:drop-shadow(0 0 5px #2b9cff)}
-.tile-hit.selected{background:#f4d47b66;border:2px solid #ffe39b}
-.tile-hit.blocked{background:#e35e5e22}
-.listener{position:absolute;width:76px;height:92px;object-fit:contain;transform:translate(-50%,-78%);transform-origin:50% 80%;z-index:20;pointer-events:none;filter:drop-shadow(0 5px 4px #06101caa)}
+.tile-hit.reachable::after{background:#168bff55;border:2px solid #79c9ff;outline:2px solid #79c9ff;filter:drop-shadow(0 0 5px #2b9cff)}
+.tile-hit.selected::after{background:#f4d47b55;border:2px solid #ffe39b}
+.tile-hit.blocked::after{background:#e35e5e18}
+.listener{position:absolute;width:88px;height:110px;object-fit:contain;transform:translate(-50%,-78%);transform-origin:50% 80%;z-index:20;pointer-events:none;filter:drop-shadow(0 5px 4px #06101caa)}
 .listener.walking{animation:step-bob .24s ease-in-out infinite alternate}
 @keyframes step-bob{from{margin-top:0;transform:translate(-50%,-78%) scale(1)}to{margin-top:-5px;transform:translate(-50%,-78%) scale(1.015)}}
 .tile-label{position:absolute;font-size:10px;color:#fff;text-shadow:0 1px 3px #000;pointer-events:none;z-index:2}
