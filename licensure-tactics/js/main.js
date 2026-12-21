@@ -16,14 +16,15 @@
   const WD = 100;            // tile diamond width in world pixels
   const HD = 55;             // tile diamond height (matches the art ratio)
   const LV = 55;             // height of one level (matches the cliff block art)
-  const MOVE_POINTS = 4;     // tiles the Listener can walk per turn
-  const CLIMB_LIMIT = 1;     // largest height change allowed in one step
+  const CLIMB_LIMIT = 1;    // largest height change allowed in one step
   const START = { r: 8, c: 4 };
   const ART = '../assets/';  // art lives in the repo-level /assets folder
   const SPRITE_H = 120;      // Listener height in world pixels
   const TREE_H = 122;        // tree height in world pixels
   const FLAT_ART = { g: 'grass', p: 'path', s: 'stone', w: 'water' }; // terrain letter to ground art
-  const STEP_MS = 260;       // time to walk one tile
+  const STEP_MS = 260;       // time to walk one tile on a short trip
+  // Long trips walk faster so crossing the whole map never feels slow.
+  const stepMs = tilesLeft => Math.max(120, Math.min(STEP_MS, STEP_MS - (tilesLeft - 6) * 12));
 
   /* ------------------------------------------------------------------ */
   /* Map data                                                            */
@@ -70,8 +71,7 @@
     unit: { r: START.r, c: START.c },  // logical tile
     vis: { r: START.r, c: START.c, z: H[START.r][START.c] }, // drawn position while walking
     heading: { dr: 1, dc: 0 },         // world direction the Listener faces
-    selected: false,
-    range: new Map(),
+    reach: new Map(),                  // every tile The Listener can walk to from where he stands (no distance limit)
     hover: null,
     debug: false
   };
@@ -88,7 +88,6 @@
   const canvas = document.getElementById('game');
   const ctx = canvas.getContext('2d');
   const toastEl = document.getElementById('message');
-  const cameraLabel = document.getElementById('camera-label');
   let toastTimer = 0;
 
   function toast(text, sticky) {
@@ -214,10 +213,15 @@
     // Highlights sit on the top face.
     const key = r + ',' + c;
     const pulse = 0.5 + 0.5 * Math.sin(now / 260);
-    if (!anim && state.range.has(key) && !(r === state.unit.r && c === state.unit.c)) {
+    // Blue shows where The Listener is heading: a full tile at the destination, small marks along the way.
+    if (route.target && route.target.r === r && route.target.c === c) {
       diamond(top.x, top.y, 0.92);
-      ctx.fillStyle = 'rgba(40,150,255,' + (0.38 + 0.14 * pulse) + ')'; ctx.fill();
+      ctx.fillStyle = 'rgba(40,150,255,' + (0.4 + 0.16 * pulse) + ')'; ctx.fill();
       ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(150,215,255,.95)'; ctx.stroke();
+    } else if (route.set.has(key)) {
+      diamond(top.x, top.y, 0.5);
+      ctx.fillStyle = 'rgba(90,185,255,.7)'; ctx.fill();
+      ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(190,230,255,.9)'; ctx.stroke();
     }
     if (r === state.unit.r && c === state.unit.c) {
       diamond(top.x, top.y, 0.92);
@@ -232,7 +236,7 @@
     if (state.debug) {
       ctx.save();
       ctx.font = '600 13px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 3;
-      const label = r + ',' + c + ' h' + h + (state.range.has(key) ? ' *' : '');
+      const label = r + ',' + c + ' h' + h + (state.reach.has(key) ? ' *' : '');
       ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(label, top.x, top.y + 4);
       ctx.fillStyle = '#fff'; ctx.fillText(label, top.x, top.y + 4);
       ctx.restore();
@@ -285,7 +289,30 @@
     return Math.max(a[0] + a[1], b[0] + b[1]);
   }
 
+  // The blue route for this frame: the walk in progress, or a preview under the mouse.
+  let route = { set: new Set(), target: null };
+  let previewKey = '', previewPath = [];
+  function routeInfo() {
+    const set = new Set();
+    let target = null;
+    if (anim) {
+      for (let i = anim.i; i < anim.path.length; i++) set.add(anim.path[i][0] + ',' + anim.path[i][1]);
+      const last = anim.path[anim.path.length - 1];
+      target = { r: last[0], c: last[1] };
+    } else if (state.hover && state.hover.type === 'tile') {
+      const k = state.hover.r + ',' + state.hover.c + '|' + state.unit.r + ',' + state.unit.c;
+      if (k !== previewKey) {
+        previewKey = k;
+        previewPath = blocked(state.hover.r, state.hover.c) ? [] : findPath(state.unit.r, state.unit.c, state.hover.r, state.hover.c);
+      }
+      for (const [r, c] of previewPath) set.add(r + ',' + c);
+      if (previewPath.length) target = { r: state.hover.r, c: state.hover.c };
+    }
+    return { set, target };
+  }
+
   function draw(now) {
+    route = routeInfo();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.ox, dpr * view.oy);
@@ -377,10 +404,11 @@
     }
     return dist;
   }
-  function findPath(tr, tc) {
-    const start = state.unit.r + ',' + state.unit.c, goal = tr + ',' + tc;
+  // Shortest walk from (fr, fc) to (tr, tc). Returns the tiles to step on, not including the start. Empty if there is no way.
+  function findPath(fr, fc, tr, tc) {
+    const start = fr + ',' + fc, goal = tr + ',' + tc;
     const prev = new Map([[start, null]]);
-    const queue = [[state.unit.r, state.unit.c]];
+    const queue = [[fr, fc]];
     while (queue.length) {
       const [r, c] = queue.shift();
       if (r + ',' + c === goal) break;
@@ -409,9 +437,8 @@
   }
 
   function startMove(path) {
-    state.range.clear();
-    anim = { path, i: 0, t: 0, t0: 0, from: { r: state.unit.r, c: state.unit.c }, to: { r: path[0][0], c: path[0][1] }, fresh: true };
-    toast('The Listener is moving…', true);
+    anim = { path, i: 0, t: 0, t0: 0, dur: stepMs(path.length), from: { r: state.unit.r, c: state.unit.c }, to: { r: path[0][0], c: path[0][1] }, fresh: true };
+    toast('Walking. Tap elsewhere to change course.');
   }
   function updateAnim(now) {
     if (!anim) return;
@@ -419,7 +446,7 @@
       anim.t0 = now; anim.fresh = false;
       state.heading = { dr: anim.to.r - anim.from.r, dc: anim.to.c - anim.from.c };
     }
-    anim.t = Math.min(1, (now - anim.t0) / STEP_MS);
+    anim.t = Math.min(1, (now - anim.t0) / anim.dur);
     const e = anim.t;
     const fz = H[anim.from.r][anim.from.c], tz = H[anim.to.r][anim.to.c];
     state.vis.r = anim.from.r + (anim.to.r - anim.from.r) * e;
@@ -431,8 +458,8 @@
       anim.i++;
       if (anim.i >= anim.path.length) {
         anim = null;
-        state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS);
-        toast('Movement complete. Choose another blue tile.');
+        state.reach = getRange(state.unit.r, state.unit.c, 999);
+        toast('Tap anywhere to keep walking.');
       } else {
         anim.from = { r: state.unit.r, c: state.unit.c };
         anim.to = { r: anim.path[anim.i][0], c: anim.path[anim.i][1] };
@@ -445,32 +472,23 @@
   /* ------------------------------------------------------------------ */
   /* Input                                                               */
   /* ------------------------------------------------------------------ */
+  // Tap anywhere to walk there. There is no distance limit. Tapping again mid-walk changes course.
   function onTap(sx, sy) {
-    if (anim) return;
     const hit = pick(sx, sy);
-    if (!hit) return;
+    if (!hit || hit.type === 'unit') return;
     if (hit.type === 'wall') { toast('That is a cliff face. Tap the top of a tile.'); return; }
-    const onUnit = hit.r === state.unit.r && hit.c === state.unit.c;
-    if (onUnit) return;
-    const key = hit.r + ',' + hit.c;
-    if (state.range.has(key)) {
-      const path = findPath(hit.r, hit.c);
-      if (path.length) startMove(path);
+    const from = anim ? anim.to : state.unit;   // while walking, plan from the tile he is about to reach
+    if (hit.r === from.r && hit.c === from.c) return;
+    if (T[hit.r][hit.c] === 'w') { toast('Water blocks movement.'); return; }
+    if (TREE[hit.r][hit.c]) { toast('A tree is in the way.'); return; }
+    const path = findPath(from.r, from.c, hit.r, hit.c);
+    if (!path.length) { toast('There is no way to walk there.'); return; }
+    if (anim) {
+      anim.path = anim.path.slice(0, anim.i + 1).concat(path);
+      anim.dur = stepMs(anim.path.length - anim.i);
       return;
     }
-    if (T[hit.r][hit.c] === 'w') toast('Water blocks movement.');
-    else if (TREE[hit.r][hit.c]) toast('A tree is in the way.');
-    else toast('That tile is outside the blue movement range.');
-  }
-  function rotateCamera(delta) {
-    if (anim) return;
-    const before = unitScreen();
-    state.camera = (state.camera + delta + 4) % 4;
-    rebuildOrder(); computeBounds();
-    if (view.auto) fit();
-    else { const after = unitScreen(); view.ox += (before.x - after.x) * view.s; view.oy += (before.y - after.y) * view.s; }
-    cameraLabel.textContent = (state.camera * 90) + '°';
-    toast('Camera rotated to ' + (state.camera * 90) + '°.');
+    startMove(path);
   }
 
   const pointers = new Map();
@@ -515,17 +533,13 @@
   canvas.addEventListener('pointerleave', () => { state.hover = null; });
   canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 
-  document.getElementById('rotate-left').addEventListener('click', () => rotateCamera(-1));
-  document.getElementById('rotate-right').addEventListener('click', () => rotateCamera(1));
   document.getElementById('fit').addEventListener('click', fit);
   const help = document.getElementById('help-panel');
   document.getElementById('help').addEventListener('click', () => { help.hidden = !help.hidden; });
   document.getElementById('help-close').addEventListener('click', () => { help.hidden = true; });
   window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
-    if (k === 'q') { e.preventDefault(); rotateCamera(-1); }
-    else if (k === 'e') { e.preventDefault(); rotateCamera(1); }
-    else if (k === 'f') fit();
+    if (k === 'f') fit();
     else if (k === 'd') state.debug = !state.debug;
   });
 
@@ -540,24 +554,26 @@
   /* ------------------------------------------------------------------ */
   /* Start                                                               */
   /* ------------------------------------------------------------------ */
+  let loaded = false; // nothing is drawn until the art is ready, so there is no flash of "ART MISSING" boxes
   function loop(now) {
     updateAnim(now);
-    draw(now);
+    if (loaded) draw(now);
     requestAnimationFrame(loop);
   }
-  rebuildOrder(); computeBounds(); state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS); resize();
+  rebuildOrder(); computeBounds(); state.reach = getRange(state.unit.r, state.unit.c, 999); resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(root);
   window.addEventListener('resize', resize);
   toast('Loading art…', true);
   loadAll().then(() => {
+    loaded = true;
     if (MISSING.length) { console.warn('Licensure Tactics: missing art', MISSING); toast('Some art is missing: ' + MISSING.length + ' file(s). Check the console.'); }
-    else { state.range = getRange(state.unit.r, state.unit.c, MOVE_POINTS); toast('Choose any blue tile to move.'); }
+    else toast('Tap anywhere on the map to walk there.');
     validateMap();
   });
   requestAnimationFrame(loop);
 
   // Small hook so tests and the debug overlay can read the game state.
-  window.LT = { state, view, pick, tileTop, getRange, validateMap,
+  window.LT = { state, view, pick, tileTop, getRange, validateMap, findPath,
     tileScreen(r, c) { const p = tileTop(r, c); return { x: p.x * view.s + view.ox, y: p.y * view.s + view.oy }; },
     unitScreen() { const u = unitScreen(); return { x: u.x * view.s + view.ox, y: (u.y - 40) * view.s + view.oy }; },
     isMoving() { return !!anim; }, MISSING };

@@ -9,13 +9,11 @@
 </head>
 <body>
   <main id="game-root" aria-label="Licensure Tactics game">
-    <canvas id="game" role="img" aria-label="Isometric battlefield. Blue tiles show where The Listener can move. Tap any blue tile to move."></canvas>
+    <canvas id="game" role="img" aria-label="Isometric battlefield. Tap anywhere on the map and The Listener walks there. A blue tile shows where he is heading."></canvas>
 
     <header class="hud-top">
       <div class="brand"><b>LICENSURE TACTICS</b><span>Practice. Plan. Prevail.</span></div>
       <div class="actions">
-        <button class="btn" id="rotate-left" type="button" aria-label="Rotate camera left"><span class="key">Q </span>◀</button>
-        <button class="btn" id="rotate-right" type="button" aria-label="Rotate camera right"><span class="key">E </span>▶</button>
         <button class="btn" id="fit" type="button" aria-label="Fit the map to the screen">Fit</button>
         <button class="btn" id="help" type="button" aria-label="How to play">?</button>
       </div>
@@ -25,7 +23,7 @@
       <img src="../assets/portrait.webp" alt="" width="44" height="44">
       <div>
         <div class="hero-name">The Listener</div>
-        <div class="hero-meta">Lv 1 · Move 4 · Climb 1 · Camera <span id="camera-label">0°</span></div>
+        <div class="hero-meta">Lv 1 · Climbs 1 level at a time</div>
       </div>
     </div>
 
@@ -34,8 +32,8 @@
     <section class="help-panel" id="help-panel" hidden>
       <button class="btn help-close" id="help-close" type="button" aria-label="Close help">✕</button>
       <h2>How to play</h2>
-      <p>Blue tiles always show where The Listener can move. Tap any blue tile to walk there. You can climb or step down one level at a time, never two. Water and trees block the way.</p>
-      <p>Rotate the camera with Q and E or the buttons. Drag to pan, pinch or scroll to zoom, and tap Fit to reset the view. Press D to show tile coordinates.</p>
+      <p>Tap anywhere on the map and The Listener walks there, no matter how far. A blue tile shows where he is heading. Tap somewhere else while he walks to change course.</p>
+      <p>He can climb or step down one level at a time, never two. Water and trees block the way. Drag to pan, pinch or scroll to zoom, and tap Fit to reset the view. Press D to show tile coordinates.</p>
     </section>
 
     <div class="landscape-hint" id="landscape-hint">

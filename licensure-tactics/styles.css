@@ -46,7 +46,6 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1322;color:var(--in
 @media (max-width:480px){
   .brand b{font-size:14px;white-space:nowrap}
   .brand span{display:none}
-  .key{display:none}
   .btn{min-width:38px;padding:0 9px}
   .actions{gap:5px}
 }
