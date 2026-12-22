@@ -1,85 +1,175 @@
-// Licensure Tactics: Step 3 movement prototype (canvas renderer).
+// Licensure Tactics: Step 1, a big explorable village with a camera that follows the hero.
 // Everything about how the map looks and how taps work lives in this one file.
 //
 // Coordinate notes
-//   r, c      = grid row and column in the map data (world space).
-//   rr, cc    = the same tile after the camera rotation (screen space).
-//   depth     = rr + cc. Tiles with a smaller depth are farther from the viewer and are drawn first.
+//   r, c   = grid row and column in the map data.
+//   Screen layout: increasing r walks down and to the left, increasing c walks down and to the right.
+//   depth  = r + c. Tiles with a smaller depth are farther from the viewer and are drawn first.
 //   One tile is drawn as a diamond WD wide and HD tall. One height level is LV pixels tall.
+//   The camera is fixed at one angle. It follows the hero and only draws the tiles on screen.
 (() => {
   'use strict';
 
   /* ------------------------------------------------------------------ */
   /* Settings                                                            */
   /* ------------------------------------------------------------------ */
-  const SIZE = 12;
+  const ROWS = 40, COLS = 40;
   const WD = 100;            // tile diamond width in world pixels
   const HD = 55;             // tile diamond height (matches the art ratio)
   const LV = 55;             // height of one level (matches the cliff block art)
-  const CLIMB_LIMIT = 1;    // largest height change allowed in one step
-  const START = { r: 8, c: 4 };
+  const CLIMB_LIMIT = 1;     // largest height change allowed in one step
+  const START = { r: 25, c: 20 };
   const ART = '../assets/';  // art lives in the repo-level /assets folder
   const SPRITE_H = 120;      // Listener height in world pixels
   const TREE_H = 122;        // tree height in world pixels
   const FLAT_ART = { g: 'grass', p: 'path', s: 'stone', w: 'water' }; // terrain letter to ground art
   const STEP_MS = 260;       // time to walk one tile on a short trip
-  // Long trips walk faster so crossing the whole map never feels slow.
-  const stepMs = tilesLeft => Math.max(120, Math.min(STEP_MS, STEP_MS - (tilesLeft - 6) * 12));
+  // Long trips walk faster so crossing the whole village never feels slow.
+  const stepMs = tilesLeft => Math.max(90, Math.min(STEP_MS, STEP_MS - (tilesLeft - 6) * 8));
+  const TILES_ACROSS = 10;   // how many tiles fit across the screen at the default zoom
+  const ZOOM_MIN = 0.6, ZOOM_MAX = 2;
 
   /* ------------------------------------------------------------------ */
   /* Map data                                                            */
-  /* Heights: 0 to 2.  Terrain: g grass, p path, s stone, w water, T tree */
+  /* Built from rectangles and roads so the whole village is easy to     */
+  /* read and change. Terrain: g grass, p path, s stone, w water.        */
   /* Water and trees block movement. Every other tile is walkable.       */
   /* ------------------------------------------------------------------ */
-  const HEIGHT_ROWS = [
-    '222110000000',
-    '222110000000',
-    '222110000000',
-    '111110000000',
-    '111110000000',
-    '000000000000',
-    '000000000000',
-    '000000000000',
-    '000000000120',
-    '000000000110',
-    '000000000000',
-    '000000000000'
-  ];
-  const TERRAIN_ROWS = [
-    'sssggggwgggg',
-    'sssggggwggTg',
-    'sssggggwgggg',
-    'ggggggTwgggg',
-    'gggggggwggTg',
-    'gggggggwgggg',
-    'ggTggppspppg',   // the stone tile in the stream is a ford (stepping stones)
-    'gggggpgwgggg',
-    'gggggpgwggsg',
-    'gTgggpTwgggg',
-    'ggggTggwgggg',
-    'gggggggwgggg'
-  ];
-  const H = HEIGHT_ROWS.map(row => row.split('').map(Number));
-  const T = TERRAIN_ROWS.map(row => row.split('').map(ch => (ch === 'T' ? 'g' : ch)));
-  const TREE = TERRAIN_ROWS.map(row => row.split('').map(ch => ch === 'T'));
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function buildWorld() {
+    const grid = fill => Array.from({ length: ROWS }, () => Array(COLS).fill(fill));
+    const T = grid('g'), H = grid(0), TREE = grid(false), keep = grid(false);
+    const rnd = mulberry32(20261221);
+    const inMap = (r, c) => r >= 0 && c >= 0 && r < ROWS && c < COLS;
+    const rect = (r0, c0, r1, c1, fn) => {
+      for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (inMap(r, c)) fn(r, c);
+    };
+    // A road is a strip of path. Where it crosses the stream it becomes stepping stones (a ford).
+    const road = (r0, c0, r1, c1) => rect(r0, c0, r1, c1, (r, c) => {
+      T[r][c] = T[r][c] === 'w' ? 's' : 'p'; H[r][c] = 0; keep[r][c] = true;
+    });
+
+    // The stream winds from north to south on the east side.
+    const streamCol = r => Math.round(31 + 1.6 * Math.sin(r / 4.5));
+    for (let r = 0; r < ROWS; r++) { T[r][streamCol(r)] = 'w'; T[r][streamCol(r) + 1] = 'w'; }
+
+    // Village square.
+    rect(17, 17, 22, 22, (r, c) => { T[r][c] = 's'; keep[r][c] = true; });
+
+    // Roads out of the square.
+    road(23, 19, 38, 20);   // south road, where the Listener starts
+    road(19, 4, 20, 16);    // west road to the forest
+    road(19, 23, 20, 38);   // east road, crosses the stream and runs to the ruined gate
+    road(9, 19, 16, 20);    // north road
+    road(8, 8, 9, 19);      // branch west to Warden's Hill
+    road(8, 21, 9, 38);     // north east road, second ford
+    road(33, 21, 34, 38);   // south east road, third ford
+
+    // Warden's Hill in the far north corner: a low ring with a stone top.
+    rect(0, 0, 7, 7, (r, c) => { H[r][c] = 1; keep[r][c] = true; });
+    rect(1, 1, 5, 5, (r, c) => { H[r][c] = 2; T[r][c] = 's'; });
+
+    // Ruined gate in the east: a stone yard with trees on the north and south edges.
+    rect(17, 36, 22, 38, (r, c) => { T[r][c] = 's'; keep[r][c] = true; });
+    rect(15, 35, 16, 38, (r, c) => { if (!keep[r][c]) TREE[r][c] = true; });
+    rect(23, 35, 24, 38, (r, c) => { if (!keep[r][c]) TREE[r][c] = true; });
+
+    // Old stone floor south of the gate.
+    rect(27, 35, 31, 38, (r, c) => { if (!keep[r][c] && rnd() < 0.45) T[r][c] = 's'; });
+
+    // Ponds. They block walking, so roads and clearings go around them.
+    const pond = (cr, cc, rr, rc) => rect(0, 0, ROWS - 1, COLS - 1, (r, c) => {
+      if (!keep[r][c] && ((r - cr) / rr) ** 2 + ((c - cc) / rc) ** 2 <= 1) { T[r][c] = 'w'; H[r][c] = 0; keep[r][c] = true; }
+    });
+    pond(33, 8, 3.2, 4.6);
+    pond(13, 11, 1.8, 2.6);
+    pond(31, 26, 2.2, 2.8);
+
+    // Small grassy mounds for variety.
+    for (const m of [[[28, 11], [28, 12], [29, 11]], [[12, 26], [12, 27], [13, 26]], [[36, 28], [36, 29]], [[25, 33], [25, 34], [26, 33]], [[12, 3], [12, 4], [13, 3]]]) {
+      for (const [r, c] of m) if (!keep[r][c] && T[r][c] === 'g') H[r][c] = 1;
+    }
+
+    // Trees. Dense forest in the west, light groves elsewhere, and a ragged edge around the map.
+    const plant = (r0, c0, r1, c1, density) => rect(r0, c0, r1, c1, (r, c) => {
+      if (!keep[r][c] && T[r][c] === 'g' && H[r][c] === 0 && !TREE[r][c] && rnd() < density) TREE[r][c] = true;
+    });
+    plant(22, 1, 38, 15, 0.34);
+    plant(9, 1, 17, 8, 0.28);
+    plant(10, 24, 17, 28, 0.2);
+    plant(24, 22, 38, 30, 0.14);
+    plant(0, 0, ROWS - 1, COLS - 1, 0.035);
+    for (let i = 0; i < ROWS; i++) {
+      for (const [r, c] of [[0, i], [ROWS - 1, i], [i, 0], [i, COLS - 1]]) {
+        if (!keep[r][c] && T[r][c] === 'g' && H[r][c] === 0 && rnd() < 0.55) TREE[r][c] = true;
+      }
+    }
+    // The start tile and the square must stay clear.
+    TREE[START.r][START.c] = false;
+
+    // Seal off any pocket of grass that no road can reach, so no tile is a dead end.
+    const blockedAt = (r, c) => T[r][c] === 'w' || TREE[r][c];
+    const reach = floodFrom(START.r, START.c, H, blockedAt);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (!blockedAt(r, c) && !reach[r * COLS + c] && H[r][c] === 0) TREE[r][c] = true;
+    }
+    return { T, H, TREE };
+  }
+  function floodFrom(sr, sc, H, blockedAt) {
+    const seen = new Uint8Array(ROWS * COLS), queue = [sr * COLS + sc];
+    seen[queue[0]] = 1;
+    for (let q = 0; q < queue.length; q++) {
+      const r = (queue[q] / COLS) | 0, c = queue[q] % COLS;
+      for (const [nr, nc] of [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]]) {
+        if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS) continue;
+        const k = nr * COLS + nc;
+        if (seen[k] || blockedAt(nr, nc) || Math.abs(H[nr][nc] - H[r][c]) > CLIMB_LIMIT) continue;
+        seen[k] = 1; queue.push(k);
+      }
+    }
+    return seen;
+  }
+  const { T, H, TREE } = buildWorld();
+
+  // Every tile in back to front order, with its world position worked out once.
+  const order = [];
+  for (let s = 0; s <= ROWS + COLS - 2; s++) {
+    for (let r = 0; r < ROWS; r++) {
+      const c = s - r;
+      if (c < 0 || c >= COLS) continue;
+      order.push({ r, c, s, px: (c - r) * WD / 2, py: (c + r) * HD / 2 });
+    }
+  }
+  const orderIndex = new Int32Array(ROWS * COLS);
+  order.forEach((t, i) => { orderIndex[t.r * COLS + t.c] = i; });
+  const tile = (r, c) => order[orderIndex[r * COLS + c]];
 
   /* ------------------------------------------------------------------ */
   /* State                                                               */
   /* ------------------------------------------------------------------ */
   const state = {
-    camera: 0,                         // 0, 1, 2, 3 = 0, 90, 180, 270 degrees
     unit: { r: START.r, c: START.c },  // logical tile
     vis: { r: START.r, c: START.c, z: H[START.r][START.c] }, // drawn position while walking
-    heading: { dr: 1, dc: 0 },         // world direction the Listener faces
-    reach: new Map(),                  // every tile The Listener can walk to from where he stands (no distance limit)
+    heading: { dr: -1, dc: 0 },        // world direction the Listener faces
     hover: null,
     debug: false
   };
   let anim = null;
-  let order = [];
-  let bounds = { x: 0, y: 0, w: 1, h: 1 };
-  const view = { s: 1, ox: 0, oy: 0, auto: true };
-  let cw = 1, ch = 1, dpr = 1;
+  // The camera looks at world point (x, y). While follow is on it glides after the hero.
+  const cam = { x: 0, y: 0, follow: true, zoom: 1 };
+  const view = { s: 1, ox: 0, oy: 0 };
+  let cw = 1, ch = 1, dpr = 1, baseScale = 1;
+  const BX0 = -(ROWS - 1) * WD / 2 - WD / 2 - 120, BX1 = (COLS - 1) * WD / 2 + WD / 2 + 120;
+  const BY0 = -2 * LV - HD - 60, BY1 = (ROWS + COLS - 2) * HD / 2 + HD / 2 + 90;
+  const CAM_DROP = 14;       // the hero sits a little below screen center
 
   /* ------------------------------------------------------------------ */
   /* Elements                                                            */
@@ -124,47 +214,11 @@
   }
 
   /* ------------------------------------------------------------------ */
-  /* Camera rotation helpers                                             */
-  /* ------------------------------------------------------------------ */
-  function rotate(r, c, cam) {
-    let rr = r, cc = c;
-    for (let i = 0; i < cam; i++) [rr, cc] = [cc, SIZE - 1 - rr];
-    return [rr, cc];
-  }
-  function rebuildOrder() {
-    order = [];
-    for (let s = 0; s <= 2 * (SIZE - 1); s++) {
-      for (let rr = 0; rr < SIZE; rr++) {
-        const cc = s - rr;
-        if (cc < 0 || cc >= SIZE) continue;
-        const [r, c] = rotate(rr, cc, (4 - state.camera) % 4); // undo the rotation
-        order.push({ r, c, rr, cc, s });
-      }
-    }
-  }
-  // World position of the CENTER OF A TILE'S TOP FACE at elevation z (in levels).
-  function worldPos(rr, cc, z) {
-    return { x: (cc - rr) * WD / 2, y: (cc + rr) * HD / 2 - z * LV };
-  }
-  function tileTop(r, c) {
-    const [rr, cc] = rotate(r, c, state.camera);
-    return worldPos(rr, cc, H[r][c]);
-  }
-  function computeBounds() {
-    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-    for (const t of order) {
-      const base = worldPos(t.rr, t.cc, 0);
-      const top = worldPos(t.rr, t.cc, H[t.r][t.c]);
-      x0 = Math.min(x0, base.x - WD / 2); x1 = Math.max(x1, base.x + WD / 2);
-      y1 = Math.max(y1, base.y + HD / 2);
-      y0 = Math.min(y0, top.y - HD / 2 - (TREE[t.r][t.c] ? TREE_H : 0));
-    }
-    bounds = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Drawing                                                             */
   /* ------------------------------------------------------------------ */
+  // World position of the CENTER OF A TILE'S TOP FACE at elevation z (in levels).
+  function worldPos(r, c, z) { return { x: (c - r) * WD / 2, y: (c + r) * HD / 2 - z * LV }; }
+
   function artMissing(px, py, name) {
     ctx.save();
     ctx.fillStyle = 'rgba(120,120,120,.8)';
@@ -198,16 +252,15 @@
     ctx.closePath();
   }
   function drawColumn(t, now) {
-    const { r, c, rr, cc } = t;
+    const { r, c } = t;
     const h = H[r][c], kind = T[r][c];
-    const top = worldPos(rr, cc, h);
+    const top = { x: t.px, y: t.py - h * LV };
     if (h === 0) {
       drawBlock(FLAT_ART[kind] || 'grass', false, top.x, top.y);
     } else {
       for (let level = 1; level <= h; level++) {
-        const p = worldPos(rr, cc, level);
         const topmost = level === h;
-        drawBlock(topmost && kind !== 's' ? 'cliff-grass' : 'cliff-stone', true, p.x, p.y);
+        drawBlock(topmost && kind !== 's' ? 'cliff-grass' : 'cliff-stone', true, t.px, t.py - level * LV);
       }
     }
     // Highlights sit on the top face.
@@ -236,7 +289,7 @@
     if (state.debug) {
       ctx.save();
       ctx.font = '600 13px monospace'; ctx.textAlign = 'center'; ctx.lineWidth = 3;
-      const label = r + ',' + c + ' h' + h + (state.reach.has(key) ? ' *' : '');
+      const label = r + ',' + c + ' h' + h;
       ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(label, top.x, top.y + 4);
       ctx.fillStyle = '#fff'; ctx.fillText(label, top.x, top.y + 4);
       ctx.restore();
@@ -245,8 +298,7 @@
 
   // Heading to sprite. Left and back are real art, right is the left profile mirrored.
   function spriteFor(walkFrame) {
-    let dr = state.heading.dr, dc = state.heading.dc;
-    for (let i = 0; i < state.camera; i++) [dr, dc] = [dc, -dr];
+    const { dr, dc } = state.heading;
     const sx = dc - dr, sy = dc + dr;   // screen direction of the heading
     let dir = 'front', mirror = false;
     if (sy > 0 && sx > 0) { dir = 'left'; mirror = true; }  // down right
@@ -255,38 +307,51 @@
     else dir = 'back';                                      // up right
     return { key: dir + (walkFrame ? '-walk-' + walkFrame : '-idle'), mirror };
   }
-  function unitScreen() {
-    // Rotation is applied to the interpolated grid position by rotating the float coordinates.
-    let rr = state.vis.r, cc = state.vis.c;
-    for (let i = 0; i < state.camera; i++) [rr, cc] = [cc, SIZE - 1 - rr];
-    const p = worldPos(rr, cc, state.vis.z);
-    return { x: p.x, y: p.y + 6, rr, cc };
+  function unitWorld() {
+    const p = worldPos(state.vis.r, state.vis.c, state.vis.z);
+    return { x: p.x, y: p.y + 6 };
   }
-  function drawUnit(now) {
-    const u = unitScreen();
+  function drawUnit(alpha, setRect) {
+    const u = unitWorld();
     const walkFrame = anim ? 1 + ((anim.i * 2 + (anim.t < 0.5 ? 0 : 1)) % 4) : 0;
     const { key, mirror } = spriteFor(walkFrame);
-    // soft shadow on the ground
     ctx.save();
-    ctx.fillStyle = 'rgba(0,0,0,.35)';
-    ctx.beginPath(); ctx.ellipse(u.x, u.y - 2, WD * 0.26, HD * 0.2, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
+    ctx.globalAlpha = alpha;
+    if (alpha === 1) { // soft shadow on the ground
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      ctx.beginPath(); ctx.ellipse(u.x, u.y - 2, WD * 0.26, HD * 0.2, 0, 0, Math.PI * 2); ctx.fill();
+    }
     const img = IMAGES[key];
-    if (!img) { artMissing(u.x, u.y - 20, key); return; }
+    if (!img) { artMissing(u.x, u.y - 20, key); ctx.restore(); return; }
     const k = SPRITE_H / (img.height - 6);
-    ctx.save();
     ctx.translate(u.x, u.y);
     if (mirror) ctx.scale(-1, 1);
     ctx.drawImage(img, -((img.width - 1) / 2) * k, -(img.height - 4) * k, img.width * k, img.height * k);
     ctx.restore();
     // Tap area for selecting the unit. Kept smaller than the sprite so the tile behind his head stays tappable.
-    u.rect = { x0: u.x - 0.26 * SPRITE_H, x1: u.x + 0.26 * SPRITE_H, y0: u.y - 0.72 * SPRITE_H, y1: u.y + 6 };
-    state.unitRect = u.rect;
+    if (setRect) state.unitRect = { x0: u.x - 0.26 * SPRITE_H, x1: u.x + 0.26 * SPRITE_H, y0: u.y - 0.72 * SPRITE_H, y1: u.y + 6 };
   }
   function unitDepth() {
-    if (!anim) return rotate(state.unit.r, state.unit.c, state.camera).reduce((a, b) => a + b, 0);
-    const a = rotate(anim.from.r, anim.from.c, state.camera), b = rotate(anim.to.r, anim.to.c, state.camera);
-    return Math.max(a[0] + a[1], b[0] + b[1]);
+    if (!anim) return state.unit.r + state.unit.c;
+    return Math.max(anim.from.r + anim.from.c, anim.to.r + anim.to.c);
+  }
+  // True when a tree or a taller block in front of the hero covers part of him.
+  function heroIsCovered() {
+    const u = unitWorld();
+    const r0 = Math.round(state.vis.r), c0 = Math.round(state.vis.c);
+    for (let dr = 0; dr <= 3; dr++) for (let dc = 0; dc <= 3; dc++) {
+      if (dr + dc === 0) continue;
+      const r = r0 + dr, c = c0 + dc;
+      if (r >= ROWS || c >= COLS) continue;
+      const h = H[r][c];
+      if (!TREE[r][c] && h <= state.vis.z + 0.5) continue;
+      const t = tile(r, c), x = t.px, y = t.py - h * LV;
+      if (Math.abs(x - u.x) > WD * 0.55) continue;
+      const top = TREE[r][c] ? y + 8 - TREE_H : y - HD / 2;
+      const bottom = TREE[r][c] ? y + 8 : y + HD / 2 + h * LV;
+      if (bottom > u.y - SPRITE_H && top < u.y) return true;
+    }
+    return false;
   }
 
   // The blue route for this frame: the walk in progress, or a preview under the mouse.
@@ -311,6 +376,7 @@
     return { set, target };
   }
 
+  let drawnTiles = 0;
   function draw(now) {
     route = routeInfo();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -318,40 +384,65 @@
     ctx.setTransform(dpr * view.s, 0, 0, dpr * view.s, dpr * view.ox, dpr * view.oy);
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
+    // The part of the world that is on screen. Tiles outside it are skipped.
+    const wx0 = -view.ox / view.s, wx1 = (cw - view.ox) / view.s;
+    const wy0 = -view.oy / view.s, wy1 = (ch - view.oy) / view.s;
     const depth = unitDepth();
     let unitDrawn = false;
+    drawnTiles = 0;
     for (let i = 0; i < order.length; i++) {
-      drawColumn(order[i], now);
-      if (!unitDrawn && (i === order.length - 1 || order[i + 1].s > depth)) { drawUnit(now); unitDrawn = true; }
+      const t = order[i];
+      if (t.px + WD / 2 >= wx0 && t.px - WD / 2 <= wx1 &&
+          t.py + HD / 2 + 70 >= wy0 && t.py - H[t.r][t.c] * LV - HD - TREE_H <= wy1) {
+        drawColumn(t, now); drawnTiles++;
+      }
+      if (!unitDrawn && (i === order.length - 1 || order[i + 1].s > depth)) { drawUnit(1, true); unitDrawn = true; }
     }
+    // If something in front hides the hero, show his outline through it.
+    if (heroIsCovered()) drawUnit(0.38, false);
   }
 
   /* ------------------------------------------------------------------ */
-  /* View: fit, pan, zoom                                                */
+  /* Camera                                                              */
   /* ------------------------------------------------------------------ */
-  function fit() {
-    const padT = 56, padB = 10, padX = 10;
-    const availW = cw - padX * 2, availH = ch - padT - padB;
-    const s = Math.min(availW / bounds.w, availH / bounds.h, 2);
-    view.s = s;
-    view.ox = padX + (availW - bounds.w * s) / 2 - bounds.x * s;
-    view.oy = padT + (availH - bounds.h * s) / 2 - bounds.y * s;
-    view.auto = true;
+  function clampCam() {
+    const halfW = cw / (2 * view.s);
+    const top = (ch / 2 + CAM_DROP) / view.s, bottom = (ch / 2 - CAM_DROP) / view.s;
+    cam.x = BX1 - BX0 <= halfW * 2 ? (BX0 + BX1) / 2 : Math.min(BX1 - halfW, Math.max(BX0 + halfW, cam.x));
+    cam.y = BY1 - BY0 <= top + bottom ? (BY0 + BY1) / 2 : Math.min(BY1 - bottom, Math.max(BY0 + top, cam.y));
   }
-  function zoomAt(sx, sy, factor) {
-    const s = Math.min(4, Math.max(0.2, view.s * factor));
-    const k = s / view.s;
-    view.ox = sx - (sx - view.ox) * k;
-    view.oy = sy - (sy - view.oy) * k;
-    view.s = s;
-    view.auto = false;
+  function applyView() {
+    view.s = baseScale * cam.zoom;
+    clampCam();
+    // Snap to whole device pixels so the tiles do not shimmer while the camera glides.
+    view.ox = Math.round((cw / 2 - cam.x * view.s) * dpr) / dpr;
+    view.oy = Math.round((ch / 2 + CAM_DROP - cam.y * view.s) * dpr) / dpr;
+  }
+  function updateCamera(dt) {
+    if (cam.follow) {
+      const u = unitWorld();
+      const k = 1 - Math.exp(-dt * 6);
+      cam.x += (u.x - cam.x) * k;
+      cam.y += (u.y - 40 - cam.y) * k;
+    }
+    applyView();
+  }
+  function snapCamera() {
+    const u = unitWorld();
+    cam.x = u.x; cam.y = u.y - 40; cam.follow = true;
+    applyView();
+  }
+  function recenter() { cam.zoom = 1; cam.follow = true; }
+  function zoomBy(factor) {
+    cam.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, cam.zoom * factor));
   }
   function resize() {
     const rect = root.getBoundingClientRect();
     cw = Math.max(1, rect.width); ch = Math.max(1, rect.height);
     dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
-    if (view.auto) fit();
+    baseScale = Math.min(1.25, Math.max(0.6, cw / (WD * TILES_ACROSS)));
+    applyView();
   }
 
   /* ------------------------------------------------------------------ */
@@ -367,12 +458,12 @@
     }
     for (let i = order.length - 1; i >= 0; i--) {
       const t = order[i];
-      const h = H[t.r][t.c];
-      const p = worldPos(t.rr, t.cc, h);
-      const dx = Math.abs(w.x - p.x);
+      const dx = Math.abs(w.x - t.px);
       if (dx > WD / 2) continue;
-      const edge = p.y + (HD / 2) * (1 - dx / (WD / 2));       // lower edge of the top face at this x
-      const topEdge = p.y - (HD / 2) * (1 - dx / (WD / 2));    // upper edge of the top face at this x
+      const h = H[t.r][t.c];
+      const py = t.py - h * LV;
+      const edge = py + (HD / 2) * (1 - dx / (WD / 2));       // lower edge of the top face at this x
+      const topEdge = py - (HD / 2) * (1 - dx / (WD / 2));    // upper edge of the top face at this x
       if (w.y >= topEdge && w.y <= edge) return { r: t.r, c: t.c, type: 'tile' };
       if (h > 0 && w.y > edge && w.y <= edge + h * LV) return { r: t.r, c: t.c, type: 'wall' };
     }
@@ -382,54 +473,38 @@
   /* ------------------------------------------------------------------ */
   /* Movement rules                                                      */
   /* ------------------------------------------------------------------ */
-  function neighbors(r, c) {
-    return [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < SIZE && b < SIZE);
-  }
   function blocked(r, c) { return T[r][c] === 'w' || TREE[r][c]; }
   function canStep(r, c, nr, nc) {
     return !blocked(nr, nc) && Math.abs(H[nr][nc] - H[r][c]) <= CLIMB_LIMIT;
   }
-  function getRange(sr, sc, limit) {
-    const dist = new Map([[sr + ',' + sc, 0]]);
-    const queue = [[sr, sc]];
-    while (queue.length) {
-      const [r, c] = queue.shift();
-      const d = dist.get(r + ',' + c);
-      if (d >= limit) continue;
-      for (const [nr, nc] of neighbors(r, c)) {
-        const k = nr + ',' + nc;
-        if (dist.has(k) || !canStep(r, c, nr, nc)) continue;
-        dist.set(k, d + 1); queue.push([nr, nc]);
-      }
-    }
-    return dist;
-  }
+  const STEPS = [[-1, 0], [1, 0], [0, -1], [0, 1]];
   // Shortest walk from (fr, fc) to (tr, tc). Returns the tiles to step on, not including the start. Empty if there is no way.
   function findPath(fr, fc, tr, tc) {
-    const start = fr + ',' + fc, goal = tr + ',' + tc;
-    const prev = new Map([[start, null]]);
-    const queue = [[fr, fc]];
-    while (queue.length) {
-      const [r, c] = queue.shift();
-      if (r + ',' + c === goal) break;
-      for (const [nr, nc] of neighbors(r, c)) {
-        const nk = nr + ',' + nc;
-        if (prev.has(nk) || !canStep(r, c, nr, nc)) continue;
-        prev.set(nk, r + ',' + c); queue.push([nr, nc]);
+    const start = fr * COLS + fc, goal = tr * COLS + tc;
+    const prev = new Int32Array(ROWS * COLS).fill(-2);
+    const queue = [start];
+    prev[start] = -1;
+    for (let q = 0; q < queue.length && prev[goal] === -2; q++) {
+      const r = (queue[q] / COLS) | 0, c = queue[q] % COLS;
+      for (const [dr, dc] of STEPS) {
+        const nr = r + dr, nc = c + dc;
+        if (nr < 0 || nc < 0 || nr >= ROWS || nc >= COLS) continue;
+        const k = nr * COLS + nc;
+        if (prev[k] !== -2 || !canStep(r, c, nr, nc)) continue;
+        prev[k] = queue[q]; queue.push(k);
       }
     }
-    if (!prev.has(goal)) return [];
+    if (prev[goal] === -2) return [];
     const path = [];
-    let cur = goal;
-    while (cur && cur !== start) { const [r, c] = cur.split(',').map(Number); path.unshift([r, c]); cur = prev.get(cur); }
+    for (let cur = goal; cur !== start; cur = prev[cur]) path.unshift([(cur / COLS) | 0, cur % COLS]);
     return path;
   }
-  // Warns in the console if any walkable tile can never be reached from the start.
+  // Lists any walkable tile that can never be reached from the start. Should be empty.
   function validateMap() {
-    const all = getRange(START.r, START.c, 999);
+    const seen = floodFrom(START.r, START.c, H, blocked);
     const lost = [];
-    for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
-      if (!blocked(r, c) && !all.has(r + ',' + c)) lost.push(r + ',' + c);
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+      if (!blocked(r, c) && !seen[r * COLS + c]) lost.push(r + ',' + c);
     }
     if (blocked(START.r, START.c)) console.warn('Licensure Tactics: start tile is blocked.');
     if (lost.length) console.warn('Licensure Tactics: unreachable tiles', lost.join(' '));
@@ -438,7 +513,6 @@
 
   function startMove(path) {
     anim = { path, i: 0, t: 0, t0: 0, dur: stepMs(path.length), from: { r: state.unit.r, c: state.unit.c }, to: { r: path[0][0], c: path[0][1] }, fresh: true };
-    toast('Walking. Tap elsewhere to change course.');
   }
   function updateAnim(now) {
     if (!anim) return;
@@ -458,8 +532,6 @@
       anim.i++;
       if (anim.i >= anim.path.length) {
         anim = null;
-        state.reach = getRange(state.unit.r, state.unit.c, 999);
-        toast('Tap anywhere to keep walking.');
       } else {
         anim.from = { r: state.unit.r, c: state.unit.c };
         anim.to = { r: anim.path[anim.i][0], c: anim.path[anim.i][1] };
@@ -472,23 +544,28 @@
   /* ------------------------------------------------------------------ */
   /* Input                                                               */
   /* ------------------------------------------------------------------ */
-  // Tap anywhere to walk there. There is no distance limit. Tapping again mid-walk changes course.
+  // Walk to a tile. There is no distance limit. Asking again mid-walk changes course.
+  function walkTo(r, c) {
+    const from = anim ? anim.to : state.unit;   // while walking, plan from the tile he is about to reach
+    if (r === from.r && c === from.c) return false;
+    if (T[r][c] === 'w') { toast('Water blocks movement.'); return false; }
+    if (TREE[r][c]) { toast('A tree is in the way.'); return false; }
+    const path = findPath(from.r, from.c, r, c);
+    if (!path.length) { toast('There is no way to walk there.'); return false; }
+    cam.follow = true;
+    if (anim) {
+      anim.path = anim.path.slice(0, anim.i + 1).concat(path);
+      anim.dur = stepMs(anim.path.length - anim.i);
+      return true;
+    }
+    startMove(path);
+    return true;
+  }
   function onTap(sx, sy) {
     const hit = pick(sx, sy);
     if (!hit || hit.type === 'unit') return;
     if (hit.type === 'wall') { toast('That is a cliff face. Tap the top of a tile.'); return; }
-    const from = anim ? anim.to : state.unit;   // while walking, plan from the tile he is about to reach
-    if (hit.r === from.r && hit.c === from.c) return;
-    if (T[hit.r][hit.c] === 'w') { toast('Water blocks movement.'); return; }
-    if (TREE[hit.r][hit.c]) { toast('A tree is in the way.'); return; }
-    const path = findPath(from.r, from.c, hit.r, hit.c);
-    if (!path.length) { toast('There is no way to walk there.'); return; }
-    if (anim) {
-      anim.path = anim.path.slice(0, anim.i + 1).concat(path);
-      anim.dur = stepMs(anim.path.length - anim.i);
-      return;
-    }
-    startMove(path);
+    walkTo(hit.r, hit.c);
   }
 
   const pointers = new Map();
@@ -499,7 +576,7 @@
     gesture = { moved: false, start: { x: e.offsetX, y: e.offsetY }, time: performance.now(), pinch: null };
     if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
-      gesture.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), s: view.s };
+      gesture.pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom: cam.zoom };
       gesture.moved = true;
     }
   });
@@ -514,12 +591,13 @@
       pointers.set(e.pointerId, { x: nx, y: ny });
       const [a, b] = [...pointers.values()];
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const target = gesture.pinch.s * (dist / gesture.pinch.dist);
-      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, target / view.s);
+      cam.zoom = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, gesture.pinch.zoom * (dist / gesture.pinch.dist)));
       return;
     }
     if (gesture && !gesture.moved && Math.hypot(nx - gesture.start.x, ny - gesture.start.y) > 8) gesture.moved = true;
-    if (gesture && gesture.moved) { view.ox += nx - p.x; view.oy += ny - p.y; view.auto = false; }
+    if (gesture && gesture.moved) { // dragging looks around. Recenter or tap a tile to follow the hero again.
+      cam.x -= (nx - p.x) / view.s; cam.y -= (ny - p.y) / view.s; cam.follow = false;
+    }
     pointers.set(e.pointerId, { x: nx, y: ny });
   });
   function endPointer(e, cancelled) {
@@ -531,19 +609,19 @@
   canvas.addEventListener('pointerup', e => endPointer(e, false));
   canvas.addEventListener('pointercancel', e => endPointer(e, true));
   canvas.addEventListener('pointerleave', () => { state.hover = null; });
-  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
 
-  document.getElementById('fit').addEventListener('click', fit);
+  document.getElementById('recenter').addEventListener('click', recenter);
   const help = document.getElementById('help-panel');
   document.getElementById('help').addEventListener('click', () => { help.hidden = !help.hidden; });
   document.getElementById('help-close').addEventListener('click', () => { help.hidden = true; });
   window.addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
-    if (k === 'f') fit();
+    if (k === 'c' || k === 'f') recenter();
     else if (k === 'd') state.debug = !state.debug;
   });
 
-  // Phone in portrait: a small, dismissible hint. Landscape gives a larger map.
+  // Phone in portrait: a full-screen rotate prompt. Landscape gives a bigger view.
   document.getElementById('hint-landscape').addEventListener('click', async () => {
     try {
       if (document.documentElement.requestFullscreen && !document.fullscreenElement) await document.documentElement.requestFullscreen();
@@ -555,26 +633,31 @@
   /* Start                                                               */
   /* ------------------------------------------------------------------ */
   let loaded = false; // nothing is drawn until the art is ready, so there is no flash of "ART MISSING" boxes
+  let last = 0;
   function loop(now) {
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+    last = now;
     updateAnim(now);
+    updateCamera(dt);
     if (loaded) draw(now);
     requestAnimationFrame(loop);
   }
-  rebuildOrder(); computeBounds(); state.reach = getRange(state.unit.r, state.unit.c, 999); resize();
+  resize(); snapCamera();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(root);
   window.addEventListener('resize', resize);
   toast('Loading art…', true);
   loadAll().then(() => {
     loaded = true;
     if (MISSING.length) { console.warn('Licensure Tactics: missing art', MISSING); toast('Some art is missing: ' + MISSING.length + ' file(s). Check the console.'); }
-    else toast('Tap anywhere on the map to walk there.');
+    else toast('Tap anywhere to walk there. Drag to look around.');
     validateMap();
   });
   requestAnimationFrame(loop);
 
   // Small hook so tests and the debug overlay can read the game state.
-  window.LT = { state, view, pick, tileTop, getRange, validateMap, findPath,
-    tileScreen(r, c) { const p = tileTop(r, c); return { x: p.x * view.s + view.ox, y: p.y * view.s + view.oy }; },
-    unitScreen() { const u = unitScreen(); return { x: u.x * view.s + view.ox, y: (u.y - 40) * view.s + view.oy }; },
+  window.LT = { state, view, cam, ROWS, COLS, START, T, H, TREE, pick, findPath, validateMap, walkTo, recenter,
+    tileScreen(r, c) { const t = tile(r, c); return { x: t.px * view.s + view.ox, y: (t.py - H[r][c] * LV) * view.s + view.oy }; },
+    unitScreen() { const u = unitWorld(); return { x: u.x * view.s + view.ox, y: (u.y - 40) * view.s + view.oy }; },
+    drawnTiles() { return drawnTiles; }, heroIsCovered,
     isMoving() { return !!anim; }, MISSING };
 })();
