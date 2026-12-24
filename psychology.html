@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#06020a">
 <title>Psychology &amp; Counseling Licensure | Jesse's Study Guides</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Independent study guides for the NCE, U.S. state counseling jurisprudence exams (OLERE, Texas LPC), and upcoming international psychology exams.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -500,7 +501,7 @@
 @keyframes rw-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .rw-kicker{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--p2);font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
 .rw-kicker:before,.rw-kicker:after{content:"";width:22px;height:2px;background:var(--p);box-shadow:0 0 10px var(--p)}
-.rw-detail h3{margin:10px 0 4px;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.05em;line-height:1.02;font-size:clamp(40px,4.4vw,56px);color:#fff;text-shadow:0 0 26px rgba(196,91,255,.4)}
+.rw-detail h2{margin:10px 0 4px;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.05em;line-height:1.02;font-size:clamp(40px,4.4vw,56px);color:#fff;text-shadow:0 0 26px rgba(196,91,255,.4)}
 .rw-full{margin:0 0 8px;color:var(--p2);font-size:19px;font-weight:700;line-height:1.3}
 .rw-desc{margin:0 0 12px;max-width:600px;color:#d3c8de;font-size:16.5px;font-weight:600;line-height:1.45}
 .rw-feats{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
@@ -512,11 +513,12 @@
 
 .rw-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px;position:relative;z-index:5}
 .rw-nav-m{display:none;position:static;width:46px;height:46px;margin:0;top:auto}
-.rw-dots{display:flex;align-items:center;gap:10px}
-.rw-dot{width:12px;height:12px;padding:0;border-radius:999px;border:1px solid rgba(228,179,255,.55);background:rgba(196,91,255,.12);cursor:pointer;transition:width .25s ease,background .2s,box-shadow .2s}
+.rw-dots{display:flex;align-items:center;gap:12px}
+.rw-dot{position:relative;width:12px;height:12px;padding:0;border-radius:999px;border:1px solid rgba(228,179,255,.55);background:rgba(196,91,255,.12);cursor:pointer;transition:width .25s ease,background .2s,box-shadow .2s}
 .rw-dot.soon{border-style:dashed}
 .rw-dot[aria-current="true"]{width:34px;background:linear-gradient(90deg,var(--p),var(--p2));border-color:var(--p2);box-shadow:0 0 14px rgba(196,91,255,.7)}
 .rw-dot:focus-visible{outline:2px solid #dfb3ff;outline-offset:3px}
+.rw-dot::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,24px);height:32px;transform:translate(-50%,-50%)}
 .rw-count{min-width:54px;color:#c9b9d8;font-family:var(--display);font-size:12px;font-weight:800;letter-spacing:.12em}
 .rw-legend{display:flex;justify-content:center;gap:18px;margin-top:10px;color:#a99bb8;font-size:14px;font-weight:600}
 .rw-legend span{display:inline-flex;align-items:center;gap:7px}
@@ -606,6 +608,9 @@
   .rw-item,.rw-spoke,.rw-dot,.rw-nav{transition:none!important}
   .rw-detail{animation:none!important}
 }
+
+/* Larger tap targets for footer links */
+.legal-footer .privacy-link,.legal-footer button{display:inline-flex;align-items:center;min-height:24px;padding:3px 2px;margin:-3px 0}
 </style>
 </head>
 <body>
@@ -655,7 +660,7 @@
     <div class="rw-info" id="wheel-info">
       <div class="rw-detail" data-i="0">
         <div class="rw-kicker">NBCC certification</div>
-        <h3>NCE</h3>
+        <h2>NCE</h2>
         <p class="rw-full">National Counselor Examination</p>
         <p class="rw-desc">Practice exams, exam logic drills, flashcards, and interactive games for the NCE.</p>
         <ul class="rw-feats"><li>200-question mock exam</li><li>Exam Logic</li><li>100 flashcards</li><li>NCE games</li></ul>
@@ -663,7 +668,7 @@
       </div>
       <div class="rw-detail" data-i="1" hidden>
         <div class="rw-kicker">Oklahoma licensure exam</div>
-        <h3>OLERE</h3>
+        <h2>OLERE</h2>
         <p class="rw-full">Oklahoma Legal and Ethical Responsibilities Exam</p>
         <p class="rw-desc">Practice exams, statute flashcards, and arcade drills for Oklahoma LPC legal and ethical responsibilities.</p>
         <ul class="rw-feats"><li>Practice exam</li><li>Statute flashcards</li><li>Red Dirt Arcade</li></ul>
@@ -671,7 +676,7 @@
       </div>
       <div class="rw-detail" data-i="2" hidden>
         <div class="rw-kicker">Texas licensure exam</div>
-        <h3>Texas LPC</h3>
+        <h2>Texas LPC</h2>
         <p class="rw-full">Texas LPC Jurisprudence Exam</p>
         <p class="rw-desc">Practice exams, flashcards, and sorting drills built around the Texas LPC Act and Council rules.</p>
         <ul class="rw-feats"><li>Practice exam</li><li>LPC Act &amp; BHEC flashcards</li><li>Lone Star Arcade</li></ul>
@@ -679,21 +684,21 @@
       </div>
       <div class="rw-detail soon" data-i="3" hidden>
         <div class="rw-kicker">NBCC certification</div>
-        <h3>NCMHCE</h3>
+        <h2>NCMHCE</h2>
         <p class="rw-full">Clinical Mental Health Counseling Examination</p>
         <p class="rw-desc">A study hub for the clinical mental health counseling exam is planned for a future update.</p>
         <span class="rw-soon-badge">Coming soon</span>
       </div>
       <div class="rw-detail soon" data-i="4" hidden>
         <div class="rw-kicker">ASPPB licensure exam</div>
-        <h3>EPPP</h3>
+        <h2>EPPP</h2>
         <p class="rw-full">Examination for Professional Practice in Psychology</p>
         <p class="rw-desc">A study hub for the psychology licensure exam is planned for a future update.</p>
         <span class="rw-soon-badge">Coming soon</span>
       </div>
       <div class="rw-detail soon" data-i="5" hidden>
         <div class="rw-kicker">ASWB licensure exam</div>
-        <h3>ASWB Clinical</h3>
+        <h2>ASWB Clinical</h2>
         <p class="rw-full">Clinical social work licensure</p>
         <p class="rw-desc">A study hub for the clinical social work exam is planned for a future update.</p>
         <span class="rw-soon-badge">Coming soon</span>

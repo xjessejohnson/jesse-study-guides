@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Texas LPC Jurisprudence | Jesse's Study Guides</title>
+<meta name="description" content="Texas LPC Jurisprudence practice exam on the Texas LPC Act and Council rules, with instant-feedback or end-of-exam scoring.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css" />
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -59,6 +61,9 @@
     .frame-wrapper { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
     .topbar { padding-left: 0; padding-right: 0; }
     @media (max-width: 640px) { .frame-wrapper { width: calc(100% - 24px); } }
+    .mode-back { display:inline-flex; align-items:center; justify-content:center; min-height:44px; margin-top:1rem; padding:0.6rem 1.2rem; border-radius:9px; border:1px solid var(--border-slate); color:var(--text-secondary); font-family:'JetBrains Mono',monospace; font-size:0.8rem; text-decoration:none; }
+    .mode-back:hover, .mode-back:focus-visible { color:#fff; border-color:var(--cyan); }
+    .modal-box { position:relative; }
   </style>
 </head>
 <body>
@@ -71,9 +76,9 @@
       <main class="content-body" id="exam-main"></main>
     </div>
   </div>
-  <div class="modal-backdrop open" id="mode-modal">
+  <div class="modal-backdrop open" id="mode-modal" role="dialog" aria-modal="true" aria-labelledby="mode-modal-title">
     <div class="modal-box">
-      <div style="font-family:'Archivo Black',sans-serif;font-size:1.2rem;margin-bottom:0.4rem;">Select Exam Mode</div>
+      <h1 id="mode-modal-title" style="margin-top:0;font-family:'Archivo Black',sans-serif;font-size:1.2rem;margin-bottom:0.4rem;">Select Exam Mode</h1>
       <p style="color:var(--text-secondary);font-size:0.92rem;">Texas Behavioral Health Executive Council LPC jurisprudence practice.</p>
       <div class="mode-grid">
         <button type="button" class="mode-choice" onclick="startMode('instant')">
@@ -85,6 +90,7 @@
           <div class="mode-choice-desc">Answer the full set, then review score and explanations.</div>
         </button>
       </div>
+      <a class="mode-back" href="texas.html">&larr; Back to Texas LPC hub</a>
     </div>
   </div>
   <div class="modal-backdrop" id="feedback-modal">
@@ -222,6 +228,12 @@ function finish() {
     </div>`;
 }
   </script>
-<script src="theme.js"></script>
+<script>
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const modal = document.getElementById('mode-modal');
+  if (modal && modal.classList.contains('open') && !mode) window.location.href = 'texas.html';
+});
+</script>
 </body>
 </html>
