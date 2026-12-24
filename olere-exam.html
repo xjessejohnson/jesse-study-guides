@@ -35,7 +35,31 @@
     .modal-box { background:#141b2b; border:1px solid var(--border-slate); border-radius:14px; padding:1.35rem; max-width:560px; width:100%; }
     .nav-row { display:flex; gap:0.6rem; margin-top:1rem; }
     @media (max-width:640px) { .mode-grid { grid-template-columns:1fr; } }
-</style>
+
+    /* Fixes: restore the legacy palette variables this page relies on (mapped to the current site theme),
+       make .btn-lime buttons visible, and keep content off the screen edges. */
+    :root {
+      --bg-card: rgba(9, 18, 13, 0.92);
+      --border-slate: rgba(117, 255, 25, 0.24);
+      --lime: #75ff19;
+      --cyan: #31dfff;
+      --rose: #fb7185;
+      --text-secondary: #c9d4cc;
+    }
+    .btn-lime {
+      background: linear-gradient(110deg, #8dff3d, #75ff19);
+      color: #04120a;
+      border: 1px solid rgba(184, 255, 120, 0.9);
+      font-weight: 800;
+      box-shadow: 0 0 18px rgba(117, 255, 25, 0.25);
+    }
+    .btn-lime:hover { filter: brightness(1.08); box-shadow: 0 0 24px rgba(117, 255, 25, 0.4); }
+    .btn-lime:focus-visible { outline: 3px solid #b2ff5b; outline-offset: 3px; }
+    .jump-opt.current { background: #75ff19; color: #04120a; }
+    .frame-wrapper { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { padding-left: 0; padding-right: 0; }
+    @media (max-width: 640px) { .frame-wrapper { width: calc(100% - 24px); } }
+  </style>
 </head>
 <body>
   <div class="frame-wrapper">
