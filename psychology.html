@@ -459,7 +459,9 @@
 .rw-spokes{position:absolute;left:0;top:0;width:0;height:0}
 .rw-spoke{position:absolute;left:0;top:0;width:calc(var(--rx) - 10px);height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:3px;background:linear-gradient(90deg,rgba(228,179,255,.7),rgba(196,91,255,.35) 60%,rgba(196,91,255,.15));box-shadow:0 0 10px rgba(196,91,255,.35)}
 .rw-hub{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:2px solid rgba(228,179,255,.75);background:radial-gradient(circle at 40% 35%,rgba(228,179,255,.55),rgba(120,40,190,.6) 45%,rgba(30,8,50,.95) 80%);box-shadow:0 0 30px rgba(196,91,255,.55),inset 0 0 14px rgba(255,255,255,.15)}
-.rw-hub:after{content:"";position:absolute;inset:20px;border-radius:50%;background:#f1dcff;box-shadow:0 0 14px #e4b3ff}
+/* v3: glowing brain replaces the hub circle/dot */
+.rw-hub{width:124px;height:124px;margin:-62px 0 0 -62px;border:none;background:radial-gradient(circle,rgba(150,60,220,.42) 0%,rgba(90,25,150,.22) 45%,transparent 70%);box-shadow:none;filter:drop-shadow(0 0 10px rgba(196,91,255,.75)) drop-shadow(0 0 26px rgba(196,91,255,.45))}
+.rw-hub .rw-brain{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);display:block;object-fit:contain}
 
 /* Medallions mounted on the ring */
 .rw-item{position:absolute;left:50%;top:calc(var(--top) + var(--cy));width:var(--D);height:var(--D);margin:calc(var(--D) / -2) 0 0 calc(var(--D) / -2);border-radius:50%;display:block;color:inherit;text-decoration:none;will-change:transform;transition:opacity .35s ease,filter .35s ease;-webkit-tap-highlight-color:transparent}
@@ -583,8 +585,7 @@
   .rw-controls{gap:12px;margin-top:14px}
   .rw-rim-inner{width:calc(var(--rx)*2 - 24px);height:calc(var(--ry)*2 - 18px)}
   .rw-rim-track{width:calc(var(--rx)*2 - 12px);height:calc(var(--ry)*2 - 9px)}
-  .rw-hub{width:44px;height:44px;margin:-22px 0 0 -22px}
-  .rw-hub:after{inset:14px}
+  .rw-hub{width:78px;height:78px;margin:-39px 0 0 -39px}
   .rw-label{font-size:12px;top:calc(100% + 9px)}
   .rw-label.above{bottom:calc(100% + 9px)}
   .rw-item:before{inset:-9px}
@@ -639,7 +640,7 @@
         </div>
         <div class="rw-rim rw-rim-track"></div>
         <div class="rw-rim rw-rim-outer"></div>
-        <div class="rw-hub"></div>
+        <div class="rw-hub"><img class="rw-brain" src="assets/psych-wheel-art/brain-center.webp" alt="" width="512" height="512" decoding="async"></div>
       </div>
 
       <a class="rw-item" href="nce.html" data-live="1" data-i="0" aria-roledescription="slide" aria-label="1 of 6: NCE, National Counselor Examination"><img src="assets/psych-wheel-art/nce.webp" alt="" width="768" height="768" decoding="async"><span class="rw-label" aria-hidden="true">NCE</span></a>
@@ -1209,12 +1210,12 @@
       if (!active) return;
       e.preventDefault();
       if (Math.abs(dx) > 6) moved = true;
-      pos = rubber(startPos - dx / pxPerSlot());
+      pos = rubber(startPos + dx / pxPerSlot());   // v3: wheel follows the pointer (drag left -> front moves left)
       const now = performance.now();
       samples.push({ x: e.clientX, t: now });
       while (samples.length > 2 && now - samples[0].t > 90) samples.shift();
       const a = samples[0], b = samples[samples.length - 1];
-      vel = (b.t > a.t) ? -((b.x - a.x) / (b.t - a.t)) * 1000 / pxPerSlot() : 0;
+      vel = (b.t > a.t) ? ((b.x - a.x) / (b.t - a.t)) * 1000 / pxPerSlot() : 0;
       followNearest();
       layout();
     });
@@ -1264,7 +1265,7 @@
       if (!delta) return;
       e.preventDefault();
       const unit = e.deltaMode === 1 ? 16 : 1;
-      followBy(delta * unit / pxPerSlot() * 1.4, 140);
+      followBy(-delta * unit / pxPerSlot() * 1.4, 140);   // v3: reversed so the wheel follows the horizontal scroll
     }, { passive: false });
 
     // Mobile: vertical page scrolling turns the wheel in proportion to the scroll while the wheel is on screen.
