@@ -12,13 +12,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#020204">
 <title>NCE Exam Logic | Jesse's Study Guides</title>
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Interactive NCE exam logic trainer with guided reading, answer-elimination practice, and original counseling knowledge checks.">
 <meta name="author" content="Jesse Johnson">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="./assets/teacher-teach.png" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/teacher-teach.webp" fetchpriority="high">
 <style>
 /* PAGE STYLES: Shared visual system plus styles specific to the NCE logic trainer. */
 
@@ -529,6 +530,9 @@
   .share-grid{grid-template-columns:1fr}.copy-row{grid-template-columns:1fr}.copy-btn{width:100%}.share-description{font-size:13px}
 }
 
+
+/* Larger tap targets for footer links */
+.legal-footer .privacy-link,.legal-footer button{display:inline-flex;align-items:center;min-height:24px;padding:3px 2px;margin:-3px 0}
 </style>
 </head>
 <body>
@@ -568,7 +572,7 @@
   <div class="coach-stage">
     <div class="teacher" aria-hidden="true">
       <img class="teacher-sprite" id="teacher-sprite"
-           src="./assets/teacher-teach.png"
+           src="./assets/teacher-teach.webp"
            alt="Tutor"
            width="220" height="280"
            onerror="this.onerror=null;this.classList.add('missing');">
@@ -728,7 +732,7 @@
 (function(){
  /* TEACHER ASSETS: Mood-specific images used by the coach. */
  const TEACHER_SRC={
-   teach:'./assets/teacher-teach.png',
+   teach:'./assets/teacher-teach.webp',
    happy:'./assets/teacher-happy.png',
    puzzled:'./assets/teacher-puzzled.png',
    wrong:'./assets/teacher-wrong.png'
