@@ -362,6 +362,143 @@
 
 /* Larger tap targets for footer links */
 .legal-footer .privacy-link,.legal-footer button{display:inline-flex;align-items:center;min-height:24px;padding:3px 2px;margin:-3px 0}
+
+/* ===== NCE GAMES HUB (illustrated redesign) ===== */
+.hub-hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(380px,38vw,540px);overflow:hidden;border-bottom:1px solid rgba(196,91,255,.28);background:#0a0512}
+.hub-hero-art{position:absolute;inset:0;z-index:-2}
+.hub-hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:72% center}
+.hub-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,3,10,.96) 0%,rgba(6,3,10,.88) 30%,rgba(6,3,10,.45) 55%,rgba(6,3,10,.05) 78%),linear-gradient(180deg,rgba(6,3,10,.35),transparent 30%,transparent 70%,rgba(6,4,11,.85))}
+.hub-hero-copy{width:min(1280px,calc(100% - 44px));margin:0 auto;padding:clamp(40px,6vw,80px) 0}
+.hub-hero-copy .eyebrow{justify-content:flex-start}
+.hub-hero h1{margin:14px 0 12px;max-width:620px;color:#fff;font-family:var(--display);font-style:italic;font-size:clamp(38px,6vw,76px);font-weight:900;letter-spacing:-.05em;line-height:1;text-shadow:0 0 26px rgba(196,91,255,.35),0 4px 18px #000}
+.hub-hero h1 span{color:var(--p);text-shadow:0 0 24px rgba(196,91,255,.65)}
+.hub-hero p{max-width:520px;margin:0 0 22px;color:#e2d9ea;font-size:clamp(17px,1.7vw,21px);line-height:1.5;text-shadow:0 2px 10px #000}
+.hub-hero-actions{justify-content:flex-start}
+.hub-choose-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(117,255,25,.7);border-radius:9px;background:linear-gradient(110deg,#9eff33,#75ff19);color:#081404;font-family:var(--display);font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 0 22px rgba(117,255,25,.28);transition:.2s}
+.hub-choose-btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.hub-hero .share-btn{background:rgba(12,6,20,.7);backdrop-filter:blur(6px)}
+.hub-wrap{width:min(1240px,calc(100% - 44px));scroll-margin-top:16px}
+.hub-list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin:0 0 clamp(18px,2.4vw,28px);padding-bottom:14px;border-bottom:1px solid rgba(196,91,255,.22)}
+.hub-list-head h2{margin:0;font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(22px,2.8vw,34px);letter-spacing:-.04em;color:#fff}
+.hub-list-head h2 span{color:var(--g);text-shadow:0 0 18px rgba(117,255,25,.4)}
+.hub-list-head p{margin:0;color:#cbbcd8;font-size:17px}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.2vw,26px)}
+.hub-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:0;overflow:hidden;border-radius:18px;border:1px solid rgba(196,91,255,.34);background:linear-gradient(160deg,#170c26,#0a0611 70%);color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 18px 44px rgba(0,0,0,.45);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.hub-card:hover{transform:translateY(-6px);border-color:rgba(196,91,255,.85);box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 34px rgba(196,91,255,.28)}
+.hub-card:focus-visible{outline:3px solid #dfb3ff;outline-offset:4px}
+.hub-art{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#0c0716}
+.hub-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .5s ease}
+.hub-card:hover .hub-art img{transform:scale(1.05)}
+.hub-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,6,17,0) 55%,rgba(10,6,17,.55) 82%,#0d0717 100%)}
+.hub-num{position:absolute;left:12px;top:12px;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:30px;padding:0 9px;border-radius:8px;border:1px solid rgba(117,255,25,.6);background:rgba(6,4,11,.78);color:var(--g);font-family:var(--display);font-size:12px;font-weight:900;letter-spacing:.06em;box-shadow:0 0 14px rgba(117,255,25,.22)}
+.hub-body{position:relative;display:flex;flex-direction:column;flex:1;gap:6px;padding:4px clamp(16px,1.8vw,22px) clamp(16px,1.8vw,22px)}
+.hub-kicker{color:var(--p2);font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.hub-title{font-family:var(--display);font-style:italic;font-weight:900;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.04em;line-height:1.15;color:#fff}
+.hub-desc{color:#d2cad8;font-size:16.5px;line-height:1.45}
+.hub-cta{align-self:flex-start;margin-top:auto;padding-top:12px;display:inline-flex;align-items:center;gap:8px;color:var(--g);font-family:var(--display);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.hub-cta span{transition:transform .2s}
+.hub-card:hover .hub-cta span{transform:translateX(4px)}
+.hub-card-tactics{border-color:rgba(251,191,36,.5)}
+.hub-card-tactics:hover{border-color:rgba(251,191,36,.9);box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 34px rgba(251,191,36,.22)}
+.hub-card-tactics .hub-art img{object-position:center 42%}
+.hub-construction{position:absolute;right:12px;top:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;max-width:calc(100% - 76px);padding:6px 11px;border-radius:999px;border:1px solid rgba(251,191,36,.85);background:rgba(40,26,4,.88);color:#ffd977;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 16px rgba(251,191,36,.25)}
+.hub-card-tactics .hub-cta{color:#ffd977}
+@media(max-width:1000px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.hub-hero{min-height:0;align-items:flex-end}
+.hub-hero-art{bottom:auto;height:min(62vw,300px)}
+.hub-hero-art img{object-position:68% center}
+.hub-hero:before{background:linear-gradient(180deg,rgba(6,3,10,.05) 0%,rgba(6,3,10,.25) 30%,rgba(8,4,14,.92) 56%,#08040e 64%)}
+.hub-hero-copy{width:calc(100% - 36px);padding:min(46vw,220px) 0 30px}
+.hub-hero h1{font-size:clamp(36px,11vw,52px)}
+}
+@media(max-width:640px){
+.hub-wrap{width:calc(100% - 24px)}
+.hub-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+.hub-art{aspect-ratio:16/10}
+.hub-list-head{margin-bottom:16px}
+}
+@media(max-width:520px){.hub-hero .eyebrow{flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.5;letter-spacing:.16em}.hub-hero .eyebrow{font-size:9px;letter-spacing:.12em}.hub-hero .eyebrow:before,.hub-hero .eyebrow:after{display:none}}
+@media(max-width:380px){.hub-construction{font-size:9px;padding:5px 8px}}
+
+/* ===== NCE GAMES HUB: polish pass ===== */
+.hub-hero{min-height:clamp(420px,40vw,580px)}
+.hub-hero-art img{object-position:74% center;filter:saturate(1.06) contrast(1.03)}
+.hub-hero:before{background:linear-gradient(90deg,rgba(6,3,10,.97) 0%,rgba(6,3,10,.9) 28%,rgba(6,3,10,.5) 52%,rgba(6,3,10,.08) 76%),linear-gradient(180deg,rgba(6,3,10,.45),transparent 28%,transparent 62%,rgba(6,4,11,.92)),radial-gradient(ellipse at 18% 60%,rgba(196,91,255,.16),transparent 45%)}
+.hub-hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;z-index:1;background:linear-gradient(90deg,transparent,rgba(196,91,255,.9) 30%,rgba(117,255,25,.75) 50%,rgba(196,91,255,.9) 70%,transparent);box-shadow:0 0 18px rgba(196,91,255,.55)}
+.hub-hero-copy{padding:clamp(44px,6vw,84px) 0}
+.hub-hero-copy .eyebrow{padding:6px 12px;border:1px solid rgba(196,91,255,.4);border-radius:999px;background:rgba(16,8,26,.55);backdrop-filter:blur(6px)}
+.hub-hero-copy .eyebrow:before,.hub-hero-copy .eyebrow:after{width:18px}
+.hub-hero h1{margin:18px 0 14px;text-shadow:0 0 30px rgba(196,91,255,.45),0 4px 18px #000,0 2px 0 rgba(0,0,0,.6)}
+.hub-hero p{color:#ece4f2}
+.hub-choose-btn,.hub-hero .share-btn{min-height:46px;padding:0 20px;border-radius:11px;font-size:11px}
+.hub-choose-btn:focus-visible,.hub-hero .share-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hub-hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.hub-hero-facts li{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(10,5,18,.62);backdrop-filter:blur(6px);color:#e6dcf0;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hub-hero-facts b{color:var(--g);font-size:13px;letter-spacing:.02em}
+.hub-hero-facts li:last-child{border-color:rgba(251,191,36,.45);color:#ffe3a0}
+.hub-hero-facts li:last-child b{color:#ffd15c}
+
+.hub-wrap{padding-top:clamp(34px,4.5vw,60px);padding-bottom:clamp(30px,4vw,52px)}
+.hub-list-head{align-items:flex-end;padding-bottom:16px;margin-bottom:clamp(20px,2.6vw,32px);border-bottom:0;position:relative}
+.hub-list-head:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,rgba(117,255,25,.7),rgba(196,91,255,.55) 35%,rgba(196,91,255,.12))}
+.hub-kicker-top{display:block;margin:0 0 6px;color:var(--p2);font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.hub-list-head h2{font-size:clamp(24px,3vw,38px)}
+.hub-list-count{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;border:1px solid rgba(196,91,255,.4);background:rgba(196,91,255,.08);color:#e3d3f0!important;font-family:var(--display);font-size:11px!important;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.hub-list-count b{color:var(--g)}
+
+.hub-grid{gap:clamp(18px,2.4vw,28px)}
+.hub-card{padding:9px 9px 0;border-radius:22px;border-color:rgba(196,91,255,.3);background:linear-gradient(165deg,#1b0e2c 0%,#0d0716 55%,#09050f 100%);box-shadow:0 20px 46px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .25s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease}
+.hub-card:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(196,91,255,.16),transparent 60%);opacity:.7;transition:opacity .25s}
+.hub-card:hover{transform:translateY(-8px);border-color:rgba(214,140,255,.95);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(196,91,255,.35),0 0 44px rgba(196,91,255,.32)}
+.hub-card:hover:before{opacity:1}
+.hub-card:active{transform:translateY(-3px) scale(.992)}
+.hub-card:focus-visible{outline:3px solid #e6c4ff;outline-offset:4px;border-color:rgba(214,140,255,.95);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 44px rgba(196,91,255,.35)}
+.hub-art{border-radius:15px;border:1px solid rgba(196,91,255,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04),0 10px 24px rgba(0,0,0,.45)}
+.hub-art img{transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s}
+.hub-card:hover .hub-art img,.hub-card:focus-visible .hub-art img{transform:scale(1.06);filter:brightness(1.07) saturate(1.08)}
+.hub-art:after{background:linear-gradient(180deg,rgba(10,6,17,.25) 0%,rgba(10,6,17,0) 28%,rgba(10,6,17,0) 62%,rgba(9,5,15,.6) 100%)}
+.hub-num{left:10px;top:10px;min-width:40px;height:30px;border-radius:9px;background:rgba(6,4,11,.82);backdrop-filter:blur(4px);box-shadow:0 0 14px rgba(117,255,25,.25),inset 0 0 0 1px rgba(117,255,25,.12)}
+.hub-body{gap:7px;padding:16px clamp(8px,1vw,12px) clamp(12px,1.4vw,16px)}
+.hub-kicker{font-size:10.5px}
+.hub-title{font-size:clamp(20px,1.9vw,24px)}
+.hub-desc{font-size:16.5px;color:#d8cfde}
+.hub-cta{align-self:stretch;justify-content:space-between;margin-top:auto;margin-bottom:0;padding:0 14px;min-height:44px;border-radius:12px;border:1px solid rgba(117,255,25,.38);background:linear-gradient(110deg,rgba(117,255,25,.13),rgba(117,255,25,.04));color:var(--g);font-size:11.5px;transition:background .22s,color .22s,border-color .22s,box-shadow .22s}
+.hub-body .hub-desc{margin-bottom:14px}
+.hub-cta-arrow{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(117,255,25,.16);transition:transform .22s,background .22s}
+.hub-card:hover .hub-cta,.hub-card:focus-visible .hub-cta{background:linear-gradient(110deg,#9eff33,#75ff19);border-color:#b6ff6a;color:#081404;box-shadow:0 0 22px rgba(117,255,25,.35)}
+.hub-card:hover .hub-cta-arrow,.hub-card:focus-visible .hub-cta-arrow{transform:translateX(3px);background:rgba(8,20,4,.16)}
+.hub-card:hover .hub-cta span{transform:none}
+
+/* Licensure Tactics card */
+.hub-card-tactics{border-color:rgba(251,191,36,.42);background:linear-gradient(165deg,#1e1408 0%,#100b0a 55%,#09050f 100%)}
+.hub-card-tactics:before{background:radial-gradient(ellipse at 50% 0%,rgba(251,191,36,.16),transparent 60%)}
+.hub-card-tactics:hover,.hub-card-tactics:focus-visible{border-color:rgba(255,209,92,.95);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(251,191,36,.3),0 0 44px rgba(251,191,36,.26)}
+.hub-card-tactics .hub-art{border-color:rgba(251,191,36,.3)}
+.hub-card-tactics .hub-num{border-color:rgba(251,191,36,.6);color:#ffd977;box-shadow:0 0 14px rgba(251,191,36,.25)}
+.hub-card-tactics .hub-kicker{color:#f0c96a}
+.hub-card-tactics .hub-cta{color:#ffd977;border-color:rgba(251,191,36,.45);background:linear-gradient(110deg,rgba(251,191,36,.15),rgba(251,191,36,.04))}
+.hub-card-tactics .hub-cta-arrow{background:rgba(251,191,36,.18)}
+.hub-card-tactics:hover .hub-cta,.hub-card-tactics:focus-visible .hub-cta{background:linear-gradient(110deg,#ffd766,#f0b429);border-color:#ffe29a;color:#2a1a02;box-shadow:0 0 22px rgba(251,191,36,.35)}
+.hub-construction{right:10px;top:10px;gap:8px;padding:6px 12px 6px 6px;border-radius:10px;border:1px solid rgba(255,209,92,.9);background:linear-gradient(180deg,rgba(52,34,6,.94),rgba(30,19,3,.94));color:#ffe6a6;font-size:10.5px;letter-spacing:.07em;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 18px rgba(251,191,36,.28),inset 0 1px 0 rgba(255,236,180,.18)}
+.hub-construction-mark{display:inline-block;flex:none;width:20px;height:20px;border-radius:6px;border:1px solid rgba(60,38,2,.8);background:repeating-linear-gradient(135deg,#f6c445 0 4px,#2a1c03 4px 8px);box-shadow:inset 0 0 0 1px rgba(255,236,180,.35)}
+
+@media(max-width:760px){
+.hub-hero-art{height:min(66vw,320px)}
+.hub-hero-copy{padding:min(50vw,236px) 0 30px}
+.hub-hero-facts{margin-top:18px}
+}
+@media(max-width:640px){
+.hub-card{padding:8px 8px 0;border-radius:20px}
+.hub-list-head{align-items:flex-start}
+}
+@media(max-width:520px){
+.hub-hero-copy .eyebrow{padding:5px 10px}
+.hub-hero-facts{justify-content:flex-start}
+@media(max-width:520px){.hub-hero-actions{flex-wrap:nowrap;gap:8px}.hub-choose-btn,.hub-hero .share-btn{padding:0 13px;font-size:10px;letter-spacing:.05em}}
+}
+@media(max-width:380px){.hub-construction{right:8px;top:8px;gap:6px;font-size:9px;letter-spacing:.04em;padding:5px 8px 5px 5px;white-space:nowrap;max-width:none}.hub-construction-mark{width:16px;height:16px;border-radius:5px}}
+@media(prefers-reduced-motion:reduce){.hub-card:hover,.hub-card:active,.hub-card:hover .hub-art img,.hub-card:focus-visible .hub-art img{transform:none}.hub-card:hover .hub-cta-arrow{transform:none}}
 </style>
 </head>
 <body>
@@ -371,72 +508,114 @@
 <div class="header-actions"><a class="top-coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> BUY ME A COFFEE</a><a class="back-home" href="nce.html">← NCE HUB</a><button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
 </header>
 
-<section class="intro" aria-labelledby="arcade-title">
-<div class="eyebrow">Remember Key Exam Details Through Gaming</div>
-<h1 id="arcade-title">NCE <span>Games</span></h1>
-<p>Interactive NCE clinical games developed by Jesse—practice ethics, differential diagnosis, counseling theorists, psychopharmacology, and psychometrics until you master them all.</p>
-<div class="intro-actions">
-  <button type="button" class="share-btn" onclick="shareGame()">↗ Share NCE Games</button>
-</div>
+<section class="hub-hero" aria-labelledby="arcade-title">
+  <picture class="hub-hero-art" aria-hidden="true">
+    <source media="(max-width:760px)" srcset="assets/nce-games-art/hero-768.webp">
+    <img src="assets/nce-games-art/hero.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hub-hero-copy">
+    <div class="eyebrow">Remember Key Exam Details Through Gaming</div>
+    <h1 id="arcade-title">NCE <span>Games</span></h1>
+    <p>Interactive NCE clinical games developed by Jesse. Practice ethics, differential diagnosis, counseling theorists, psychopharmacology, and psychometrics until you master them all.</p>
+    <div class="intro-actions hub-hero-actions">
+      <a class="hub-choose-btn" href="#nce-game-list">Choose a game <span aria-hidden="true">↓</span></a>
+      <button type="button" class="share-btn" onclick="shareGame()">↗ Share NCE Games</button>
+    </div>
+    <ul class="hub-hero-facts" aria-label="What is in the NCE games hub">
+      <li><b>6</b> games</li>
+      <li><b>5</b> exam areas</li>
+      <li><b>1</b> early preview</li>
+    </ul>
+  </div>
 </section>
 
-<section class="arcade-wrap" aria-label="NCE learning games">
-<div class="game-choice-grid">
-  <button type="button" class="game-selector-card card-ding" onclick="openLicenseDingGame()">
-    <div>
-      <div class="game-card-top">
-        <div class="game-icon-badge" aria-hidden="true">🛋️</div>
-        <span class="game-play-pill">Play →</span>
-      </div>
-      <div class="game-title">License Ding</div>
-      <div class="game-desc"><strong>Clinical Interventions &amp; ACA Ethics.</strong> 20 randomized clients from a 200-statement bank — 3 dings revokes your license.</div>
-    </div>
+<section class="arcade-wrap hub-wrap" id="nce-game-list" aria-labelledby="hub-list-title">
+<div class="hub-list-head">
+  <div>
+    <span class="hub-kicker-top">NCE arcade</span>
+    <h2 id="hub-list-title">Choose your <span>game</span></h2>
+  </div>
+  <p class="hub-list-count"><b>6</b> ways to practice for the NCE</p>
+</div>
+<div class="hub-grid">
+  <button class="hub-card" type="button" onclick="openLicenseDingGame()">
+    <span class="hub-art">
+      <img src="assets/nce-games-art/license-ding.webp" alt="" width="800" height="800" loading="eager" decoding="async">
+      <span class="hub-num" aria-hidden="true">01</span>
+    </span>
+    <span class="hub-body">
+      <span class="hub-kicker">Clinical Interventions &amp; ACA Ethics</span>
+      <span class="hub-title">License Ding</span>
+      <span class="hub-desc">20 randomized clients from a 200-statement bank. 3 dings revokes your license.</span>
+      <span class="hub-cta">Play <span class="hub-cta-arrow" aria-hidden="true">→</span></span>
+    </span>
   </button>
 
-  <button type="button" class="game-selector-card" onclick="openMini('dsm')">
-    <div>
-      <div class="game-card-top">
-        <div class="game-icon-badge" aria-hidden="true">🩺</div>
-        <span class="game-play-pill">Play →</span>
-      </div>
-      <div class="game-title">DSM-5-TR Detective</div>
-      <div class="game-desc"><strong>Differential Diagnosis.</strong> Investigate scenes for clues: Bipolar I vs II, Acute Stress vs PTSD, and more.</div>
-    </div>
+  <button class="hub-card" type="button" onclick="openMini('dsm')">
+    <span class="hub-art">
+      <img src="assets/nce-games-art/dsm-detective.webp" alt="" width="800" height="800" loading="eager" decoding="async">
+      <span class="hub-num" aria-hidden="true">02</span>
+    </span>
+    <span class="hub-body">
+      <span class="hub-kicker">Differential Diagnosis</span>
+      <span class="hub-title">DSM-5-TR Detective</span>
+      <span class="hub-desc">Investigate scenes for clues: Bipolar I vs II, Acute Stress vs PTSD, and more.</span>
+      <span class="hub-cta">Play <span class="hub-cta-arrow" aria-hidden="true">→</span></span>
+    </span>
   </button>
 
-  <button type="button" class="game-selector-card" onclick="openMini('theorist')">
-    <div>
-      <div class="game-card-top">
-        <div class="game-icon-badge" aria-hidden="true">🧠</div>
-        <span class="game-play-pill">Play →</span>
-      </div>
-      <div class="game-title">Theorist Matchmaker</div>
-      <div class="game-desc"><strong>Counseling Theorists.</strong> Pair Rogers, Beck, Adler, Perls, and more with their core techniques.</div>
-    </div>
+  <button class="hub-card" type="button" onclick="openMini('theorist')">
+    <span class="hub-art">
+      <img src="assets/nce-games-art/theorist.webp" alt="" width="800" height="800" loading="eager" decoding="async">
+      <span class="hub-num" aria-hidden="true">03</span>
+    </span>
+    <span class="hub-body">
+      <span class="hub-kicker">Counseling Theorists</span>
+      <span class="hub-title">Theorist Matchmaker</span>
+      <span class="hub-desc">Pair Rogers, Beck, Adler, Perls, and more with their core techniques.</span>
+      <span class="hub-cta">Play <span class="hub-cta-arrow" aria-hidden="true">→</span></span>
+    </span>
   </button>
 
-  <button type="button" class="game-selector-card" onclick="openMini('pharm')">
-    <div>
-      <div class="game-card-top">
-        <div class="game-icon-badge" aria-hidden="true">💊</div>
-        <span class="game-play-pill">Play →</span>
-      </div>
-      <div class="game-title">Med Red-Flag Triage</div>
-      <div class="game-desc"><strong>Psychopharmacology.</strong> Spot lithium toxicity, MAOI hypertensive crisis, and serotonin syndrome.</div>
-    </div>
+  <button class="hub-card" type="button" onclick="openMini('pharm')">
+    <span class="hub-art">
+      <img src="assets/nce-games-art/pharm.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+      <span class="hub-num" aria-hidden="true">04</span>
+    </span>
+    <span class="hub-body">
+      <span class="hub-kicker">Psychopharmacology</span>
+      <span class="hub-title">Med Red-Flag Triage</span>
+      <span class="hub-desc">Spot lithium toxicity, MAOI hypertensive crisis, and serotonin syndrome.</span>
+      <span class="hub-cta">Play <span class="hub-cta-arrow" aria-hidden="true">→</span></span>
+    </span>
   </button>
 
-
-  <button type="button" class="game-selector-card" onclick="openMini('stats')">
-    <div>
-      <div class="game-card-top">
-        <div class="game-icon-badge" aria-hidden="true">📊</div>
-        <span class="game-play-pill">Play →</span>
-      </div>
-      <div class="game-title">Psychometrics Lab</div>
-      <div class="game-desc"><strong>Z-Scores, SEM &amp; Reliability.</strong> Master assessment concepts and statistical relationships under pressure.</div>
-    </div>
+  <button class="hub-card" type="button" onclick="openMini('stats')">
+    <span class="hub-art">
+      <img src="assets/nce-games-art/stats.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+      <span class="hub-num" aria-hidden="true">05</span>
+    </span>
+    <span class="hub-body">
+      <span class="hub-kicker">Z-Scores, SEM &amp; Reliability</span>
+      <span class="hub-title">Psychometrics Lab</span>
+      <span class="hub-desc">Master assessment concepts and statistical relationships under pressure.</span>
+      <span class="hub-cta">Play <span class="hub-cta-arrow" aria-hidden="true">→</span></span>
+    </span>
   </button>
+
+  <a class="hub-card hub-card-tactics" href="licensure-tactics/index.html">
+    <span class="hub-art">
+      <img src="assets/nce-games-art/tactics.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+      <span class="hub-num" aria-hidden="true">06</span>
+      <span class="hub-construction"><span class="hub-construction-mark" aria-hidden="true"></span> Still under construction</span>
+    </span>
+    <span class="hub-body">
+      <span class="hub-kicker">Isometric Village Exploration</span>
+      <span class="hub-title">Licensure Tactics</span>
+      <span class="hub-desc">Walk The Listener through a village map. This game is still under construction, so some parts may be unfinished.</span>
+      <span class="hub-cta">Open preview <span class="hub-cta-arrow" aria-hidden="true">→</span></span>
+    </span>
+  </a>
 </div>
 </section>
 
