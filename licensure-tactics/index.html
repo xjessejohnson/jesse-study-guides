@@ -7,7 +7,7 @@
   <title>Licensure Tactics</title>
 <meta name="description" content="Licensure Tactics, an isometric village exploration game from Jesse's Study Guides.">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="../favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=20261224a">
+  <link rel="stylesheet" href="styles.css?v=20261224c">
 </head>
 <body>
 <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">Licensure Tactics</h1>
@@ -19,32 +19,64 @@
       <a class="construction-back" href="../nce-games.html">&larr; Back to NCE Games</a>
     </div>
 
-    <canvas id="game" role="img" aria-label="Isometric village. Tap anywhere on the map and The Listener walks there. A blue tile shows where he is heading."></canvas>
+    <canvas id="game" role="img" aria-label="Isometric village. Tap anywhere on the map and your character walks there. A blue tile shows where they are heading."></canvas>
 
     <header class="hud-top">
       <div class="brand"><b>LICENSURE TACTICS</b><span>Practice. Plan. Prevail.</span></div>
       <div class="actions">
-        <button class="btn" id="recenter" type="button" aria-label="Center the camera on The Listener">Recenter</button>
+        <button class="btn" id="recenter" type="button" aria-label="Center the camera on your character">Recenter</button>
         <button class="btn" id="help" type="button" aria-label="How to play">?</button>
       </div>
     </header>
 
-    <div class="hero-card">
-      <img src="../assets/portrait.webp" alt="" width="44" height="44">
-      <div>
-        <div class="hero-name">The Listener</div>
-        <div class="hero-meta">Lv 1 · Explorer</div>
-      </div>
-    </div>
+    <button class="shield-btn" id="inventory-open" type="button" aria-haspopup="dialog" aria-controls="inventory" aria-expanded="false" aria-label="Open inventory">
+      <img src="../assets/tactics-sprites/medical-shield.webp" alt="" width="72" height="98">
+      <span>Inventory</span>
+    </button>
 
     <div class="toast" id="message" role="status" aria-live="polite"></div>
 
     <section class="help-panel" id="help-panel" hidden>
       <button class="btn help-close" id="help-close" type="button" aria-label="Close help">✕</button>
       <h2>How to play</h2>
-      <p>Tap anywhere on the map and The Listener walks there, no matter how far. A blue tile shows where he is heading. Tap somewhere else while he walks to change course.</p>
-      <p>The camera follows him. Drag to look around, pinch or scroll to zoom, and tap Recenter to snap back. Water and trees block the way, and he can climb or step down one level at a time. Press D to show tile coordinates.</p>
+      <p>Tap anywhere on the map and your character walks there, no matter how far. A blue tile shows where they are heading. Tap somewhere else while they walk to change course.</p>
+      <p>The camera follows them. Drag to look around, pinch or scroll to zoom, and tap Recenter to snap back. Water and trees block the way, and they can climb or step down one level at a time. The medical shield in the corner opens the inventory. Press D to show tile coordinates.</p>
     </section>
+
+
+    <section class="inventory-panel" id="inventory" role="dialog" aria-modal="true" aria-labelledby="inventory-title" hidden>
+      <button class="btn help-close" id="inventory-close" type="button" aria-label="Close inventory">✕</button>
+      <div class="inventory-head">
+        <img src="../assets/tactics-sprites/medical-shield.webp" alt="" width="46" height="62">
+        <div>
+          <h2 id="inventory-title">Inventory</h2>
+          <p class="inventory-who" id="inventory-who">Explorer</p>
+        </div>
+      </div>
+      <div class="inventory-grid" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="inventory-empty">Nothing here yet. This bag is empty.</p>
+    </section>
+
+    <div class="char-select" id="char-select" role="dialog" aria-modal="true" aria-labelledby="char-select-title" hidden>
+      <div class="char-select-card">
+        <p class="char-kicker">Licensure Tactics</p>
+        <h2 id="char-select-title">Choose your character</h2>
+        <p class="char-lead">Pick who walks the village.</p>
+        <div class="char-options">
+          <button class="char-option" type="button" data-character="male">
+            <img src="../assets/tactics-sprites/male-front-idle.webp" alt="">
+            <b>Male</b>
+          </button>
+          <button class="char-option" type="button" data-character="female">
+            <img src="../assets/tactics-sprites/female-front-idle.webp" alt="">
+            <b>Female</b>
+          </button>
+        </div>
+      </div>
+    </div>
 
     <div class="landscape-hint" id="landscape-hint">
       <span>Rotate your phone for a bigger map.</span>
@@ -57,6 +89,6 @@
       
     </div>
   </main>
-  <script src="js/main.js?v=20261221b" defer></script>
+  <script src="js/main.js?v=20261224c" defer></script>
 </body>
 </html>
