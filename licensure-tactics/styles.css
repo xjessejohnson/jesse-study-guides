@@ -98,3 +98,64 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0b1322;color:var(--in
   .hint-back{display:inline-flex;align-items:center;justify-content:center;min-height:48px;margin-top:6px;padding:0 22px;border:1px solid #d8b25e;border-radius:12px;
     background:linear-gradient(180deg,rgba(40,62,98,.96),rgba(24,40,68,.96));color:#f8e6b4;font:800 15px system-ui,sans-serif;text-decoration:none}
 }
+
+/* Medical shield replaces the old corner character card. */
+.shield-btn{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:4;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px 5px;border:0;background:transparent;color:#f4dfaa;
+  font:800 11px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;touch-action:manipulation}
+.shield-btn img{width:62px;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));transition:transform .15s ease}
+.shield-btn:hover img,.shield-btn:focus-visible img{transform:translateY(-2px) scale(1.04)}
+.shield-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
+.shield-btn span{text-shadow:0 1px 2px rgba(0,0,0,.8)}
+
+.inventory-panel{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(108px,calc(env(safe-area-inset-bottom) + 100px));z-index:8;
+  width:min(320px,calc(100% - 24px));padding:16px 16px 14px;border:1px solid #c6a45a;border-radius:16px;
+  background:linear-gradient(180deg,rgba(18,30,52,.97),rgba(10,18,34,.97));box-shadow:0 18px 40px rgba(0,0,0,.5);color:#e7eef8}
+.inventory-panel[hidden]{display:none}
+.inventory-head{display:flex;align-items:center;gap:12px;margin:0 28px 12px 0}
+.inventory-head img{width:42px;height:auto}
+.inventory-head h2{margin:0;font:700 20px Georgia,serif;color:#f1d58e}
+.inventory-who{margin:2px 0 0;font-size:12px;color:#b9c8dc}
+.inventory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.inventory-grid span{aspect-ratio:1;border:1px dashed rgba(198,164,90,.55);border-radius:10px;background:rgba(255,255,255,.03)}
+.inventory-empty{margin:12px 0 0;font-size:13px;color:#d6deea}
+
+.char-select{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(ellipse at center,rgba(20,36,56,.78),rgba(6,10,20,.88))}
+.char-select[hidden]{display:none}
+.char-select-card{width:min(560px,100%);padding:22px 20px 20px;border:1px solid #c6a45a;border-radius:20px;
+  background:linear-gradient(180deg,rgba(16,28,48,.98),rgba(8,14,28,.98));box-shadow:0 24px 60px rgba(0,0,0,.55);text-align:center}
+.char-kicker{margin:0;color:#f1d58e;font:700 12px Georgia,serif;letter-spacing:.14em;text-transform:uppercase}
+.char-select h2{margin:6px 0 4px;font:700 clamp(22px,4vw,32px) Georgia,serif;color:#f7e7b4}
+.char-lead{margin:0 0 16px;color:#c5d0e0;font-size:14px}
+.char-options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.char-option{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 8px 14px;border:1.5px solid #8b7444;border-radius:16px;
+  background:linear-gradient(180deg,#243656,#17243c);color:#f4dfaa;cursor:pointer;touch-action:manipulation}
+.char-option img{width:auto;height:168px;object-fit:contain;image-rendering:auto}
+.char-option b{font:800 16px system-ui,sans-serif;letter-spacing:.04em}
+.char-option:hover,.char-option:focus-visible{border-color:#f1d58e;background:linear-gradient(180deg,#2d4570,#1c2e4c)}
+.char-option:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+@media (max-height:480px){
+  .shield-btn img{width:48px}
+  .shield-btn span{font-size:10px}
+  .inventory-panel{bottom:max(78px,calc(env(safe-area-inset-bottom) + 70px));width:min(300px,calc(100% - 220px));padding:12px}
+  .inventory-grid{gap:6px}
+  .char-select{padding:10px}
+  .char-select-card{padding:12px 14px 12px}
+  .char-select h2{font-size:22px;margin:2px 0}
+  .char-lead{margin-bottom:8px}
+  .char-option{padding:8px 6px}
+  .char-option img{height:118px}
+}
+@media (orientation:portrait) and (max-width:900px){
+  .char-option img{height:150px}
+}
+
+/* Short landscape: keep the character choice above the construction notice. */
+@media (orientation:landscape) and (max-height:520px){
+  .char-select{align-items:flex-start;padding-top:8px;padding-bottom:92px}
+  .char-select-card{width:min(520px,100%);padding:10px 14px 10px}
+  .char-option img{height:96px}
+  .char-lead{margin-bottom:6px}
+}
