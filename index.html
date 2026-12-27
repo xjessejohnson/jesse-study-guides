@@ -46,10 +46,13 @@
         }
       }
     </script>
-    <!-- Performance: connect early to the two font origins. -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+    <!-- Self-hosted fonts: original SIL OFL files in assets/fonts/. -->
+    <style>
+      @font-face{font-family:Orbitron;src:url('assets/fonts/Orbitron-Variable.ttf') format('truetype');font-style:normal;font-weight:400 900;font-display:swap}
+      @font-face{font-family:Rajdhani;src:url('assets/fonts/Rajdhani-Medium.ttf') format('truetype');font-style:normal;font-weight:500;font-display:swap}
+      @font-face{font-family:Rajdhani;src:url('assets/fonts/Rajdhani-SemiBold.ttf') format('truetype');font-style:normal;font-weight:600;font-display:swap}
+      @font-face{font-family:Rajdhani;src:url('assets/fonts/Rajdhani-Bold.ttf') format('truetype');font-style:normal;font-weight:700;font-display:swap}
+    </style>
     <link
       rel="preload"
       as="image"
@@ -249,7 +252,7 @@
             <h4>What this site collects</h4>
             <p>The site does not require an account and has no visitor registration or payment form. If you email the site owner, your email provider processes the message and the details you choose to share.</p>
             <h4>Third-party resources</h4>
-            <p>The page may load fonts from Google Fonts. When your browser requests those files, Google may receive technical information such as your IP address and browser details. External links and embedded resources, if added, may also be subject to the privacy practices of their respective providers.</p>
+            <p>The homepage serves its fonts from this website rather than requesting them from Google Fonts. Your browser still communicates with the website hosting provider when loading this page. External links and embedded resources, if added, may be subject to the privacy practices of their respective providers.</p>
             <h4>Cookies, analytics, and third parties</h4>
             <p>The homepage code currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
             <h4>Children and sensitive information</h4>
