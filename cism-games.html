@@ -625,7 +625,7 @@
       .ladder-panel { display: none; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="assets/cyber-arcade.css"></head>
 <body>
 
 <div class="share-row" style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.6rem 0;">
@@ -723,7 +723,7 @@ function shareGame(){
   </div>
 
   <!-- OVERLAY 1: CISM ARCADE MENU (Auto-Opened; ✕ Redirects Back to cism.html) -->
-  <div class="launcher-modal-backdrop open" id="launcher-modal" role="dialog" aria-modal="true" aria-labelledby="launcher-title">
+  <div class="launcher-modal-backdrop open cyber-launcher" id="launcher-modal" role="dialog" aria-modal="true" aria-labelledby="launcher-title">
     <div class="launcher-modal-window">
       <div class="launcher-header">
         <div>
@@ -739,37 +739,37 @@ function shareGame(){
       <div class="launcher-body">
         <div class="game-choice-grid">
           <button type="button" class="game-selector-card card-conc" onclick="launchCismGame(1)">
-            <div class="game-card-top"><div class="game-icon-badge">🃏</div><span class="game-play-pill">Play &rarr;</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-cism.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play &rarr;</span></div>
             <div class="game-title">CISM Concentration</div>
             <div class="game-desc"><strong>Studies: Governance &amp; Risk Pairs.</strong> Flip playing cards across a 4x4 grid to match 8 pairs before 8 wrong tries drain your HP.</div>
           </button>
 
           <button type="button" class="game-selector-card card-invaders" onclick="launchCismGame(2)">
-            <div class="game-card-top"><div class="game-icon-badge">👾</div><span class="game-play-pill">Play &rarr;</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-cism.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play &rarr;</span></div>
             <div class="game-title">Risk Invaders</div>
             <div class="game-desc"><strong>Studies: Risk &amp; Recovery Metrics.</strong> Pilot your Governance Ship and blast descending alien threat ships before they breach the perimeter.</div>
           </button>
 
           <button type="button" class="game-selector-card card-hotseat" onclick="launchCismGame(3)">
-            <div class="game-card-top"><div class="game-icon-badge">👔</div><span class="game-play-pill">Play &rarr;</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-cism.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play &rarr;</span></div>
             <div class="game-title">Executive Hot Seat</div>
             <div class="game-desc"><strong>Studies: CISO Decision Prioritization.</strong> Two choices, one executive crisis—make the right call or get FIRED by the Board!</div>
           </button>
 
           <button type="button" class="game-selector-card card-hammer" onclick="launchCismGame(4)">
-            <div class="game-card-top"><div class="game-icon-badge">🔨</div><span class="game-play-pill">Play &rarr;</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-cism.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play &rarr;</span></div>
             <div class="game-title">Audit Hammer Smash</div>
             <div class="game-desc"><strong>Studies: Core CISM Keywords.</strong> Swing your Audit Hammer to smash all 3 wrong answers and leave only the true CISM rule standing.</div>
           </button>
 
           <button type="button" class="game-selector-card card-million" onclick="launchCismGame(5)">
-            <div class="game-card-top"><div class="game-icon-badge">💰</div><span class="game-play-pill">Play &rarr;</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-cism.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play &rarr;</span></div>
             <div class="game-title">Who Wants to Be a CISMnaire</div>
             <div class="game-desc"><strong>Studies: All 4 ISACA Domains.</strong> Climb the 10-step $1,000,000 ladder using 50:50, Ask the Board, and Call Legal lifelines.</div>
           </button>
 
           <button type="button" class="game-selector-card card-bomb" onclick="launchCismGame(6)">
-            <div class="game-card-top"><div class="game-icon-badge">💣</div><span class="game-play-pill">Play &rarr;</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-cism.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play &rarr;</span></div>
             <div class="game-title">Logic Bomb Defusal</div>
             <div class="game-desc"><strong>Studies: CISM Definitions &amp; Formulas.</strong> Fill in the blank to defuse the bomb—6 wrong answers cut all 6 wires and detonate!</div>
           </button>
