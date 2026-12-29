@@ -10,20 +10,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3A.1",
-      "3A.2",
-      "3B.1"
+      "3A.1"
     ],
-    "q": "A client presents with escalating suicidal thoughts, unstable housing, and dissatisfaction at work. Which issue should the counselor and client address FIRST in the treatment plan?",
+    "q": "A client reports that suicidal thoughts have intensified since the last appointment and also wants help with impending eviction. No focused assessment has been completed today. How should the counselor sequence the visit?",
     "opts": [
-      "Immediate safety and stabilization needs",
-      "Career exploration and résumé development",
-      "Long-term relationship goals",
-      "A detailed review of childhood memories"
+      "Review triggers for the thoughts and add coping homework while keeping the existing treatment priorities.",
+      "Complete the emergency housing application first and assess suicide risk once the client knows where they can stay.",
+      "Clarify current suicide risk and immediate safety needs, then integrate the housing problem into the plan.",
+      "Contact the housing agency first to decide whether the stressor is serious enough to warrant a focused risk assessment."
     ],
-    "ans": 0,
-    "exp": "Treatment planning begins by prioritizing immediate safety and stabilization before longer-term quality-of-life concerns.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "An increase in suicidal thoughts calls for direct, timely assessment and appropriate action. Housing may contribute to risk and deserves attention, but resolving it is not a prerequisite for assessing immediate safety.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Clarify current suicide risk and immediate safety needs, then integrate the housing problem into the plan.",
+          "Complete the emergency housing application first and assess suicide risk once the client knows where they can stay.",
+          "Review triggers for the thoughts and add coping homework while keeping the existing treatment priorities."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "tp-002",
@@ -33,21 +47,36 @@
       "SMART-objective",
       "measurable-goal"
     ],
-    "difficulty": "easy",
+    "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3A.4",
-      "3A.5"
+      "3A.3"
     ],
-    "q": "Which treatment objective is written MOST effectively?",
+    "q": "A client wants to practice an agreed coping skill outside sessions. Which objective best allows the client and counselor to review follow-through at their next monthly visit?",
     "opts": [
-      "The client will feel better soon.",
-      "The client will understand anxiety.",
-      "For four weeks, practice an agreed coping skill three times weekly and record anxiety before and after.",
-      "The client will never experience anxiety again."
+      "For four weeks, practice the skill on three days per week and log each practice.",
+      "Review three possible coping skills this month and choose the most useful one.",
+      "By next month's visit, learn to use the skill comfortably in everyday situations.",
+      "Practice whenever anxiety interferes and discuss whether the skill was generally helpful."
     ],
-    "ans": 2,
-    "exp": "An effective objective identifies an observable behavior, a measurement method, and a time frame.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "The objective specifies what the client will do, the frequency, the period, and how it will be tracked. Choosing skills is a different target; the other practice objectives lack a clear, reviewable criterion.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Practice whenever anxiety interferes and discuss whether the skill was generally helpful.",
+          "By next month's visit, learn to use the skill comfortably in everyday situations.",
+          "For four weeks, practice the skill on three days per week and log each practice."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "tp-003",
@@ -57,21 +86,36 @@
       "baseline",
       "outcome-monitoring"
     ],
-    "difficulty": "easy",
+    "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3A.5",
-      "3B.7"
+      "3B.8"
     ],
-    "q": "What is the BEST purpose of obtaining a baseline symptom or behavior measure before an intervention begins?",
+    "q": "Before introducing an activity schedule, a client tracks how often they leave home for a valued activity. What is the main purpose of this preintervention record?",
     "opts": [
-      "To establish a starting point against which change can be evaluated",
-      "To replace a diagnostic assessment",
-      "To guarantee that treatment will succeed",
-      "To determine the client’s insurance eligibility"
+      "To establish the client's initial behavior pattern for comparison during treatment.",
+      "To establish a criterion for discharge without asking about client goals.",
+      "To determine whether the later intervention is the sole cause of any observed improvement.",
+      "To compare the client's activity with the general population before choosing a diagnosis."
     ],
     "ans": 0,
-    "exp": "Baseline information provides a reference point for evaluating change during treatment.",
-    "status": "approved"
+    "exp": "A baseline gives a starting point for monitoring change in the target. A before-and-after comparison alone cannot establish causality, diagnose the client, or set a discharge threshold.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "To establish a criterion for discharge without asking about client goals.",
+          "To determine whether the later intervention is the sole cause of any observed improvement.",
+          "To establish the client's initial behavior pattern for comparison during treatment."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "tp-004",
@@ -84,19 +128,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "3B.7",
-      "3B.8",
-      "4.15"
+      "3B.8"
     ],
-    "q": "A client’s repeated outcome measures show worsening depression and withdrawal after several sessions. What should the counselor do NEXT?",
+    "q": "Over three visits, a client's depression score rises and the client stops going to a weekly activity they valued. Their attendance at counseling is unchanged. What should the counselor do next?",
     "opts": [
-      "Ignore the measures until the scheduled termination date",
-      "Assess safety and relevant changes, review treatment fit collaboratively, and adjust care or obtain consultation as indicated",
-      "Assume the client is not trying hard enough",
-      "Increase the number of interventions without reassessing the case"
+      "Review the change with the client, assess safety and contributing factors, and reconsider the plan together.",
+      "Increase the frequency of the current intervention based on the scores before asking what changed.",
+      "Repeat the measure after two more visits and review the trend at the next scheduled plan update.",
+      "Switch interventions based on the latest score and check whether functioning changes afterward."
     ],
-    "ans": 1,
-    "exp": "Worsening outcomes call for reassessment of safety, formulation, goals, barriers, and intervention fit rather than automatic continuation of the existing plan.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "The trend and loss of activity justify reassessment now. Scores flag deterioration but do not explain it or establish the right treatment change. Include direct safety inquiry and the client's account.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Repeat the measure after two more visits and review the trend at the next scheduled plan update.",
+          "Review the change with the client, assess safety and contributing factors, and reconsider the plan together.",
+          "Increase the frequency of the current intervention based on the scores before asking what changed."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-005",
@@ -108,20 +167,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3A.4",
-      "4.2",
-      "4.15"
+      "3A.1"
     ],
-    "q": "A client wants counseling to focus on repairing a relationship, while the counselor believes panic symptoms also require attention. Which response is MOST appropriate?",
+    "q": "A client wants to reconnect with a partner; the counselor notes that panic has disrupted planned conversations. No acute safety issue is present. What is the best way to establish the first treatment goal?",
     "opts": [
-      "Explain that the counselor will choose the only appropriate goal",
-      "Discuss both perspectives, assess urgency and functional impact, and develop a mutually acceptable sequence of goals",
-      "Remove the client’s relationship goal from the plan",
-      "Proceed without discussing goals until symptoms improve"
+      "Explore how panic affects the relationship priority and agree together on a goal that addresses the client's needs.",
+      "Set separate goals for both concerns and let the counselor assign the order based on the intake scores.",
+      "Make panic reduction a prerequisite for discussing the relationship because symptoms are measurable.",
+      "Use the relationship goal as stated and leave panic out of planning until the client raises it independently."
     ],
-    "ans": 1,
-    "exp": "Collaborative planning incorporates client priorities and professional judgment while considering safety, impairment, and treatment sequencing.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "Collaborative planning integrates the client's priority and the counselor's observations. Panic can be addressed in relation to the desired functioning without insisting on symptom elimination or setting priorities unilaterally.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Make panic reduction a prerequisite for discussing the relationship because symptoms are measurable.",
+          "Explore how panic affects the relationship priority and agree together on a goal that addresses the client's needs.",
+          "Use the relationship goal as stated and leave panic out of planning until the client raises it independently."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-006",
@@ -134,19 +207,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.7",
-      "3B.1"
+      "2B.7"
     ],
-    "q": "A client has significant symptoms but is medically stable, denies current intent to harm self or others, has reliable support, and can participate in outpatient care. Which planning principle BEST applies?",
+    "q": "A client leaving a partial hospitalization program is medically stable, has dependable support, and can follow a safety plan. The team determines weekly outpatient care can meet current needs. Which transition best follows the least restrictive principle?",
     "opts": [
-      "Use the least restrictive level of care that can safely and effectively meet current needs",
-      "Refer to inpatient care whenever symptoms are distressing",
-      "Avoid discussing level of care until termination",
-      "Use the same intensity of care for every client"
+      "Discharge to self-directed support because a safety plan shows clinical follow-up is unnecessary.",
+      "Refer to intensive outpatient care because anyone stepping down must complete each intermediate level.",
+      "Arrange outpatient follow-up with a plan for reassessment and escalation if needs change.",
+      "Continue partial hospitalization until the client reports no residual symptoms."
     ],
-    "ans": 0,
-    "exp": "Level-of-care decisions should match current risk, functioning, supports, and treatment needs while using the least restrictive effective option.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "The least restrictive effective option depends on current safety and treatment needs, not complete symptom remission or a mandatory progression through every level. The plan should preserve monitoring and a route to more support if needed.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Arrange outpatient follow-up with a plan for reassessment and escalation if needs change.",
+          "Continue partial hospitalization until the client reports no residual symptoms.",
+          "Discharge to self-directed support because a safety plan shows clinical follow-up is unnecessary."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "tp-007",
@@ -156,21 +244,37 @@
       "termination",
       "relapse-prevention"
     ],
-    "difficulty": "easy",
+    "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3B.6",
-      "3B.9"
+      "3B.3",
+      "3B.5"
     ],
-    "q": "A client has met treatment goals and is preparing to end counseling. Which termination activity is MOST appropriate?",
+    "q": "A client has met counseling goals and expects a demanding work season after discharge. They identify skipping meals and withdrawing from friends as early warning signs. How can the counselor best use those signs?",
     "opts": [
-      "Review gains, warning signs, coping strategies, supports, follow-up options, and how to seek help if needed",
-      "End services without discussing future needs",
-      "Promise that symptoms will never recur",
-      "Continue counseling indefinitely to prevent any possibility of relapse"
+      "Ask the client to return if symptoms reach their pretreatment level and provide a copy of the original plan.",
+      "Link each sign to a coping step, identify who can help, and agree on when to seek renewed care.",
+      "Add the signs to the discharge note and recommend an as-needed check-in without identifying a threshold.",
+      "Schedule weekly maintenance indefinitely because a stressor is expected."
     ],
-    "ans": 0,
-    "exp": "Effective termination consolidates learning, identifies relapse-prevention strategies, and supports future help-seeking.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Relapse prevention links early cues to specific responses and access to support. Waiting for full recurrence loses an opportunity to intervene early; documenting signs alone does not specify what to do.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Add the signs to the discharge note and recommend an as-needed check-in without identifying a threshold.",
+          "Link each sign to a coping step, identify who can help, and agree on when to seek renewed care.",
+          "Ask the client to return if symptoms reach their pretreatment level and provide a copy of the original plan."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-008",
@@ -183,20 +287,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3B.1",
-      "5.3",
-      "6.12"
+      "5.3"
     ],
-    "q": "A client receives counseling, medication management, and medical treatment. Coordination would improve safety and continuity. What should the counselor do?",
+    "q": "A client receiving counseling, primary care, and medication management reports conflicting instructions about whom to call when symptoms worsen. The client authorizes limited coordination. What should the counselor do?",
     "opts": [
-      "Obtain appropriate authorization and coordinate relevant roles, information, and safety responsibilities",
-      "Send the complete counseling record to all providers",
-      "Assume providers can share records without client involvement",
-      "Avoid coordination because confidentiality prohibits all communication"
+      "Ask the client to collect recommendations and choose which provider will take responsibility without further coordination.",
+      "Send an attendance summary and ask each provider to keep giving separate instructions within their own role.",
+      "Use the authorized exchange to clarify roles, agree on who handles worsening symptoms, and review the arrangement with the client.",
+      "Delay coordination until the client authorizes sharing the full counseling record with all providers."
     ],
-    "ans": 0,
-    "exp": "When coordination is beneficial, the counselor should use appropriate authorization and communicate only relevant information through proper channels.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Useful coordination resolves the concrete role conflict without requiring broad disclosure. The client should know which provider to contact, and the exchange should stay within its authorized purpose.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Indirect Client Care",
+        "opts": [
+          "Use the authorized exchange to clarify roles, agree on who handles worsening symptoms, and review the arrangement with the client.",
+          "Ask the client to collect recommendations and choose which provider will take responsibility without further coordination.",
+          "Send an attendance summary and ask each provider to keep giving separate instructions within their own role."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "tp-009",
@@ -209,20 +327,34 @@
     ],
     "difficulty": "difficult",
     "nce2027TaskRefs": [
-      "3A.8",
-      "3B.1",
-      "4.10"
+      "3A.8"
     ],
-    "q": "A client requests immediate trauma-exposure work but is currently intoxicated at sessions, frequently dissociates, and has no reliable crisis plan. What should the counselor do FIRST?",
+    "q": "A client arrives for a planned trauma-processing exercise appearing intoxicated and repeatedly loses track of where they are. What should the counselor do about today's plan?",
     "opts": [
-      "Begin intensive exposure because the client requested it",
-      "Assess treatment readiness and contraindications, address safety and stabilization needs, and revise the plan accordingly",
-      "Refuse all future trauma-related treatment",
-      "Ask the client to recount the trauma in greater detail at the next session"
+      "Replace in-session processing with an equivalent trauma narrative to complete alone before next visit.",
+      "Defer processing, assess the immediate condition and safety, and revisit readiness after stabilization.",
+      "Ask the client to approve continuing and rely on consent to determine whether processing is safe.",
+      "Use a brief version of the exercise to preserve continuity and then assess how well it was tolerated."
     ],
     "ans": 1,
-    "exp": "The counselor should assess readiness and contraindications and address safety and stabilization before initiating an intervention that may be poorly timed or unsafe.",
-    "status": "approved"
+    "exp": "Apparent intoxication and impaired orientation require assessment and may warrant urgent evaluation depending on the presentation. Consent does not resolve the immediate safety concern. Deferring processing today is not a blanket exclusion from trauma care.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Use a brief version of the exercise to preserve continuity and then assess how well it was tolerated.",
+          "Defer processing, assess the immediate condition and safety, and revisit readiness after stabilization.",
+          "Ask the client to approve continuing and rely on consent to determine whether processing is safe."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-010",
@@ -235,20 +367,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2A.5",
-      "3A.4",
-      "6.4"
+      "3A.1"
     ],
-    "q": "A probation-referred client says, 'My only goal is to complete the requirement.' What is the BEST initial planning response?",
+    "q": "After the counselor explains the mandate and reporting limits, a referred client says, 'I just want to finish, but I wouldn't mind fewer blowups at work.' What is the best planning response?",
     "opts": [
-      "Clarify reporting limits, acknowledge the mandate, and identify goals meaningful to the client",
-      "Promise that no information will be reported to the referral source",
-      "Confront the client until the client accepts the counselor’s goals",
-      "Refuse service because external motivation prevents change"
+      "Record program completion as the only goal because the client did not seek counseling voluntarily.",
+      "Clarify the attendance requirement separately and explore a client-defined goal about handling conflict at work.",
+      "Write reduced workplace conflict into the plan and select a strategy before asking what the client wants to change.",
+      "Use the referral source's goals first and revisit the client's concerns once compliance is demonstrated."
     ],
-    "ans": 0,
-    "exp": "Transparency about limits and collaborative identification of personally meaningful goals can support engagement in mandated counseling.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Legal requirements and therapeutic goals are not identical. The client's own concern is a workable starting point for collaboration without presenting compliance as optional or imposing a clinical target.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Clarify the attendance requirement separately and explore a client-defined goal about handling conflict at work.",
+          "Write reduced workplace conflict into the plan and select a strategy before asking what the client wants to change.",
+          "Record program completion as the only goal because the client did not seek counseling voluntarily."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "tp-011",
@@ -262,19 +408,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "3A.3",
-      "3A.6",
-      "3A.7"
+      "3A.6"
     ],
-    "q": "When selecting an intervention for a client, which combination of factors should guide the decision MOST directly?",
+    "q": "An intervention supported for the client's problem uses written homework. The client understands it but prefers verbal practice, and the counselor can deliver both formats. How should the counselor select a plan?",
     "opts": [
-      "Client needs and preferences, relevant evidence, cultural context, risks, counselor competence, and setting",
-      "The intervention that is most popular online",
-      "The intervention with the highest cost",
-      "One preferred method applied to every client"
+      "Choose the client's preferred format even if it removes the treatment's main active component.",
+      "Offer a different intervention without discussing whether the supported one can be adapted.",
+      "Agree on a feasible adaptation that preserves the intervention's key elements and monitor the client's response.",
+      "Use the standard worksheets long enough to test adherence before discussing any adaptation."
     ],
-    "ans": 0,
-    "exp": "Intervention selection should be evidence-informed, culturally responsive, collaborative, and within the counselor’s competence and setting constraints.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Evidence-informed selection balances relevant evidence, competence, context, and preference. Adapt the delivery without discarding the therapeutic mechanism, and evaluate whether the adapted plan works.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Agree on a feasible adaptation that preserves the intervention's key elements and monitor the client's response.",
+          "Use the standard worksheets long enough to test adherence before discussing any adaptation.",
+          "Choose the client's preferred format even if it removes the treatment's main active component."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "tp-012",
@@ -287,20 +448,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1A.1",
-      "1B.3",
       "3B.1"
     ],
-    "q": "A client needs a specialized service that is beyond the counselor’s training and available resources. What should the counselor do?",
+    "q": "A client needs a specialty intervention the counselor cannot provide. One qualified program has openings but requires a phone intake the client previously could not complete due to an access barrier. What is the best referral response?",
     "opts": [
-      "Seek appropriate consultation or supervision and arrange a qualified referral or coordinated service plan as needed",
-      "Continue independently because rapport has already developed",
-      "Tell the client to find services without any assistance",
-      "Provide the specialized service after reading a brief article"
+      "Send the same referral information again because the specialist is now accepting clients.",
+      "Discuss how to overcome the intake barrier, facilitate the connection with permission, and clarify interim support.",
+      "Provide preparatory sessions using the specialty protocol while the client arranges intake.",
+      "Close the case after obtaining the specialty program's phone number and advising the client to call."
     ],
-    "ans": 0,
-    "exp": "When needs exceed competence or resources, the counselor should obtain qualified support and facilitate appropriate referral or continuity of care.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "A referral is more useful when it accounts for predictable barriers and maintains continuity. Unavailable expertise should not be supplied independently, and a phone number alone does not resolve the access problem.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Provide preparatory sessions using the specialty protocol while the client arranges intake.",
+          "Send the same referral information again because the specialist is now accepting clients.",
+          "Discuss how to overcome the intake barrier, facilitate the connection with permission, and clarify interim support."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "tp-013",
@@ -313,20 +488,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3B.1",
-      "6.1",
-      "6.8"
+      "3B.6"
     ],
-    "q": "A major storm is forecast to close the counseling office and disrupt phone service. Which step BEST supports continuity of care for clients with ongoing safety needs?",
+    "q": "An approaching storm may disable both the office and its usual phone line. Several clients rely on planned check-ins. What should the practice do before the anticipated outage?",
     "opts": [
-      "Use an established continuity plan that identifies communication methods, emergency contacts, backup resources, and client-specific follow-up procedures",
-      "Wait for the storm to pass before considering client contact",
-      "Delete upcoming appointments so clients will know services are closed",
-      "Assume all clients can locate crisis resources without notice"
+      "Move all clients to video visits without checking connectivity, privacy, or authorization.",
+      "Confirm reachable backup channels and local support options with affected clients, and assign follow-up responsibilities.",
+      "Forward all calls to a general mailbox and review urgent messages once normal service resumes.",
+      "Post the expected reopening date and ask clients to call the office line if their needs change."
     ],
-    "ans": 0,
-    "exp": "Continuity planning anticipates service disruption and establishes client-specific communication, emergency, and referral procedures.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "A disruption plan must work during the disruption. Backup communication, client-specific arrangements, local resources, and ownership are more useful than relying on the potentially failed line or assuming video is feasible.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Move all clients to video visits without checking connectivity, privacy, or authorization.",
+          "Post the expected reopening date and ask clients to call the office line if their needs change.",
+          "Confirm reachable backup channels and local support options with affected clients, and assign follow-up responsibilities."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "tp-014",
@@ -337,22 +526,36 @@
       "reassessment",
       "treatment-fit"
     ],
-    "difficulty": "moderate",
+    "difficulty": "difficult",
     "nce2027TaskRefs": [
-      "2B.12",
-      "3A.2",
       "3B.8"
     ],
-    "q": "A client completes homework and attends consistently, but the target symptoms have not improved after an adequate trial of treatment. What should the counselor do NEXT?",
+    "q": "A client completed an adequate treatment trial and followed assignments, but panic-related avoidance has not changed. They report finishing every exposure while relying on a companion to speak for them. What is the best next step?",
     "opts": [
-      "Reassess the formulation, diagnosis, goals, barriers, intervention fit, and need for consultation or referral",
-      "Continue the identical plan indefinitely because attendance is good",
-      "Conclude the client lacks motivation",
-      "Add unrelated techniques without discussing the results"
+      "Change the diagnosis because reliable attendance and homework should have reduced avoidance by now.",
+      "Increase the number of assigned exposures without changing how they are performed.",
+      "Replace the intervention immediately because completed homework establishes that the underlying model failed.",
+      "Review how the exercises were carried out and reassess the maintaining factors and treatment fit with the client."
     ],
-    "ans": 0,
-    "exp": "Lack of improvement despite participation calls for a systematic and collaborative reassessment of the case and plan.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Completion does not mean an exercise tested the intended prediction. The companion's role may be a safety behavior or a needed support. Clarify its function before modifying care or making diagnostic conclusions.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Replace the intervention immediately because completed homework establishes that the underlying model failed.",
+          "Increase the number of assigned exposures without changing how they are performed.",
+          "Review how the exercises were carried out and reassess the maintaining factors and treatment fit with the client."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "tp-015",
@@ -364,20 +567,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.2",
-      "3A.2",
       "4.10"
     ],
-    "q": "Which element is MOST appropriate to include in a collaboratively developed safety plan for a client at elevated suicide risk?",
+    "q": "A client appropriate for outpatient care lists warning signs, coping strategies, trusted contacts, and crisis services. The plan does not address access to lethal means. What is the most appropriate addition?",
     "opts": [
-      "Warning signs, coping strategies, supportive contacts, emergency resources, and steps to reduce access to lethal means",
-      "A promise never to have suicidal thoughts",
-      "Only the counselor’s office hours",
-      "A list of reasons the client should feel grateful"
+      "Discuss practical, individualized ways to reduce access during a crisis and agree on who will help if appropriate.",
+      "Record that access was asked about and consider the safety plan complete without discussing changes.",
+      "Add more support contacts to the plan and defer discussing the environment unless intent develops.",
+      "Ask the client to promise to use the other steps before accessing anything dangerous."
     ],
     "ans": 0,
-    "exp": "A safety plan is practical and individualized, including warning signs, coping steps, supports, professional resources, and means-safety considerations when applicable.",
-    "status": "approved"
+    "exp": "Means safety is an actionable component, distinct from documenting access. Agreement should be realistic, individualized, and consistent with current risk. A promise or extra phone numbers does not address the environment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Ask the client to promise to use the other steps before accessing anything dangerous.",
+          "Discuss practical, individualized ways to reduce access during a crisis and agree on who will help if appropriate.",
+          "Add more support contacts to the plan and defer discussing the environment unless intent develops."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-016",
@@ -390,20 +607,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.11",
-      "3A.6",
-      "4.2"
+      "3A.6"
     ],
-    "q": "A client identifies extended-family involvement and faith community support as central to recovery. What should the counselor do when developing the treatment plan?",
+    "q": "A client considers family and faith central to recovery but wants only one relative involved and wants to keep clinical details private from their congregation. How should those preferences shape the plan?",
     "opts": [
-      "Explore how these supports fit the client’s goals and include them with consent when appropriate",
-      "Exclude these factors because treatment plans should be culture-neutral",
-      "Require the client to involve all relatives in treatment",
-      "Assume faith-based supports will replace clinical care"
+      "Limit the plan to individual interventions because different privacy preferences make outside support impractical.",
+      "Invite key family and faith leaders to collaborate so the support plan reflects the client's cultural background.",
+      "Record the selected relative as an emergency contact and assume this authorizes routine progress updates.",
+      "Define the supports the client wants, clarify roles, and obtain permission for any specific communication."
     ],
-    "ans": 0,
-    "exp": "Culturally responsive plans incorporate client-defined values and supports while maintaining consent, clinical judgment, and appropriate boundaries.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Client-defined support can be included without authorizing broad contact or disclosure. Define what participation means, clarify boundaries, and respect the client's distinctions among support people.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Define the supports the client wants, clarify roles, and obtain permission for any specific communication.",
+          "Invite key family and faith leaders to collaborate so the support plan reflects the client's cultural background.",
+          "Limit the plan to individual interventions because different privacy preferences make outside support impractical."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "tp-017",
@@ -414,22 +645,36 @@
       "goal-attainment",
       "collaboration"
     ],
-    "difficulty": "easy",
+    "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3B.7",
-      "3B.8",
-      "4.15"
+      "3B.7"
     ],
-    "q": "What is the BEST purpose of regularly reviewing a treatment plan with a client?",
+    "q": "A client and counselor review the goal of attending work twice weekly. Attendance has improved, but the client says managing fatigue is now more important. What should the review accomplish?",
     "opts": [
-      "To compare progress with goals, identify barriers, obtain feedback, and revise the plan when needed",
-      "To avoid discussing whether counseling is helpful",
-      "To ensure the original plan is never changed",
-      "To replace all clinical documentation"
+      "Compare progress with the original goal and jointly decide whether the current priority calls for revising the plan.",
+      "Close the plan because improvement on any target indicates treatment goals have been met.",
+      "Keep the existing goal until the review interval ends, because changes would invalidate the improvement data.",
+      "Retain the goal and add fatigue as a diagnosis without checking its impact or contributors."
     ],
     "ans": 0,
-    "exp": "Regular review supports measurement-informed, collaborative adjustment of treatment.",
-    "status": "approved"
+    "exp": "Progress review tests whether the plan is both effective and relevant. Document the gain, explore the new concern, and revise as warranted rather than treating improvement as an automatic discharge trigger.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Keep the existing goal until the review interval ends, because changes would invalidate the improvement data.",
+          "Retain the goal and add fatigue as a diagnosis without checking its impact or contributors.",
+          "Compare progress with the original goal and jointly decide whether the current priority calls for revising the plan."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "tp-018",
@@ -442,20 +687,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2A.7",
-      "3A.2",
-      "6.1"
+      "3B.6"
     ],
-    "q": "Before beginning ongoing telehealth counseling with a client who has intermittent safety concerns, which planning step is MOST important?",
+    "q": "A video client alternates between two locations and has lost the connection during difficult moments. Both locations are authorized for care. What planning step most directly reduces confusion if another disconnection occurs during a safety concern?",
     "opts": [
-      "Create an emergency plan covering location, contacts, local resources, and disconnection procedures; update it regularly",
-      "Assume video contact eliminates the need for crisis planning",
-      "Avoid discussing emergency procedures to reduce client anxiety",
-      "Use the same emergency plan for every client without confirming local resources"
+      "Use the same remote crisis number for both locations without checking how local assistance is reached.",
+      "Use the intake address for emergency dispatch unless the client has permanently relocated.",
+      "Agree on a backup contact and what will trigger local assistance, and confirm the client's actual location each visit.",
+      "Set a standard reconnection interval and wait that long before acting even when imminent danger is apparent."
     ],
-    "ans": 0,
-    "exp": "Telehealth planning should include a client-specific emergency response procedure, including location and local resources.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "The counselor needs a workable way to reconnect, the location where help would be sent, and a response tied to risk. A fixed waiting period or permanent address may be unsafe when circumstances change.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Use the intake address for emergency dispatch unless the client has permanently relocated.",
+          "Agree on a backup contact and what will trigger local assistance, and confirm the client's actual location each visit.",
+          "Set a standard reconnection interval and wait that long before acting even when imminent danger is apparent."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-019",
@@ -465,21 +724,36 @@
       "case-conceptualization",
       "formulation"
     ],
-    "difficulty": "easy",
+    "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "3A.2",
       "3A.3"
     ],
-    "q": "Which statement BEST describes case conceptualization?",
+    "q": "A client avoids meetings, feels immediate relief, and becomes more worried about later meetings. Which statement is a case conceptualization rather than an observation or objective?",
     "opts": [
-      "Organizing assessment information into a coherent explanation that guides priorities, goals, and intervention choices",
-      "Assigning a diagnosis without considering context",
-      "Listing every client problem without prioritizing them",
-      "Using one theory for every client"
+      "The client missed three meetings and reported relief after each absence.",
+      "Over the next month, the client will attend one selected meeting weekly.",
+      "The client attributes the missed meetings to anxiety about coworkers' reactions.",
+      "Avoidance may maintain the fear by relieving it temporarily and limiting opportunities to test predictions."
     ],
-    "ans": 0,
-    "exp": "Case conceptualization integrates relevant information into a working explanation that informs treatment planning.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "A conceptualization proposes a testable explanation linking observations and guiding intervention. Attendance counts and client explanations are useful data; a target behavior with a deadline is an objective.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Over the next month, the client will attend one selected meeting weekly.",
+          "Avoidance may maintain the fear by relieving it temporarily and limiting opportunities to test predictions.",
+          "The client missed three meetings and reported relief after each absence."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "tp-020",
@@ -492,20 +766,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2A.5",
-      "3A.7",
-      "4.2"
+      "3A.3"
     ],
-    "q": "A client declines a recommended intervention after hearing its risks and benefits and asks about alternatives. What should the counselor do?",
+    "q": "A client declines a proposed intervention because sessions would require discussing experiences in a format they find unacceptable. No immediate safety issue requires action. What should guide the next plan?",
     "opts": [
-      "Explore concerns, discuss alternatives and consequences, and revise the plan collaboratively within your competence",
-      "Tell the client that declining the recommendation ends counseling",
-      "Proceed with the intervention despite the client’s refusal",
-      "Withhold information about alternatives to avoid confusion"
+      "Recommend the preferred alternative immediately without explaining how it differs in scope or evidence.",
+      "Keep the existing plan unchanged and revisit the refusal only if it begins to affect attendance.",
+      "Clarify the concern and compare feasible alternatives, including likely benefits and limits, before agreeing on a plan.",
+      "Offer the same intervention in a shorter version and begin it while the client decides whether to continue."
     ],
-    "ans": 0,
-    "exp": "Informed, collaborative care includes discussion of preferences, alternatives, and consequences rather than coercion or withholding information.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Informed collaboration requires respecting refusal and comparing workable alternatives. Changing format without agreement or omitting relevant tradeoffs does not support a voluntary, informed choice.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Offer the same intervention in a shorter version and begin it while the client decides whether to continue.",
+          "Recommend the preferred alternative immediately without explaining how it differs in scope or evidence.",
+          "Clarify the concern and compare feasible alternatives, including likely benefits and limits, before agreeing on a plan."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "cca-001",
@@ -517,20 +805,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1B.4",
-      "1B.5",
       "4.2"
     ],
-    "q": "A counselor makes an inaccurate cultural assumption, and the client corrects it. What should the counselor do?",
+    "q": "A counselor assumes family involvement is expected in a client's community. The client replies, 'That isn't how my family handles decisions.' Which response best demonstrates cultural humility?",
     "opts": [
-      "Acknowledge the error, invite clarification, and use the feedback to improve understanding",
-      "Defend the assumption to preserve professional authority",
-      "Change the subject to avoid discomfort",
-      "Explain that cultural concerns are outside counseling"
+      "Replace the original assumption with a more recent description of the client's cultural group.",
+      "Apologize and move to another topic so the client does not have to explain the difference.",
+      "Explain why the expectation is common, then ask whether the client wants to make an exception.",
+      "Acknowledge the assumption, ask what fits this family, and adjust the discussion accordingly."
     ],
-    "ans": 0,
-    "exp": "Cultural humility requires openness to correction, self-reflection, and a willingness to learn from the client’s perspective.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Cultural humility means using correction to improve understanding rather than defending a group generalization or ending the discussion. The client defines what matters in their own circumstances.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Acknowledge the assumption, ask what fits this family, and adjust the discussion accordingly.",
+          "Apologize and move to another topic so the client does not have to explain the difference.",
+          "Explain why the expectation is common, then ask whether the client wants to make an exception."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "cca-002",
@@ -544,19 +846,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "1B.4",
-      "1B.5",
-      "4.2"
+      "1A.2"
     ],
-    "q": "A counselor notices that personal beliefs about divorce are shaping recommendations more than the client’s stated goals. What should the counselor do FIRST?",
+    "q": "While reviewing a recording for supervision, a counselor notices they ask detailed questions about the costs of separation but few about the costs of staying. The client has not chosen either. What should the counselor do?",
     "opts": [
-      "Examine the value conflict, refocus on the client’s goals, and seek consultation if objectivity may be impaired",
-      "Persuade the client to adopt the counselor’s beliefs",
-      "Continue without reflection because the counselor’s values are well intended",
-      "End treatment immediately without continuity planning"
+      "Refer to another provider because awareness of a bias means competent care is no longer possible.",
+      "Use a balanced worksheet but continue exploring the costs of separation first at each session.",
+      "Tell the client the counselor favors staying so that future questions can be interpreted in context.",
+      "Examine the pattern in supervision and use evenhanded questions grounded in the client's priorities."
     ],
-    "ans": 0,
-    "exp": "Counselors must monitor personal values and avoid imposing them on clients; consultation may be appropriate if objectivity is compromised.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "The pattern suggests steering by selective questioning. Recognizing and correcting its effect protects autonomy. Transparency about personal views or a neutral worksheet does not necessarily correct biased practice, and referral is not automatic.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Tell the client the counselor favors staying so that future questions can be interpreted in context.",
+          "Use a balanced worksheet but continue exploring the costs of separation first at each session.",
+          "Examine the pattern in supervision and use evenhanded questions grounded in the client's priorities."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "cca-003",
@@ -569,20 +886,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1B.1",
-      "1B.4",
-      "1B.6"
+      "1B.1"
     ],
-    "q": "After months of intensive trauma work, a counselor notices irritability, reduced concentration, and impatience in sessions. What response BEST protects clients and the counselor?",
+    "q": "A counselor notices rising impatience and has missed two follow-up tasks after months of high-intensity work. What response best protects clients while the counselor assesses the problem?",
     "opts": [
-      "Assess possible impairment, use supervision or supports, and adjust workload or practice as needed",
-      "Continue unchanged until a client complains",
-      "Ask clients to provide emotional support to the counselor",
-      "Ignore the symptoms because self-care is unrelated to competence"
+      "Take leave immediately and notify only clients who already have upcoming appointments.",
+      "Discuss exhaustion with clients so they can alert the counselor if it seems to affect their care.",
+      "Review clinical impact with supervision or consultation, correct missed follow-ups, and adjust demands or coverage as needed.",
+      "Keep the current caseload and add relaxation outside work, checking effectiveness at the next routine review."
     ],
-    "ans": 0,
-    "exp": "When fatigue may affect clinical functioning, counselors should assess impairment and take corrective steps such as consultation, support, or workload adjustment.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Self-care is useful, but signs of impaired follow-through already call for review and safeguards. Workload adjustments or leave may help when managed with continuity rather than transferring monitoring responsibility to clients.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Keep the current caseload and add relaxation outside work, checking effectiveness at the next routine review.",
+          "Review clinical impact with supervision or consultation, correct missed follow-ups, and adjust demands or coverage as needed.",
+          "Take leave immediately and notify only clients who already have upcoming appointments."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "cca-004",
@@ -594,19 +925,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1B.2",
-      "1B.6"
+      "1B.2"
     ],
-    "q": "A counselor becomes emotionally flooded after hearing repeated trauma narratives and notices difficulty remaining present with clients. Which action is MOST appropriate?",
+    "q": "After repeated work with trauma survivors, a counselor notices newly persistent beliefs that people are unsafe and begins overestimating danger even in comparatively low-risk cases. What should supervision focus on first?",
     "opts": [
-      "Use self-regulation strategies, seek appropriate support or supervision, and monitor whether clinical functioning is affected",
-      "Disclose detailed personal reactions to each client",
-      "Avoid all future clients who discuss trauma",
-      "Assume the reaction demonstrates increased empathy and needs no attention"
+      "Review productivity targets because excessive work hours explain the change in risk formulation.",
+      "Focus on the counselor's relaxation routine without examining how the shift affects clinical decisions.",
+      "Assume the increased perception of danger reflects expertise and lower thresholds for all clients.",
+      "Examine how indirect trauma exposure may be shifting the counselor's assumptions and calibrate case judgments against evidence."
     ],
-    "ans": 0,
-    "exp": "Counselors should recognize vicarious-trauma effects, use self-regulation and support, and address any impact on clinical effectiveness.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Vicarious trauma can involve changes in beliefs about safety and trust after indirect exposure. Supervision can address both the counselor's experience and how it shapes judgments. Workload and self-care may matter but do not substitute for that review.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Review productivity targets because excessive work hours explain the change in risk formulation.",
+          "Examine how indirect trauma exposure may be shifting the counselor's assumptions and calibrate case judgments against evidence.",
+          "Assume the increased perception of danger reflects expertise and lower thresholds for all clients."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "cca-005",
@@ -619,20 +965,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.11",
-      "4.8",
-      "5.7"
+      "4.8"
     ],
-    "q": "A qualified interpreter is present for a counseling session. Which counselor behavior BEST supports client-centered communication?",
+    "q": "In an interpreted session, the client begins looking to the interpreter for approval before answering. Which adjustment best preserves the direct counseling relationship?",
     "opts": [
-      "Address the client directly, use clear language, pause for interpretation, and check understanding",
-      "Speak only to the interpreter throughout the session",
-      "Ask the interpreter to make clinical decisions for the client",
-      "Assume translation is exact without checking the client's understanding"
+      "Ask the interpreter to explain what they think the client is comfortable discussing before each new topic.",
+      "Use first-person questions addressed to the client, pause for interpretation, and check the client's understanding directly.",
+      "Complete the interview through the interpreter, then check the client's understanding only during closing.",
+      "Direct questions to the interpreter while using eye contact to show the client that the counselor is listening."
     ],
-    "ans": 0,
-    "exp": "The counselor should maintain the therapeutic relationship with the client, clarify roles and confidentiality, and check understanding.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Direct address and short, interpretable exchanges keep the client as the participant rather than making the interpreter a decision-maker. Checking understanding throughout allows errors and discomfort to be addressed promptly.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Direct questions to the interpreter while using eye contact to show the client that the counselor is listening.",
+          "Use first-person questions addressed to the client, pause for interpretation, and check the client's understanding directly.",
+          "Ask the interpreter to explain what they think the client is comfortable discussing before each new topic."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "cca-006",
@@ -642,21 +1002,34 @@
       "empathy",
       "reflection-of-feeling"
     ],
-    "difficulty": "easy",
-    "nce2027TaskRefs": [
-      "4.5",
-      "4.6"
-    ],
-    "q": "A client says, 'Since the layoff, I feel useless, and my family acts as if I should already be over it.' Which response BEST demonstrates accurate empathy?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client who has become a caregiver says, 'I love my father, but some days I miss my old life. I feel awful even saying that.' Which response most accurately reflects the client's experience?",
     "opts": [
-      "Losing your job has shaken your sense of worth, and feeling misunderstood at home deepens the pain",
-      "Your family is probably trying to motivate you",
-      "Many people lose jobs, so try not to take it personally",
-      "You should update your résumé before discussing feelings"
+      "You care deeply about him, and missing the freedom you had brings up guilt.",
+      "You're grieving his condition and may be wondering how he feels about needing help.",
+      "You're afraid your relatives will judge you if they learn how overwhelmed you feel.",
+      "You sound worn out, and part of you wants someone else to take over his care."
     ],
     "ans": 0,
-    "exp": "Accurate empathy reflects the client’s emotion and personal meaning without minimizing, advising prematurely, or defending others.",
-    "status": "approved"
+    "exp": "The response reflects both affection and guilt without adding wishes or fears not expressed. Other plausible reactions may emerge later but are not grounded as clearly in what the client said.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "You're grieving his condition and may be wondering how he feels about needing help.",
+          "You sound worn out, and part of you wants someone else to take over his care.",
+          "You care deeply about him, and missing the freedom you had brings up guilt."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "cca-007",
@@ -666,21 +1039,34 @@
       "positive-regard",
       "therapeutic-relationship"
     ],
-    "difficulty": "easy",
-    "nce2027TaskRefs": [
-      "4.1",
-      "4.5"
-    ],
-    "q": "Which counselor response BEST reflects unconditional positive regard?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client regrets saying something hurtful to a close friend and asks whether the counselor thinks less of them. Which response most clearly communicates unconditional positive regard?",
     "opts": [
-      "Communicating respect for the client’s inherent worth while addressing harmful behavior without condemnation",
-      "Approving every client behavior regardless of risk",
-      "Withholding respect until the client follows recommendations",
-      "Avoiding discussion of difficult behavior to preserve rapport"
+      "I respect how remorseful you are; that shows me you're the sort of person who deserves support.",
+      "If you make a genuine repair with your friend, we can put my concerns about this behind us.",
+      "I understand why it happened, so we can set aside whether the words hurt your friend.",
+      "What happened deserves a closer look, and it does not change my respect for you as a person."
     ],
-    "ans": 0,
-    "exp": "Unconditional positive regard communicates acceptance of the person; it does not require approving harmful behavior or avoiding clinical limits.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Unconditional positive regard separates respect for the person from approval of behavior. Making respect depend on remorse or repair is conditional; acceptance does not require minimizing harm.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "I respect how remorseful you are; that shows me you're the sort of person who deserves support.",
+          "What happened deserves a closer look, and it does not change my respect for you as a person.",
+          "I understand why it happened, so we can set aside whether the words hurt your friend."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "cca-008",
@@ -690,21 +1076,34 @@
       "genuineness",
       "congruence"
     ],
-    "difficulty": "easy",
-    "nce2027TaskRefs": [
-      "1B.4",
-      "4.5"
-    ],
-    "q": "In a helping relationship, genuineness or congruence is BEST described as: ",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client notices that the counselor seemed uncertain while offering a suggestion. Which response best demonstrates congruence without shifting attention to the counselor?",
     "opts": [
-      "The counselor’s authentic and appropriately transparent presence rather than a false professional façade",
-      "Giving clients unrestricted personal details",
-      "Agreeing with every client statement",
-      "Avoiding any emotional awareness in session"
+      "Explain that the suggestion is sound and keep any reservations private to preserve confidence.",
+      "Describe a personal experience at length to show why the counselor is uncertain.",
+      "Acknowledge the uncertainty honestly and invite the client to consider whether the suggestion fits.",
+      "Reflect how it felt to notice uncertainty without answering whether the counselor had reservations."
     ],
-    "ans": 0,
-    "exp": "Genuineness involves authenticity and consistency; appropriate professional boundaries still apply.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Congruence is authentic, appropriately transparent presence. A brief acknowledgment can support collaboration without making the client responsible for the counselor's feelings. Reflection alone may be empathic but does not demonstrate the requested transparency.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Acknowledge the uncertainty honestly and invite the client to consider whether the suggestion fits.",
+          "Explain that the suggestion is sound and keep any reservations private to preserve confidence.",
+          "Describe a personal experience at length to show why the counselor is uncertain."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "cca-009",
@@ -718,19 +1117,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "1B.4",
-      "1B.5",
-      "1A.1"
+      "1A.2"
     ],
-    "q": "A counselor realizes that a client evokes strong feelings connected to the counselor’s own family history. What should the counselor do?",
+    "q": "A counselor finds themselves rushing to solve problems for a client who reminds them of a parent and notices the client is contributing less to decisions. What is the best response?",
     "opts": [
-      "Monitor the reaction, use consultation or supervision as needed, and take steps to protect clinical objectivity",
-      "Tell the client the counselor’s full family history immediately",
-      "Ignore the reaction because it is private",
-      "Transfer the client abruptly without arranging continuity"
+      "Explain the family resemblance so the client can understand why the counselor takes a more active role.",
+      "Keep the intervention style for now and use a satisfaction measure to decide whether the personal reaction matters.",
+      "Restore the client's role in decisions and examine the rescue impulse and its effects in supervision.",
+      "Switch to a nondirective method immediately without exploring what degree of guidance helps the client."
     ],
-    "ans": 0,
-    "exp": "Self-awareness and appropriate consultation help the counselor manage countertransference and protect client welfare.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Recognizing the reaction matters because it is shaping the work. Adjust the observed impact and use supervision to examine the pattern. Broad disclosure or blanket withdrawal of guidance can create another problem.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Restore the client's role in decisions and examine the rescue impulse and its effects in supervision.",
+          "Explain the family resemblance so the client can understand why the counselor takes a more active role.",
+          "Keep the intervention style for now and use a satisfaction measure to decide whether the personal reaction matters."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "cca-010",
@@ -743,19 +1157,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1A.5",
-      "5.1"
+      "1A.5"
     ],
-    "q": "A counselor learns that clients at a community clinic repeatedly miss appointments because the building’s transit route was discontinued. Which action BEST reflects appropriate advocacy?",
+    "q": "After a bus route ends, several clients cannot reliably reach a clinic. Which next step best addresses the shared barrier rather than treating each missed visit as an individual problem?",
     "opts": [
-      "Work through appropriate organizational or community channels to address the access barrier while centering client welfare and confidentiality",
-      "Publicly disclose client names to attract attention to the problem",
-      "Tell clients transportation is outside counseling and cannot be discussed",
-      "Require clients to attend regardless of the barrier"
+      "Gather client input and de-identified attendance patterns, then work with clinic and community partners on accessible options.",
+      "Change each missed visit to video without checking whether clients can participate privately or reliably.",
+      "Ask the transit agency to restore service and include identifiable appointment records to show the impact.",
+      "Send transit maps to affected clients and review problem-solving goals individually."
     ],
     "ans": 0,
-    "exp": "Advocacy may address systemic barriers that affect client access while protecting privacy and working through appropriate channels.",
-    "status": "approved"
+    "exp": "Advocacy uses client input and appropriate organizational or community channels to address systemic barriers while protecting confidentiality. Individual support can help but does not replace examining access across the service.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Change each missed visit to video without checking whether clients can participate privately or reliably.",
+          "Send transit maps to affected clients and review problem-solving goals individually.",
+          "Gather client input and de-identified attendance patterns, then work with clinic and community partners on accessible options."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "cca-011",
@@ -765,21 +1194,34 @@
       "collaboration",
       "therapeutic-alliance"
     ],
-    "difficulty": "easy",
-    "nce2027TaskRefs": [
-      "4.1",
-      "4.15"
-    ],
-    "q": "Which description BEST captures a collaborative therapeutic alliance?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client trusts the counselor and agrees that better sleep is the goal but does not understand how the assigned diary helps. Which aspect of the alliance most directly needs attention?",
     "opts": [
-      "A working bond that includes agreement on goals and counseling tasks while respecting the client’s voice",
-      "The counselor making all treatment decisions to ensure efficiency",
-      "A friendship that avoids difficult feedback",
-      "A relationship in which the client is responsible for directing the counselor"
+      "The emotional bond between client and counselor.",
+      "Agreement on the treatment outcome the client wants.",
+      "The client's expectations for confidentiality.",
+      "Agreement on the tasks used to work toward the goal."
     ],
-    "ans": 0,
-    "exp": "A therapeutic alliance includes collaboration on goals and tasks as well as a trusting working bond.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "The relationship and goal appear intact. The disagreement or uncertainty is about the method—the task component of the alliance. Clarify the diary's purpose and discuss alternatives if needed.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "The emotional bond between client and counselor.",
+          "Agreement on the tasks used to work toward the goal.",
+          "Agreement on the treatment outcome the client wants."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "cca-012",
@@ -791,19 +1233,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "4.2",
-      "4.5"
+      "4.2"
     ],
-    "q": "A client describes a lawful life choice that conflicts with the counselor’s personal values. Which response BEST reflects a nonjudgmental stance?",
+    "q": "A client expects criticism after describing a relationship choice that others disapprove of. No safety concern is identified. Which response most directly offers nonjudgmental exploration?",
     "opts": [
-      "Seek to understand the client’s experience and goals without condemning or imposing the counselor’s worldview",
-      "Use counseling to persuade the client to change the choice",
-      "Avoid the topic because disagreement is never therapeutic",
-      "State that the client’s decision proves poor judgment"
+      "Reassure the client that the choice is healthy and that others' opinions are mistaken.",
+      "Ask the client to list reasons for and against the choice before discussing its personal meaning.",
+      "Steer the session toward common ground and return to the choice only if the client raises it again.",
+      "Ask what the choice means to the client and how it fits the life and relationships they want."
     ],
-    "ans": 0,
-    "exp": "A nonjudgmental stance supports understanding and client autonomy while maintaining appropriate clinical assessment and boundaries.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "A nonjudgmental stance invites the client's perspective without approving, condemning, or avoiding the decision. A decisional balance exercise can be useful later, but it is not as direct a response to the expectation of criticism.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Reassure the client that the choice is healthy and that others' opinions are mistaken.",
+          "Ask the client to list reasons for and against the choice before discussing its personal meaning.",
+          "Ask what the choice means to the client and how it fits the life and relationships they want."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "cca-013",
@@ -816,19 +1273,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.11",
-      "4.5"
+      "4.8"
     ],
-    "q": "Which behavior BEST demonstrates effective attending while remaining culturally responsive?",
+    "q": "A client becomes quieter when the counselor maintains steady eye contact but speaks more freely when seated at an angle. What attending response is most appropriate?",
     "opts": [
-      "Using an open posture, verbal tracking, and eye contact as appropriate to the client’s cultural context",
-      "Maintaining fixed eye contact regardless of client discomfort",
-      "Taking notes without acknowledging the client’s emotions",
-      "Interrupting frequently to demonstrate expertise"
+      "Maintain steady eye contact so the client receives a consistent signal of attention.",
+      "Avoid eye contact entirely based on a general expectation about the client's cultural group.",
+      "Mirror every gaze shift to show attunement without making the interaction a topic.",
+      "Use the less direct position, track the client's verbal cues, and check what interaction style feels comfortable."
     ],
-    "ans": 0,
-    "exp": "Attending behavior communicates presence through verbal and nonverbal responsiveness while adapting to the client’s cultural context.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Attending is responsive to the particular client's cues and preferences. Neither fixed eye contact nor a blanket assumption about culture reliably communicates engagement.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Mirror every gaze shift to show attunement without making the interaction a topic.",
+          "Use the less direct position, track the client's verbal cues, and check what interaction style feels comfortable.",
+          "Maintain steady eye contact so the client receives a consistent signal of attention."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "cca-014",
@@ -840,19 +1312,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1B.6",
-      "4.15"
+      "4.12"
     ],
-    "q": "A client says angrily, 'You do not understand me, and this is a waste of time.' What response BEST demonstrates conflict tolerance?",
+    "q": "A client angrily says the counselor keeps interrupting. The counselor remembers interrupting once and feels an urge to correct the account. Which response best demonstrates conflict tolerance?",
     "opts": [
-      "Remain engaged, acknowledge the concern, invite specific feedback, and explore what is not working",
-      "End the session immediately because anger is disrespectful",
-      "Argue that the counselor has been helpful",
-      "Ignore the comment and change topics"
+      "Stay engaged, acknowledge the impact, and ask when the interruptions made it harder to speak.",
+      "Move to a less charged topic and plan to discuss the feedback at the next routine review.",
+      "Apologize and reassure the client it will not happen again without asking about their experience.",
+      "Clarify how often interruptions actually occurred, then invite the client to explain why it matters."
     ],
     "ans": 0,
-    "exp": "Conflict tolerance involves staying constructively engaged during tension and using feedback to understand and repair the therapeutic relationship.",
-    "status": "approved"
+    "exp": "Conflict tolerance means staying present and using feedback instead of defending intent or avoiding discomfort. An apology may help, but it does not replace understanding the impact and adjusting the interaction.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Stay engaged, acknowledge the impact, and ask when the interruptions made it harder to speak.",
+          "Apologize and reassure the client it will not happen again without asking about their experience.",
+          "Clarify how often interruptions actually occurred, then invite the client to explain why it matters."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "cca-015",
@@ -865,20 +1352,35 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "1A.1",
-      "1A.4",
-      "1B.3"
+      "1B.3",
+      "1A.2"
     ],
-    "q": "A counselor is considering a modality that is new to the counselor but may be helpful for a client. What is the MOST appropriate next step?",
+    "q": "A counselor has completed an introductory workshop in a new modality and is considering using it for a complex case. What most directly addresses whether the counselor is ready to provide it?",
     "opts": [
-      "Assess competence and obtain training or supervision before using the modality or referring appropriately",
-      "Use the modality immediately because it is popular",
-      "Ask the client to teach the counselor the method",
-      "Avoid learning new approaches under all circumstances"
+      "Review the treatment manual and document that the client prefers the modality before providing it.",
+      "Evaluate the gap between training and case demands and arrange qualified supervised practice or referral as indicated.",
+      "Begin with low-intensity components and seek consultation only if the client does not improve.",
+      "Count the workshop hours and assume the technique is within scope if the hours qualify for continuing education."
     ],
-    "ans": 0,
-    "exp": "Professional development includes obtaining appropriate training or consultation before practicing beyond current competence.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Workshop completion does not by itself establish competence for a particular case. Compare preparation with client needs and obtain qualified support before proceeding beyond competence.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Evaluate the gap between training and case demands and arrange qualified supervised practice or referral as indicated.",
+          "Review the treatment manual and document that the client prefers the modality before providing it.",
+          "Begin with low-intensity components and seek consultation only if the client does not improve."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-101",
@@ -892,19 +1394,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "2B.4",
-      "2B.6",
-      "2B.8"
+      "2B.6"
     ],
-    "q": "An adult client reports lifelong distractibility and disorganization but recently developed markedly worse concentration after bereavement and severe insomnia. What should the counselor do FIRST?",
+    "q": "An adult describes lifelong disorganization and a sharp decline in concentration after bereavement and insomnia. Which evidence would most directly support a longstanding attention-deficit/hyperactivity disorder pattern rather than a recent state-related change?",
     "opts": [
-      "Assess developmental history, impairment, sleep, mood, substance use, medical factors, and other possible causes",
-      "Diagnose attention-deficit/hyperactivity disorder from current concentration problems alone",
-      "Assume grief cannot affect attention",
-      "Begin stimulant medication counseling without further assessment"
+      "An adult screening score above the cutoff during the current period of insomnia.",
+      "A current manager's report that productivity has declined since the bereavement.",
+      "A credible history of several symptoms before age 12 and impairment linked to symptoms across settings well before the loss.",
+      "Low performance on a sustained attention task completed after a night of short sleep."
     ],
-    "ans": 0,
-    "exp": "Attention difficulties have multiple possible contributors. A comprehensive assessment should consider developmental history and current mood, sleep, medical, and contextual factors.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Developmental onset and a longstanding cross-setting pattern support the differential, though they do not alone establish a diagnosis. Present-day tests and recent decline cannot separate a developmental pattern from sleep or mood effects.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "An adult screening score above the cutoff during the current period of insomnia.",
+          "Low performance on a sustained attention task completed after a night of short sleep.",
+          "A credible history of several symptoms before age 12 and impairment linked to symptoms across settings well before the loss."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "acf-102",
@@ -915,23 +1432,37 @@
       "psychosis",
       "emergency"
     ],
-    "difficulty": "difficult",
+    "difficulty": "moderate",
     "nce2027TaskRefs": [
       "2B.2",
-      "2B.5",
-      "2B.7",
-      "4.10"
+      "2B.7"
     ],
-    "q": "A client who gave birth one week ago reports hearing commands to harm the infant, has not slept for several nights, and appears increasingly disorganized. What should the counselor do FIRST?",
+    "q": "Days after giving birth, a client reports voices directing harm to the infant and appears increasingly disorganized. A family member offers to supervise the infant and drive the client to a routine appointment the next day. What is the best immediate response?",
     "opts": [
-      "Activate immediate emergency evaluation and follow applicable crisis procedures",
-      "Schedule a routine appointment later in the week",
-      "Teach sleep hygiene and reassess in one month",
-      "Assume the thoughts are typical adjustment concerns"
+      "Arrange a same-day call from the prescriber and reassess when the family reports whether sleep has improved.",
+      "Activate emergency evaluation now and arrange immediate protection and supervision for the infant and client.",
+      "Accept family supervision and confirm the client's attendance at the next-day appointment.",
+      "Begin a home safety plan and use the client's agreement to decide whether emergency evaluation can wait."
     ],
-    "ans": 0,
-    "exp": "Command hallucinations, severe sleep disruption, disorganization, and potential risk to the client or infant require immediate emergency evaluation and crisis response.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "New psychotic symptoms, disorganization, and a credible safety concern immediately after birth warrant emergency medical and psychiatric evaluation. Family assistance can help protect the infant while responders are engaged but does not replace prompt evaluation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Arrange a same-day call from the prescriber and reassess when the family reports whether sleep has improved.",
+          "Accept family supervision and confirm the client's attendance at the next-day appointment.",
+          "Activate emergency evaluation now and arrange immediate protection and supervision for the infant and client."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "acf-103",
@@ -945,19 +1476,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "2B.3",
-      "2B.7",
-      "4.10"
+      "2B.7"
     ],
-    "q": "A client abruptly stopped long-term daily benzodiazepine use and now reports severe anxiety, tremor, confusion, and a recent seizure. What should the counselor do FIRST?",
+    "q": "After abruptly stopping a daily benzodiazepine used for months, a client experienced a seizure earlier today and is now shaky but able to converse. What disposition is most appropriate?",
     "opts": [
-      "Arrange immediate emergency medical evaluation",
-      "Begin relaxation training and monitor symptoms next week",
-      "Recommend resuming medication without medical direction",
-      "Assume the symptoms are only psychological withdrawal"
+      "Contact the prescriber for same-day dosing guidance and arrange evaluation if a second seizure occurs.",
+      "Activate emergency medical evaluation and tell responders about the seizure and recent medication cessation.",
+      "Arrange an outpatient withdrawal assessment later today if the client remains oriented.",
+      "Have a support person observe the client while the office awaits a prescriber callback."
     ],
-    "ans": 0,
-    "exp": "Abrupt benzodiazepine withdrawal can involve serious medical risks, including seizures. Emergency medical evaluation takes priority.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "A seizure after abrupt cessation can signal complicated withdrawal even if the client is presently alert. Emergency medical evaluation takes priority over dosing advice, outpatient screening, or waiting for another seizure.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Activate emergency medical evaluation and tell responders about the seizure and recent medication cessation.",
+          "Have a support person observe the client while the office awaits a prescriber callback.",
+          "Contact the prescriber for same-day dosing guidance and arrange evaluation if a second seizure occurs."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-104",
@@ -971,19 +1517,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "2B.3",
-      "2B.5",
       "2B.7"
     ],
-    "q": "A client arrives extremely agitated after using a stimulant, with chest pain, rapid heartbeat, and paranoia. What is the MOST appropriate immediate response?",
+    "q": "A client reports recent stimulant use and has chest discomfort, a pounding heartbeat, and marked agitation. Which finding should most strongly override the plan to continue a routine substance-use interview?",
     "opts": [
-      "Arrange urgent medical evaluation and follow emergency procedures while maintaining safety",
-      "Begin insight-oriented psychotherapy",
-      "Ask the client to drive home and sleep",
-      "Wait to discuss symptoms at the next appointment"
+      "The client reports occasional suspiciousness during previous stimulant use.",
+      "The client can answer simple questions but is talking more quickly than usual.",
+      "The client wants to review strategies for getting through cravings.",
+      "Active chest discomfort with cardiovascular symptoms after recent stimulant use."
     ],
-    "ans": 0,
-    "exp": "Chest pain, marked agitation, cardiovascular symptoms, and paranoia after stimulant use may require urgent medical assessment and safety procedures.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Chest discomfort with cardiovascular symptoms after stimulant use can indicate an acute medical emergency. Activate emergency procedures rather than waiting to complete the interview. Rapid speech and suspiciousness are relevant but are less direct indicators of cardiovascular danger.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The client reports occasional suspiciousness during previous stimulant use.",
+          "Active chest discomfort with cardiovascular symptoms after recent stimulant use.",
+          "The client wants to review strategies for getting through cravings."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "acf-105",
@@ -993,22 +1554,37 @@
       "body-dysmorphic-disorder",
       "diagnosis"
     ],
-    "difficulty": "moderate",
+    "difficulty": "difficult",
     "nce2027TaskRefs": [
-      "2B.4",
       "2B.6",
       "2B.12"
     ],
-    "q": "A client spends several hours each day checking a perceived facial flaw that others do not notice, avoids social events, and seeks repeated cosmetic reassurance. Which diagnosis is MOST consistent with the available information?",
+    "q": "A client spends hours checking a slight skin irregularity and avoids social events because they are convinced others stare at it. They believe the flaw is obvious despite differing feedback, and the concern is not about body fat or weight. Which diagnosis best accounts for the pattern?",
     "opts": [
       "Body dysmorphic disorder",
-      "Social anxiety disorder",
-      "Illness anxiety disorder",
-      "Hoarding disorder"
+      "Obsessive-compulsive disorder",
+      "Delusional disorder, somatic type",
+      "Social anxiety disorder"
     ],
     "ans": 0,
-    "exp": "Preoccupation with a perceived appearance flaw that is not observable or appears slight to others, accompanied by repetitive behaviors and impairment, is characteristic of body dysmorphic disorder when full criteria are met.",
-    "status": "approved"
+    "exp": "Appearance preoccupation with a slight or unobservable flaw plus repeated checking and impairment supports body dysmorphic disorder. Strong conviction about the appearance does not by itself require a separate delusional diagnosis. The feared evaluation is focused on the perceived defect.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Body dysmorphic disorder",
+          "Social anxiety disorder",
+          "Delusional disorder, somatic type"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-106",
@@ -1019,22 +1595,37 @@
       "child-adolescent",
       "differential-diagnosis"
     ],
-    "difficulty": "moderate",
+    "difficulty": "difficult",
     "nce2027TaskRefs": [
-      "2B.4",
       "2B.6",
       "2B.11"
     ],
-    "q": "A child speaks freely at home but consistently does not speak at school despite understanding the language and communicating nonverbally with peers. The pattern has persisted for more than one month, is not limited to the first month of school, and impairs school participation. Which diagnosis should be considered?",
+    "q": "A child has not spoken in class for several months but speaks freely at home. The languages used at home and school differ. Which finding would best help distinguish selective mutism from insufficient familiarity with the classroom language?",
     "opts": [
-      "Selective mutism",
-      "Autism spectrum disorder based on these facts alone",
-      "Oppositional defiant disorder",
-      "Expressive language disorder"
+      "The child converses comfortably in the classroom language in another setting but consistently cannot speak when expected at school.",
+      "The child uses complex sentences in the home language when talking with family.",
+      "The child completes classroom instructions correctly despite communicating only by gestures.",
+      "The child became less willing to speak after classmates commented on their accent."
     ],
     "ans": 0,
-    "exp": "Selective mutism involves a consistent failure to speak in specific social situations despite speaking in other situations. The pattern must persist for at least one month, beyond the first month of school, and interfere with educational or social communication. Language unfamiliarity or a communication disorder should not better explain it.",
-    "status": "approved"
+    "exp": "Speaking comfortably in the same language elsewhere demonstrates usable proficiency and supports a context-specific failure to speak. Following commands shows comprehension but does not establish spoken proficiency, and fluency in the home language alone does not resolve the differential.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The child converses comfortably in the classroom language in another setting but consistently cannot speak when expected at school.",
+          "The child completes classroom instructions correctly despite communicating only by gestures.",
+          "The child uses complex sentences in the home language when talking with family."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-107",
@@ -1047,20 +1638,35 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.4",
       "2B.6",
       "2B.12"
     ],
-    "q": "For several months, a child has excessive worry that a parent will die, refuses school because of separation fears, and has repeated nightmares about losing caregivers. Which diagnosis is MOST consistent with the available information?",
+    "q": "An 11-year-old refuses school, complains of nausea on departure, and frequently dreams of losing a caregiver. Symptoms have lasted ten weeks. The child attends school activities comfortably when the caregiver stays nearby and worries about the caregiver's safety during other separations as well. Which diagnosis is best supported?",
     "opts": [
       "Separation anxiety disorder",
-      "Specific phobia",
-      "Conduct disorder",
-      "Social anxiety disorder"
+      "Social anxiety disorder",
+      "Generalized anxiety disorder",
+      "Specific phobia, situational type"
     ],
     "ans": 0,
-    "exp": "Developmentally inappropriate and excessive fear concerning separation from attachment figures, with related avoidance and impairment, is consistent with separation anxiety disorder when full criteria are met.",
-    "status": "approved"
+    "exp": "Fear is organized around separation and possible harm to an attachment figure, not scrutiny, broad worries, or avoidance of one setting. The repeated symptoms, impairment, and duration support this differential.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Generalized anxiety disorder",
+          "Separation anxiety disorder",
+          "Social anxiety disorder"
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "acf-108",
@@ -1073,20 +1679,35 @@
     ],
     "difficulty": "difficult",
     "nce2027TaskRefs": [
-      "2B.4",
       "2B.6",
       "2B.12"
     ],
-    "q": "An adult client’s spouse died 14 months ago. The client has persistent intense yearning, identity disruption, avoidance of reminders, and major functional impairment beyond cultural expectations. Which concern should the counselor assess further?",
+    "q": "An adult reports daily yearning, loss of identity, avoidance of reminders, and marked impairment 10 months after a death. The symptoms exceed the client's community expectations. Which conclusion is most defensible under DSM-5-TR?",
     "opts": [
-      "Whether prolonged grief disorder criteria may be met",
-      "Whether grief is impossible after one year",
-      "Whether the client should be forced to discard possessions immediately",
-      "Whether all grief reactions require a trauma diagnosis"
+      "Use six months as the timing threshold because the grief symptoms are daily and impairing.",
+      "Diagnose prolonged grief disorder because cultural expectations and daily symptoms override the time criterion.",
+      "Assess and address the distress now, but the adult timing requirement for prolonged grief disorder has not been met.",
+      "Diagnose major depression because prolonged grief disorder cannot yet be assigned."
     ],
-    "ans": 0,
-    "exp": "For adults, prolonged grief disorder may be considered when persistent, impairing grief symptoms occur at least 12 months after a death and other criteria are met. Cultural context remains important.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "For adults, the death must have occurred at least 12 months earlier for a DSM-5-TR diagnosis of prolonged grief disorder. The youth timing threshold is six months. Support and assessment are appropriate now without substituting another diagnosis by default.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Use six months as the timing threshold because the grief symptoms are daily and impairing.",
+          "Diagnose prolonged grief disorder because cultural expectations and daily symptoms override the time criterion.",
+          "Assess and address the distress now, but the adult timing requirement for prolonged grief disorder has not been met."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "acf-109",
@@ -1100,19 +1721,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "2B.4",
-      "2B.8",
-      "2B.9"
+      "2B.6"
     ],
-    "q": "A client reports gaming overnight most weekends, missing work, withdrawing from relationships, and unsuccessfully trying to cut back. What should the counselor do FIRST?",
+    "q": "A client plays online games late at night and has missed work. They say online play is also their primary connection with friends. What question best distinguishes heavy engagement from a more impairing pattern?",
     "opts": [
-      "Assess the pattern, functional impairment, co-occurring concerns, sleep, mood, substance use, and the client’s goals",
-      "Tell the client gaming is harmless because it is not a substance",
-      "Require abstinence without assessment",
-      "Focus only on time-management skills"
+      "How many hours do you spend gaming compared with people in your age group?",
+      "How important are online friendships compared with friendships you maintain in person?",
+      "Which games are hardest to quit once a session starts, and how do their rankings keep you engaged?",
+      "What happens when you try to stop or reschedule play, and how has it affected your responsibilities and relationships over time?"
     ],
-    "ans": 0,
-    "exp": "A comprehensive assessment should examine impairment, maintaining factors, co-occurring concerns, and readiness for change before selecting interventions.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Assessment should address control, persistence, consequences, and context rather than treating hours or the online nature of the activity as diagnostic. Valued social connection and functional harm can coexist.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "What happens when you try to stop or reschedule play, and how has it affected your responsibilities and relationships over time?",
+          "How important are online friendships compared with friendships you maintain in person?",
+          "How many hours do you spend gaming compared with people in your age group?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-110",
@@ -1126,19 +1762,34 @@
     "difficulty": "moderate",
     "nce2027TaskRefs": [
       "2B.2",
-      "2B.7",
-      "3B.1"
+      "2B.3"
     ],
-    "q": "A client with chronic pain states, 'I cannot live like this anymore,' and has recently increased alcohol use. What should the counselor do FIRST?",
+    "q": "A client with chronic pain says, 'I can't live like this.' They report drinking more on nights when pain and hopelessness worsen. Which inquiry is the immediate priority?",
     "opts": [
-      "Conduct a focused safety assessment and evaluate substance use, pain-related functioning, supports, and level-of-care needs",
-      "Assume the statement only reflects frustration",
-      "Tell the client pain is outside the scope of counseling",
-      "Begin a career-interest inventory"
+      "Ask the client to chart alcohol use and pain for one week so the sequence can be established before discussing safety.",
+      "Ask directly about suicidal thinking, intent, and access to means, including what changes when the client drinks.",
+      "Ask whether their pain specialist can provide a better prognosis, then revisit the statement with that information.",
+      "Ask who can support the client at night and use that availability as the principal indicator of current risk."
     ],
-    "ans": 0,
-    "exp": "Chronic pain and increased substance use can elevate risk. The counselor should assess safety and coordinate or refer for appropriate integrated care as indicated.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "The statement needs direct clarification now. Pain and increased alcohol use inform formulation, including when risk may intensify. Tracking and coordination can supplement but should not delay focused assessment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Ask whether their pain specialist can provide a better prognosis, then revisit the statement with that information.",
+          "Ask the client to chart alcohol use and pain for one week so the sequence can be established before discussing safety.",
+          "Ask directly about suicidal thinking, intent, and access to means, including what changes when the client drinks."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "acf-111",
@@ -1151,20 +1802,34 @@
     ],
     "difficulty": "difficult",
     "nce2027TaskRefs": [
-      "2B.4",
-      "2B.6",
-      "2B.12"
+      "2B.6"
     ],
-    "q": "A client is preoccupied with order, rules, perfectionism, and control across many areas of life. The client views these standards as appropriate and does not report intrusive unwanted thoughts or rituals aimed at reducing anxiety. Which diagnosis is MOST consistent with the available information?",
+    "q": "A client repeatedly reviews colleagues' work and insists on rigid procedures. Which additional history most strongly favors obsessive-compulsive personality disorder over obsessive-compulsive disorder?",
     "opts": [
-      "Obsessive-compulsive personality disorder",
-      "Obsessive-compulsive disorder",
-      "Hoarding disorder",
-      "Generalized anxiety disorder"
+      "Repetitive checking aimed at preventing a feared consequence after an intrusive doubt.",
+      "A longstanding cross-setting pattern of perfectionism and control that the client regards as appropriate and that interferes with flexibility.",
+      "Relief after following a fixed ritual in response to recurrent unwanted images.",
+      "A belief that repeated checking is essential to prevent catastrophe despite little evidence."
     ],
-    "ans": 0,
-    "exp": "A pervasive pattern of perfectionism, control, and rigidity that is experienced as consistent with the self is characteristic of obsessive-compulsive personality disorder. OCD involves obsessions and/or compulsions that are typically experienced as unwanted or distressing.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Obsessive-compulsive personality disorder involves pervasive inflexibility and perfectionism rather than checking driven by obsessions or neutralization. Insight varies in obsessive-compulsive disorder, so seeing a behavior as necessary is not enough by itself; assess its function and broader pattern.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "A longstanding cross-setting pattern of perfectionism and control that the client regards as appropriate and that interferes with flexibility.",
+          "A belief that repeated checking is essential to prevent catastrophe despite little evidence.",
+          "Repetitive checking aimed at preventing a feared consequence after an intrusive doubt."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-112",
@@ -1177,20 +1842,35 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.4",
       "2B.5",
       "2B.6"
     ],
-    "q": "After a traumatic event, a client cannot recall important autobiographical details about the event but is otherwise alert and has no evidence of intoxication or neurological injury. Which condition should the counselor consider if full criteria are met?",
+    "q": "A client is distressed by a blank period in memory around a traumatic event. Everyday memory and attention are intact. What additional information would most strongly favor dissociative amnesia over ordinary forgetting or a medical cause?",
     "opts": [
-      "Dissociative amnesia",
-      "Delirium",
-      "Generalized anxiety disorder",
-      "Malingering based on memory loss alone"
+      "The client feels detached from their own body during stress but can recall personal events in detail.",
+      "The gap involves important autobiographical details, exceeds ordinary forgetting, and is not explained by substance or neurological findings.",
+      "The client makes occasional errors about dates when recalling both stressful and routine events.",
+      "The client has progressive difficulty learning new material as well as recalling events from years ago."
     ],
-    "ans": 0,
-    "exp": "Dissociative amnesia involves inability to recall important autobiographical information, usually related to trauma or stress, that is inconsistent with ordinary forgetting. Medical and substance-related causes should be considered in assessment.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "An unexpectedly extensive gap in autobiographical memory, after relevant medical and substance explanations are considered, supports the dissociative differential. Detachment without a gap suggests depersonalization, while broader progressive problems warrant a different workup.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The gap involves important autobiographical details, exceeds ordinary forgetting, and is not explained by substance or neurological findings.",
+          "The client makes occasional errors about dates when recalling both stressful and routine events.",
+          "The client feels detached from their own body during stress but can recall personal events in detail."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "acf-113",
@@ -1203,20 +1883,34 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.4",
-      "2B.11",
-      "3A.6"
+      "4.2"
     ],
-    "q": "A client reports shame and spiritual distress after actions during military service that conflict with deeply held moral beliefs. What is the MOST appropriate counseling response?",
+    "q": "A veteran describes guilt about a past decision that conflicts with spiritual beliefs and asks about involving a chaplain. What is the best response?",
     "opts": [
-      "Explore the client’s moral or spiritual meaning if desired, assess distress and safety, and consult or refer as needed",
-      "Tell the client spirituality cannot be discussed in counseling",
-      "Impose the counselor’s spiritual interpretation",
-      "Avoid the topic because shame should never be explored"
+      "Refer all discussion of guilt to the chaplain and keep counseling focused on symptom scores.",
+      "Contact the chaplain to explain the past event before the client decides whether to pursue a meeting.",
+      "Explore what the client hopes to gain and agree on whether and how to include spiritual support, with permission for any coordination.",
+      "Begin treatment for posttraumatic stress on the assumption that moral distress establishes that diagnosis."
     ],
-    "ans": 0,
-    "exp": "Client-defined spiritual and moral concerns can be relevant to counseling. The counselor should explore them with humility, assess needs, and practice within competence.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Client-defined spiritual support can complement counseling without replacing assessment or requiring disclosure. Moral injury is not itself a DSM-5-TR diagnosis and does not by itself establish PTSD.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Contact the chaplain to explain the past event before the client decides whether to pursue a meeting.",
+          "Explore what the client hopes to gain and agree on whether and how to include spiritual support, with permission for any coordination.",
+          "Refer all discussion of guilt to the chaplain and keep counseling focused on symptom scores."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "acf-114",
@@ -1230,19 +1924,34 @@
     "difficulty": "difficult",
     "nce2027TaskRefs": [
       "2B.4",
-      "2B.5",
       "2B.6"
     ],
-    "q": "A graduate student has slept two hours nightly for four days while completing exams and feels exhausted but denies elevated mood, grandiosity, pressured speech, or risky behavior. What is the BEST next assessment step?",
+    "q": "A student is sleeping two hours because of exams and reports exhaustion. Which additional development would most strongly shift assessment toward a possible hypomanic or manic episode?",
     "opts": [
-      "Assess sleep loss and its causes, and screen for mood symptoms before inferring mania",
-      "Diagnose bipolar I disorder solely because sleep is reduced",
-      "Assume reduced sleep always indicates hypomania",
-      "Ignore sleep because academic stress cannot affect functioning"
+      "The student sleeps very little despite ample opportunity, feels rested, and develops persistently increased energy and expansive mood.",
+      "The student is irritable and makes more errors after every short night.",
+      "The student wants to sleep but lies awake worrying about academic performance.",
+      "The student drinks extra coffee to stay awake and sleeps longer when exams end."
     ],
     "ans": 0,
-    "exp": "Reduced sleep due to external demands differs from decreased need for sleep associated with mania or hypomania. Assessment should examine mood, energy, behavior, context, and functional change.",
-    "status": "approved"
+    "exp": "Reduced opportunity or inability to sleep with fatigue differs from decreased need for sleep. A distinct shift in mood and activation warrants further assessment of episode duration, severity, other symptoms, and alternative causes.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Areas of Clinical Focus"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The student drinks extra coffee to stay awake and sleeps longer when exams end.",
+          "The student sleeps very little despite ample opportunity, feels rested, and develops persistently increased energy and expansive mood.",
+          "The student is irritable and makes more errors after every short night."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "acf-115",
@@ -1255,19 +1964,33 @@
     ],
     "difficulty": "moderate",
     "nce2027TaskRefs": [
-      "2B.4",
-      "3B.1",
-      "5.1"
+      "3B.1"
     ],
-    "q": "A client’s anxiety and depression worsen after eviction, food insecurity, and loss of transportation. Which response BEST reflects clinically appropriate care?",
+    "q": "A client with depression misses visits after losing housing and transportation. They want counseling to continue but say a resource list will be hard to use. Which plan best addresses the barrier while maintaining care?",
     "opts": [
-      "Assess safety and functioning, address symptoms, and collaborate on referrals to relevant housing, food, transportation, or community resources",
-      "Focus only on cognitive distortions because practical needs are not clinical concerns",
-      "Promise the counselor will personally solve all resource problems",
-      "Delay all discussion of mental health until housing is permanently resolved"
+      "Refer to case management and close counseling when the referral is submitted.",
+      "Agree on the client's immediate priorities, facilitate chosen resource connections, and adapt follow-up to what they can access.",
+      "Give a more complete directory and keep the current session schedule so the client can decide independently.",
+      "Pause counseling until the client has stable housing so sessions can be attended reliably."
     ],
-    "ans": 0,
-    "exp": "Social conditions can affect mental health and treatment engagement. Counselors can address symptoms while coordinating relevant resource referrals within their role and competence.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "A collaborative connection to resources plus accessible follow-up addresses both practical barriers and symptoms. Referrals do not guarantee access, and case management need not replace clinically appropriate counseling.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Pause counseling until the client has stable housing so sessions can be attended reliably.",
+          "Give a more complete directory and keep the current session schedule so the client can decide independently.",
+          "Agree on the client's immediate priorities, facilitate chosen resource connections, and adapt follow-up to what they can access."
+        ],
+        "ans": 2
+      }
+    }
   }
 ]
