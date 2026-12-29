@@ -59,8 +59,7 @@
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.rw-detail{animation:none}}
 /* Psychology hub showcase — scoped so site navigation retains its styling. */
 .intro,.rw-main{width:min(1180px,calc(100% - 56px));margin-inline:auto}
-.intro{padding:clamp(29px,4vw,56px) 0 26px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 28px}
-.ps-eyebrow{display:block;margin:0 0 9px;color:#dfb9fa;font:700 10px/1.4 var(--display);letter-spacing:.2em;text-transform:uppercase}
+.intro{padding:clamp(17px,2.4vw,32px) 0 26px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 28px}
 .intro h1{margin:0 0 9px;font-size:clamp(28px,4vw,50px);line-height:1.12;text-wrap:balance}
 .intro h1 span{color:#e6c6ff;text-shadow:none}
 .intro p{font:400 15px/1.55 Arial,Helvetica,sans-serif;color:#c8bcd4;max-width:53ch}
@@ -100,12 +99,19 @@
   .rw-detail h2{font-size:clamp(32px,6vw,44px)}
 }
 @media(max-width:640px){
-  .intro,.rw-main{width:calc(100% - 28px)}.intro{padding:26px 0 18px}.intro h1{font-size:clamp(26px,6.5vw,36px)}.intro p{font-size:14px}.ps-quick{gap:6px}.ps-quick a{min-height:44px;padding-inline:9px}
+  .intro,.rw-main{width:calc(100% - 28px)}.intro{padding:17px 0 18px}.intro h1{font-size:clamp(26px,6.5vw,36px)}.intro p{font-size:14px}.ps-quick{gap:6px}.ps-quick a{min-height:44px;padding-inline:9px}
   .rw-main{gap:19px;padding-bottom:28px}.rw-wheel-sec{--D:104px;--ry:79px;--cy:130px;border-radius:17px}.ps-orbit{padding:12px 2px 11px}.ps-orbit-head{margin:0 10px 2px}.ps-orbit-head p{font-size:11px}
   .rw-stage{height:calc(var(--cy) + var(--ry) + var(--D)*.5 + 13px)}.rw-hub{width:62px;height:62px}.rw-label{font-size:10px}.rw-item::before{inset:-7px}.rw-item.is-center::before{inset:-9px}.rw-controls{gap:3px}.rw-count{margin-left:0;min-width:28px;font-size:9px}.rw-dot{width:22px}
   .rw-info{padding:20px 17px}.rw-detail h2{margin-top:10px}.rw-full{margin-bottom:10px;font-size:15px}.rw-desc{margin-bottom:12px;font-size:14px}.rw-feats{margin-bottom:15px}.rw-go,.rw-soon-badge{width:100%;min-height:46px}.rw-states{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.rw-detail{animation:none}}
+/* Short exit effect on study-hub links; the destination stays a normal link. */
+.ps-dissolve{position:fixed;inset:0;z-index:1200;pointer-events:none;overflow:hidden;overflow:clip}
+.ps-dissolve span{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);border-radius:1px;background:var(--spark);box-shadow:0 0 8px #bf83fc88;opacity:0;animation:ps-fragment 128ms ease-out var(--delay) both}
+.ps-navigating .site{animation:ps-exit 134ms ease-out both}
+@keyframes ps-exit{to{opacity:.6;transform:translateY(-2px)}}
+@keyframes ps-fragment{0%{opacity:0;transform:scale(.8)}25%{opacity:.92}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--turn)) scale(.25)}}
+@media(prefers-reduced-motion:reduce){.ps-navigating .site{animation:none}.ps-dissolve{display:none}}
 </style>
 <noscript><style>.rw-stage,.rw-controls,.rw-legend{display:none}</style></noscript>
 </head>
@@ -116,8 +122,8 @@
 <div class="header-actions"><a class="top-coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee"><span aria-hidden="true">☕</span> BUY ME A COFFEE</a><a class="back-home" href="index.html">← HOME</a><button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
 </header>
 <section class="intro" aria-labelledby="psych-title">
-  <div><span class="ps-eyebrow">Jesse’s Study Guides / Psychology</span><h1 id="psych-title">Psychology <span>Licensure Hub</span></h1><p>Explore counseling and psychology exams, or jump straight to an available study hub.</p></div>
-  <nav class="ps-quick" aria-label="Open a study hub directly"><a href="nce.html" aria-label="Open the NCE study hub">NCE <span aria-hidden="true">↗</span></a><a href="olere.html" aria-label="Open the OLERE study hub">OLERE <span aria-hidden="true">↗</span></a><a href="texas.html" aria-label="Open the Texas LPC study hub">Texas LPC <span aria-hidden="true">↗</span></a></nav>
+  <div><h1 id="psych-title">Psychology <span>Licensure Hub</span></h1><p>Explore counseling and psychology exams, or jump straight to an available study hub.</p></div>
+  <nav class="ps-quick" aria-label="Open a study hub directly"><a href="nce.html" aria-label="Open the NCE study hub">NCE Hub</a><a href="olere.html" aria-label="Open the OLERE study hub">OLERE Hub</a><a href="texas.html" aria-label="Open the Texas LPC study hub">Texas LPC Hub</a></nav>
 </section>
 <div class="hub-sections rw-main">
 <section class="rw-sec rw-wheel-sec" aria-label="Choose your exam" aria-roledescription="carousel">
@@ -141,9 +147,9 @@
   <div class="rw-legend" aria-hidden="true"><span><i></i>Live now</span><span><i class="soon"></i>Coming soon</span></div>
   </div>
   <div class="rw-info" id="wheel-info">
-    <div class="rw-detail" data-i="0"><div class="rw-kicker">NBCC certification</div><h2>NCE</h2><p class="rw-full">National Counselor Examination</p><p class="rw-desc">Take a full-length mock for your exam date, practice question analysis, or review with flashcards and games.</p><ul class="rw-feats"><li>Current &amp; July 2027 formats</li><li>Exam Logic</li><li>100 flashcards</li><li>NCE games</li></ul><a class="rw-go" href="nce.html">Enter NCE hub <span aria-hidden="true">↗</span></a></div>
-    <div class="rw-detail" data-i="1" hidden><div class="rw-kicker">Oklahoma licensure exam</div><h2>OLERE</h2><p class="rw-full">Oklahoma Legal and Ethical Responsibilities Exam</p><p class="rw-desc">Review Oklahoma counseling law and ethics with a practice exam, statute flashcards, and arcade drills.</p><ul class="rw-feats"><li>Practice exam</li><li>Statute flashcards</li><li>Red Dirt Arcade</li></ul><a class="rw-go" href="olere.html">Enter OLERE hub <span aria-hidden="true">↗</span></a></div>
-    <div class="rw-detail" data-i="2" hidden><div class="rw-kicker">Texas licensure exam</div><h2>Texas LPC</h2><p class="rw-full">Texas LPC Jurisprudence Exam</p><p class="rw-desc">Practice applying the Texas LPC Act and Council rules with a mock exam, flashcards, and sorting drills.</p><ul class="rw-feats"><li>Practice exam</li><li>LPC Act &amp; BHEC flashcards</li><li>Lone Star Arcade</li></ul><a class="rw-go" href="texas.html">Enter Texas hub <span aria-hidden="true">↗</span></a></div>
+    <div class="rw-detail" data-i="0"><div class="rw-kicker">NBCC certification</div><h2>NCE</h2><p class="rw-full">National Counselor Examination</p><p class="rw-desc">Take a full-length mock for your exam date, practice question analysis, or review with flashcards and games.</p><ul class="rw-feats"><li>Current &amp; July 2027 formats</li><li>Exam Logic</li><li>100 flashcards</li><li>NCE games</li></ul><a class="rw-go" href="nce.html">NCE Hub</a></div>
+    <div class="rw-detail" data-i="1" hidden><div class="rw-kicker">Oklahoma licensure exam</div><h2>OLERE</h2><p class="rw-full">Oklahoma Legal and Ethical Responsibilities Exam</p><p class="rw-desc">Review Oklahoma counseling law and ethics with a practice exam, statute flashcards, and arcade drills.</p><ul class="rw-feats"><li>Practice exam</li><li>Statute flashcards</li><li>Red Dirt Arcade</li></ul><a class="rw-go" href="olere.html">OLERE Hub</a></div>
+    <div class="rw-detail" data-i="2" hidden><div class="rw-kicker">Texas licensure exam</div><h2>Texas LPC</h2><p class="rw-full">Texas LPC Jurisprudence Exam</p><p class="rw-desc">Practice applying the Texas LPC Act and Council rules with a mock exam, flashcards, and sorting drills.</p><ul class="rw-feats"><li>Practice exam</li><li>LPC Act &amp; BHEC flashcards</li><li>Lone Star Arcade</li></ul><a class="rw-go" href="texas.html">Texas LPC Hub</a></div>
     <div class="rw-detail soon" data-i="3" hidden><div class="rw-kicker">NBCC certification</div><h2>NCMHCE</h2><p class="rw-full">National Clinical Mental Health Counseling Examination</p><p class="rw-desc">A dedicated study hub for the clinical case-based counseling exam is planned but not yet available.</p><span class="rw-soon-badge">Coming soon</span></div>
     <div class="rw-detail soon" data-i="4" hidden><div class="rw-kicker">ASPPB licensure exam</div><h2>EPPP</h2><p class="rw-full">Examination for Professional Practice in Psychology</p><p class="rw-desc">Study materials for the psychology licensure exam are planned but not yet available.</p><span class="rw-soon-badge">Coming soon</span></div>
     <div class="rw-detail soon" data-i="5" hidden><div class="rw-kicker">ASWB licensure exam</div><h2>ASWB Clinical</h2><p class="rw-full">Clinical social work licensure</p><p class="rw-desc">Study materials for the clinical social work exam are planned but not yet available.</p><span class="rw-soon-badge">Coming soon</span></div>
@@ -358,6 +364,60 @@
     if('ResizeObserver' in window)new ResizeObserver(measure).observe(stage);
     else window.addEventListener('resize',measure);
     reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();pos=index;bank=0;draw();}});
+  })();
+
+  // Warm only an intended study hub. Navigation never waits for prefetch to finish.
+  (function(){
+    const links=[...document.querySelectorAll('.ps-quick a, .rw-go')];
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+    const warmed=new Set(), allowed=new Set(['nce.html','olere.html','texas.html']);
+    const root=document.documentElement;
+    let leaving=false,effect=null,navTimer=0;
+    function destination(link){
+      if(!allowed.has(link.getAttribute('href')))return null;
+      const url=new URL(link.href,location.href);
+      return /^https?:$/.test(url.protocol)&&url.origin===location.origin?url:null;
+    }
+    function warm(url){
+      if(warmed.has(url.href))return;
+      const connection=navigator.connection;
+      if(connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType))return;
+      const hint=document.createElement('link');
+      if(!hint.relList?.supports?.('prefetch'))return;
+      warmed.add(url.href);hint.rel='prefetch';hint.href=url.href;document.head.appendChild(hint);
+    }
+    function reset(){
+      clearTimeout(navTimer);navTimer=0;leaving=false;
+      root.classList.remove('ps-navigating');effect?.remove();effect=null;
+    }
+    function dissolve(){
+      effect=document.createElement('div');effect.className='ps-dissolve';effect.setAttribute('aria-hidden','true');
+      const colors=['#ecd6ff','#c288fb','#8e55bf'];
+      for(let i=0;i<36;i++){
+        const chip=document.createElement('span');
+        const values={'--x':`${(i%9)*11+3+(i*7)%5}%`,'--y':`${Math.floor(i/9)*24+7+(i*13)%12}%`,'--dx':`${i%2===0?24:-24}px`,'--dy':`${-18-(i*7)%28}px`,'--size':`${2+i%5}px`,'--turn':`${i%2===0?36:-36}deg`,'--delay':`${i%4*4}ms`,'--spark':colors[i%colors.length]};
+        for(const [key,value] of Object.entries(values))chip.style.setProperty(key,value);
+        effect.appendChild(chip);
+      }
+      document.body.appendChild(effect);root.classList.add('ps-navigating');
+    }
+    for(const link of links){
+      const url=destination(link);if(!url)continue;
+      let hoverTimer=0;
+      link.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hoverTimer=setTimeout(()=>warm(url),85);});
+      link.addEventListener('pointerleave',()=>clearTimeout(hoverTimer));
+      link.addEventListener('focus',()=>warm(url));
+      link.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0)warm(url);},{passive:true});
+      link.addEventListener('click',e=>{
+        if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||link.hasAttribute('download')||(link.target&&link.target!=='_self')||reduced.matches)return;
+        e.preventDefault();if(leaving)return;
+        leaving=true;
+        // Schedule first so a visual-effect failure cannot strand the link.
+        navTimer=setTimeout(()=>location.assign(url.href),145);
+        dissolve();
+      });
+    }
+    window.addEventListener('pageshow',reset);
   })();
 
   const menu=$('site-menu'),menuButton=document.querySelector('.menu-button');
