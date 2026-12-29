@@ -417,7 +417,7 @@
     <section class="exam-shell">
       <div class="exam-title">
         <div>
-          <div class="eyebrow">Original independent practice • current outline</div>
+          <div class="eyebrow" id="exam-outline">Original independent practice</div>
           <h1>NCE <span>Mock Exam</span></h1>
         </div>
         <div class="status-row">
@@ -459,8 +459,20 @@
 
   <div class="modal-backdrop open" id="mode-modal" role="dialog" aria-modal="true" aria-labelledby="mode-title">
     <div class="modal-box">
-      <div class="modal-top"><div class="modal-title" id="mode-title">Choose Your Practice Mode</div></div>
+      <div class="modal-top"><div class="modal-title" id="mode-title">Choose Your NCE Version &amp; Practice Mode</div></div>
       <div class="modal-body">
+        <p>
+          <label for="exam-version">1. Select your NCE version by test date</label><br>
+          <select id="exam-version" class="control" style="max-width: 100%" aria-describedby="exam-version-date-note exam-version-status">
+            <option value="" selected disabled>Select your test version</option>
+            <option value="current">Before July 1, 2027</option>
+            <option value="2027">After July 1, 2027</option>
+          </select>
+          <button type="button" class="control" id="open-exam-about" aria-haspopup="dialog" aria-controls="exam-about-dialog">About</button><br>
+          <small id="exam-version-date-note">Testing on July 1 itself? Choose “After July 1, 2027.”</small>
+        </p>
+        <p id="exam-version-status" role="status">Select your test version to continue.</p>
+        <p><strong>2. Choose your practice mode</strong></p>
         <p>Each session presents 200 original multiple-choice questions. The practice form scores 160 questions and includes 40 unscored field-test questions that are not identified during testing.</p>
         <div class="mode-grid">
           <button type="button" class="mode-choice" id="choose-study" disabled aria-disabled="true">
@@ -476,6 +488,31 @@
       </div>
     </div>
   </div>
+
+  <dialog class="modal-box" id="exam-about-dialog" aria-labelledby="exam-about-title" style="padding: 0; width: min(700px, calc(100% - 32px)); color: #f7f4fb">
+    <div class="modal-top">
+      <div class="modal-title" id="exam-about-title">About the Two NCE Versions</div>
+      <form method="dialog"><button type="submit" class="modal-close" aria-label="Close exam comparison" autofocus>×</button></form>
+    </div>
+    <div class="modal-body">
+      <p>Use your scheduled test date, not the date you registered. <strong>The updated exam starts July 1, 2027, including July 1 itself.</strong></p>
+      <h3>Before July 1, 2027</h3>
+      <ul>
+        <li><strong>Format:</strong> 200 questions with four choices each; 160 count toward your score and 40 are unscored.</li>
+        <li><strong>Study emphasis:</strong> Counseling Skills and Interventions (30%) and Areas of Clinical Focus (29%) together account for most scored questions.</li>
+        <li><strong>Scoring:</strong> Your raw score is out of 160, and the passing score can vary by exam form.</li>
+      </ul>
+      <h3>Starting July 1, 2027</h3>
+      <ul>
+        <li><strong>Format:</strong> 170 questions with three choices each; 140 count toward your score and 30 are unscored.</li>
+        <li><strong>Study emphasis:</strong> The six domains are reorganized. Legal &amp; Ethical Compliance and Provision of Counseling Interventions are the largest (20% each), followed by Intake &amp; Assessment (18%). Clinical topics still matter, but Areas of Clinical Focus is no longer a standalone domain.</li>
+        <li><strong>Scoring:</strong> Scores are reported on a 100–500 scale, with 360 required to pass. A scaled score is not a percentage correct.</li>
+      </ul>
+      <p><strong>Timing:</strong> Both versions allow 3 hours and 45 minutes to answer questions. The earlier version has a scheduled 15-minute break after question 100; the updated version offers an optional 15-minute break halfway through.</p>
+      <p><strong>What to study:</strong> Keep practicing core counseling concepts for either version, but use the outline for your test date to decide how to divide your study time and which timed format to practice.</p>
+      <p>Official NBCC references: <a class="privacy-link" href="https://www.nbcc.org/assets/exam/nce_content_outline.pdf" target="_blank" rel="noopener noreferrer">Current content outline</a> · <a class="privacy-link" href="https://www.nbcc.org/assets/exam/handbooks/nce.pdf" target="_blank" rel="noopener noreferrer">Candidate handbook</a> · <a class="privacy-link" href="https://nbcc.org/assets/exam/NCE_exam_spec_2027.pdf" target="_blank" rel="noopener noreferrer">July 2027 exam specifications</a></p>
+    </div>
+  </dialog>
 
   <div class="modal-backdrop" id="session-modal" role="dialog" aria-modal="true" aria-labelledby="session-title">
     <div class="modal-box">
@@ -577,6 +614,7 @@
     let lastSaveAt = 0;
     let lastFocus = null;
     let bankReady = false;
+    let bankLoadError = "";
     let startInProgress = false;
     const SESSION_SCHEMA = "nce-exam-session-v4";
 
@@ -869,11 +907,32 @@
     }
 
     function setModeChoices(enabled, busy = false) {
+      const canStart = enabled && !busy && $("exam-version").value === "current";
       [$("choose-study"), $("choose-exam")].forEach(button => {
         if (!button) return;
-        button.disabled = !enabled || busy;
-        button.setAttribute("aria-disabled", String(!enabled || busy));
+        button.disabled = !canStart;
+        button.setAttribute("aria-disabled", String(!canStart));
       });
+    }
+
+    function updateExamVersionChoice() {
+      const version = $("exam-version").value;
+      const isCurrent = version === "current";
+      const isUpdated = version === "2027";
+
+      $("exam-outline").textContent = isCurrent
+        ? "Original independent practice • current outline"
+        : isUpdated ? "Original independent practice • July 2027 outline" : "Original independent practice";
+      $("exam-version-status").textContent = isUpdated
+        ? "The July 2027 practice form is not available yet."
+        : bankLoadError ? `Current NCE question bank unavailable: ${bankLoadError}`
+        : isCurrent ? (bankReady ? "Current NCE selected. Choose a practice mode." : "Loading the current NCE question bank…")
+        : "Select your test version to continue.";
+
+      setModeChoices(bankReady && !mode, startInProgress);
+      if (bankReady && !mode) {
+        $("mode-chip").textContent = isCurrent ? "Choose a mode" : isUpdated ? "July 2027 form not yet available" : "Choose an NCE version";
+      }
     }
 
     function showStartupMessage(type, title, message) {
@@ -888,6 +947,7 @@
     }
 
     function start(which) {
+      if ($("exam-version").value !== "current") return;
       if (!bankReady) {
         showStartupMessage("error", "Question bank still loading", "Please wait for the loading status to change to ‘Choose a mode’ before starting an exam.");
         return;
@@ -1295,11 +1355,12 @@
       studyBreakResume = false;
       timerText.textContent = formatTime(TOTAL_SECONDS);
       $("timer-label").textContent = "TIME REMAINING";
-      $("mode-chip").textContent = "Choose a mode";
+      $("exam-version").value = "";
+      updateExamVersionChoice();
       $("progress-fill").style.width = "0%";
       main.innerHTML = "";
       setControls(false);
-      openModal("mode-modal", false);
+      openModal("mode-modal");
     }
 
     function openSessionManager() {
@@ -1339,6 +1400,7 @@
     function closeModal(id, restoreFocus = true) {
       const modal = $(id);
       if (!modal) return;
+      if (id === "mode-modal" && $("exam-about-dialog").open) $("exam-about-dialog").close();
       modal.classList.remove("open");
       if (restoreFocus && lastFocus && document.contains(lastFocus)) lastFocus.focus();
     }
@@ -1401,6 +1463,8 @@
         }
 
         mode = saved.mode;
+        $("exam-version").value = "current";
+        updateExamVersionChoice();
         form = saved.form;
         current = Math.min(Math.max(Number(saved.current) || 0, 0), form.length - 1);
         answers = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
@@ -1456,6 +1520,8 @@
       }
     }
 
+    $("exam-version").addEventListener("change", updateExamVersionChoice);
+    $("open-exam-about").addEventListener("click", () => $("exam-about-dialog").showModal());
     $("choose-study").addEventListener("click", () => start("study"));
     $("choose-exam").addEventListener("click", () => start("exam"));
     $("pause-timer-btn").addEventListener("click", pauseStudyTimer);
@@ -1480,6 +1546,7 @@
     });
 
     document.addEventListener("keydown", event => {
+      if ($("exam-about-dialog").open) return;
       trapModalFocus(event);
       if (event.key !== "Escape") return;
       if ($("session-modal").classList.contains("open")) closeModal("session-modal");
@@ -1495,23 +1562,25 @@
 
     function enableExamModes() {
       bankReady = true;
-      setModeChoices(true);
-      $("mode-chip").textContent = "Choose a mode";
+      updateExamVersionChoice();
     }
 
-    setModeChoices(false);
+    $("exam-version").value = "";
+    updateExamVersionChoice();
+    $("exam-version").focus();
     loadQuestionBank()
       .then(() => {
         enableExamModes();
         if (!restore()) {
-          showStartupMessage("ready", "Choose a practice mode to begin.", `Loaded ${QUESTIONS.length} approved question records from bank version ${BANK_VERSION}.`);
+          showStartupMessage("ready", "Choose an NCE version to begin.", `Loaded ${QUESTIONS.length} approved question records from bank version ${BANK_VERSION}.`);
         }
       })
       .catch(error => {
         console.error("Question bank unavailable.", error);
         bankReady = false;
         clearRuntimeState();
-        setModeChoices(false);
+        bankLoadError = error.message;
+        updateExamVersionChoice();
         $("mode-chip").textContent = "Question bank unavailable";
         showStartupMessage("error", "Question Bank Unavailable", `${error.message} Confirm that manifest.json and every listed JSON file are committed to the GitHub Pages branch, then refresh.`);
       });
