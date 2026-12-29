@@ -9,5 +9,51 @@
     "ethics-intake-02.json",
     "treatment-core-clinical-01.json",
     "treatment-core-clinical-02.json"
-  ]
+  ],
+  "profiles": {
+    "current": {
+      "label": "Before July 1, 2027",
+      "effectiveBefore": "2027-07-01",
+      "questionCount": 200,
+      "scoredCount": 160,
+      "unscoredCount": 40,
+      "choicesPerQuestion": 4,
+      "timeLimitMinutes": 225,
+      "midpointBreak": {
+        "type": "scheduled",
+        "afterQuestion": 100,
+        "minutes": 15
+      },
+      "scoredByDomain": {
+        "Professional Practice and Ethics": 19,
+        "Intake, Assessment, and Diagnosis": 19,
+        "Areas of Clinical Focus": 47,
+        "Treatment Planning": 14,
+        "Counseling Skills and Interventions": 48,
+        "Core Counseling Attributes": 13
+      }
+    },
+    "2027": {
+      "label": "After July 1, 2027",
+      "effectiveFrom": "2027-07-01",
+      "questionCount": 170,
+      "scoredCount": 140,
+      "unscoredCount": 30,
+      "choicesPerQuestion": 3,
+      "timeLimitMinutes": 225,
+      "midpointBreak": {
+        "type": "optional",
+        "afterQuestion": 85,
+        "minutes": 15
+      },
+      "scoredByDomain": {
+        "Professional Development & Counselor Self-Awareness": 21,
+        "Intake & Assessment": 25,
+        "Treatment Planning & Continuity of Care": 21,
+        "Provision of Counseling Interventions": 28,
+        "Indirect Client Care": 17,
+        "Legal & Ethical Compliance": 28
+      }
+    }
+  }
 }
