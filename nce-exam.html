@@ -15,7 +15,9 @@
   <title>NCE Mock Exam | Jesse's Study Guides</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="canonical" href="https://xjessejohnson.github.io/jesse-study-guides/nce-exam.html">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -25,8 +27,8 @@
       --rose: #fb7185;
       --amber: #fbbf24;
       --ink: #05040a;
-      --display: Arial, Helvetica, sans-serif;
-      --body: Arial, Helvetica, sans-serif;
+      --display: "Orbitron", sans-serif;
+      --body: "Rajdhani", Arial, sans-serif;
       --exam: Arial, Helvetica, sans-serif;
     }
 
@@ -136,8 +138,8 @@
       border-radius: 9px;
       font-family: var(--display);
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .015em;
+      font-weight: 800;
+      letter-spacing: .03em;
       transition: border-color .18s, background .18s, box-shadow .18s, color .18s;
     }
     .control {
@@ -174,7 +176,7 @@
       border-radius: 9px;
       background: #071017;
     }
-    .timer small { display: block; color: #9fb0b8; font: 700 9px/1 var(--display); letter-spacing: .08em; }
+    .timer small { display: block; color: #9fb0b8; font: 700 9px/1 var(--exam); letter-spacing: .08em; }
     .timer b { color: #9ef0ff; font: 700 18px/1.2 var(--exam); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .timer.warning b { color: var(--amber); }
     .timer.critical b { color: var(--rose); }
@@ -386,6 +388,15 @@
 /* Larger tap targets for footer links */
 .legal-footer .privacy-link,.legal-footer button{display:inline-flex;align-items:center;min-height:24px;padding:3px 2px;margin:-3px 0}
 
+    /* Scope the reading font to exam content, exam dialogs, and the timer. */
+    :is(.exam-shell, #mode-modal, #exam-about-dialog, #session-modal, #break-modal) {
+      --display: var(--exam);
+      --body: var(--exam);
+      font-family: var(--exam);
+    }
+    :is(.exam-shell, #mode-modal, #exam-about-dialog, #session-modal, #break-modal)
+      :is(.control, .primary, .danger) { font-weight: 700; letter-spacing: .015em; }
+
     /* Keep question navigation separate from session controls. */
     [hidden] { display: none !important; }
     .session-toolbar {
@@ -400,13 +411,12 @@
     #question-heading { scroll-margin-top: 20px; }
     #saved-progress-message { font-size: 14px; }
     @media (max-width: 600px) {
-      .topbar { flex-direction: row; align-items: center; min-height: 56px; gap: 8px; padding: 6px 10px; }
-      .head-actions { width: auto; flex-wrap: nowrap; gap: 6px; }
-      .head-actions .hub-link { display: none; } /* Still available in Menu. */
-      .brand-wordmark { font-style: normal; line-height: 1.06; letter-spacing: -.02em; }
-      .brand-wordmark span:first-child { font-size: 17px; }
-      .brand-wordmark span:last-child { font-size: 14px; }
-      .version-tag { display: none; }
+      .site.in-session .topbar { flex-direction: row; align-items: center; min-height: 56px; gap: 8px; padding: 6px 10px; }
+      .site.in-session .head-actions { width: auto; flex-wrap: nowrap; gap: 6px; }
+      .site.in-session .head-actions .hub-link { display: none; } /* Still available in Menu. */
+      .site.in-session .brand-wordmark span:first-child { font-size: 17px; }
+      .site.in-session .brand-wordmark span:last-child { font-size: 14px; }
+      .site.in-session .version-tag { display: none; }
       .timer { min-width: 0; padding: 5px 7px; }
       .timer small { font-size: 9px; letter-spacing: 0; }
       .timer b { font-size: 14px; }
@@ -422,11 +432,12 @@
       .options { gap: 7px; }
       .option { min-height: 44px; padding: 9px 10px; gap: 9px; line-height: 1.4; }
       .option .letter { width: 23px; height: 23px; }
-      .control, .primary, .danger { font-size: 12px; }
+      :is(.exam-shell, #mode-modal, #exam-about-dialog, #session-modal, #break-modal)
+        :is(.control, .primary, .danger) { font-size: 12px; }
       .exam-actions { margin-top: 13px; gap: 6px; }
       .session-toolbar { gap: 6px; margin-top: 6px; }
       .break-clock { font-size: 32px; }
-      .modal-body { padding: 14px; }
+      :is(#mode-modal, #exam-about-dialog, #session-modal, #break-modal) .modal-body { padding: 14px; }
       .mode-choice, .session-choice { min-height: 0; padding: 14px; }
     }
 </style>
