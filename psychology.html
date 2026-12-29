@@ -57,6 +57,55 @@
 }
 @media(max-width:380px){.brand-wordmark span:first-child{font-size:17px}.brand-wordmark span:last-child{font-size:13.5px}.version-tag{display:none}.rw-controls{gap:3px}.rw-dots{gap:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}.rw-detail{animation:none}}
+/* Psychology hub showcase — scoped so site navigation retains its styling. */
+.intro,.rw-main{width:min(1180px,calc(100% - 56px));margin-inline:auto}
+.intro{padding:clamp(29px,4vw,56px) 0 26px;text-align:left;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px 28px}
+.ps-eyebrow{display:block;margin:0 0 9px;color:#dfb9fa;font:700 10px/1.4 var(--display);letter-spacing:.2em;text-transform:uppercase}
+.intro h1{margin:0 0 9px;font-size:clamp(28px,4vw,50px);line-height:1.12;text-wrap:balance}
+.intro h1 span{color:#e6c6ff;text-shadow:none}
+.intro p{font:400 15px/1.55 Arial,Helvetica,sans-serif;color:#c8bcd4;max-width:53ch}
+.ps-quick{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding-bottom:2px;max-width:100%}
+.ps-quick a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:7px 11px;border:1px solid #543768;border-radius:999px;background:#1a1024;font:700 12px/1.3 Arial,Helvetica,sans-serif;white-space:nowrap;color:#ebdef5}
+.ps-quick a:first-child{background:#352044;border-color:#a06ac4;color:#fff}.ps-quick a:hover{background:#4b2a61;border-color:#ddb2fb}
+.rw-main{padding:0 0 40px;gap:26px}
+.rw-wheel-sec{--D:166px;--ry:110px;--cy:188px;display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:stretch;gap:0;border:1px solid #4d3164;border-radius:24px;background:#130b1d;box-shadow:0 18px 46px #0006;overflow:hidden;isolation:isolate}
+.ps-orbit{min-width:0;position:relative;padding:15px 12px 16px;background:radial-gradient(ellipse at 50% 55%,#32154e 0%,#1a102a 57%,#130b20 88%);isolation:isolate}
+.ps-orbit::before{position:absolute;inset:0;content:"";pointer-events:none;background:radial-gradient(circle,#d4a6f533 1px,transparent 1.2px) 0 0/27px 27px;mask-image:radial-gradient(ellipse,#000,transparent 75%);opacity:.5;z-index:-1}
+.ps-orbit-head{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin:0 5px 2px}
+.ps-orbit-head h2{margin:0;color:#f4ebfc;font:800 clamp(13px,1.6vw,16px)/1.25 var(--display)}
+.ps-orbit-head p{margin:0;color:#c5b5d3;font:400 12px/1.4 Arial,Helvetica,sans-serif}
+.rw-stage{height:calc(var(--cy) + var(--ry) + var(--D)*.5 + 19px);isolation:isolate}
+.rw-rim-outer{border:2px solid #b57cebd4;box-shadow:0 0 16px #a557dd89,inset 0 0 18px #a557dd59}
+.rw-rim-inner,.rw-rim-track{opacity:.72}.rw-spoke{height:2px;box-shadow:none}
+.rw-glow{opacity:.78}.rw-hub{width:90px;height:90px}
+.rw-item{background:#21112e}.rw-item img{transform:rotate(var(--art-spin,0deg))}.rw-item::before{inset:-9px}.rw-item::after{inset:-5px;border-width:2px}.rw-item.is-center::before{inset:-11px}.rw-item.is-center::after{inset:-7px;border-width:3px;box-shadow:0 0 14px #e3b6ffe0,0 0 28px #9f5ce5a0}.rw-item.soon .rw-soon{display:none}
+.rw-label{font-size:12px;top:calc(100% + 11px);color:#ebd9f7}.rw-label.above{bottom:calc(100% + 11px)}
+.ps-beacon{position:absolute;top:0;left:0;width:8px;height:8px;margin:-4px;border-radius:50%;background:#f7dcff;box-shadow:0 0 6px 2px #f5c0ff,0 0 17px 5px #b569ff;z-index:1}
+.rw-controls{gap:8px;margin:0;min-height:44px}.rw-nav{width:44px;height:44px;background:#291639}.rw-nav[aria-disabled="true"]{opacity:.45}.rw-count{min-width:35px;font-size:10px;text-align:center;color:#dac4eb}.rw-legend{margin:5px 0 0;gap:13px;font:400 11px/1.4 Arial,Helvetica,sans-serif;color:#c8b6d8}
+.rw-info{width:auto;margin:0;text-align:left;align-self:stretch;display:flex;align-items:center;min-width:0;padding:clamp(24px,3.15vw,45px);border-left:1px solid #4a305c;background:linear-gradient(155deg,#1d1029,#130b1d 75%)}
+.rw-detail{width:100%;align-items:flex-start;min-width:0;padding:0;animation:ps-reveal .25s ease-out both}
+@keyframes ps-reveal{from{opacity:.6;transform:translateY(5px)}to{opacity:1;transform:none}}
+.rw-kicker{display:inline-flex;justify-content:flex-start;gap:7px;letter-spacing:.085em;line-height:1.45;color:#eacaff}.rw-kicker::before{width:7px;height:7px;border-radius:50%;background:#afff99;box-shadow:none;flex:none}.rw-kicker::after{display:none}.rw-detail.soon .rw-kicker::before{border:1px solid #bb98d3;background:none}
+.rw-detail h2{margin:14px 0 5px;font-size:clamp(29px,3.6vw,49px);text-shadow:none;overflow-wrap:anywhere}
+.rw-full{margin:0 0 15px;color:#f0e3f8;font:700 16px/1.38 Arial,Helvetica,sans-serif}
+.rw-desc{margin:0 0 17px;color:#cbbdd7;font:400 15px/1.6 Arial,Helvetica,sans-serif;max-width:38ch}
+.rw-feats{justify-content:flex-start;gap:6px;margin:0 0 21px}.rw-feats li{font:400 12px/1.4 Arial,Helvetica,sans-serif;background:#251436}
+.rw-go,.rw-soon-badge{width:auto;min-width:0;max-width:100%;padding-inline:15px;min-height:46px}.rw-go{background:linear-gradient(110deg,#c89af0,#a77ad2);color:#140d1b;border-color:#d4a6ee}.rw-go:hover{background:#d0a4f2;color:#140d1b}
+.rw-panel{padding:clamp(18px,2.4vw,28px);gap:16px;border-radius:18px;background:#160e20;border-color:#493057}.rw-panel-sub{margin-top:5px;font:400 14px/1.45 Arial,Helvetica,sans-serif;color:#c6b6d2}.rw-search{background:#0e0817;min-height:44px}.rw-states{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.rw-state{min-height:52px}.rw-intl>summary{padding:13px 17px;min-height:48px}.rw-tag{color:#e7c9f7}
+@media(min-width:1120px){.rw-wheel-sec{--D:184px;--ry:122px;--cy:203px}}
+@media(max-width:859px){
+  .intro{grid-template-columns:1fr;gap:13px;padding-bottom:20px}
+  .rw-wheel-sec{--D:148px;--ry:103px;--cy:172px;grid-template-columns:minmax(0,1fr);border-radius:21px}
+  .rw-info{border-left:0;border-top:1px solid #4a305c;align-items:flex-start}
+  .rw-detail h2{font-size:clamp(32px,6vw,44px)}
+}
+@media(max-width:640px){
+  .intro,.rw-main{width:calc(100% - 28px)}.intro{padding:26px 0 18px}.intro h1{font-size:clamp(26px,6.5vw,36px)}.intro p{font-size:14px}.ps-quick{gap:6px}.ps-quick a{min-height:44px;padding-inline:9px}
+  .rw-main{gap:19px;padding-bottom:28px}.rw-wheel-sec{--D:104px;--ry:79px;--cy:130px;border-radius:17px}.ps-orbit{padding:12px 2px 11px}.ps-orbit-head{margin:0 10px 2px}.ps-orbit-head p{font-size:11px}
+  .rw-stage{height:calc(var(--cy) + var(--ry) + var(--D)*.5 + 13px)}.rw-hub{width:62px;height:62px}.rw-label{font-size:10px}.rw-item::before{inset:-7px}.rw-item.is-center::before{inset:-9px}.rw-controls{gap:3px}.rw-count{margin-left:0;min-width:28px;font-size:9px}.rw-dot{width:22px}
+  .rw-info{padding:20px 17px}.rw-detail h2{margin-top:10px}.rw-full{margin-bottom:10px;font-size:15px}.rw-desc{margin-bottom:12px;font-size:14px}.rw-feats{margin-bottom:15px}.rw-go,.rw-soon-badge{width:100%;min-height:46px}.rw-states{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.rw-detail{animation:none}}
 </style>
 <noscript><style>.rw-stage,.rw-controls,.rw-legend{display:none}</style></noscript>
 </head>
@@ -66,25 +115,22 @@
 <a class="brand" href="index.html" aria-label="Jesse's Study Guides home"><span class="brand-wordmark" aria-label="Jesse’s Study Guides"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small></a>
 <div class="header-actions"><a class="top-coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee"><span aria-hidden="true">☕</span> BUY ME A COFFEE</a><a class="back-home" href="index.html">← HOME</a><button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-menu" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
 </header>
-<section class="intro" aria-labelledby="psych-title"><h1 id="psych-title">Psychology <span>Licensure Hub</span></h1><p>Pick the exam you're preparing for.</p></section>
+<section class="intro" aria-labelledby="psych-title">
+  <div><span class="ps-eyebrow">Jesse’s Study Guides / Psychology</span><h1 id="psych-title">Psychology <span>Licensure Hub</span></h1><p>Explore counseling and psychology exams, or jump straight to an available study hub.</p></div>
+  <nav class="ps-quick" aria-label="Open a study hub directly"><a href="nce.html" aria-label="Open the NCE study hub">NCE <span aria-hidden="true">↗</span></a><a href="olere.html" aria-label="Open the OLERE study hub">OLERE <span aria-hidden="true">↗</span></a><a href="texas.html" aria-label="Open the Texas LPC study hub">Texas LPC <span aria-hidden="true">↗</span></a></nav>
+</section>
 <div class="hub-sections rw-main">
 <section class="rw-sec rw-wheel-sec" aria-label="Choose your exam" aria-roledescription="carousel">
+  <div class="ps-orbit">
+    <div class="ps-orbit-head"><h2>Explore the exam wheel</h2><p>Swipe or use the arrows</p></div>
   <div class="rw-stage" id="exam-wheel" tabindex="0" role="group" aria-label="Exam wheel. Swipe or use the left and right arrow keys to change exams.">
-    <div class="rw-wheel" aria-hidden="true"><div class="rw-glow"></div><div class="rw-rim rw-rim-inner"></div><div class="rw-spokes"><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span></div><div class="rw-rim rw-rim-track"></div><div class="rw-rim rw-rim-outer"></div><div class="rw-hub"><img class="rw-brain" src="assets/psych-wheel-art/brain-center.webp" alt="" width="512" height="512" decoding="async"></div></div>
+    <div class="rw-wheel" aria-hidden="true"><div class="rw-glow"></div><div class="rw-rim rw-rim-inner"></div><div class="rw-spokes"><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span><span class="rw-spoke"></span></div><div class="rw-rim rw-rim-track"></div><div class="rw-rim rw-rim-outer"></div><span class="ps-beacon"></span><div class="rw-hub"><img class="rw-brain" src="assets/psych-wheel-art/brain-center.webp" alt="" width="512" height="512" decoding="async"></div></div>
     <a class="rw-item" href="nce.html" data-live="1" data-i="0" aria-roledescription="slide" aria-label="1 of 6: NCE, National Counselor Examination"><img src="assets/psych-wheel-art/nce.webp" alt="" width="768" height="768" decoding="async" fetchpriority="high"><span class="rw-label" aria-hidden="true">NCE</span></a>
     <a class="rw-item" href="olere.html" data-live="1" data-i="1" aria-roledescription="slide" aria-label="2 of 6: OLERE, Oklahoma Legal and Ethical Responsibilities Exam"><img src="assets/psych-wheel-art/olere.webp" alt="" width="768" height="768" decoding="async"><span class="rw-label" aria-hidden="true">OLERE</span></a>
     <a class="rw-item" href="texas.html" data-live="1" data-i="2" aria-roledescription="slide" aria-label="3 of 6: Texas LPC, Texas LPC Jurisprudence Exam"><img src="assets/psych-wheel-art/texas.webp" alt="" width="768" height="768" decoding="async"><span class="rw-label" aria-hidden="true">Texas LPC</span></a>
     <div class="rw-item soon" data-i="3" aria-disabled="true" aria-roledescription="slide" aria-label="4 of 6: NCMHCE, Clinical Mental Health Counseling, coming soon"><img src="assets/psych-wheel-art/ncmhce.webp" alt="" width="768" height="768" decoding="async"><span class="rw-soon">Coming soon</span><span class="rw-label" aria-hidden="true">NCMHCE</span></div>
     <div class="rw-item soon" data-i="4" aria-disabled="true" aria-roledescription="slide" aria-label="5 of 6: EPPP, psychology licensure, coming soon"><img src="assets/psych-wheel-art/eppp.webp" alt="" width="768" height="768" decoding="async"><span class="rw-soon">Coming soon</span><span class="rw-label" aria-hidden="true">EPPP</span></div>
     <div class="rw-item soon" data-i="5" aria-disabled="true" aria-roledescription="slide" aria-label="6 of 6: ASWB Clinical, clinical social work licensure, coming soon"><img src="assets/psych-wheel-art/aswb.webp" alt="" width="768" height="768" decoding="async"><span class="rw-soon">Coming soon</span><span class="rw-label" aria-hidden="true">ASWB Clinical</span></div>
-  </div>
-  <div class="rw-info" id="wheel-info">
-    <div class="rw-detail" data-i="0"><div class="rw-kicker">NBCC certification</div><h2>NCE</h2><p class="rw-full">National Counselor Examination</p><p class="rw-desc">Practice exams, exam logic drills, flashcards, and interactive games for the NCE.</p><ul class="rw-feats"><li>200-question mock exam</li><li>Exam Logic</li><li>100 flashcards</li><li>NCE games</li></ul><a class="rw-go" href="nce.html">Enter NCE hub <span aria-hidden="true">↗</span></a></div>
-    <div class="rw-detail" data-i="1" hidden><div class="rw-kicker">Oklahoma licensure exam</div><h2>OLERE</h2><p class="rw-full">Oklahoma Legal and Ethical Responsibilities Exam</p><p class="rw-desc">Practice exams, statute flashcards, and arcade drills for Oklahoma LPC legal and ethical responsibilities.</p><ul class="rw-feats"><li>Practice exam</li><li>Statute flashcards</li><li>Red Dirt Arcade</li></ul><a class="rw-go" href="olere.html">Enter OLERE hub <span aria-hidden="true">↗</span></a></div>
-    <div class="rw-detail" data-i="2" hidden><div class="rw-kicker">Texas licensure exam</div><h2>Texas LPC</h2><p class="rw-full">Texas LPC Jurisprudence Exam</p><p class="rw-desc">Practice exams, flashcards, and sorting drills built around the Texas LPC Act and Council rules.</p><ul class="rw-feats"><li>Practice exam</li><li>LPC Act &amp; BHEC flashcards</li><li>Lone Star Arcade</li></ul><a class="rw-go" href="texas.html">Enter Texas hub <span aria-hidden="true">↗</span></a></div>
-    <div class="rw-detail soon" data-i="3" hidden><div class="rw-kicker">NBCC certification</div><h2>NCMHCE</h2><p class="rw-full">Clinical Mental Health Counseling Examination</p><p class="rw-desc">A study hub for the clinical mental health counseling exam is planned for a future update.</p><span class="rw-soon-badge">Coming soon</span></div>
-    <div class="rw-detail soon" data-i="4" hidden><div class="rw-kicker">ASPPB licensure exam</div><h2>EPPP</h2><p class="rw-full">Examination for Professional Practice in Psychology</p><p class="rw-desc">A study hub for the psychology licensure exam is planned for a future update.</p><span class="rw-soon-badge">Coming soon</span></div>
-    <div class="rw-detail soon" data-i="5" hidden><div class="rw-kicker">ASWB licensure exam</div><h2>ASWB Clinical</h2><p class="rw-full">Clinical social work licensure</p><p class="rw-desc">A study hub for the clinical social work exam is planned for a future update.</p><span class="rw-soon-badge">Coming soon</span></div>
   </div>
   <div class="rw-controls" role="group" aria-label="Exam wheel controls">
     <button class="rw-nav" id="wheel-prev" type="button" aria-label="Previous exam" aria-controls="exam-wheel wheel-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
@@ -93,10 +139,19 @@
     <span class="rw-count" id="wheel-count" aria-hidden="true">1 / 6</span>
   </div>
   <div class="rw-legend" aria-hidden="true"><span><i></i>Live now</span><span><i class="soon"></i>Coming soon</span></div>
+  </div>
+  <div class="rw-info" id="wheel-info">
+    <div class="rw-detail" data-i="0"><div class="rw-kicker">NBCC certification</div><h2>NCE</h2><p class="rw-full">National Counselor Examination</p><p class="rw-desc">Take a full-length mock for your exam date, practice question analysis, or review with flashcards and games.</p><ul class="rw-feats"><li>Current &amp; July 2027 formats</li><li>Exam Logic</li><li>100 flashcards</li><li>NCE games</li></ul><a class="rw-go" href="nce.html">Enter NCE hub <span aria-hidden="true">↗</span></a></div>
+    <div class="rw-detail" data-i="1" hidden><div class="rw-kicker">Oklahoma licensure exam</div><h2>OLERE</h2><p class="rw-full">Oklahoma Legal and Ethical Responsibilities Exam</p><p class="rw-desc">Review Oklahoma counseling law and ethics with a practice exam, statute flashcards, and arcade drills.</p><ul class="rw-feats"><li>Practice exam</li><li>Statute flashcards</li><li>Red Dirt Arcade</li></ul><a class="rw-go" href="olere.html">Enter OLERE hub <span aria-hidden="true">↗</span></a></div>
+    <div class="rw-detail" data-i="2" hidden><div class="rw-kicker">Texas licensure exam</div><h2>Texas LPC</h2><p class="rw-full">Texas LPC Jurisprudence Exam</p><p class="rw-desc">Practice applying the Texas LPC Act and Council rules with a mock exam, flashcards, and sorting drills.</p><ul class="rw-feats"><li>Practice exam</li><li>LPC Act &amp; BHEC flashcards</li><li>Lone Star Arcade</li></ul><a class="rw-go" href="texas.html">Enter Texas hub <span aria-hidden="true">↗</span></a></div>
+    <div class="rw-detail soon" data-i="3" hidden><div class="rw-kicker">NBCC certification</div><h2>NCMHCE</h2><p class="rw-full">National Clinical Mental Health Counseling Examination</p><p class="rw-desc">A dedicated study hub for the clinical case-based counseling exam is planned but not yet available.</p><span class="rw-soon-badge">Coming soon</span></div>
+    <div class="rw-detail soon" data-i="4" hidden><div class="rw-kicker">ASPPB licensure exam</div><h2>EPPP</h2><p class="rw-full">Examination for Professional Practice in Psychology</p><p class="rw-desc">Study materials for the psychology licensure exam are planned but not yet available.</p><span class="rw-soon-badge">Coming soon</span></div>
+    <div class="rw-detail soon" data-i="5" hidden><div class="rw-kicker">ASWB licensure exam</div><h2>ASWB Clinical</h2><p class="rw-full">Clinical social work licensure</p><p class="rw-desc">Study materials for the clinical social work exam are planned but not yet available.</p><span class="rw-soon-badge">Coming soon</span></div>
+  </div>
   <p class="rw-sr" id="wheel-status" aria-live="polite"></p>
   <noscript><p class="rw-fallback"><a href="olere.html">Enter OLERE hub</a><a href="texas.html">Enter Texas hub</a></p></noscript>
 </section>
-<section class="rw-sec" aria-labelledby="states-heading"><div class="rw-panel"><div class="rw-panel-top"><div class="rw-panel-title"><span class="rw-panel-icon" style="background-image:url('assets/homepage/psychology.svg')" aria-hidden="true"></span><div><h2 id="states-heading">Find your <span>state</span></h2><p class="rw-panel-sub">Search all 50 states and D.C. Oklahoma and Texas are live now.</p></div></div><input type="search" id="state-search" class="rw-search" placeholder="Search a state or exam (e.g., Texas, OLERE)…" aria-label="Search U.S. states and exams"></div><div class="rw-states" id="us-states-grid" aria-live="polite"></div><button type="button" class="rw-more" id="btn-toggle-states" aria-expanded="false" aria-controls="us-states-grid">Show all states <span aria-hidden="true" class="rw-chev">▾</span></button></div></section>
+<section class="rw-sec" aria-labelledby="states-heading"><div class="rw-panel"><div class="rw-panel-top"><div class="rw-panel-title"><span class="rw-panel-icon" style="background-image:url('assets/homepage/psychology.svg')" aria-hidden="true"></span><div><h2 id="states-heading">Find your <span>state</span></h2><p class="rw-panel-sub">Search 50 states and D.C. Oklahoma and Texas study guides are available now.</p></div></div><input type="search" id="state-search" class="rw-search" placeholder="Search a state or exam (e.g., Texas, OLERE)…" aria-label="Search U.S. states and exams"></div><div class="rw-states" id="us-states-grid" aria-live="polite"></div><button type="button" class="rw-more" id="btn-toggle-states" aria-expanded="false" aria-controls="us-states-grid">Show all states <span aria-hidden="true" class="rw-chev">▾</span></button></div></section>
 <section class="rw-sec" aria-label="International exams"><details class="rw-intl" id="intl-exams"><summary><span class="rw-intl-title"><span aria-hidden="true">🌍</span> International exams</span><span class="rw-intl-right"><span class="rw-tag">Coming soon</span><span class="rw-chev" aria-hidden="true">▾</span></span></summary><div class="rw-intl-body" id="intl-container"></div></details></section>
 </div>
 <div class="bottom-return"><a href="index.html">← RETURN TO HOME</a></div>
@@ -164,6 +219,7 @@
     const stage=$('exam-wheel'), section=stage.parentElement;
     const items=[...stage.querySelectorAll('.rw-item')];
     const labels=items.map(item=>item.querySelector('.rw-label'));
+    const beacon=stage.querySelector('.ps-beacon');
     const spokes=[...stage.querySelectorAll('.rw-spoke')];
     const panels=[...$('wheel-info').querySelectorAll('.rw-detail')];
     const prev=$('wheel-prev'),next=$('wheel-next'),count=$('wheel-count'),status=$('wheel-status');
@@ -172,7 +228,7 @@
     const mobile=window.matchMedia('(max-width: 640px)');
     const clamp=(p,min,max)=>Math.max(min,Math.min(max,p));
     const last=items.length-1, angleStep=2*Math.PI/items.length;
-    let index=0,pos=0,raf=0,rx=0,ry=0,D=0,slotPx=100;
+    let index=0,pos=0,raf=0,rx=0,ry=0,D=0,slotPx=100,bank=0;
     let gesture=null,ignoreClickUntil=0;
     let wheelAt=-Infinity,wheelTotal=0,wheelUsed=false;
     const dots=items.map((item,i)=>{
@@ -183,12 +239,16 @@
       b.addEventListener('click',()=>select(i));$('wheel-dots').appendChild(b);return b;
     });
     function draw(){
+      const lightAngle=-pos*angleStep+Math.PI*.36;
+      beacon.style.transform=`translate3d(${(rx*Math.sin(lightAngle)).toFixed(2)}px,${(ry*Math.cos(lightAngle)).toFixed(2)}px,0)`;
       items.forEach((item,i)=>{
         const a=(i-pos)*angleStep, near=(Math.cos(a)+1)/2;
         const x=rx*Math.sin(a),y=ry*Math.cos(a),s=.5+.5*near;
         item.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) scale(${s.toFixed(4)})`;
         item.style.zIndex=String(10+Math.round(near*40));
-        item.style.opacity=(.72+.28*near).toFixed(3);
+        item.style.opacity=(.64+.36*near).toFixed(3);
+        // Turn only the artwork during rotation. The card and its label stay readable.
+        item.style.setProperty('--art-spin',(bank*(.45+.55*near)+bank*.18*Math.sin(a)).toFixed(2)+'deg');
         // Keep the labels upright; leave the selected exam name to the details panel.
         labels[i].style.setProperty('--ls',(1/s).toFixed(3));
         labels[i].classList.toggle('above',Math.cos(a)<-.2);
@@ -200,7 +260,7 @@
       const small=mobile.matches, width=stage.clientWidth, css=getComputedStyle(section);
       D=parseFloat(css.getPropertyValue('--D'));ry=parseFloat(css.getPropertyValue('--ry'));
       // Leave space for the orb edges at the narrowest supported screen width.
-      rx=Math.min(small?177:width>1056?400:298,Math.max(70,(width/2-D*.48-(small?13:21))));
+      rx=Math.min(small?181:260,Math.max(68,width/2-D*.48-(small?11:17)));
       stage.style.setProperty('--rx',rx+'px');
       slotPx=clamp(rx*angleStep,small?86:145,small?155:275);
       draw();
@@ -224,11 +284,15 @@
       stop();
       const from=pos, target=clamp(i,0,last), delta=target-from;
       if(index!==target){index=target;sync();}
-      if(reduced.matches||Math.abs(delta)<.003){pos=target;draw();return;}
-      const start=performance.now(),duration=Math.min(425,235+Math.abs(delta)*47);
+      const startBank=bank;
+      if(reduced.matches||Math.abs(delta)<.003){pos=target;bank=0;draw();return;}
+      const start=performance.now(),duration=Math.min(790,440+Math.abs(delta)*85);
       function frame(now){
         const t=clamp((now-start)/duration,0,1);
-        pos=from+delta*(1-Math.pow(1-t,3));draw();
+        const ease=t*t*(3-2*t);
+        pos=from+delta*ease;
+        bank=t===1?0:startBank*(1-ease)-Math.sign(delta)*44*Math.sin(Math.PI*t);
+        draw();
         raf=t<1?requestAnimationFrame(frame):0;
       }
       raf=requestAnimationFrame(frame);
@@ -261,7 +325,7 @@
         try{stage.setPointerCapture(e.pointerId);}catch(_){}
       }
       g.dx=dx;
-      if(!reduced.matches){pos=clamp(g.from+clamp(-dx/slotPx,-1,1),0,last);draw();}
+      if(!reduced.matches){const progress=clamp(-dx/slotPx,-1,1);pos=clamp(g.from+progress,0,last);bank=-progress*23;draw();}
       if(e.cancelable)e.preventDefault();
     });
     function end(e,cancelled){
@@ -293,7 +357,7 @@
     measure();sync();stage.classList.add('is-ready');
     if('ResizeObserver' in window)new ResizeObserver(measure).observe(stage);
     else window.addEventListener('resize',measure);
-    reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();pos=index;draw();}});
+    reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();pos=index;bank=0;draw();}});
   })();
 
   const menu=$('site-menu'),menuButton=document.querySelector('.menu-button');
