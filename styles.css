@@ -894,6 +894,11 @@ a:focus-visible,button:focus-visible {
     min-height: clamp(380px, 32vw, 460px);
   }
 
+  .hero-art {
+    object-fit: contain;
+    object-position: right center;
+  }
+
   .hero-copy {
     padding-top: clamp(28px, 2.6vw, 40px);
     padding-bottom: clamp(24px, 2.2vw, 34px);
