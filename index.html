@@ -16,9 +16,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#020204">
     <!-- SEO: concise page title and description for search-result snippets. -->
-    <title>Cybersecurity &amp; Psychology Study Guides | Jesse's Study Guides</title>
+    <title>Counseling Licensure &amp; Cybersecurity Exam Prep | Jesse's Study Guides</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="description" content="Independent study guides, practice resources, and learning games for cybersecurity certifications and psychology counseling licensure exams.">
+    <meta name="description" content="Independent exam prep for counseling licensure and cybersecurity certifications. Explore NCE practice and study guides for CISSP, CISM, Security+, and CEH.">
     <meta name="author" content="Jesse Johnson">
     <meta name="copyright" content="Copyright © 2026 Jesse Johnson. All rights reserved.">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -89,7 +89,7 @@
 .legal-footer .privacy-link,.legal-footer button{display:inline-flex;align-items:center;min-height:24px;padding:3px 2px;margin:-3px 0}
 </style>
 </head>
-  <body>
+  <body class="home-index">
     <!-- PAGE SHELL: constrains the homepage width and contains the primary content. -->
     <main class="site">
       <!-- SITE HEADER: brand link and button that opens the off-canvas navigation. -->
@@ -129,8 +129,9 @@
             </span>
             <span>with practice.</span>
           </h1>
-          <p>I made these study materials for myself, but wanted to share them. If you found them helpful, feel free to support the site.</p>
-          <a class="start" data-analytics-event="support_click" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">
+          <p class="home-desktop home-intro" hidden>Independent study guides and practice tools for counseling licensure and cybersecurity certification exams.</p>
+          <p class="home-mobile-only">I made these study materials for myself, but wanted to share them. If you found them helpful, feel free to support the site.</p>
+          <a class="start home-mobile-only" data-analytics-event="support_click" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">
             <span class="coffee-icon" aria-hidden="true">☕</span>
             <span>Buy Me a Coffee</span>
             <b aria-hidden="true">›</b>
@@ -147,9 +148,23 @@
         <div class="cards">
           <a class="card cyber" href="cybersecurity.html" aria-label="Open cybersecurity study guides" data-analytics-event="study_path_click" data-study-path="cybersecurity">
             <img src="assets/file_00000000832881f5a397d04a7903375f.webp" alt="Cybersecurity professional working at a multi-monitor workstation with network security tools and terminal windows in a neon-green operations room." loading="lazy" width="810" height="500" decoding="async">
+            <div class="home-desktop home-card-content" hidden>
+              <div>
+                <h3>Cybersecurity</h3>
+                <p>Study for CISSP, CISM, Security+, and CEH.</p>
+              </div>
+              <span class="home-card-arrow" aria-hidden="true">→</span>
+            </div>
           </a>
           <a class="card psych" href="psychology.html" aria-label="Open psychology and counseling study guides" data-analytics-event="study_path_click" data-study-path="psychology">
             <img src="assets/file_0000000071ac81f5aa53ff3e689a7f73.webp" alt="Counselor offering a tissue to a seated client in a purple-lit counseling room." loading="lazy" width="810" height="500" decoding="async">
+            <div class="home-desktop home-card-content" hidden>
+              <div>
+                <h3>Psychology</h3>
+                <p>Explore NCE practice and Oklahoma and Texas counseling licensure resources.</p>
+              </div>
+              <span class="home-card-arrow" aria-hidden="true">→</span>
+            </div>
           </a>
         </div>
         <!-- MISSION BANNER: encouragement copy with a lower-priority CSS background image. -->
@@ -159,6 +174,13 @@
             <p>You do not have to walk into an exam feeling fearless. Every question you practice builds knowledge, confidence, and momentum toward the credential you are working for.</p>
             <em>One question at a time. One step closer to your next achievement.</em>
           </div>
+        </section>
+        <section class="home-desktop home-founder" aria-labelledby="home-founder-title" hidden>
+          <div>
+            <h2 id="home-founder-title">A note from Jesse</h2>
+            <p>I started making these guides for my own exam prep and shared them so others could use them too. They’re independent study materials, not official exam content. If they’ve helped you, you’re welcome to support the site.</p>
+          </div>
+          <a class="home-support" data-analytics-event="support_click" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee <span aria-hidden="true">↗</span></a>
         </section>
       </section>
       <div class="bottom-line" aria-hidden="true">
@@ -173,95 +195,54 @@
         </div>
       </footer>
       <!-- LEGAL DIALOG: copyright, terms of use, and disclaimers. -->
-      <div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title">
-        <div class="modal-box">
-          <div class="modal-top">
-            <div class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</div>
-            <button class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button>
-          </div>
-          <div class="modal-body">
-            <p>
-              <strong>© 2026 Jesse Johnson. All rights reserved.</strong>
-            </p>
-            <p>These terms apply to your access to and use of Jesse's Study Guides. By using the site, you agree to use its materials lawfully and in accordance with these terms. If you do not agree, do not use or copy the materials.</p>
-            <h4>1. Ownership and intellectual property</h4>
-            <p>Unless otherwise identified, the original text, explanations, study guides, original practice questions, scenario writing, game concepts and code, page layouts, graphics, visual arrangements, and other original contributions created for Jesse's Study Guides are owned by Jesse Johnson or used with permission. Copyright protects eligible original expression, including written and artistic content and original selection or arrangement. It does not give ownership of underlying facts, general ideas, methods, systems, common terminology, or material belonging to someone else.</p>
-            <p>Third-party content, names, logos, trademarks, certification marks, and other protected material remain the property of their respective owners. Nothing on this site transfers ownership of those materials to Jesse Johnson.</p>
-            <h4>2. Permitted personal use</h4>
-            <p>You may access the site and use its materials for your own personal, non-commercial learning and exam preparation. This limited permission is non-exclusive, non-transferable, and may be withdrawn for misuse. It does not grant permission to publish, sell, license, distribute, publicly display, or create a competing collection from the site's protected materials.</p>
-            <h4>3. Uses requiring written permission</h4>
-            <p>Unless permitted by law or expressly authorized in writing, you may not copy, reproduce, republish, upload, transmit, sell, rent, sublicense, distribute, publicly display, or commercially exploit substantial portions of the site's original materials. You may not remove copyright or attribution notices, present the materials as your own, mirror or republish the site or its content, package the materials into another product or course, or make a derivative collection for distribution. You may not systematically scrape, harvest, or bulk-download content to build or populate another website, database, dataset, product, or service. This section does not restrict rights that cannot legally be restricted, including applicable fair use and other statutory exceptions.</p>
-            <p>Viewing a page, using a practice question, or being able to save an image through a browser does not grant a broader reproduction or redistribution license. For written permission, identify the material and intended use and contact <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
-            <h4>4. Certification names, trademarks, and vendor independence</h4>
-            <p>Jesse's Study Guides is an independent educational resource. It is not affiliated with, authorized by, endorsed by, or sponsored by the organizations below. Their names and marks are used only to identify the exams, certifications, or subject areas discussed. All third-party marks and associated goodwill belong to their respective owners.</p>
-            <ul>
-              <li>
-                <strong>CISSP</strong> — ISC2</li>
-              <li>
-                <strong>CISM</strong> — ISACA</li>
-              <li>
-                <strong>Security+</strong> — CompTIA</li>
-              <li>
-                <strong>CEH</strong> — EC-Council</li>
-              <li>
-                <strong>NCE</strong> — National Board for Certified Counselors (NBCC)</li>
-            </ul>
-            <p>Other certification, examination, licensing, organization, and product names may also be trademarks or registered trademarks of their respective owners. Use of a name does not imply a relationship with its owner. Unless a specific item is clearly identified otherwise, the site's practice questions and explanations are independently prepared study materials, not official examination questions, official study materials, or representations of actual exam content. Do not assume that completing this site's materials guarantees a passing score, certification, licensure, or eligibility.</p>
-            <h4>5. Educational purpose; no professional advice</h4>
-            <p>Materials are provided for general educational and informational purposes. They are not legal, medical, mental-health, clinical, financial, cybersecurity incident-response, or other professional advice, and do not create a counselor-client, therapist-client, attorney-client, or other professional relationship. Do not use a study guide or game as a substitute for professional judgment, official requirements, applicable laws, ethical standards, or advice from a qualified professional. Counseling and licensure information may vary by jurisdiction and change over time; verify requirements with the appropriate licensing authority.</p>
-            <h4>6. Accuracy and changes</h4>
-            <p>Reasonable efforts may be made to improve the materials, but exams, standards, laws, ethical codes, and licensing rules can change. Content may contain errors, omissions, outdated information, or technical issues. The site may be revised, suspended, or discontinued at any time. You are responsible for checking current requirements and authoritative sources before relying on information.</p>
-            <h4>7. No warranties; limitation of liability</h4>
-            <p>To the extent permitted by applicable law, the site and its materials are provided “as is” and “as available,” without warranties of any kind, express or implied, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose, availability, or non-infringement. To the extent permitted by law, Jesse Johnson is not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, revenue, opportunity, certification, licensure, or business arising from use of, inability to use, or reliance on the site. Nothing in these terms excludes or limits liability where doing so would be unlawful.</p>
-            <h4>8. External websites and services</h4>
-            <p>The site may link to third-party websites or services. Those destinations are independently operated and governed by their own terms and privacy practices. A link is provided for convenience and does not constitute endorsement. Jesse Johnson does not control and is not responsible for third-party content, availability, or practices.</p>
-            <h4>9. Copyright concerns and contact</h4>
-            <p>If you believe material on this site infringes your copyright or other rights, contact <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a> with the page address, a description of the material, an explanation of your rights, and your contact information so the concern can be reviewed. For permissions, corrections, or questions about these terms, use the same email address.</p>
-            <h4>10. AI-assisted material</h4>
-            <p>Some visual or written elements may have been created with the assistance of generative AI tools. Copyright protection depends on the human-authored contributions and applicable law. No claim is made that purely AI-generated material is exclusively copyrightable. Any rights in third-party or AI-generated elements remain subject to the rights and terms applicable to those elements.</p>
-            <p>
-              <em>These terms are intended to explain the site's ownership claims and permitted uses; they do not create rights beyond those provided by applicable law.</em>
-            </p>
-          </div>
-        </div>
-      </div>
+      <div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</div><button class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button></div><div class="modal-body">
+<p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p>
+      <p>These terms apply to your access to and use of Jesse's Study Guides. By using the site, you agree to use its materials lawfully and in accordance with these terms. If you do not agree, do not use or copy the materials.</p>
+      <h4>1. Ownership and intellectual property</h4>
+      <p>Unless otherwise identified, the original text, explanations, study guides, original practice questions, scenario writing, game concepts and code, page layouts, graphics, visual arrangements, and other original contributions created for Jesse's Study Guides are owned by Jesse Johnson or used with permission. Copyright protects eligible original expression, including written and artistic content and original selection or arrangement. It does not give ownership of underlying facts, general ideas, methods, systems, common terminology, or material belonging to someone else.</p>
+      <p>Third-party content, names, logos, trademarks, certification marks, and other protected material remain the property of their respective owners. Nothing on this site transfers ownership of those materials to Jesse Johnson.</p>
+      <h4>2. Permitted personal use</h4>
+      <p>You may access the site and use its materials for your own personal, non-commercial learning and exam preparation. This limited permission is non-exclusive, non-transferable, and may be withdrawn for misuse. It does not grant permission to publish, sell, license, distribute, publicly display, or create a competing collection from the site's protected materials.</p>
+      <h4>3. Uses requiring written permission</h4>
+      <p>Unless permitted by law or expressly authorized in writing, you may not copy, reproduce, republish, upload, transmit, sell, license, distribute, publicly display, or commercially exploit substantial portions of the site's original materials. You may not remove copyright or attribution notices, present the materials as your own, mirror or republish the site or its content, package the materials into another product or course, or make a derivative collection for distribution. You may not systematically scrape, harvest, or bulk-download content to build or populate another website, database, dataset, product, or service. This section does not restrict rights that cannot legally be restricted, including applicable fair use and other statutory exceptions.</p>
+      <p>Viewing a page, using a practice question, or being able to save an image through a browser does not grant a broader reproduction or redistribution license. For written permission, identify the material and intended use and contact <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
+      <h4>4. Certification names, trademarks, and vendor independence</h4>
+      <p>Jesse's Study Guides is an independent educational resource. It is not affiliated with, authorized by, endorsed by, or sponsored by the organizations below. Their names and marks are used only to identify the exams, certifications, or subject areas discussed. All third-party marks and associated goodwill belong to their respective owners.</p>
+      <ul><li><strong>CISSP</strong> — ISC2</li><li><strong>CISM</strong> — ISACA</li><li><strong>Security+</strong> — CompTIA</li><li><strong>CEH</strong> — EC-Council</li><li><strong>NCE</strong> — National Board for Certified Counselors (NBCC)</li></ul>
+      <p>Other certification, examination, licensing, organization, and product names may also be trademarks or registered trademarks of their respective owners. Use of a name does not imply a relationship with its owner. Unless a specific item is clearly identified otherwise, the site's practice questions and explanations are independently prepared study materials, not official examination questions, official study materials, or representations of actual exam content. Do not assume that completing this site's materials guarantees a passing score, certification, licensure, or eligibility.</p>
+      <h4>5. Educational purpose; no professional advice</h4>
+      <p>Materials are provided for general educational and informational purposes. They are not legal, medical, mental-health, clinical, financial, cybersecurity incident-response, or other professional advice, and do not create a counselor-client, therapist-client, attorney-client, or other professional relationship. Do not use a study guide or game as a substitute for professional judgment, official requirements, applicable laws, ethical standards, or advice from a qualified professional. Counseling and licensure information may vary by jurisdiction and change over time; verify requirements with the appropriate licensing authority.</p>
+      <h4>6. Accuracy and changes</h4>
+      <p>Reasonable efforts may be made to improve the materials, but exams, standards, laws, ethical codes, and licensing rules can change. Content may contain errors, omissions, outdated information, or technical issues. The site may be revised, suspended, or discontinued at any time. You are responsible for checking current requirements and authoritative sources before relying on information.</p>
+      <h4>7. No warranties; limitation of liability</h4>
+      <p>To the extent permitted by applicable law, the site and its materials are provided “as is” and “as available,” without warranties of any kind, express or implied, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose, availability, or non-infringement. To the extent permitted by applicable law, Jesse Johnson is not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, revenue, opportunity, certification, licensure, or business arising from use of, inability to use, or reliance on the site. Nothing in these terms excludes or limits liability where doing so would be unlawful.</p>
+      <h4>8. External websites and services</h4>
+      <p>The site may link to third-party websites or services. Those destinations are independently operated and governed by their own terms and privacy practices. A link is provided for convenience and does not constitute endorsement. Jesse Johnson does not control and is not responsible for third-party content, availability, or practices.</p>
+      <h4>9. Copyright concerns and contact</h4>
+      <p>If you believe material on this site infringes your copyright or other rights, contact <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a> with the page address, a description of the material, an explanation of your rights, and your contact information so the concern can be reviewed. For permissions, corrections, or questions about these terms, use the same email address.</p>
+      <h4>10. AI-assisted material</h4>
+      <p>Some visual or written elements may have been created with the assistance of generative AI tools. Copyright protection depends on the human-authored contributions and applicable law. No claim is made that purely AI-generated material is exclusively copyrightable. Any rights in third-party or AI-generated elements remain subject to the rights and terms applicable to those elements.</p>
+      <p><em>These terms are intended to explain the site's ownership claims and permitted uses; they do not create rights beyond those provided by applicable law.</em></p>
+</div></div></div>
       <!-- ABOUT DIALOG: developer biography and external profile links. -->
-      <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
-        <div class="modal-box">
-          <div class="modal-top">
-            <div class="modal-title" id="about-title">About Me</div>
-            <button class="modal-close" id="about-close-btn" aria-label="Close">✕</button>
-          </div>
-          <div class="modal-body">
-            <p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army Combat Veteran of Operation Iraqi Freedom (2008 to 2009) with 19 years of professional experience in technology. I have served and currently work for the U.S. Department of War and hold the CompTIA Security+ certification.</p>
-            <p>As a lifelong learner, I am an alumnus of <a href="https://www.snu.edu/" target="_blank" rel="noopener noreferrer">Southern Nazarene University</a> (Class of 2020, Master's in Business) and <a href="https://www.macu.edu/" target="_blank" rel="noopener noreferrer">Mid-America Christian University</a> (Class of 2027, Master's in Clinical Mental Health Counseling, CMHC). I built this platform to keep my study materials structured and accessible, and I hope it helps you reach your goals as well.</p>
-          </div>
-        </div>
-      </div>
+      <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="about-title">About Me</div><button class="modal-close" id="about-close-btn" aria-label="Close">✕</button></div><div class="modal-body">
+<p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army Combat Veteran of Operation Iraqi Freedom (2008 to 2009) with 19 years of professional experience in technology. I have served and currently work for the U.S. Department of War and hold the CompTIA Security+ certification.</p>
+<p>As a lifelong learner, I am an alumnus of <a href="https://www.snu.edu/" target="_blank" rel="noopener noreferrer">Southern Nazarene University</a> (Class of 2020, Master's in Business) and <a href="https://www.macu.edu/" target="_blank" rel="noopener noreferrer">Mid-America Christian University</a> (Class of 2027, Master's in Clinical Mental Health Counseling, CMHC). I built this platform to keep my study materials structured and accessible, and I hope it helps you reach your goals as well.</p>
+</div></div></div>
       <!-- PRIVACY DIALOG: describes data handling and third-party destinations. -->
-      <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
-        <div class="modal-box">
-          <div class="modal-top">
-            <div class="modal-title" id="privacy-title">Privacy Policy</div>
-            <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
-          </div>
-          <div class="modal-body">
-            <p>
-              <strong>Effective date: November 29, 2026</strong>
-            </p>
-            <h4>What this site collects</h4>
-            <p>The site does not require an account and has no visitor registration or payment form. If you email the site owner, your email provider processes the message and the details you choose to share.</p>
-            <h4>Third-party resources</h4>
-            <p>Your browser communicates with the website hosting provider when loading this page. External links and embedded resources, if added, may be subject to the privacy practices of their respective providers.</p>
-            <h4>Cookies, analytics, and third parties</h4>
-            <p>The homepage code currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
-            <h4>Children and sensitive information</h4>
-            <p>This is general educational content, not a service designed to collect children's personal information. Please do not send sensitive personal information by ordinary email.</p>
-            <h4>Questions or updates</h4>
-            <p>This notice may change if the site's features or service providers change. Privacy questions can be sent to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
-          </div>
-        </div>
-      </div>
+      <div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="modal-box"><div class="modal-top"><div class="modal-title" id="privacy-title">Privacy Policy</div><button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button></div><div class="modal-body">
+<p><strong>Effective date: November 29, 2026</strong></p>
+      <h4>What this site collects</h4>
+      <p>The site does not require an account and has no visitor registration or payment form. If you email the site owner, your email provider processes the message and the details you choose to share.</p>
+      <h4>Third-party resources</h4>
+      <p>Your browser communicates with the website hosting provider when loading this page. External links and embedded resources, if added, may be subject to the privacy practices of their respective providers.</p>
+      <h4>Cookies, analytics, and third parties</h4>
+      <p>The homepage code currently contains no analytics or advertising-tracking scripts and does not intentionally set its own cookies. External links, including Buy Me a Coffee, LinkedIn, and university websites, are governed by the destination providers' own privacy practices. Their handling of information is outside this site's control.</p>
+      <h4>Children and sensitive information</h4>
+      <p>This is general educational content, not a service designed to collect children's personal information. Please do not send sensitive personal information by ordinary email.</p>
+      <h4>Questions or updates</h4>
+      <p>This notice may change if the site's features or service providers change. Privacy questions can be sent to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
+</div></div></div>
     </main>
     <!-- OFF-CANVAS NAVIGATION: direct links to certification and licensure resources. -->
     <nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
