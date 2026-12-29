@@ -1,0 +1,21 @@
+/* Jesse's cybersecurity arcade — shared launcher only */
+.cyber-launcher{--cy:#75ff19;--cp:#c45bff;--cc:#31dfff;color:#fff}
+.cyber-launcher .launcher-modal-window{background:radial-gradient(circle at 90% 0%,#29133c,transparent 45%),#080b12;border:1px solid #75ff1966;box-shadow:0 0 60px #000,0 0 30px #75ff1920;width:min(1180px,96vw);max-width:1180px;max-height:94dvh;overflow:auto}
+.cyber-launcher .launcher-header{padding:clamp(18px,4vw,40px);border-bottom:1px solid #75ff1944;background:linear-gradient(110deg,#07120e,#160b24)}
+.cyber-launcher .launcher-header:before{content:"JESSE’S STUDY GUIDES  /  CYBERSECURITY ARCADE";display:block;color:#75ff19;font:700 10px Arial;letter-spacing:.2em;margin-bottom:12px}
+.cyber-launcher .launcher-header h1,.cyber-launcher .launcher-header h2{color:#fff;text-shadow:0 0 22px #75ff1944;letter-spacing:.02em}
+.cyber-launcher .game-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:24px}
+.cyber-launcher .game-selector-card{display:flex;flex-direction:column;gap:10px;padding:0 0 18px;text-align:left;overflow:hidden;background:#0a1019;border:1px solid #75ff1955;border-radius:14px;color:#fff;box-shadow:0 10px 24px #0007;min-width:0;transition:transform .2s,border-color .2s}
+.cyber-launcher .game-selector-card:hover{transform:translateY(-4px);border-color:#c45bff;box-shadow:0 0 24px #c45bff44}
+.cyber-launcher .game-card-top{height:150px;position:relative;display:flex;align-items:center;justify-content:center;margin:0 0 6px;background:radial-gradient(ellipse at center,#164b44,#10132b 60%,#090b12);border-bottom:1px solid #75ff1944;overflow:hidden}
+.cyber-launcher .game-card-top:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 96%,#75ff1920 96%),linear-gradient(90deg,transparent 96%,#75ff1920 96%);background-size:24px 24px;mask-image:radial-gradient(ellipse,#000,transparent 85%);pointer-events:none}
+.cyber-launcher .game-icon-badge{position:relative;width:110px;height:110px;display:grid;place-items:center;background:none;border:0;font-size:54px;filter:drop-shadow(0 0 15px #75ff1970)}
+.cyber-launcher .game-icon-badge img{width:100%;height:100%;object-fit:contain}
+.cyber-launcher .game-play-pill{position:absolute;right:10px;bottom:10px;color:#fff;background:#34104d;border:1px solid #c45bff;border-radius:20px;padding:5px 10px;font:700 11px Arial}
+.cyber-launcher .game-title,.cyber-launcher .game-desc{margin:0 16px;color:#fff}
+.cyber-launcher .game-title{font-size:clamp(17px,2vw,22px);line-height:1.2}
+.cyber-launcher .game-desc{color:#cbd5e1;font:16px/1.45 Arial,sans-serif}
+.cyber-launcher .game-selector-card:focus-visible{outline:3px solid #c45bff;outline-offset:3px}
+@media(max-width:760px){.cyber-launcher .game-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}.cyber-launcher .game-card-top{height:120px}.cyber-launcher .game-icon-badge{width:90px;height:90px;font-size:42px}.cyber-launcher .game-desc{font-size:14px}.cyber-launcher .game-title,.cyber-launcher .game-desc{margin:0 10px}}
+@media(max-width:430px){.cyber-launcher .game-choice-grid{grid-template-columns:1fr}.cyber-launcher .game-card-top{height:140px}}
+@media(prefers-reduced-motion:reduce){.cyber-launcher *{transition:none!important}}
