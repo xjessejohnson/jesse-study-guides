@@ -77,9 +77,9 @@
     .fb.bad { color: #fb7185; }
     .timer { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
   </style>
-</head>
+<link rel="stylesheet" href="assets/cyber-arcade.css"></head>
 <body>
-  <div class="launcher-modal-backdrop open" id="launcher">
+  <div class="launcher-modal-backdrop open cyber-launcher" id="launcher">
     <div class="launcher-modal-window">
       <div class="launcher-header">
         <div>
@@ -89,32 +89,32 @@
       </div>
       <div class="game-choice-grid">
           <button type="button" class="game-selector-card" onclick="launch('class')">
-            <div class="game-card-top"><div class="game-icon-badge">🛡️</div><span class="game-play-pill">Play →</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-secplus.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play →</span></div>
             <div class="game-title">Control Class</div>
             <div class="game-desc">Sort each control or attack into the right bucket.</div>
           </button>
           <button type="button" class="game-selector-card" onclick="launch('match')">
-            <div class="game-card-top"><div class="game-icon-badge">🃏</div><span class="game-play-pill">Play →</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-secplus.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play →</span></div>
             <div class="game-title">Term Match</div>
             <div class="game-desc">Pair Security+ terms with definitions.</div>
           </button>
           <button type="button" class="game-selector-card" onclick="launch('ladder')">
-            <div class="game-card-top"><div class="game-icon-badge">📶</div><span class="game-play-pill">Play →</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-secplus.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play →</span></div>
             <div class="game-title">Domain Ladder</div>
             <div class="game-desc">Climb ten security questions.</div>
           </button>
           <button type="button" class="game-selector-card" onclick="launch('blitz')">
-            <div class="game-card-top"><div class="game-icon-badge">⚡</div><span class="game-play-pill">Play →</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-secplus.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play →</span></div>
             <div class="game-title">Port Blaster</div>
             <div class="game-desc">45 seconds. Name the port or the attack.</div>
           </button>
           <button type="button" class="game-selector-card" onclick="launch('cia')">
-            <div class="game-card-top"><div class="game-icon-badge">🔐</div><span class="game-play-pill">Play →</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-secplus.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play →</span></div>
             <div class="game-title">CIA Triad</div>
             <div class="game-desc">Tag each event as confidentiality, integrity, or availability.</div>
           </button>
           <button type="button" class="game-selector-card" onclick="launch('phase')">
-            <div class="game-card-top"><div class="game-icon-badge">🚨</div><span class="game-play-pill">Play →</span></div>
+            <div class="game-card-top"><div class="game-icon-badge"><img src="assets/cert-secplus.webp" alt="" loading="lazy" decoding="async"></div><span class="game-play-pill">Play →</span></div>
             <div class="game-title">IR Phase</div>
             <div class="game-desc">Sort actions into the incident response phases.</div>
           </button>
