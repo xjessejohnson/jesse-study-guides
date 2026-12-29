@@ -17,145 +17,88 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--g:#75ff19;--p:#c45bff;--p2:#e4b3ff;--ink:#06030a;--panel:#110918;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif}
-*{box-sizing:border-box}html{min-width:320px;background:var(--ink);scroll-behavior:smooth}body{margin:0;min-width:320px;overflow-x:hidden;background:radial-gradient(ellipse at 12% 15%,rgba(196,91,255,.13),transparent 34rem),radial-gradient(ellipse at 88% 55%,rgba(128,45,210,.1),transparent 36rem),#06030a;color:#f7f4fa;font-family:var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}a:focus-visible,button:focus-visible{outline:3px solid #dfb3ff;outline-offset:4px}
-.site{max-width:1500px;min-height:100vh;margin:auto;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#06040b,#0c0714 58%,#06040b);box-shadow:0 0 90px #000}.site:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.2;background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(#000,transparent 85%)}
-.topbar{height:clamp(70px,7vw,94px);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,68px);gap:16px;position:relative;background:rgba(6,4,11,.92);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.3);backdrop-filter:blur(14px)}
-.brand{display:flex;align-items:center;gap:9px;min-width:0;height:100%;line-height:1}.version-tag{align-self:flex-end;margin:0 0 17px;padding:3px 6px;border:1px solid rgba(196,91,255,.52);border-radius:5px;color:var(--p2);background:rgba(196,91,255,.1);font-family:var(--display);font-size:9px;font-weight:800;line-height:1}.brand-wordmark{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.06em;line-height:.98;transition:filter .2s}.brand-wordmark span:first-child{color:var(--g);font-size:clamp(22px,3.3vw,36px);transition:color .2s,text-shadow .2s}.brand-wordmark span:last-child{color:#fff;font-size:clamp(18px,2.8vw,30px);white-space:nowrap;text-shadow:0 0 12px rgba(255,255,255,.15);transition:color .2s,text-shadow .2s}.brand:hover .brand-wordmark span:first-child,.brand:focus-visible .brand-wordmark span:first-child{color:var(--p);text-shadow:0 0 18px rgba(196,91,255,.7)}.brand:hover .brand-wordmark span:last-child,.brand:focus-visible .brand-wordmark span:last-child{color:#efd8ff;text-shadow:0 0 16px rgba(196,91,255,.4)}
-.header-actions{display:flex;align-items:center;gap:10px}.top-coffee{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid rgba(196,91,255,.8);border-radius:9px;background:linear-gradient(110deg,rgba(196,91,255,.18),rgba(12,7,18,.92));color:#fff;font-family:var(--display);font-size:9px;font-weight:800;white-space:nowrap;box-shadow:0 0 18px rgba(196,91,255,.15);transition:.2s}.top-coffee:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(196,91,255,.35)}.back-home{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid rgba(196,91,255,.55);border-radius:9px;background:rgba(196,91,255,.08);color:#f0d8ff;font-family:var(--display);font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}.back-home:hover{background:rgba(196,91,255,.18);box-shadow:0 0 18px rgba(196,91,255,.2)}.menu-button{width:48px;height:46px;flex:none;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:linear-gradient(145deg,#1c1529,#0a0812);box-shadow:0 6px 20px rgba(0,0,0,.3);display:grid;align-content:center;justify-items:center;gap:6px;cursor:pointer;transition:.2s}.menu-button:hover{border-color:var(--p);box-shadow:0 0 20px rgba(196,91,255,.25);transform:translateY(-1px)}.menu-button span{display:block;width:22px;height:2px;background:#fff;border-radius:5px}
-.intro{padding:clamp(34px,5vw,60px) clamp(20px,7vw,100px) clamp(26px,3.5vw,42px);text-align:center;border-bottom:1px solid rgba(196,91,255,.16)}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--p2);font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}.eyebrow:before,.eyebrow:after{content:"";width:28px;height:1px;background:var(--p);box-shadow:0 0 8px var(--p)}.intro h1{margin:13px 0 10px;color:#fff;font-family:var(--display);font-style:italic;font-size:clamp(30px,4.6vw,54px);font-weight:900;letter-spacing:-.055em;line-height:1.08;text-shadow:0 0 22px rgba(196,91,255,.25)}.intro h1 span{color:var(--p);text-shadow:0 0 20px rgba(196,91,255,.5)}.intro p{max-width:740px;margin:0 auto 20px;color:#d2cad8;font-size:clamp(16px,1.8vw,20px);line-height:1.5}
-.about-exam-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(196,91,255,.65);border-radius:9px;background:rgba(196,91,255,.1);color:#f3e0ff;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s}.about-exam-btn:hover{background:rgba(196,91,255,.22);box-shadow:0 0 20px rgba(196,91,255,.28);transform:translateY(-2px)}
-.hub-wrap{width:min(1160px,calc(100% - 44px));margin:0 auto;padding:clamp(28px,4vw,52px) 0 clamp(38px,5vw,60px)}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,28px)}
-.module-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(22px,2.6vw,30px);border:1px solid rgba(196,91,255,.26);border-radius:18px;background:linear-gradient(125deg,rgba(20,10,28,.92),rgba(9,5,14,.95));box-shadow:0 18px 44px rgba(0,0,0,.35);overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.module-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,rgba(196,91,255,.1),transparent 45%,rgba(196,91,255,.03))}.module-card:after{content:"";position:absolute;left:0;top:16%;bottom:16%;width:3px;background:var(--p);box-shadow:0 0 14px var(--p)}.module-card:hover{transform:translateY(-4px);border-color:rgba(196,91,255,.72);box-shadow:0 22px 50px rgba(0,0,0,.48),0 0 28px rgba(196,91,255,.18)}
-.module-body{position:relative;z-index:1}.module-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.module-card h2{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(20px,2.2vw,26px);font-weight:900;letter-spacing:-.04em;color:#fff}.module-badge{padding:4px 9px;border:1px solid rgba(196,91,255,.6);border-radius:6px;background:rgba(196,91,255,.14);color:var(--p2);font-family:var(--display);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}.module-badge.new{border-color:rgba(117,255,25,.65);background:rgba(117,255,25,.12);color:#c3ff99}.module-card p{margin:0;color:#d2cad8;font-size:clamp(16px,1.5vw,18px);font-weight:500;line-height:1.55}
-.module-cta{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;align-self:flex-start;padding:12px 18px;border:1px solid rgba(196,91,255,.78);border-radius:9px;background:linear-gradient(110deg,rgba(196,91,255,.22),rgba(196,91,255,.06));color:#f8ebff;font-family:var(--display);font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;transition:.2s}.module-cta:hover{background:rgba(196,91,255,.3);box-shadow:0 0 22px rgba(196,91,255,.32);transform:translateY(-2px)}
-.domain-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.domain-pill{padding:6px 10px;border-radius:7px;border:1px solid rgba(196,91,255,.35);background:rgba(196,91,255,.08);color:#e7dcf0;font-size:13px;font-weight:600}.domain-pill span{color:var(--p2);font-family:var(--display);font-size:11px;font-weight:800;margin-left:5px}
-.bottom-return{text-align:center;padding:0 20px 44px}.bottom-return a{display:inline-flex;align-items:center;gap:9px;padding:13px 19px;border:1px solid rgba(196,91,255,.52);border-radius:9px;color:#f0d8ff;font-family:var(--display);font-size:11px;font-weight:800;letter-spacing:.04em;background:rgba(196,91,255,.07);transition:.2s}.bottom-return a:hover{background:rgba(196,91,255,.18);box-shadow:0 0 18px rgba(196,91,255,.22);transform:translateY(-2px)}
-.legal-footer{padding:12px 20px 28px;color:#bfc5d0;text-align:center;font-size:14px;line-height:1.45}.legal-footer p{max-width:1000px;margin:8px auto}.legal-footer p:first-child{color:#f1f3f7;font-weight:700}.footer-links{margin-top:12px}.privacy-link{border:0;background:none;color:#d8dce5;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;font-weight:inherit}.privacy-link:hover{color:var(--p)}
-.modal-backdrop{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px)}.modal-backdrop.open{display:flex}.modal-box{width:min(680px,100%);max-height:min(82vh,760px);overflow:hidden;border:1px solid rgba(196,91,255,.45);border-radius:16px;background:#0e0b16;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 30px rgba(196,91,255,.14)}.modal-top{display:flex;align-items:center;justify-content:space-between;padding:17px 20px;border-bottom:1px solid rgba(255,255,255,.12)}.modal-title{font-family:var(--display);font-size:18px;font-weight:800}.modal-close{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:#1b1526;color:#fff;font-size:20px;cursor:pointer}.modal-body{padding:18px 22px;overflow:auto;max-height:calc(min(82vh,760px) - 72px);color:#d7dce5;font-size:15px;line-height:1.5}.modal-body h4{color:#fff;margin:16px 0 5px}.modal-body p{margin:7px 0}.modal-body ul{margin:7px 0 12px;padding-left:22px}.modal-body li{margin:4px 0}.modal-body a{color:var(--p2);text-decoration:underline;text-decoration-color:rgba(196,91,255,.6);text-underline-offset:3px}.modal-body a:hover{color:#f2d9ff;text-shadow:0 0 10px rgba(196,91,255,.35)}
-.menu-panel{position:fixed;z-index:900;top:0;right:0;width:min(360px,88vw);height:100dvh;overflow:auto;padding:22px;background:rgba(10,7,16,.98);border-left:1px solid rgba(196,91,255,.38);box-shadow:-20px 0 60px rgba(0,0,0,.55);transform:translateX(105%);transition:transform .28s ease;visibility:hidden}.menu-panel.open{transform:translateX(0);visibility:visible}.menu-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;font-family:var(--display);font-size:20px}.menu-head button{width:36px;height:36px;border:1px solid rgba(255,255,255,.2);border-radius:8px;background:#1b1526;color:#fff;font-size:22px;cursor:pointer}.menu-group{display:grid;gap:8px;margin:0 0 22px}.menu-group h3{margin:0 0 4px;color:var(--p);font-family:var(--display);font-size:13px;letter-spacing:.08em;text-transform:uppercase}.menu-group a,.menu-action{padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035);font-size:17px;color:#eef2f8;display:block;width:100%;text-align:left;transition:.2s}.menu-group a:hover,.menu-action:hover{border-color:rgba(196,91,255,.55);background:rgba(196,91,255,.1)}.menu-action{font:inherit;cursor:pointer}
-@media(max-width:760px){.hub-wrap{width:calc(100% - 28px)}.module-grid{grid-template-columns:1fr;gap:16px}}
-@media(max-width:560px){.topbar{height:70px;padding:0 14px}.brand-wordmark span:first-child{font-size:21px}.brand-wordmark span:last-child{font-size:17px}.version-tag{margin-bottom:13px;font-size:8px}.header-actions{gap:6px}.top-coffee{padding:9px 8px;font-size:0}.top-coffee span{font-size:16px}.back-home{padding:9px 8px;font-size:8px}.menu-button{width:42px;height:42px}.intro{padding:28px 18px 24px}.intro h1{font-size:30px}.intro p{font-size:16px}.hub-wrap{width:calc(100% - 24px);padding:22px 0 34px}.module-card{padding:20px}.module-cta{width:100%}.legal-footer{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-
-/* Larger tap targets for footer links */
-.legal-footer .privacy-link,.legal-footer button{display:inline-flex;align-items:center;min-height:24px;padding:3px 2px;margin:-3px 0}
+:root{color-scheme:dark;--g:#75ff19;--p:#c45bff;--p2:#e4b3ff;--ink:#06030a;--panel:#110918;--line:rgba(196,91,255,.27);--muted:#d2cad8;--display:'Orbitron',sans-serif;--body:'Rajdhani',Arial,sans-serif;--reading:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html{background:var(--ink)}html.dialog-open{overflow:hidden}body{margin:0;background:#06030a;color:#f7f4fa;font-family:var(--body)}a{color:inherit;text-decoration:none}button{font:inherit}button,a,[tabindex]:not([tabindex="-1"]){-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #dfb3ff;outline-offset:3px}[hidden]{display:none!important}
+.site{max-width:1500px;min-height:100vh;margin:auto;background:radial-gradient(ellipse at 15% 18%,rgba(196,91,255,.12),transparent 36rem),linear-gradient(180deg,#06040b,#0c0714 60%,#06040b);box-shadow:0 0 90px #000}
+.topbar{min-height:clamp(70px,7vw,94px);display:flex;align-items:center;justify-content:space-between;padding:8px clamp(18px,5vw,68px);gap:16px;background:rgba(6,4,11,.92);border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{display:flex;align-items:flex-end;gap:9px;min-width:0;line-height:1}.version-tag{margin-bottom:2px;padding:3px 6px;border:1px solid rgba(196,91,255,.52);border-radius:5px;color:var(--p2);background:rgba(196,91,255,.1);font:800 9px/1 var(--display)}.brand-wordmark{display:flex;flex-direction:column;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.06em;line-height:.98}.brand-wordmark span:first-child{color:var(--g);font-size:clamp(22px,3.3vw,36px)}.brand-wordmark span:last-child{color:#fff;font-size:clamp(18px,2.8vw,30px);white-space:nowrap}.brand:hover .brand-wordmark span:first-child{color:var(--p)}
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}.top-coffee,.back-home{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid rgba(196,91,255,.55);border-radius:9px;background:rgba(196,91,255,.09);color:#f0d8ff;font:800 10px/1.2 var(--display);white-space:nowrap}.menu-button{width:48px;height:46px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:#1b1526;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}.menu-button span{width:20px;height:2px;background:#fff;border-radius:3px}
+.intro{padding:clamp(28px,4vw,52px) 20px clamp(25px,3vw,38px);text-align:center;border-bottom:1px solid rgba(196,91,255,.16)}.eyebrow{color:var(--p2);font:800 10px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase}.intro h1{margin:10px 0 12px;font:italic 900 clamp(28px,4.6vw,52px)/1.12 var(--display);letter-spacing:-.05em}.intro h1 span{color:var(--p)}.intro p{max-width:52ch;margin:0 auto 18px;color:var(--muted);font:400 clamp(15px,2vw,18px)/1.5 var(--reading)}
+.about-exam-btn,.module-cta,.bottom-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid rgba(196,91,255,.62);border-radius:9px;background:rgba(196,91,255,.13);color:#f8ebff;font:800 10px/1.35 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.module-cta:hover,.about-exam-btn:hover,.bottom-return a:hover,.top-coffee:hover,.back-home:hover,.menu-button:hover{border-color:var(--p2);background:rgba(196,91,255,.22)}
+.hub-wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:clamp(25px,4vw,47px) 0 clamp(24px,4vw,42px)}.hub-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 5px 10px}.hub-heading h2{margin:0;font:800 clamp(16px,2.5vw,21px)/1.25 var(--display)}.hub-controls{display:flex;align-items:center;gap:6px}.hub-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff;border:1px solid var(--line);border-radius:10px;background:#191020;cursor:pointer}.hub-arrow svg{width:17px;height:17px}.hub-arrow:hover:not([aria-disabled="true"]){background:#372047;border-color:var(--p2)}.hub-arrow[aria-disabled="true"]{opacity:.38;cursor:default}.hub-status{min-width:7ch;text-align:center;color:var(--muted);font:600 12px/1.2 var(--reading);font-variant-numeric:tabular-nums}
+.module-track{--gap:14px;--inset:5px;display:flex;gap:var(--gap);padding:5px var(--inset) 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--inset);scrollbar-width:thin;scrollbar-color:#8961a0 #1a1121}.module-track:focus-visible{outline-offset:0}
+.module-card{min-width:0;flex:0 0 calc((100% - var(--gap))/2);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(16px,2.5vw,26px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,#1b1026,#110918 70%);box-shadow:inset 3px 0 #8e41b7;transition:border-color .18s,background-color .18s}.module-card:focus-within{border-color:var(--p2)}
+.module-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.module-card h3{margin:0;font:italic 900 clamp(17px,2.5vw,24px)/1.25 var(--display);letter-spacing:-.035em}.module-badge{padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:#2d193c;color:var(--p2);font:700 10px/1.15 var(--display);white-space:nowrap}.module-badge.new{border-color:#567734;background:#212e18;color:#cbfba8}.module-card p{margin:0;color:var(--muted);font:400 15px/1.5 var(--reading);max-width:51ch}.module-cta{align-self:flex-start;text-align:center}.hub-hint{margin:8px 5px 0;color:var(--muted);font:400 13px/1.45 var(--reading)}.swipe-copy{display:none}
+.bottom-return{text-align:center;padding:0 16px 21px}.legal-footer{padding:12px 16px 25px;border-top:1px solid #241a2c;color:#bfc5d0;text-align:center;font-size:14px;line-height:1.45}.legal-footer p{max-width:1000px;margin:8px auto}.legal-footer p:first-child{color:#f1f3f7;font-weight:700}.footer-links{margin-top:8px}.privacy-link{min-height:24px;padding:3px 2px;border:0;background:none;color:#d8dce5;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}.privacy-link:hover{color:var(--p2)}
+.modal-backdrop,.menu-panel{padding:0;border:1px solid rgba(196,91,255,.45);border-radius:14px;background:#0e0b16;color:#f7f4fa;box-shadow:0 24px 80px rgba(0,0,0,.65)}dialog::backdrop{background:rgba(0,0,0,.77)}.modal-backdrop{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}.modal-top,.menu-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#15101f;border-bottom:1px solid rgba(255,255,255,.12)}.modal-title,.menu-head strong{margin:0;font:800 16px/1.35 var(--display)}.modal-close{flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:#1b1526;color:#fff;font-size:21px;cursor:pointer}.modal-body{padding:14px 17px 20px;color:#d7dce5;font-size:16px;line-height:1.5}.modal-body h3,.modal-body h4{color:#fff;margin:16px 0 5px}.modal-body p{margin:7px 0 12px}.modal-body ul{margin:7px 0 12px;padding-left:22px}.modal-body a{color:var(--p2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.exam-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exam-facts > div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.exam-facts h3{margin:0 0 6px;font-size:16px}.menu-panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(360px,90vw);max-width:none;height:100dvh;max-height:none;border-radius:0;overflow:auto}.menu-group{display:grid;gap:6px;margin:16px}.menu-group h3{margin:0 0 4px;color:var(--p2);font:800 13px/1.4 var(--display);text-transform:uppercase}.menu-group a,.menu-action{padding:9px 12px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035);color:#eef2f8;display:block;width:100%;text-align:left;font-size:17px}.menu-action{cursor:pointer}.menu-group a:hover,.menu-action:hover{background:#2b183b}
+@media(max-width:680px){.module-card{flex-basis:100%}.module-track{--gap:10px}.hub-wrap{width:calc(100% - 22px)}.swipe-copy{display:inline}.desktop-copy{display:none}.module-cta{align-self:stretch}.exam-facts{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{padding:8px 12px;gap:8px}.header-actions{gap:5px}.top-coffee{padding:7px 8px}.top-coffee .coffee-label{display:none}.top-coffee .coffee-icon{font-size:16px}.back-home{padding:7px;font-size:8px}.menu-button{width:44px;height:44px}.intro{padding-inline:16px}.hub-heading{gap:5px}.hub-controls{gap:4px}.version-tag{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main class="site">
 <header class="topbar">
-<a class="brand" href="index.html" aria-label="Jesse's Study Guides home"><span class="brand-wordmark" aria-label="Jesse’s Study Guides"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small></a>
-<div class="header-actions"><a class="top-coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">☕</span> BUY ME A COFFEE</a><a class="back-home" href="psychology.html">← PSYCHOLOGY</a><button class="menu-button" type="button" aria-label="Open navigation menu" aria-expanded="false" onclick="toggleMenu(true)"><span></span><span></span><span></span></button></div>
+  <a class="brand" href="index.html" aria-label="Jesse's Study Guides home"><span class="brand-wordmark"><span>Jesse’s</span><span>Study Guides</span></span><small class="version-tag">v2.0</small></a>
+  <div class="header-actions">
+    <a class="top-coffee" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee"><span class="coffee-icon" aria-hidden="true">☕</span><span class="coffee-label">BUY ME A COFFEE</span></a>
+    <a class="back-home" href="psychology.html">← PSYCHOLOGY</a>
+    <button class="menu-button" type="button" id="menu-open" aria-label="Open navigation menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
 </header>
-
 <section class="intro" aria-labelledby="nce-title">
-<div class="eyebrow">NBCC Examination</div>
-<h1 id="nce-title">NCE <span>Study Hub</span></h1>
-<p>Practice exams, exam logic drills, active-recall flashcards, and interactive games built to help you prepare for the National Counselor Examination.</p>
-<button type="button" class="about-exam-btn" id="open-exam-about-btn">ⓘ About This Exam</button>
+  <div class="eyebrow">NBCC Examination</div>
+  <h1 id="nce-title">NCE <span>Study Hub</span></h1>
+  <p>Prepare for the National Counselor Examination with practice exams, question-analysis drills, flashcards, and games.</p>
+  <button type="button" class="about-exam-btn" id="open-exam-about-btn" aria-haspopup="dialog">ⓘ About This Exam</button>
 </section>
-
-<section class="hub-wrap" aria-label="NCE study modules">
-<div class="module-grid">
-  <article class="module-card">
-    <div class="module-body">
-      <div class="module-head">
-        <h2>Exam Logic</h2>
-        <span class="module-badge new">New</span>
-      </div>
-      <p>Practice reading questions the way the real exam expects. Spot the key clue and learn how to eliminate the wrong answers.</p>
+<section class="hub-wrap" aria-labelledby="module-title">
+  <div class="hub-heading">
+    <h2 id="module-title">Study Tools</h2>
+    <div class="hub-controls" id="module-controls" role="group" aria-label="Study tool navigation" hidden>
+      <button class="hub-arrow" type="button" id="module-prev" aria-label="Previous study tool" aria-controls="study-tools" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="hub-status" id="module-status" role="status" aria-atomic="true">1–2 / 4</span>
+      <button class="hub-arrow" type="button" id="module-next" aria-label="Next study tool" aria-controls="study-tools" aria-disabled="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
-    <a href="nce-exam-logic.html" class="module-cta">Launch Exam Logic →</a>
-  </article>
-
-  <article class="module-card">
-    <div class="module-body">
-      <div class="module-head">
-        <h2>Mock Exam</h2>
-        <span class="module-badge">Active</span>
-      </div>
-      <p>Randomized 200-question NCE practice exam with a real 3h 45m timer, instant feedback mode, or full 6-domain NBCC score report.</p>
-    </div>
-    <a href="nce-exam.html" class="module-cta">Launch Mock Exam →</a>
-  </article>
-
-  <article class="module-card">
-    <div class="module-body">
-      <div class="module-head">
-        <h2>Flash Cards</h2>
-        <span class="module-badge">Active</span>
-      </div>
-      <p>Active-recall deck covering 100 essential NCE keywords across counseling theories, DSM-5-TR, psychometrics, career, group, and ACA ethics.</p>
-    </div>
-    <a href="nce-flashcards.html" class="module-cta">Launch Flash Cards →</a>
-  </article>
-
-  <article class="module-card">
-    <div class="module-body">
-      <div class="module-head">
-        <h2>Games</h2>
-        <span class="module-badge">Interactive</span>
-      </div>
-      <p>Interactive games that help you study counseling concepts in a fun, engaging way. Practice key skills and scenarios while staying entertained.</p>
-    </div>
-    <a href="nce-games.html" class="module-cta">Explore NCE Games →</a>
-  </article>
-</div>
+  </div>
+  <div class="module-track" id="study-tools" role="group" aria-label="Study tool cards" tabindex="0">
+    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Exam Logic</h3><span class="module-badge new">New</span></div><p>Practice spotting the key clue in a question and ruling out plausible but incorrect answers.</p></div><a href="nce-exam-logic.html" class="module-cta">Launch Exam Logic →</a></article>
+    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Mock Exam</h3><span class="module-badge">Timed or study mode</span></div><p>Choose the format for your exam date: 200 questions before July 1, 2027, or 170 questions starting July 1. Get instant feedback or take a timed simulation.</p></div><a href="nce-exam.html" class="module-cta">Launch Mock Exam →</a></article>
+    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Flash Cards</h3><span class="module-badge">Active recall</span></div><p>Review 100 terms across counseling theory, diagnosis, assessment, career development, group work, and ethics.</p></div><a href="nce-flashcards.html" class="module-cta">Launch Flash Cards →</a></article>
+    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Games</h3><span class="module-badge">Interactive</span></div><p>Practice counseling concepts and apply them to short interactive scenarios.</p></div><a href="nce-games.html" class="module-cta">Explore NCE Games →</a></article>
+  </div>
+  <p class="hub-hint" id="module-hint" hidden><span class="desktop-copy">Use the arrow buttons, or focus the cards and press ← or →.</span><span class="swipe-copy">Swipe across the cards or use the arrow buttons.</span></p>
 </section>
-
-<div class="bottom-return"><a href="psychology.html">← RETURN TO PSYCHOLOGY LICENSURE HUB</a></div>
-
+<div class="bottom-return"><a href="psychology.html">← Return to Psychology Licensure Hub</a></div>
 <footer class="legal-footer">
-  <p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn">Copyright &amp; trademark information</button></p>
-  <div class="footer-links">
-    <button type="button" class="privacy-link" id="open-privacy-btn">Privacy Policy</button>
-  </div>
+  <p>© 2026 Jesse Johnson. <button type="button" class="privacy-link" id="open-copyright-btn" aria-haspopup="dialog">Copyright &amp; trademark information</button></p>
+  <div class="footer-links"><button type="button" class="privacy-link" id="open-privacy-btn" aria-haspopup="dialog">Privacy Policy</button></div>
 </footer>
-
-<!-- About This Exam Modal -->
-<div class="modal-backdrop" id="exam-about-modal" role="dialog" aria-modal="true" aria-labelledby="exam-about-title">
-  <div class="modal-box">
-    <div class="modal-top">
-      <div class="modal-title" id="exam-about-title">About NCE</div>
-      <button class="modal-close" id="exam-about-close-btn" aria-label="Close">✕</button>
+</main>
+<dialog class="modal-backdrop" id="exam-about-modal" aria-labelledby="exam-about-title">
+  <div class="modal-top"><h2 class="modal-title" id="exam-about-title">About the NCE</h2><form method="dialog"><button class="modal-close" aria-label="Close About the NCE">×</button></form></div>
+  <div class="modal-body">
+    <p>The National Counselor Examination (NCE) is administered by the National Board for Certified Counselors (NBCC) and is used for counselor licensure in many states. Choose your practice format based on your scheduled test date.</p>
+    <div class="exam-facts">
+      <div><h3>Before July 1, 2027</h3><p>200 questions, four choices each. Of those, 160 are scored.</p></div>
+      <div><h3>July 1, 2027, and later</h3><p>170 questions, three choices each. Of those, 140 are scored.</p></div>
     </div>
-    <div class="modal-body">
-      <p>The <strong>National Counselor Examination (NCE)</strong> is administered by the NBCC and is a common requirement for professional counselor licensure in many states. It tests knowledge across counseling theories, skills, ethics, assessment, and professional practice.</p>
-      <p><strong>Typical study time:</strong> Most candidates spend <strong>4 to 8 weeks</strong>. Those who recently finished a counseling program may need less review; others often benefit from 6–10 weeks of steady practice.</p>
-      <p>The exam contains 200 multiple-choice items. A common target is roughly 60–66% correct (often cited around 95–105 out of 160 scored items), though exact cut scores vary. Content is weighted across NBCC work-behavior domains and CACREP core areas.</p>
-      <div class="domain-pills">
-        <div class="domain-pill">1. Counseling Skills &amp; Interventions <span>30%</span></div>
-        <div class="domain-pill">2. Areas of Clinical Focus <span>29%</span></div>
-        <div class="domain-pill">3. Professional Practice &amp; Ethics <span>12%</span></div>
-        <div class="domain-pill">4. Intake, Assessment &amp; Diagnosis <span>12%</span></div>
-        <div class="domain-pill">5. Treatment Planning <span>9%</span></div>
-        <div class="domain-pill">6. Core Counseling Attributes <span>8%</span></div>
-      </div>
-      <p>This hub offers full-length practice exams, flashcards, and interactive games to help you review the content areas in an engaging way.</p>
-      <p><strong>Common roles after NCE (with state licensure):</strong> Licensed Professional Counselor (LPC), Mental Health Counselor, Clinical Counselor, Substance Abuse Counselor, School Counselor (where applicable).</p>
-      <p><strong>Typical US salaries (as of 11/26/2026):</strong> BLS median for substance abuse, behavioral disorder, and mental health counselors is about $59,350 (May 2025), with most earning $47k–$77k. Top 10% exceed $97k. Private practice and specialized settings can pay more. Exact figures vary by state, setting, and experience.</p>
-    </div>
+    <p>Both versions allow 3 hours and 45 minutes to answer questions. The domain weights and scoring change in July 2027. A practice score is not an official score or a prediction of passing.</p>
+    <ul><li><a href="https://www.nbcc.org/assets/exam/nce_content_outline.pdf">NBCC current content outline</a></li><li><a href="https://www.nbcc.org/assets/exam/nce_exam_spec_2027.pdf">NBCC July 2027 exam specifications</a></li></ul>
   </div>
-</div>
-
-<!-- Copyright Modal -->
-<div class="modal-backdrop" id="copyright-modal" role="dialog" aria-modal="true" aria-labelledby="copyright-title">
-  <div class="modal-box">
-    <div class="modal-top">
-      <div class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</div>
-      <button class="modal-close" id="copyright-close-btn" aria-label="Close">✕</button>
-    </div>
-    <div class="modal-body">
+</dialog>
+<dialog class="modal-backdrop" id="copyright-modal" aria-labelledby="copyright-title">
+  <div class="modal-top"><h2 class="modal-title" id="copyright-title">Copyright, Terms of Use &amp; Disclaimers</h2><form method="dialog"><button class="modal-close" aria-label="Close copyright information">×</button></form></div>
+  <div class="modal-body">
       <p><strong>© 2026 Jesse Johnson. All rights reserved.</strong></p>
       <p>These terms apply to your access to and use of Jesse's Study Guides. By using the site, you agree to use its materials lawfully and in accordance with these terms. If you do not agree, do not use or copy the materials.</p>
       <h4>1. Ownership and intellectual property</h4>
-      <p>Unless otherwise identified, the original text, explanations, study guides, original practice questions, scenario writing, game concepts and code, page layouts, graphics, visual arrangements, and other original contributions created for Jesse's Study Guides are owned by Jesse Johnson or used with permission. Copyright protects eligible original expression, including written and artistic content and original selection or arrangement. It does not give ownership of underlying facts, general ideas, methods, systems, common terminology, or material belonging to someone else.</p>
+      <p>Unless otherwise identified, the original text, explanations, study guides, original practice questions, scenario writing, game concepts and code, page layouts, graphics, visual arrangements, and other original contributions created for Jesse's Study Guides are owned by Jesse Johnson or used with permission. Copyright protects eligible original expression, including original selection or arrangement. Copyright does not give ownership of underlying facts, general ideas, methods, systems, common terminology, or material belonging to someone else.</p>
       <p>Third-party content, names, logos, trademarks, certification marks, and other protected material remain the property of their respective owners. Nothing on this site transfers ownership of those materials to Jesse Johnson.</p>
       <h4>2. Permitted personal use</h4>
       <p>You may access the site and use its materials for your own personal, non-commercial learning and exam preparation. This limited permission is non-exclusive, non-transferable, and may be withdrawn for misuse. It does not grant permission to publish, sell, license, distribute, publicly display, or create a competing collection from the site's protected materials.</p>
       <h4>3. Uses requiring written permission</h4>
-      <p>Unless permitted by law or expressly authorized in writing, you may not copy, reproduce, republish, upload, transmit, sell, rent, sublicense, distribute, publicly display, or commercially exploit substantial portions of the site's original materials. You may not remove copyright or attribution notices, present the materials as your own, mirror or republish the site or its content, package the materials into another product or course, or make a derivative collection for distribution. You may not systematically scrape, harvest, or bulk-download content to build or populate another website, database, dataset, product, or service. This section does not restrict rights that cannot legally be restricted, including applicable fair use and other statutory exceptions.</p>
+      <p>Unless permitted by law or expressly authorized in writing, you may not copy, reproduce, republish, upload, transmit, sell, license, distribute, publicly display, or commercially exploit substantial portions of the site's original materials. You may not remove copyright or attribution notices, present the materials as your own, mirror or republish the site or its content, package the materials into another product or course, or make a derivative collection for distribution. You may not systematically scrape, harvest, or bulk-download content to build or populate another website, database, dataset, product, or service. This section does not restrict rights that cannot legally be restricted, including applicable fair use and other statutory exceptions.</p>
       <p>Viewing a page, using a practice question, or being able to save an image through a browser does not grant a broader reproduction or redistribution license. For written permission, identify the material and intended use and contact <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
       <h4>4. Certification names, trademarks, and vendor independence</h4>
       <p>Jesse's Study Guides is an independent educational resource. It is not affiliated with, authorized by, endorsed by, or sponsored by the organizations below. Their names and marks are used only to identify the exams, certifications, or subject areas discussed. All third-party marks and associated goodwill belong to their respective owners.</p>
@@ -166,7 +109,7 @@
       <h4>6. Accuracy and changes</h4>
       <p>Reasonable efforts may be made to improve the materials, but exams, standards, laws, ethical codes, and licensing rules can change. Content may contain errors, omissions, outdated information, or technical issues. The site may be revised, suspended, or discontinued at any time. You are responsible for checking current requirements and authoritative sources before relying on information.</p>
       <h4>7. No warranties; limitation of liability</h4>
-      <p>To the extent permitted by applicable law, the site and its materials are provided “as is” and “as available,” without warranties of any kind, express or implied, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose, availability, or non-infringement. To the extent permitted by law, Jesse Johnson is not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, revenue, opportunity, certification, licensure, or business arising from use of, inability to use, or reliance on the site. Nothing in these terms excludes or limits liability where doing so would be unlawful.</p>
+      <p>To the extent permitted by applicable law, the site and its materials are provided “as is” and “as available,” without warranties of any kind, express or implied, including warranties of accuracy, completeness, merchantability, fitness for a particular purpose, availability, or non-infringement. To the extent permitted by applicable law, Jesse Johnson is not liable for indirect, incidental, special, consequential, exemplary, or punitive damages, or for loss of data, revenue, opportunity, certification, licensure, or business arising from use of, inability to use, or reliance on the site. Nothing in these terms excludes or limits liability where doing so would be unlawful.</p>
       <h4>8. External websites and services</h4>
       <p>The site may link to third-party websites or services. Those destinations are independently operated and governed by their own terms and privacy practices. A link is provided for convenience and does not constitute endorsement. Jesse Johnson does not control and is not responsible for third-party content, availability, or practices.</p>
       <h4>9. Copyright concerns and contact</h4>
@@ -174,32 +117,18 @@
       <h4>10. AI-assisted material</h4>
       <p>Some visual or written elements may have been created with the assistance of generative AI tools. Copyright protection depends on the human-authored contributions and applicable law. No claim is made that purely AI-generated material is exclusively copyrightable. Any rights in third-party or AI-generated elements remain subject to the rights and terms applicable to those elements.</p>
       <p><em>These terms are intended to explain the site's ownership claims and permitted uses; they do not create rights beyond those provided by applicable law.</em></p>
-    </div>
   </div>
-</div>
-
-<!-- About Me Modal -->
-<div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-title">
-  <div class="modal-box">
-    <div class="modal-top">
-      <div class="modal-title" id="about-title">About Me</div>
-      <button class="modal-close" id="about-close-btn" aria-label="Close">✕</button>
-    </div>
-    <div class="modal-body">
+</dialog>
+<dialog class="modal-backdrop" id="about-modal" aria-labelledby="about-title">
+  <div class="modal-top"><h2 class="modal-title" id="about-title">About Me</h2><form method="dialog"><button class="modal-close" aria-label="Close About Me">×</button></form></div>
+  <div class="modal-body">
       <p>I am <a href="https://www.linkedin.com/in/jessejohnsonit/" target="_blank" rel="noopener noreferrer">Jesse Johnson</a>, a U.S. Army Combat Veteran of Operation Iraqi Freedom (2008 to 2009) with 19 years of professional experience in technology. I have served and currently work for the U.S. Department of War and hold the CompTIA Security+ certification.</p>
       <p>As a lifelong learner, I am an alumnus of <a href="https://www.snu.edu/" target="_blank" rel="noopener noreferrer">Southern Nazarene University</a> (Class of 2020, Master's in Business) and <a href="https://www.macu.edu/" target="_blank" rel="noopener noreferrer">Mid-America Christian University</a> (Class of 2027, Master's in Clinical Mental Health Counseling, CMHC). I built this platform to keep my study materials structured and accessible, and I hope it helps you reach your goals as well.</p>
-    </div>
   </div>
-</div>
-
-<!-- Privacy Policy Modal -->
-<div class="modal-backdrop" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
-  <div class="modal-box">
-    <div class="modal-top">
-      <div class="modal-title" id="privacy-title">Privacy Policy</div>
-      <button class="modal-close" id="privacy-close-btn" aria-label="Close">✕</button>
-    </div>
-    <div class="modal-body">
+</dialog>
+<dialog class="modal-backdrop" id="privacy-modal" aria-labelledby="privacy-title">
+  <div class="modal-top"><h2 class="modal-title" id="privacy-title">Privacy Policy</h2><form method="dialog"><button class="modal-close" aria-label="Close privacy policy">×</button></form></div>
+  <div class="modal-body">
       <p><strong>Effective date: November 29, 2026</strong></p>
       <h4>What this site collects</h4>
       <p>The site does not require an account and has no visitor registration or payment form. If you email the site owner, your email provider processes the message and the details you choose to share.</p>
@@ -211,90 +140,125 @@
       <p>This is general educational content, not a service designed to collect children's personal information. Please do not send sensitive personal information by ordinary email.</p>
       <h4>Questions or updates</h4>
       <p>This notice may change if the site's features or service providers change. Privacy questions can be sent to <a href="mailto:xjessejohnson@gmail.com">xjessejohnson@gmail.com</a>.</p>
-    </div>
   </div>
-</div>
-</main>
-
-<nav class="menu-panel" id="site-menu" aria-label="Main navigation" aria-hidden="true">
-<div class="menu-head"><strong>Menu</strong><button type="button" aria-label="Close menu" onclick="toggleMenu(false)">×</button></div>
-<div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
-<div class="menu-group"><h3>Psychology</h3><a href="nce.html">NCE</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
-<div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
-</nav>
-
+</dialog>
+<dialog class="menu-panel" id="site-menu" aria-labelledby="menu-title">
+  <div class="menu-head"><strong id="menu-title">Menu</strong><form method="dialog"><button type="submit" class="modal-close" aria-label="Close menu">×</button></form></div>
+  <nav aria-label="Main navigation">
+    <div class="menu-group"><h3>Cybersecurity</h3><a href="cissp.html">CISSP</a><a href="cism.html">CISM</a><a href="secplus.html">Security+</a><a href="ceh.html">CEH</a></div>
+    <div class="menu-group"><h3>Psychology</h3><a href="nce.html" aria-current="page">NCE</a><a href="olere.html">OLERE</a><a href="texas.html">Texas LPC</a></div>
+    <div class="menu-group"><h3>Developer</h3><button type="button" class="menu-action" id="open-about-btn" aria-haspopup="dialog">About Me</button><a class="menu-action" href="mailto:xjessejohnson@gmail.com?subject=Suggestion%20for%20Jesse's%20Study%20Guides">Suggestions</a><a class="menu-action" href="https://www.buymeacoffee.com/xjessejohnson" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></div>
+  </nav>
+</dialog>
 <script>
-(function(){
- const menu=document.getElementById('site-menu');
- const menuButton=document.querySelector('.menu-button');
- const examAbout=document.getElementById('exam-about-modal');
- const examAboutOpen=document.getElementById('open-exam-about-btn');
- const examAboutClose=document.getElementById('exam-about-close-btn');
- const privacy=document.getElementById('privacy-modal');
- const privacyOpen=document.getElementById('open-privacy-btn');
- const privacyClose=document.getElementById('privacy-close-btn');
- const copyright=document.getElementById('copyright-modal');
- const copyrightOpen=document.getElementById('open-copyright-btn');
- const copyrightClose=document.getElementById('copyright-close-btn');
- const about=document.getElementById('about-modal');
- const aboutOpen=document.getElementById('open-about-btn');
- const aboutClose=document.getElementById('about-close-btn');
- let previousFocus=null;
- let modalTrigger=null;
- function setScrollLock(locked){document.body.style.overflow=locked?'hidden':'';}
- window.toggleMenu=function(open){
-   if(!menu||!menuButton)return;
-   menu.classList.toggle('open',open);
-   menu.setAttribute('aria-hidden',String(!open));
-   menuButton.setAttribute('aria-expanded',String(open));
-   menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
-   setScrollLock(open);
-   if(open){previousFocus=document.activeElement;const first=menu.querySelector('button,a');if(first)first.focus();}
-   else if(previousFocus&&typeof previousFocus.focus==='function')previousFocus.focus();
- };
- function openModal(modal,trigger,closeButton){
-   if(!modal)return;
-   modalTrigger=trigger||document.activeElement;
-   modal.classList.add('open');
-   setScrollLock(true);
-   if(closeButton)closeButton.focus();
- }
- function closeModal(modal){
-   if(!modal)return;
-   modal.classList.remove('open');
-   setScrollLock(false);
-   if(modalTrigger&&typeof modalTrigger.focus==='function')modalTrigger.focus();
- }
- if(examAboutOpen)examAboutOpen.addEventListener('click',function(){openModal(examAbout,examAboutOpen,examAboutClose);});
- if(examAboutClose)examAboutClose.addEventListener('click',function(){closeModal(examAbout);});
- if(examAbout)examAbout.addEventListener('click',function(e){if(e.target===examAbout)closeModal(examAbout);});
- if(privacyOpen)privacyOpen.addEventListener('click',function(){openModal(privacy,privacyOpen,privacyClose);});
- if(privacyClose)privacyClose.addEventListener('click',function(){closeModal(privacy);});
- if(privacy)privacy.addEventListener('click',function(e){if(e.target===privacy)closeModal(privacy);});
- if(copyrightOpen)copyrightOpen.addEventListener('click',function(){openModal(copyright,copyrightOpen,copyrightClose);});
- if(copyrightClose)copyrightClose.addEventListener('click',function(){closeModal(copyright);});
- if(copyright)copyright.addEventListener('click',function(e){if(e.target===copyright)closeModal(copyright);});
- if(aboutOpen)aboutOpen.addEventListener('click',function(){window.toggleMenu(false);openModal(about,menuButton,aboutClose);});
- if(aboutClose)aboutClose.addEventListener('click',function(){closeModal(about);});
- if(about)about.addEventListener('click',function(e){if(e.target===about)closeModal(about);});
- if(menu)menu.addEventListener('click',function(e){if(e.target===menu)window.toggleMenu(false);});
- if(menu)menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){window.toggleMenu(false);});});
- document.addEventListener('keydown',function(e){
-   if(e.key==='Escape'){
-     if(menu&&menu.classList.contains('open'))window.toggleMenu(false);
-     if(examAbout&&examAbout.classList.contains('open'))closeModal(examAbout);
-     if(privacy&&privacy.classList.contains('open'))closeModal(privacy);
-     if(copyright&&copyright.classList.contains('open'))closeModal(copyright);
-     if(about&&about.classList.contains('open'))closeModal(about);
-   }
-   if(e.key==='Tab'&&menu&&menu.classList.contains('open')){
-     const items=Array.from(menu.querySelectorAll('button,a')).filter(el=>!el.hasAttribute('disabled'));
-     if(!items.length)return;
-     const first=items[0],last=items[items.length-1];
-     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
-     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
-   }
- });
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const track = $('study-tools');
+  const cards = [...track.querySelectorAll('.module-card')];
+  const previous = $('module-prev');
+  const next = $('module-next');
+  const status = $('module-status');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let stops = [], requested = null, updateTimer;
+
+  function measure() {
+    const start = cards[0].getBoundingClientRect();
+    const max = Math.max(0, track.scrollWidth - track.clientWidth);
+    const inset = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const positions = cards.map(card => {
+      const rect = card.getBoundingClientRect();
+      return {left:rect.left - start.left,width:rect.width};
+    });
+    stops = [];
+    positions.forEach(({left}, index) => {
+      const snap = Math.min(max, Math.max(0, left));
+      if (stops.length && Math.abs(snap - stops.at(-1).left) < 2) return;
+      let last = index;
+      while (last + 1 < cards.length && positions[last + 1].left + positions[last + 1].width <= snap + track.clientWidth - 2 * inset + 2) last++;
+      stops.push({left:snap, first:index + 1, last:last + 1});
+    });
+    requested = null;
+    sync();
+  }
+  function nearest() {
+    return stops.reduce((best, stop, index) => Math.abs(stop.left - track.scrollLeft) < Math.abs(stops[best].left - track.scrollLeft) ? index : best, 0);
+  }
+  function sync() {
+    if (!stops.length) return;
+    const index = nearest();
+    const {first,last} = stops[index];
+    status.textContent = `${first === last ? first : first + '–' + last} / ${cards.length}`;
+    updateArrows(requested ?? index);
+  }
+  function updateArrows(index) {
+    previous.setAttribute('aria-disabled', String(index === 0));
+    next.setAttribute('aria-disabled', String(index === stops.length - 1));
+  }
+  function move(to) {
+    const index = Math.max(0, Math.min(to, stops.length - 1));
+    requested = index;
+    updateArrows(index);
+    track.scrollTo({left:stops[index].left,behavior:reduce.matches ? 'instant' : 'smooth'});
+    queueSync();
+  }
+  function queueSync() {
+    clearTimeout(updateTimer);
+    updateTimer = setTimeout(() => { requested = null; sync(); }, 150);
+  }
+  function step(by) { move((requested ?? nearest()) + by); }
+  previous.addEventListener('click', () => { if (previous.getAttribute('aria-disabled') !== 'true') step(-1); });
+  next.addEventListener('click', () => { if (next.getAttribute('aria-disabled') !== 'true') step(1); });
+  track.addEventListener('scroll', queueSync, {passive:true});
+  for (const input of ['pointerdown','wheel']) track.addEventListener(input, () => { requested = null; }, {passive:true});
+  track.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
+    if (e.target !== track) return;
+    e.preventDefault();
+    if (e.key === 'Home') move(0);
+    else if (e.key === 'End') move(stops.length - 1);
+    else step(e.key === 'ArrowRight' ? 1 : -1);
+  });
+  measure();
+  $('module-controls').hidden = false;
+  $('module-hint').hidden = false;
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
+  else window.addEventListener('resize', measure, {passive:true});
+
+  const menu = $('site-menu');
+  const menuButton = $('menu-open');
+  function showDialog(dialog, trigger) {
+    if (dialog.open) return;
+    dialog.showModal();
+    document.documentElement.classList.add('dialog-open');
+    dialog.addEventListener('close', () => {
+      if (!document.querySelector('dialog[open]')) {
+        document.documentElement.classList.remove('dialog-open');
+        trigger.focus({preventScroll:true});
+      }
+    }, {once:true});
+  }
+  menuButton.addEventListener('click', () => {
+    showDialog(menu, menuButton);
+    menuButton.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
+  for (const [buttonId, dialogId] of [
+    ['open-exam-about-btn','exam-about-modal'],['open-copyright-btn','copyright-modal'],
+    ['open-privacy-btn','privacy-modal'],['open-about-btn','about-modal']
+  ]) {
+    const button = $(buttonId);
+    button.addEventListener('click', () => {
+      if (menu.open) { menu.close(); showDialog($(dialogId), menuButton); }
+      else showDialog($(dialogId), button);
+    });
+  }
+  for (const dialog of document.querySelectorAll('dialog')) dialog.addEventListener('click', e => {
+    if (e.target !== dialog || e.detail === 0) return;
+    const r = dialog.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
 })();
 </script>
 </body>
