@@ -23,16 +23,18 @@
 .topbar{min-height:clamp(70px,7vw,94px);display:flex;align-items:center;justify-content:space-between;padding:8px clamp(18px,5vw,68px);gap:16px;background:rgba(6,4,11,.92);border-bottom:1px solid rgba(255,255,255,.12)}
 .brand{display:flex;align-items:flex-end;gap:9px;min-width:0;line-height:1}.version-tag{margin-bottom:2px;padding:3px 6px;border:1px solid rgba(196,91,255,.52);border-radius:5px;color:var(--p2);background:rgba(196,91,255,.1);font:800 9px/1 var(--display)}.brand-wordmark{display:flex;flex-direction:column;font-family:var(--display);font-style:italic;font-weight:900;letter-spacing:-.06em;line-height:.98}.brand-wordmark span:first-child{color:var(--g);font-size:clamp(22px,3.3vw,36px)}.brand-wordmark span:last-child{color:#fff;font-size:clamp(18px,2.8vw,30px);white-space:nowrap}.brand:hover .brand-wordmark span:first-child{color:var(--p)}
 .header-actions{display:flex;align-items:center;gap:10px;flex:none}.top-coffee,.back-home{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid rgba(196,91,255,.55);border-radius:9px;background:rgba(196,91,255,.09);color:#f0d8ff;font:800 10px/1.2 var(--display);white-space:nowrap}.menu-button{width:48px;height:46px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:#1b1526;display:grid;align-content:center;justify-items:center;gap:5px;cursor:pointer}.menu-button span{width:20px;height:2px;background:#fff;border-radius:3px}
-.intro{padding:clamp(28px,4vw,52px) 20px clamp(25px,3vw,38px);text-align:center;border-bottom:1px solid rgba(196,91,255,.16)}.eyebrow{color:var(--p2);font:800 10px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase}.intro h1{margin:10px 0 12px;font:italic 900 clamp(28px,4.6vw,52px)/1.12 var(--display);letter-spacing:-.05em}.intro h1 span{color:var(--p)}.intro p{max-width:52ch;margin:0 auto 18px;color:var(--muted);font:400 clamp(15px,2vw,18px)/1.5 var(--reading)}
+.intro{padding:clamp(23px,3.1vw,41px) 20px clamp(22px,2.7vw,34px);text-align:center;border-bottom:1px solid rgba(196,91,255,.16)}.eyebrow{color:var(--p2);font:800 10px/1.4 var(--display);letter-spacing:.16em;text-transform:uppercase}.intro h1{margin:10px 0 12px;font:italic 900 clamp(28px,4.6vw,52px)/1.12 var(--display);letter-spacing:-.05em}.intro h1 span{color:var(--p)}.intro p{max-width:52ch;margin:0 auto 16px;color:var(--muted);font:400 clamp(15px,2vw,18px)/1.5 var(--reading)}
 .about-exam-btn,.module-cta,.bottom-return a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 15px;border:1px solid rgba(196,91,255,.62);border-radius:9px;background:rgba(196,91,255,.13);color:#f8ebff;font:800 10px/1.35 var(--display);letter-spacing:.04em;text-transform:uppercase;cursor:pointer}.module-cta:hover,.about-exam-btn:hover,.bottom-return a:hover,.top-coffee:hover,.back-home:hover,.menu-button:hover{border-color:var(--p2);background:rgba(196,91,255,.22)}
-.hub-wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:clamp(25px,4vw,47px) 0 clamp(24px,4vw,42px)}.hub-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 5px 10px}.hub-heading h2{margin:0;font:800 clamp(16px,2.5vw,21px)/1.25 var(--display)}.hub-controls{display:flex;align-items:center;gap:6px}.hub-arrow{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#fff;border:1px solid var(--line);border-radius:10px;background:#191020;cursor:pointer}.hub-arrow svg{width:17px;height:17px}.hub-arrow:hover:not([aria-disabled="true"]){background:#372047;border-color:var(--p2)}.hub-arrow[aria-disabled="true"]{opacity:.38;cursor:default}.hub-status{min-width:7ch;text-align:center;color:var(--muted);font:600 12px/1.2 var(--reading);font-variant-numeric:tabular-nums}
-.module-track{--gap:14px;--inset:5px;display:flex;gap:var(--gap);padding:5px var(--inset) 10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--inset);scrollbar-width:thin;scrollbar-color:#8961a0 #1a1121}.module-track:focus-visible{outline-offset:0}
-.module-card{min-width:0;flex:0 0 calc((100% - var(--gap))/2);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:clamp(16px,2.5vw,26px);border:1px solid var(--line);border-radius:16px;background:linear-gradient(130deg,#1b1026,#110918 70%);box-shadow:inset 3px 0 #8e41b7;transition:border-color .18s,background-color .18s}.module-card:focus-within{border-color:var(--p2)}
-.module-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}.module-card h3{margin:0;font:italic 900 clamp(17px,2.5vw,24px)/1.25 var(--display);letter-spacing:-.035em}.module-badge{padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:#2d193c;color:var(--p2);font:700 10px/1.15 var(--display);white-space:nowrap}.module-badge.new{border-color:#567734;background:#212e18;color:#cbfba8}.module-card p{margin:0;color:var(--muted);font:400 15px/1.5 var(--reading);max-width:51ch}.module-cta{align-self:flex-start;text-align:center}.hub-hint{margin:8px 5px 0;color:var(--muted);font:400 13px/1.45 var(--reading)}.swipe-copy{display:none}
-.bottom-return{text-align:center;padding:0 16px 21px}.legal-footer{padding:12px 16px 25px;border-top:1px solid #241a2c;color:#bfc5d0;text-align:center;font-size:14px;line-height:1.45}.legal-footer p{max-width:1000px;margin:8px auto}.legal-footer p:first-child{color:#f1f3f7;font-weight:700}.footer-links{margin-top:8px}.privacy-link{min-height:24px;padding:3px 2px;border:0;background:none;color:#d8dce5;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}.privacy-link:hover{color:var(--p2)}
+.hub-wrap{width:min(1040px,calc(100% - 32px));margin:auto;padding:clamp(21px,3vw,36px) 0 clamp(22px,3.6vw,38px)}.hub-heading{margin:0 0 9px}.hub-heading h2{margin:0;font:800 clamp(16px,2.5vw,21px)/1.25 var(--display)}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+@media(min-width:1000px){.module-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.module-card{min-width:0;display:flex;flex-direction:column;gap:18px;padding:clamp(15px,1.8vw,24px);border:1px solid var(--line);border-radius:15px;background:linear-gradient(130deg,#1b1026,#110918 70%);box-shadow:inset 3px 0 #8e41b7;transition:border-color .18s}.module-card:focus-within{border-color:var(--p2)}.module-card.featured{border-color:rgba(196,91,255,.62);background:linear-gradient(130deg,#261337,#130b1c 72%)}.module-card.featured .module-cta{background:#3e2056}.module-card.featured .module-cta:hover{background:#50296d}
+.module-head{display:flex;align-items:flex-start;flex-direction:column;gap:6px;margin-bottom:8px}.module-card h3{margin:0;font:italic 900 clamp(16px,1.6vw,21px)/1.22 var(--display);letter-spacing:-.035em}.module-badge{max-width:100%;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#2d193c;color:var(--p2);font:700 9px/1.2 var(--display)}.module-badge.new{border-color:#567734;background:#212e18;color:#cbfba8}.module-card p{margin:0;color:var(--muted);font:400 14px/1.45 var(--reading);max-width:51ch}.module-cta{margin-top:auto;align-self:stretch;text-align:center;padding-inline:8px}
+.bottom-return{text-align:center;padding:0 16px 19px}.legal-footer{padding:12px 16px 25px;border-top:1px solid #241a2c;color:#bfc5d0;text-align:center;font-size:14px;line-height:1.45}.legal-footer p{max-width:1000px;margin:8px auto}.legal-footer p:first-child{color:#f1f3f7;font-weight:700}.footer-links{margin-top:8px}.privacy-link{min-height:24px;padding:3px 2px;border:0;background:none;color:#d8dce5;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit}.privacy-link:hover{color:var(--p2)}
 .modal-backdrop,.menu-panel{padding:0;border:1px solid rgba(196,91,255,.45);border-radius:14px;background:#0e0b16;color:#f7f4fa;box-shadow:0 24px 80px rgba(0,0,0,.65)}dialog::backdrop{background:rgba(0,0,0,.77)}.modal-backdrop{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto}.modal-top,.menu-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#15101f;border-bottom:1px solid rgba(255,255,255,.12)}.modal-title,.menu-head strong{margin:0;font:800 16px/1.35 var(--display)}.modal-close{flex:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:#1b1526;color:#fff;font-size:21px;cursor:pointer}.modal-body{padding:14px 17px 20px;color:#d7dce5;font-size:16px;line-height:1.5}.modal-body h3,.modal-body h4{color:#fff;margin:16px 0 5px}.modal-body p{margin:7px 0 12px}.modal-body ul{margin:7px 0 12px;padding-left:22px}.modal-body a{color:var(--p2);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}.exam-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.exam-facts > div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.exam-facts h3{margin:0 0 6px;font-size:16px}.menu-panel{position:fixed;inset:0 0 0 auto;margin:0;width:min(360px,90vw);max-width:none;height:100dvh;max-height:none;border-radius:0;overflow:auto}.menu-group{display:grid;gap:6px;margin:16px}.menu-group h3{margin:0 0 4px;color:var(--p2);font:800 13px/1.4 var(--display);text-transform:uppercase}.menu-group a,.menu-action{padding:9px 12px;border:1px solid rgba(255,255,255,.1);border-radius:8px;background:rgba(255,255,255,.035);color:#eef2f8;display:block;width:100%;text-align:left;font-size:17px}.menu-action{cursor:pointer}.menu-group a:hover,.menu-action:hover{background:#2b183b}
-@media(max-width:680px){.module-card{flex-basis:100%}.module-track{--gap:10px}.hub-wrap{width:calc(100% - 22px)}.swipe-copy{display:inline}.desktop-copy{display:none}.module-cta{align-self:stretch}.exam-facts{grid-template-columns:1fr}}
-@media(max-width:560px){.topbar{padding:8px 12px;gap:8px}.header-actions{gap:5px}.top-coffee{padding:7px 8px}.top-coffee .coffee-label{display:none}.top-coffee .coffee-icon{font-size:16px}.back-home{padding:7px;font-size:8px}.menu-button{width:44px;height:44px}.intro{padding-inline:16px}.hub-heading{gap:5px}.hub-controls{gap:4px}.version-tag{display:none}}
+@media(max-width:680px){.hub-wrap{width:calc(100% - 24px);padding-top:17px}.module-grid{gap:10px}.module-card{gap:12px;padding:12px}.module-card p{font-size:13px}.module-cta{letter-spacing:.02em}.exam-facts{grid-template-columns:1fr}}
+@media(max-width:359px){.module-grid{grid-template-columns:1fr}.module-card{gap:10px}.module-head{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}}
+@media(max-width:560px){.topbar{padding:8px 12px;gap:8px}.header-actions{gap:5px}.top-coffee{padding:7px 8px}.top-coffee .coffee-label{display:none}.top-coffee .coffee-icon{font-size:16px}.back-home{padding:7px;font-size:8px}.menu-button{width:44px;height:44px}.intro{padding-inline:16px}.version-tag{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 </style>
 </head>
@@ -53,21 +55,25 @@
   <button type="button" class="about-exam-btn" id="open-exam-about-btn" aria-haspopup="dialog">ⓘ About This Exam</button>
 </section>
 <section class="hub-wrap" aria-labelledby="module-title">
-  <div class="hub-heading">
-    <h2 id="module-title">Study Tools</h2>
-    <div class="hub-controls" id="module-controls" role="group" aria-label="Study tool navigation" hidden>
-      <button class="hub-arrow" type="button" id="module-prev" aria-label="Previous study tool" aria-controls="study-tools" aria-disabled="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
-      <span class="hub-status" id="module-status" role="status" aria-atomic="true">1–2 / 4</span>
-      <button class="hub-arrow" type="button" id="module-next" aria-label="Next study tool" aria-controls="study-tools" aria-disabled="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
-    </div>
+  <div class="hub-heading"><h2 id="module-title">Study Tools</h2></div>
+  <div class="module-grid" id="study-tools">
+    <article class="module-card featured">
+      <div class="module-body"><div class="module-head"><h3>Mock Exam</h3><span class="module-badge">Timed or study mode</span></div><p>Practice with 200 questions for dates before July 1, 2027, or 170 starting July 1.</p></div>
+      <a href="nce-exam.html" class="module-cta">Launch Mock Exam →</a>
+    </article>
+    <article class="module-card">
+      <div class="module-body"><div class="module-head"><h3>Exam Logic</h3><span class="module-badge new">New</span></div><p>Spot key clues and rule out plausible but incorrect answers.</p></div>
+      <a href="nce-exam-logic.html" class="module-cta">Launch Exam Logic →</a>
+    </article>
+    <article class="module-card">
+      <div class="module-body"><div class="module-head"><h3>Flash Cards</h3><span class="module-badge">Active recall</span></div><p>Review 100 terms across theory, diagnosis, assessment, career, group work, and ethics.</p></div>
+      <a href="nce-flashcards.html" class="module-cta">Launch Flash Cards →</a>
+    </article>
+    <article class="module-card">
+      <div class="module-body"><div class="module-head"><h3>Games</h3><span class="module-badge">Interactive</span></div><p>Apply counseling concepts in short interactive scenarios.</p></div>
+      <a href="nce-games.html" class="module-cta">Explore NCE Games →</a>
+    </article>
   </div>
-  <div class="module-track" id="study-tools" role="group" aria-label="Study tool cards" tabindex="0">
-    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Exam Logic</h3><span class="module-badge new">New</span></div><p>Practice spotting the key clue in a question and ruling out plausible but incorrect answers.</p></div><a href="nce-exam-logic.html" class="module-cta">Launch Exam Logic →</a></article>
-    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Mock Exam</h3><span class="module-badge">Timed or study mode</span></div><p>Choose the format for your exam date: 200 questions before July 1, 2027, or 170 questions starting July 1. Get instant feedback or take a timed simulation.</p></div><a href="nce-exam.html" class="module-cta">Launch Mock Exam →</a></article>
-    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Flash Cards</h3><span class="module-badge">Active recall</span></div><p>Review 100 terms across counseling theory, diagnosis, assessment, career development, group work, and ethics.</p></div><a href="nce-flashcards.html" class="module-cta">Launch Flash Cards →</a></article>
-    <article class="module-card"><div class="module-body"><div class="module-head"><h3>Games</h3><span class="module-badge">Interactive</span></div><p>Practice counseling concepts and apply them to short interactive scenarios.</p></div><a href="nce-games.html" class="module-cta">Explore NCE Games →</a></article>
-  </div>
-  <p class="hub-hint" id="module-hint" hidden><span class="desktop-copy">Use the arrow buttons, or focus the cards and press ← or →.</span><span class="swipe-copy">Swipe across the cards or use the arrow buttons.</span></p>
 </section>
 <div class="bottom-return"><a href="psychology.html">← Return to Psychology Licensure Hub</a></div>
 <footer class="legal-footer">
@@ -154,78 +160,6 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const track = $('study-tools');
-  const cards = [...track.querySelectorAll('.module-card')];
-  const previous = $('module-prev');
-  const next = $('module-next');
-  const status = $('module-status');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  let stops = [], requested = null, updateTimer;
-
-  function measure() {
-    const start = cards[0].getBoundingClientRect();
-    const max = Math.max(0, track.scrollWidth - track.clientWidth);
-    const inset = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-    const positions = cards.map(card => {
-      const rect = card.getBoundingClientRect();
-      return {left:rect.left - start.left,width:rect.width};
-    });
-    stops = [];
-    positions.forEach(({left}, index) => {
-      const snap = Math.min(max, Math.max(0, left));
-      if (stops.length && Math.abs(snap - stops.at(-1).left) < 2) return;
-      let last = index;
-      while (last + 1 < cards.length && positions[last + 1].left + positions[last + 1].width <= snap + track.clientWidth - 2 * inset + 2) last++;
-      stops.push({left:snap, first:index + 1, last:last + 1});
-    });
-    requested = null;
-    sync();
-  }
-  function nearest() {
-    return stops.reduce((best, stop, index) => Math.abs(stop.left - track.scrollLeft) < Math.abs(stops[best].left - track.scrollLeft) ? index : best, 0);
-  }
-  function sync() {
-    if (!stops.length) return;
-    const index = nearest();
-    const {first,last} = stops[index];
-    status.textContent = `${first === last ? first : first + '–' + last} / ${cards.length}`;
-    updateArrows(requested ?? index);
-  }
-  function updateArrows(index) {
-    previous.setAttribute('aria-disabled', String(index === 0));
-    next.setAttribute('aria-disabled', String(index === stops.length - 1));
-  }
-  function move(to) {
-    const index = Math.max(0, Math.min(to, stops.length - 1));
-    requested = index;
-    updateArrows(index);
-    track.scrollTo({left:stops[index].left,behavior:reduce.matches ? 'instant' : 'smooth'});
-    queueSync();
-  }
-  function queueSync() {
-    clearTimeout(updateTimer);
-    updateTimer = setTimeout(() => { requested = null; sync(); }, 150);
-  }
-  function step(by) { move((requested ?? nearest()) + by); }
-  previous.addEventListener('click', () => { if (previous.getAttribute('aria-disabled') !== 'true') step(-1); });
-  next.addEventListener('click', () => { if (next.getAttribute('aria-disabled') !== 'true') step(1); });
-  track.addEventListener('scroll', queueSync, {passive:true});
-  for (const input of ['pointerdown','wheel']) track.addEventListener(input, () => { requested = null; }, {passive:true});
-  track.addEventListener('keydown', e => {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)) return;
-    if (e.target !== track) return;
-    e.preventDefault();
-    if (e.key === 'Home') move(0);
-    else if (e.key === 'End') move(stops.length - 1);
-    else step(e.key === 'ArrowRight' ? 1 : -1);
-  });
-  measure();
-  $('module-controls').hidden = false;
-  $('module-hint').hidden = false;
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(track);
-  else window.addEventListener('resize', measure, {passive:true});
-
   const menu = $('site-menu');
   const menuButton = $('menu-open');
   function showDialog(dialog, trigger) {
