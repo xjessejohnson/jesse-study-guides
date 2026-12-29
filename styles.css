@@ -950,3 +950,230 @@ a:focus-visible,button:focus-visible {
     margin-top: 6px;
   }
 }
+
+/* INDEX ONLY: desktop study hub. Original mobile and shared styles stay above. */
+.home-index .home-desktop[hidden] {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-index {
+    --home-max: 1180px;
+    --home-gutter: clamp(32px, 5vw, 74px);
+  }
+  .home-index .home-mobile-only {
+    display: none;
+  }
+  .home-index .home-desktop[hidden] {
+    display: block;
+  }
+
+  /* Compact intro: keep the original hero artwork on the right. */
+  .home-index .hero {
+    display: grid;
+    align-items: center;
+    min-height: 0;
+    background: #090b13;
+  }
+  .home-index .hero-art {
+    inset: 0 0 0 auto;
+    width: 54%;
+    object-fit: cover;
+    object-position: center 43%;
+  }
+  .home-index .hero::before {
+    background: linear-gradient(90deg, #090b13 38%, rgba(9,11,19,.95) 49%, rgba(9,11,19,.40) 72%, rgba(9,11,19,.04)),
+                linear-gradient(0deg, rgba(9,11,19,.9), transparent 44%);
+  }
+  .home-index .hero-copy {
+    width: min(var(--home-max), calc(100% - 2 * var(--home-gutter)));
+    margin-inline: auto;
+    padding: clamp(36px, 3.4vw, 50px) 0;
+  }
+  .home-index .hero h1 {
+    max-width: min(710px, 67%);
+    margin: 0 0 14px;
+    font-size: clamp(38px, 3.7vw, 55px);
+    font-style: normal;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+    text-shadow: none;
+  }
+  .home-index .hero h1 span {
+    display: inline;
+    white-space: normal;
+  }
+  .home-index .hero h1 em {
+    color: #dbbaff;
+    font-style: normal;
+    white-space: nowrap;
+    text-shadow: none;
+  }
+  .home-index .hero p.home-intro {
+    max-width: min(660px, 65%);
+    margin: 0;
+    color: #d3d6e3;
+    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    text-shadow: none;
+  }
+
+  /* Whole-card links: actual text over an opaque-to-clear artwork scrim. */
+  .home-index .paths {
+    width: min(var(--home-max), calc(100% - 2 * var(--home-gutter)));
+    margin-inline: auto;
+    padding: 24px 0 0;
+  }
+  .home-index .section-heading {
+    justify-content: flex-start;
+    margin: 0 0 14px;
+    text-align: left;
+  }
+  .home-index .section-heading::before,
+  .home-index .section-heading::after {
+    display: none;
+  }
+  .home-index .section-heading h2 {
+    font-family: system-ui, sans-serif;
+    font-size: 21px;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .home-index .cards {
+    max-width: none;
+    gap: clamp(18px, 1.65vw, 24px);
+  }
+  .home-index .paths .card {
+    justify-content: flex-end;
+    min-height: clamp(242px, 20vw, 290px);
+    border: 1px solid var(--home-card-edge);
+    border-radius: 15px;
+    color: var(--home-card-accent);
+    box-shadow: 0 12px 28px rgba(0,0,0,.32), 0 0 22px var(--home-card-muted);
+  }
+  .home-index .card.cyber {
+    --home-card-accent: #b8f890;
+    --home-card-edge: #466045;
+    --home-card-muted: rgba(150,241,106,.08);
+    --home-card-glow: rgba(150,241,106,.22);
+  }
+  .home-index .card.psych {
+    --home-card-accent: #dfbcff;
+    --home-card-edge: #674e79;
+    --home-card-muted: rgba(192,136,255,.09);
+    --home-card-glow: rgba(192,136,255,.23);
+  }
+  .home-index .paths .card::before { display: none; }
+  .home-index .paths .card::after {
+    display: block;
+    z-index: 1;
+    background: linear-gradient(0deg, #06090f 5%, rgba(6,9,15,.93) 27%, rgba(6,9,15,.58) 52%, rgba(6,9,15,.03) 83%);
+  }
+  .home-index .paths .card > img {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center 40%;
+    filter: none;
+  }
+  .home-index .paths .card > .home-card-content[hidden] {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 16px;
+    padding: 20px clamp(20px, 2vw, 28px);
+  }
+  .home-index .home-card-content h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+    font-size: clamp(22px, 2.2vw, 31px);
+    font-style: normal;
+    letter-spacing: -.035em;
+  }
+  .home-index .home-card-content p {
+    color: #e4e6ee;
+    font: 400 14px/1.4 system-ui, sans-serif;
+  }
+  .home-index .home-card-arrow {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--home-card-edge);
+    border-radius: 50%;
+    background: #0c1119;
+    font: 500 22px/1 system-ui, sans-serif;
+  }
+  .home-index .paths .card:is(:hover, :focus-visible) {
+    border-color: var(--home-card-accent);
+    box-shadow: 0 12px 30px rgba(0,0,0,.4), 0 0 26px var(--home-card-glow);
+  }
+  .home-index .paths .card:hover { transform: translateY(-2px); }
+  .home-index .paths .card:focus-visible { outline-color: var(--home-card-accent); }
+  .home-index .paths .card:is(:hover, :focus-visible) .home-card-arrow {
+    background: var(--home-card-accent);
+    color: #0a0d14;
+  }
+
+  /* Secondary artwork and a quiet founder note before the existing footer. */
+  .home-index .paths > .mission {
+    max-width: none;
+    min-height: 168px;
+    margin: 30px 0 0;
+    padding: 25px 30px;
+    border-radius: 14px;
+  }
+  .home-index .mission-copy::before { display: none; }
+  .home-index .mission-copy h2 {
+    font: 750 clamp(20px, 1.9vw, 28px)/1.2 system-ui, sans-serif;
+    letter-spacing: -.025em;
+  }
+  .home-index .home-founder[hidden] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    padding: 22px 0 28px;
+    margin-top: 10px;
+    color: #c7cbd9;
+    font: 400 14px/1.55 system-ui, sans-serif;
+  }
+  .home-index .home-founder h2 {
+    margin: 0 0 5px;
+    color: #f5f6fa;
+    font-size: 17px;
+  }
+  .home-index .home-founder p { max-width: 72ch; margin: 0; }
+  .home-index .home-support {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #505a65;
+    border-radius: 8px;
+    color: #eef2f8;
+    font-weight: 600;
+  }
+  .home-index .home-support:hover {
+    border-color: #b8f890;
+    color: #b8f890;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .home-index .paths .card:hover,
+  .home-index .paths .card:hover > img { transform: none; }
+}
