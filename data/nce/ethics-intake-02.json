@@ -8,18 +8,34 @@
       "technology",
       "identity-verification"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor receives a portal message from a person claiming to be an adult client's spouse and asking whether the client attended the last appointment. The message contains details that appear to match the client's history, but no authorization is in the record. What is the counselor's BEST response?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A message sent through a client's portal account says, 'I'm their spouse. Can you confirm they kept Tuesday's visit?' There is no authorization on file. What should the counselor do?",
     "opts": [
-      "Reply that no information can be discussed and invite the sender to have the client contact the counselor directly.",
-      "Confirm the appointment date but withhold the reason for treatment because scheduling information is not clinical information.",
-      "Ask the sender to verify the client's date of birth and address before answering the attendance question.",
-      "Tell the sender that the client is receiving services but that further details require a signed release."
+      "Give a neutral response without confirming client status and contact the client through a verified private channel.",
+      "Ask the sender to have the client reply in the same thread before confirming attendance.",
+      "Decline to discuss the session but confirm whether the appointment was kept.",
+      "Verify the sender's identity and provide attendance information without describing the session."
     ],
     "ans": 0,
-    "exp": "The counselor should not confirm client status or disclose information without appropriate authorization. Asking for more identifying information can itself extend the disclosure problem.",
-    "status": "approved"
+    "exp": "Access to an account and verification of the sender are not authorization to receive information. Attendance itself is confidential. A separately verified channel avoids relying on an account apparently accessible to a third party.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Give a neutral response without confirming client status and contact the client through a verified private channel.",
+          "Ask the sender to have the client reply in the same thread before confirming attendance.",
+          "Verify the sender's identity and provide attendance information without describing the session."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-002",
@@ -30,18 +46,34 @@
       "coordination",
       "minimum-necessary"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client signs a release allowing coordination with a primary-care clinician about medication adherence. The physician's office requests the counselor's complete psychotherapy record. Which response BEST follows the release?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client authorizes the counselor to tell a prescriber about missed doses. The prescriber's staff asks for the intake evaluation and all progress notes. No separate basis for sending those records has been established. What is the best response?",
     "opts": [
-      "Send the entire psychotherapy record because the signed release permits communication with the physician",
-      "Provide only information reasonably related to the authorized coordination and clarify the scope if the request exceeds it.",
-      "Decline all coordination because psychotherapy information may never be shared with medical providers",
-      "Provide the complete intake assessment but withhold progress notes regardless of the release's scope"
+      "Provide the last progress note if it discusses adherence, even if it also covers unrelated concerns.",
+      "Send the intake evaluation but not progress notes, since the intake offers useful context for adherence.",
+      "Decline the request and suspend authorized coordination until the prescriber submits a narrower written request.",
+      "Provide the authorized adherence information and clarify any additional need with the client before expanding disclosure."
     ],
-    "ans": 1,
-    "exp": "Authorization for coordination does not automatically justify sending an entire record. The counselor should disclose only information relevant to the authorized purpose and clarify scope when needed.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "The scope of disclosure follows the authorized purpose, not the document type. The counselor can still coordinate within that scope; clinical usefulness alone does not justify adding unrelated material.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Indirect Client Care",
+        "opts": [
+          "Provide the last progress note if it discusses adherence, even if it also covers unrelated concerns.",
+          "Provide the authorized adherence information and clarify any additional need with the client before expanding disclosure.",
+          "Send the intake evaluation but not progress notes, since the intake offers useful context for adherence."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-003",
@@ -52,18 +84,36 @@
       "confidentiality",
       "boundaries"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A group member tells the counselor that another member shared a participant's disclosure outside the group. The affected participant has not yet raised the issue. What should the group leader do FIRST?",
-    "opts": [
-      "Convene the full group immediately and identify the member alleged to have disclosed information before verifying what occurred",
-      "Take no action unless the affected participant independently raises a complaint",
-      "Privately gather sufficient information, assess possible harm and safety concerns, and plan an ethically appropriate response consistent with group agreements.",
-      "Remove the alleged member from the group immediately without assessing the circumstances or consulting policy"
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "4.5"
     ],
-    "ans": 2,
-    "exp": "The leader should first assess what occurred, potential impact, and any immediate safety concerns. A public accusation or abrupt exclusion may create additional harm and is not the necessary first step.",
-    "status": "approved"
+    "q": "A group member privately reports that another participant repeated a sensitive disclosure outside the group. The leader has not established what was shared or whether anyone is unsafe. What should happen first?",
+    "opts": [
+      "Clarify what occurred privately, assess possible harm, and decide how to follow up without spreading the disclosure.",
+      "Contact the person reported to have disclosed the information and impose a consequence before checking the impact.",
+      "Review the group agreement in the next meeting and ask members to identify breaches they know about.",
+      "Send a general confidentiality reminder and wait to see whether the affected participant raises a concern."
+    ],
+    "ans": 0,
+    "exp": "Private, focused assessment guides safety and repair. A general reminder may help later but does not establish what happened. Public fact-finding can spread the disclosure or invite speculation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Review the group agreement in the next meeting and ask members to identify breaches they know about.",
+          "Contact the person reported to have disclosed the information and impose a consequence before checking the impact.",
+          "Clarify what occurred privately, assess possible harm, and decide how to follow up without spreading the disclosure."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-004",
@@ -75,17 +125,33 @@
       "confidentiality"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A parent of a 16-year-old client requests the counselor's complete notes and states that the parent paid for treatment. The adolescent previously disclosed fear that the parent would react angrily to discussion of sexual identity. What should the counselor do FIRST?",
+    "nce2027TaskRefs": [],
+    "q": "The parent who pays for a teen's counseling requests all progress notes. The teen fears harm if sensitive information is disclosed. What should the counselor do before responding to the request?",
     "opts": [
-      "Release only the progress notes because the parent paid for treatment, while withholding process notes.",
-      "Explain that the adolescent's preference automatically overrides every parental access right, regardless of applicable law.",
-      "Provide the parent with a clinical summary now and review legal requirements afterward.",
-      "Review applicable law, the consent arrangement, the adolescent's rights, potential harm, and agency policy before responding."
+      "Ask the teen to decide whether to authorize disclosure and treat that decision as controlling.",
+      "Verify access authority and applicable protections, assess the safety concern, and follow the required response process.",
+      "Provide a summary instead of the notes because partial disclosure is permitted whenever harm is possible.",
+      "Release the administrative and clinical entries but remove the most sensitive words without reviewing access rules."
     ],
-    "ans": 3,
-    "exp": "Access to a minor's records is context- and jurisdiction-dependent. The counselor should review applicable law, consent arrangements, possible harm, and policy rather than assume either automatic disclosure or automatic denial.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Payment does not determine record access. Rights can depend on who consented, the applicable law and any relevant exceptions. Safety concerns deserve assessment but do not automatically authorize withholding or substituting a summary.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Verify access authority and applicable protections, assess the safety concern, and follow the required response process.",
+          "Provide a summary instead of the notes because partial disclosure is permitted whenever harm is possible.",
+          "Ask the teen to decide whether to authorize disclosure and treat that decision as controlling."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-005",
@@ -97,17 +163,33 @@
       "access"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "In a remote community with few behavioral-health providers, a client proposes repairing the counselor's fence in exchange for counseling because the client has limited cash income. The counselor's practice policy does not address bartering. What is the MOST ethical initial response?",
+    "nce2027TaskRefs": [],
+    "q": "A rural client proposes providing produce for sessions. The practice confirms barter is permitted, the client requested it, there is a local tradition of barter, and feasible cash alternatives were discussed. What should the counselor establish before accepting?",
     "opts": [
-      "Explore the client's needs and alternatives, assess exploitation and role-conflict risks, and consult applicable law or policy before deciding.",
-      "Accept immediately because the client's limited income makes bartering inherently appropriate",
-      "Decline automatically because all bartering is prohibited in professional counseling",
-      "Accept if the client signs a waiver stating that the counselor has no responsibility for possible boundary problems"
+      "That the exchange is nonexploitative, does not distort clinical decisions, and has clear written terms.",
+      "That the client agrees the exchange will stay informal so it can be changed from visit to visit.",
+      "That its market value exactly equals the published fee even if the exchange creates pressure to continue treatment.",
+      "That the arrangement will be accepted only after treatment ends, regardless of what services the client receives now."
     ],
     "ans": 0,
-    "exp": "Bartering requires contextual analysis rather than an automatic answer. The counselor must consider access, value, exploitation risk, role conflict, competence, law, policy, and consultation.",
-    "status": "approved"
+    "exp": "Permission and client initiation are not enough. Review fairness, conflicting roles and likely impact, and document mutually understood terms when barter is appropriate. Equal dollar value alone does not resolve exploitation or pressure.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "That its market value exactly equals the published fee even if the exchange creates pressure to continue treatment.",
+          "That the exchange is nonexploitative, does not distort clinical decisions, and has clear written terms.",
+          "That the client agrees the exchange will stay informal so it can be changed from visit to visit."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-006",
@@ -118,18 +200,36 @@
       "fees",
       "continuity-of-care"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client has not paid for several sessions. The client is making progress but has a history of crisis-level depression. The counselor is considering ending services for nonpayment. What should the counselor do BEFORE terminating?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3B.4"
+    ],
+    "q": "An outpatient client who is improving receives a notice about an overdue balance. They say they cannot pay now and abruptly losing counseling would be destabilizing. What should the counselor do before deciding whether to terminate?",
     "opts": [
-      "End services immediately because nonpayment is sufficient reason without further clinical assessment",
-      "Discuss the financial issue, assess clinical and safety implications, explore feasible options, and plan an appropriate transition if termination is necessary.",
-      "Continue indefinitely without addressing payment because discussing fees could damage the alliance",
-      "Require full payment before assessing whether interruption of care could create risk"
+      "Apply the termination date in the fee agreement and assess risk only if the client asks to appeal.",
+      "Discuss payment and attainable alternatives, assess the impact of interruption, and plan a safe transition if needed.",
+      "Keep sessions open temporarily but postpone all discussion of the balance until the client meets treatment goals.",
+      "Offer a referral and close the case when the referral is sent, whether or not interim needs are addressed."
     ],
     "ans": 1,
-    "exp": "Financial arrangements should be addressed transparently. Before terminating, the counselor should consider client welfare, risk, alternatives, and continuity rather than abruptly end services.",
-    "status": "approved"
+    "exp": "A fee agreement does not remove duties related to client welfare and continuity. Address finances transparently and evaluate risk and feasible options rather than assuming a referral alone prevents interruption.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Apply the termination date in the fee agreement and assess risk only if the client asks to appeal.",
+          "Keep sessions open temporarily but postpone all discussion of the balance until the client meets treatment goals.",
+          "Discuss payment and attainable alternatives, assess the impact of interruption, and plan a safe transition if needed."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-007",
@@ -140,18 +240,34 @@
       "records",
       "integrity"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client identifies an inaccurate date in a signed progress note and asks the counselor to erase the original entry. The error does not change the clinical formulation. Which action BEST preserves record integrity?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client identifies the wrong date in a finalized electronic progress note. The system permits linked amendments and maintains an audit trail. What is the most appropriate correction?",
     "opts": [
-      "Delete the original entry and replace it with a corrected note so the chart contains only accurate information",
-      "Refuse any correction because signed records cannot be amended under any circumstances",
-      "Add a dated correction or addendum that identifies the error and the accurate information while preserving the original record.",
-      "Ask the client to edit the electronic record directly to avoid altering the counselor's documentation"
+      "Edit the signed text directly so future readers see only the corrected date.",
+      "Correct the appointment calendar and leave the known error in the clinical note.",
+      "Enter a dated, attributable amendment identifying the error and the corrected date.",
+      "Create a second progress note for the same visit and leave the two dates unexplained."
     ],
     "ans": 2,
-    "exp": "Records should be accurate, but corrections should preserve the integrity of the original documentation. A dated addendum or correction is generally preferable to undisclosed alteration.",
-    "status": "approved"
+    "exp": "A traceable amendment corrects the factual error while preserving the original record. Correcting a calendar or adding a competing note does not clearly resolve the discrepancy in the clinical record.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Indirect Client Care",
+        "opts": [
+          "Create a second progress note for the same visit and leave the two dates unexplained.",
+          "Edit the signed text directly so future readers see only the corrected date.",
+          "Enter a dated, attributable amendment identifying the error and the corrected date."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-008",
@@ -163,17 +279,35 @@
       "legal-ethical"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor learns from an adult client that a neighbor sometimes leaves a young child unsupervised for several hours. The client is unsure of the child's age, frequency, and immediate safety. The counselor is uncertain whether the information meets the jurisdiction's reporting threshold. What should the counselor do FIRST?",
-    "opts": [
-      "Report immediately based only on the secondhand account, without clarifying possible danger or legal requirements.",
-      "Take no action unless the client personally witnesses the neglect, because secondhand information cannot trigger a reporting duty.",
-      "Ask the client to investigate the neighbor's caregiving before the counselor considers any reporting obligation.",
-      "Promptly consult applicable reporting law and policy, assess immediate danger, and make a report if the reasonable-suspicion threshold is met, even when information is secondhand."
+    "nce2027TaskRefs": [
+      "6.2"
     ],
-    "ans": 3,
-    "exp": "Reporting thresholds vary by jurisdiction, and a report may be required based on reasonable suspicion rather than firsthand observation or proof. The counselor should promptly follow applicable law and policy, assess immediate danger, and avoid delaying a required report while attempting to investigate independently.",
-    "status": "approved"
+    "q": "An adult client describes possible neglect seen by a relative. Relevant details about the child's safety remain unclear. The counselor is unsure whether the jurisdiction's reporting threshold is met. What should the counselor do?",
+    "opts": [
+      "Clarify immediate safety using available facts and promptly apply reporting rules, seeking guidance without delaying a required report.",
+      "Wait for a firsthand witness statement before considering the reporting threshold.",
+      "Have the client contact the caregiver to verify age and supervision arrangements first.",
+      "Treat an internal consultation note as the report unless the supervisor directs an external referral."
+    ],
+    "ans": 0,
+    "exp": "Secondhand information is not automatically exempt from reporting. Reasonable suspicion, where applicable, does not require proof. Clarify enough to act and use the legally designated channel when required; do not conduct an independent investigation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Clarify immediate safety using available facts and promptly apply reporting rules, seeking guidance without delaying a required report.",
+          "Have the client contact the caregiver to verify age and supervision arrangements first.",
+          "Wait for a firsthand witness statement before considering the reporting threshold."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-009",
@@ -184,18 +318,34 @@
       "competence",
       "client-protection"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A supervisee tells a supervisor that the supervisee has begun using a trauma-processing method after watching online demonstrations but has not received training or supervision in that method. The supervisee reports that a client became markedly dysregulated during the first attempt. What should the supervisor do FIRST?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A trainee tried a trauma-processing method outside their training. The client has been reoriented and is currently safe. What should the supervisor require before the next session?",
     "opts": [
-      "Assess the client's safety, stop the out-of-scope intervention, and arrange appropriate supervision or referral.",
-      "Have the supervisee repeat the technique with a more detailed script while monitoring the client's reaction.",
-      "Obtain a signed acknowledgment that the supervisee has not completed formal training, then continue if the client agrees.",
-      "Transfer supervisory responsibility to the client by asking the client to decide whether the method should continue."
+      "Suspend the method and ensure the client receives care from, or under, a clinician qualified for the work.",
+      "Observe the trainee repeat the method so the supervisor can identify what contributed to the distress.",
+      "Obtain more specific consent and let the trainee continue at reduced intensity.",
+      "Require the trainee to complete a self-study module and independently decide whether to resume."
     ],
     "ans": 0,
-    "exp": "Client protection is immediate. The supervisor should assess safety, stop unsupported practice beyond competence, and ensure qualified supervision, consultation, or referral.",
-    "status": "approved"
+    "exp": "The immediate supervisory responsibility is competent care. Consent, a gentler pace, or observation alone cannot resolve a known competence gap. Training or transfer can be planned without exposing the client to another unqualified attempt.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Suspend the method and ensure the client receives care from, or under, a clinician qualified for the work.",
+          "Obtain more specific consent and let the trainee continue at reduced intensity.",
+          "Observe the trainee repeat the method so the supervisor can identify what contributed to the distress."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-010",
@@ -206,18 +356,36 @@
       "continuity-of-care",
       "records"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor is unexpectedly hospitalized and cannot communicate with clients for several weeks. Which prior practice-management arrangement would BEST protect client continuity and confidentiality?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "3B.6"
+    ],
+    "q": "A solo counselor prepares for sudden incapacity. The designated backup must be able to notify clients and arrange urgent coverage. Which arrangement best balances continuity and confidentiality?",
     "opts": [
-      "Designate a relative to access the full electronic record and manage all client communications.",
-      "Create a written plan for qualified backup access, client notification, and continuity with privacy safeguards.",
-      "Share the counselor's email password with a colleague without defining limits or duties.",
-      "Use an automatic out-of-office message as the sole plan to avoid disclosing health information."
+      "Use an automated absence message and leave clients to establish contact with a replacement independently.",
+      "Document who may activate the plan, define the qualified backup's duties, and limit access to what those duties require.",
+      "Authorize a business manager to release records to whichever clinician first agrees to accept each client.",
+      "Allow the backup unrestricted access while the practice is open so the backup can learn each client's history."
     ],
     "ans": 1,
-    "exp": "A professional transition plan can support continuity while limiting access to authorized, necessary information. Family or clients should not be given unrestricted access to confidential records.",
-    "status": "approved"
+    "exp": "An incapacity plan should establish activation, notification, coverage and controlled access in advance. An automated message or broad access does not accomplish secure, individualized continuity.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Document who may activate the plan, define the qualified backup's duties, and limit access to what those duties require.",
+          "Allow the backup unrestricted access while the practice is open so the backup can learn each client's history.",
+          "Authorize a business manager to release records to whichever clinician first agrees to accept each client."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-011",
@@ -228,18 +396,37 @@
       "language-access",
       "interpreter"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client has limited English proficiency and appears to nod in agreement while the counselor explains fees, telehealth limits, and confidentiality. A qualified interpreter is available by video. What should the counselor do?",
-    "opts": [
-      "Continue with the English explanation and ask the client to sign only the sections they understand.",
-      "Use a family member to interpret sensitive terms because familiarity is more important than interpreter qualifications.",
-      "Use the interpreter, communicate directly with the client, and check the client's understanding of material terms before proceeding.",
-      "Give the client a translated form but do not use an interpreter or check comprehension because the written translation is sufficient."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.1",
+      "2A.2"
     ],
-    "ans": 2,
-    "exp": "Meaningful informed consent requires communication the client can understand. Qualified language access and teach-back or similar checks support understanding while keeping the client at the center of communication.",
-    "status": "approved"
+    "q": "A client using an interpreter nods during the confidentiality explanation but later says they thought the counselor would report all concerns to their family. What should the counselor do before proceeding?",
+    "opts": [
+      "Ask the interpreter whether the client seemed to understand and rely on the interpreter's judgment.",
+      "Revisit the material terms through the interpreter and ask the client to explain the privacy limits in their own words.",
+      "Offer the translated consent form again and treat a second signature as evidence of understanding.",
+      "Proceed with nonsensitive history and revisit consent if the misunderstanding affects a disclosure."
+    ],
+    "ans": 1,
+    "exp": "The client's statement shows that waiting or relying on a signature is not enough. Checking understanding directly through qualified interpretation supports informed consent without shifting responsibility to the interpreter.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Ask the interpreter whether the client seemed to understand and rely on the interpreter's judgment.",
+          "Offer the translated consent form again and treat a second signature as evidence of understanding.",
+          "Revisit the material terms through the interpreter and ask the client to explain the privacy limits in their own words."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-012",
@@ -250,18 +437,34 @@
       "boundaries",
       "technology"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor becomes curious after a client mentions a public social-media post about a recent crisis but does not ask the counselor to view it. The counselor can easily locate the account. What is the MOST appropriate action?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client describes a public social-media post relevant to treatment but does not ask the counselor to view it. A direct safety assessment reveals no immediate danger. What is the best way to explore the post's relevance?",
     "opts": [
-      "Review the account because public information is automatically appropriate for clinical use",
-      "Ask a mutual acquaintance to verify the post before deciding whether to discuss it",
-      "Send a follow request and explain afterward that it was intended for clinical purposes",
-      "Ask the client whether they want to discuss or share the post, rather than searching without consent."
+      "Ask the client for the account name and review its public history to put the post in context.",
+      "Have a colleague review the post and summarize it so the counselor does not view the account directly.",
+      "Read only the specific public post and disclose the search at the next appointment.",
+      "Ask what the client wants the counselor to understand and invite them to share the post if they choose."
     ],
     "ans": 3,
-    "exp": "Public availability does not eliminate boundary, privacy, or trust considerations. Discussing the matter with the client is generally preferable to uninvited searching or obtaining information through others.",
-    "status": "approved"
+    "exp": "Clinical curiosity and public visibility do not replace consent or justify covert searching. Client-led discussion preserves privacy and trust; asking a colleague to search creates the same concern and adds disclosure risk.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Ask what the client wants the counselor to understand and invite them to share the post if they choose.",
+          "Ask the client for the account name and review its public history to put the post in context.",
+          "Read only the specific public post and disclose the search at the next appointment."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-013",
@@ -272,18 +475,34 @@
       "confidentiality",
       "deceased-client"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "After an adult client dies, an adult sibling asks the counselor for a complete copy of the counseling record to understand the client's final months. The sibling is not clearly identified as the legal representative. What should the counselor do FIRST?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "After a client's death, a sibling requests the complete counseling file and provides a death certificate, but no document showing authority to act. What should the counselor do next?",
     "opts": [
-      "Review applicable law and authority for access, protect confidentiality, and seek consultation or legal guidance when needed.",
-      "Release the record because family members are grieving.",
-      "Destroy the record to prevent future family conflict.",
-      "Give the sibling a verbal summary but withhold the written record."
+      "Release the record if the sibling attests that no other relative objects.",
+      "Provide a brief verbal summary because it does not transfer the actual record.",
+      "Confirm dates of care with the sibling while waiting for proof of legal authority.",
+      "Verify who has lawful authority and what access is permitted before releasing information."
     ],
-    "ans": 0,
-    "exp": "Confidentiality and access to records may continue after a client's death. The counselor should establish legal authority and follow applicable requirements rather than assume family relationship alone permits disclosure.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "A death certificate establishes death, not the requester's right to records. Confidentiality can continue after death; even oral summaries or dates of service may disclose protected information.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Release the record if the sibling attests that no other relative objects.",
+          "Provide a brief verbal summary because it does not transfer the actual record.",
+          "Verify who has lawful authority and what access is permitted before releasing information."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-014",
@@ -295,17 +514,35 @@
       "deidentification"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor wants case consultation about a rare presenting concern in a small community. Even without names, the combination of occupation, recent event, and family structure could identify the client to local colleagues. What should the counselor do?",
-    "opts": [
-      "Share the details because no name will be used.",
-      "Obtain appropriate consent or further limit identifying details, and use a consultation arrangement that protects confidentiality.",
-      "Avoid consultation because consultation is never permitted without a signed release.",
-      "Change only the client's occupation while retaining all other distinctive details."
+    "nce2027TaskRefs": [
+      "1A.1"
     ],
-    "ans": 1,
-    "exp": "Removing a name may not adequately de-identify a case in a small community. The counselor should consider whether consent is needed and minimize identifying information in consultation.",
-    "status": "approved"
+    "q": "A peer consultant says the exact timeline of a rare reaction is essential but does not need the client's employer, family composition, or town. What is the most appropriate case description?",
+    "opts": [
+      "Retain the necessary clinical sequence, remove identifying context, and address authorization if reidentification remains likely.",
+      "Keep the identifiable details and ask the consultant to delete them after the consultation.",
+      "Shift the timing of the reaction rather than omitting demographic details so the case is less recognizable.",
+      "Keep the town and household details but replace the client's name and employer with initials."
+    ],
+    "ans": 0,
+    "exp": "Protect privacy without distorting the clinical fact the consultant needs. Changing clinically meaningful timing undermines the advice. Removing names or deleting a message later does not resolve risk from indirect identifiers.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Keep the town and household details but replace the client's name and employer with initials.",
+          "Shift the timing of the reaction rather than omitting demographic details so the case is less recognizable.",
+          "Retain the necessary clinical sequence, remove identifying context, and address authorization if reidentification remains likely."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-015",
@@ -316,18 +553,34 @@
       "boundaries",
       "community"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor in a small town is asked to serve on the board of a youth organization attended by several current clients' families. The role would not involve direct supervision of the clients. What should the counselor do FIRST?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A counselor is invited onto a community board. Board members sometimes review named participants' complaints, and several participants' families are current clients. What should the counselor do before accepting?",
     "opts": [
-      "Accept because the role does not involve direct clinical services.",
-      "Decline because a counselor may never participate in community organizations involving clients.",
-      "Assess foreseeable role conflicts, client impact, confidentiality risks, alternatives, and applicable policy before deciding.",
-      "Ask current clients to vote on whether the counselor should accept the board role."
+      "Assess likely conflicts and whether recusal or a different role would adequately protect clients.",
+      "Decline all board service whenever a current client's family may participate, regardless of role design.",
+      "Accept if the current clients agree, then manage future conflicts if they arise.",
+      "Accept and plan to recuse only if a client makes a formal complaint about the overlap."
     ],
-    "ans": 2,
-    "exp": "Multiple relationships require prospective assessment of risks, benefits, power dynamics, confidentiality, and alternatives. The absence of direct service does not automatically eliminate concerns.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "Foreseeable conflicts should be examined before taking on the role. Recusal may be workable or insufficient depending on duties. Client agreement does not by itself remove power differences, disclosure risks, or competing obligations.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Accept if the current clients agree, then manage future conflicts if they arise.",
+          "Assess likely conflicts and whether recusal or a different role would adequately protect clients.",
+          "Accept and plan to recuse only if a client makes a formal complaint about the overlap."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-016",
@@ -338,18 +591,36 @@
       "referral",
       "client-autonomy"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor recognizes strong personal discomfort with a client's lawful relationship decision. The counselor remains able to provide competent care but worries the client may notice the reaction. What is the BEST initial step?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "1A.2"
+    ],
+    "q": "A counselor recognizes a personal value conflict but remains able to work competently. The client requests support with a decision the counselor would not make personally. What should the counselor do?",
     "opts": [
-      "Refer immediately because any discomfort makes counseling unethical.",
-      "Explain the counselor's personal values so the client understands the counselor's perspective.",
-      "Avoid all discussion of the client's relationship concerns.",
-      "Manage the reaction, seek consultation if needed, and center the client's goals unless competent care is compromised."
+      "Explain the counselor's views at the outset so the client can weigh them against their own.",
+      "Refer to someone whose personal values are closer to the client's, even though competent care remains possible.",
+      "Continue treatment but shift the focus away from the decision to keep personal values out of the discussion.",
+      "Explore the client's goals without steering the outcome and seek supervision or consultation to manage the reaction."
     ],
     "ans": 3,
-    "exp": "Personal discomfort does not automatically require referral. Counselors should manage values, seek consultation as appropriate, and protect client autonomy; referral may be indicated if competent, nonimposing care cannot be maintained.",
-    "status": "approved"
+    "exp": "Ethical care manages the counselor's values rather than imposing them or referring solely because of them. Avoiding the client's priority can also let the counselor's values shape treatment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Explore the client's goals without steering the outcome and seek supervision or consultation to manage the reaction.",
+          "Refer to someone whose personal values are closer to the client's, even though competent care remains possible.",
+          "Explain the counselor's views at the outset so the client can weigh them against their own."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-017",
@@ -361,17 +632,33 @@
       "confidentiality"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "At intake, a client lists a friend as an emergency contact but does not specify what information may be shared. Months later, the client misses an appointment after reporting escalating suicidal thoughts at the prior session. What should guide the counselor's response?",
+    "nce2027TaskRefs": [],
+    "q": "A high-risk client misses a visit and cannot be reached. The counselor determines that emergency procedures are warranted and considers calling the listed contact. Which rule should guide what is shared?",
     "opts": [
-      "Assess current risk and use only necessary information, consistent with law, consent, and emergency procedures.",
-      "The emergency-contact listing authorizes unrestricted disclosure of the client's full treatment history.",
-      "The counselor should never contact the emergency person because no detailed release exists.",
-      "The counselor should wait 24 hours before taking any action so the client has time to respond."
+      "Share the most recent risk note so the contact can independently select the response.",
+      "Withhold any contact until a new release is signed, even if an applicable emergency exception permits disclosure.",
+      "Share only information needed for the protective purpose, as permitted or required by applicable rules.",
+      "Use the emergency contact as the sole responder because listing that person delegates follow-up responsibility."
     ],
-    "ans": 0,
-    "exp": "Emergency information and safety needs require context-specific judgment. The counselor should assess risk and disclose only information reasonably necessary under applicable legal, ethical, and organizational standards.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Listing a contact does not authorize broad access to treatment information or transfer responsibility. Emergency exceptions may permit limited protective disclosure, with actions guided by risk and applicable procedures.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Share the most recent risk note so the contact can independently select the response.",
+          "Withhold any contact until a new release is signed, even if an applicable emergency exception permits disclosure.",
+          "Share only information needed for the protective purpose, as permitted or required by applicable rules."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-018",
@@ -382,18 +669,36 @@
       "technology",
       "informed-consent"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counseling practice changes to a video platform with different data-retention terms than the platform described in existing clients' consent materials. What should the counselor do BEFORE using the new platform with current clients?",
-    "opts": [
-      "Use it without discussion because clients already consented to telehealth generally.",
-      "Update the informed-consent discussion to explain material changes, privacy considerations, alternatives when feasible, and how clients can ask questions.",
-      "Send clients a link to the platform's terms of service and assume they will read it.",
-      "Avoid documenting the platform change because technology changes are routine."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.7"
     ],
-    "ans": 1,
-    "exp": "Material changes in technology and privacy practices should be addressed through ongoing informed consent, understandable explanation, and documentation.",
-    "status": "approved"
+    "q": "A new video platform retains technical information longer than the system described to clients during consent. The practice has verified that the new platform can be used. What should the counselor do before switching an established client?",
+    "opts": [
+      "Provide the updated privacy material after the first visit so the client can judge the platform firsthand.",
+      "Send the vendor's terms and consider logging into the video visit evidence of informed agreement.",
+      "Obtain a new signature without discussing the differences because the platform has already been reviewed.",
+      "Explain material privacy changes and available alternatives, answer questions, and document the updated consent process."
+    ],
+    "ans": 3,
+    "exp": "Organizational approval and informed client choice address different issues. Explain significant changes before use; a signature or connection without a meaningful explanation is not enough.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Provide the updated privacy material after the first visit so the client can judge the platform firsthand.",
+          "Send the vendor's terms and consider logging into the video visit evidence of informed agreement.",
+          "Explain material privacy changes and available alternatives, answer questions, and document the updated consent process."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-019",
@@ -404,18 +709,34 @@
       "client-protection",
       "reporting"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor observes a colleague arrive for sessions smelling strongly of alcohol, speaking unclearly, and preparing to meet with clients. The colleague denies impairment. What is the counselor's MOST appropriate immediate priority?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A counselor observes a colleague with slurred speech and unsteady movement minutes before the colleague is due to see a client. The cause is unknown. What should the observing counselor do first?",
     "opts": [
-      "Confront the colleague privately after all scheduled clients have been seen.",
-      "Post a warning on social media so clients can decide whether to attend.",
-      "Take appropriate steps through supervisory, organizational, or emergency channels to protect clients from possible immediate harm.",
-      "Wait for a client complaint because direct observation is insufficient."
+      "Document the observations and wait for the colleague's explanation before involving anyone else.",
+      "Use immediate supervisory or safety procedures to prevent unsafe care and arrange appropriate assessment or coverage.",
+      "Ask the colleague to conduct an abbreviated session while someone observes their performance.",
+      "Notify the licensing board first and wait for its response before adjusting the day's schedule."
     ],
-    "ans": 2,
-    "exp": "When there is potential immediate impairment affecting clients, client protection is the priority. The counselor should use appropriate organizational or supervisory channels rather than delay, publicize, or rely on a complaint.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "The first priority is preventing possible harm, not proving the cause or completing longer-term reporting first. Appropriate supervision and medical or safety assessment can address the unexplained impairment without speculating about substance use.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Use immediate supervisory or safety procedures to prevent unsafe care and arrange appropriate assessment or coverage.",
+          "Document the observations and wait for the colleague's explanation before involving anyone else.",
+          "Ask the colleague to conduct an abbreviated session while someone observes their performance."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-020",
@@ -426,18 +747,34 @@
       "documentation",
       "client-rights"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client asks for a concise summary to give a new provider rather than the complete record. The client has not signed a release yet but wants to review the summary before deciding whether to send it. What should the counselor do?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client asks for a treatment summary to review before deciding whether it may be sent to a new provider. No urgent transfer is needed. What should the counselor do?",
     "opts": [
-      "Send the entire record to the new provider because continuity of care is beneficial.",
-      "Refuse because clients may never review records or summaries before release.",
-      "Create a summary that omits the client's stated goals to avoid disagreement.",
-      "Prepare a factual summary for the client's review and obtain authorization before sending it."
+      "Prepare an accurate summary for the client and confirm permission before sending it on their behalf.",
+      "Send the complete record instead because a summary may omit clinically useful details.",
+      "Send a draft directly to the provider and give the client the same version for later review.",
+      "Prepare a summary and transmit it once the client confirms the text is accurate, without clarifying permission to send it."
     ],
-    "ans": 3,
-    "exp": "A client may request a summary and review it. The counselor should prepare accurate information and obtain appropriate authorization before disclosure to another provider.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "Approving accuracy is not the same as authorizing transmission. The client requested a summary and retained the decision whether it would be sent. A routine benefit to coordination does not justify disregarding that choice.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Indirect Client Care",
+        "opts": [
+          "Prepare an accurate summary for the client and confirm permission before sending it on their behalf.",
+          "Send a draft directly to the provider and give the client the same version for later review.",
+          "Prepare a summary and transmit it once the client confirms the text is accurate, without clarifying permission to send it."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-021",
@@ -448,18 +785,34 @@
       "dual-role",
       "coercion"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A counselor-researcher wants to recruit current clients for a voluntary study evaluating a new group curriculum. Participation would not affect services, but the counselor would personally collect consent. Which safeguard BEST reduces undue influence?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A treating counselor is an investigator on a voluntary study for current clients. Which recruitment design best addresses the possibility that clients feel pressure to enroll?",
     "opts": [
-      "Use an independent person or process for recruitment and consent, clearly separating treatment from research participation.",
-      "Explain that clients who decline may receive fewer individual sessions.",
-      "Offer extra access to the counselor only to clients who enroll.",
-      "Ask clients to decide during a group session in front of other members."
+      "Ask the treatment group to indicate interest together, then give consent forms only to those who volunteered.",
+      "Use an independent consent process and make clear that declining or withdrawing will not change care.",
+      "Allow clients to withdraw later but offer enrollees priority for routine counseling appointments.",
+      "Have the counselor request consent privately at the end of each session and verbally assure clients they can decline."
     ],
-    "ans": 0,
-    "exp": "Current clients may feel pressure to participate. Independent recruitment/consent and clear separation of treatment from research reduce undue influence.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Separate recruitment and consent from the therapeutic relationship when feasible to reduce undue influence. Verbal assurances help but do not remove the authority difference when the treating counselor asks directly.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Ask the treatment group to indicate interest together, then give consent forms only to those who volunteered.",
+          "Have the counselor request consent privately at the end of each session and verbally assure clients they can decline.",
+          "Use an independent consent process and make clear that declining or withdrawing will not change care."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-022",
@@ -470,18 +823,34 @@
       "cultural-humility",
       "clinical-records"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client says, 'My family believes I am carrying a spiritual burden.' The counselor does not share that belief and is writing a progress note. Which documentation approach is MOST appropriate?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client explains fatigue by saying, 'My family calls it a spiritual burden.' Which note best separates the client's account from the counselor's findings?",
     "opts": [
-      "Document that the client has a delusion because spiritual explanations are not evidence-based.",
-      "Record the client's description in neutral, attributable language and assess meaning, distress, functioning, and relevant differential considerations.",
-      "Omit the statement because spiritual material does not belong in a clinical record.",
-      "Translate the statement into the counselor's preferred diagnostic terminology without noting the client's own words."
+      "Client endorses an unusual spiritual belief that likely explains the fatigue; monitor for psychosis.",
+      "Client describes fatigue and reports that family calls it a spiritual burden; meaning and functional effects will be explored.",
+      "Client presents with somatic symptoms, likely attributed to cultural beliefs rather than a medical cause.",
+      "Client reports spiritual distress; no further details are noted because the counselor cannot verify the explanation."
     ],
     "ans": 1,
-    "exp": "Neutral, attributable documentation preserves the client's meaning while allowing appropriate assessment of distress, function, culture, and differential considerations.",
-    "status": "approved"
+    "exp": "Attribution documents what the client actually said without endorsing or diagnosing the explanation. The other notes infer a symptom, cause or level of distress not established by the interview.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Indirect Client Care",
+        "opts": [
+          "Client presents with somatic symptoms, likely attributed to cultural beliefs rather than a medical cause.",
+          "Client describes fatigue and reports that family calls it a spiritual burden; meaning and functional effects will be explored.",
+          "Client endorses an unusual spiritual belief that likely explains the fatigue; monitor for psychosis."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-023",
@@ -492,18 +861,34 @@
       "termination",
       "cultural-context"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client who has completed counseling invites the counselor to a public graduation ceremony. The client says the invitation is meaningful because the counselor supported the client's return to school. Which response BEST reflects ethical decision-making?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A recently discharged client invites the counselor to graduation and requests a public introduction as their former counselor. What should the counselor do before deciding whether to attend?",
     "opts": [
-      "Attend automatically because treatment has ended.",
-      "Decline automatically because any posttermination contact is unethical.",
-      "Consider the client's meaning, potential benefits and risks, power dynamics, expectations, cultural context, and applicable policy before deciding.",
-      "Ask the client to sign a waiver stating the counselor has no further ethical responsibilities."
+      "Attend as a private guest and tell the former client afterward that the introduction was avoided.",
+      "Agree if the former client gives written permission to be introduced, without weighing other boundary concerns.",
+      "Discuss the invitation's meaning, clarify privacy and role expectations, and assess whether attendance would benefit or harm the former client.",
+      "Accept the invitation but decide at the ceremony whether the introduction is appropriate."
     ],
     "ans": 2,
-    "exp": "Boundary extensions after termination require contextual judgment. The counselor should consider foreseeable effects, power dynamics, expectations, culture, and policy rather than apply a categorical rule.",
-    "status": "approved"
+    "exp": "A former client's invitation and permission do not substitute for weighing therapeutic history, confidentiality, power and foreseeable effects. Expectations should be clarified before attendance, not managed as a surprise at the event.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Accept the invitation but decide at the ceremony whether the introduction is appropriate.",
+          "Discuss the invitation's meaning, clarify privacy and role expectations, and assess whether attendance would benefit or harm the former client.",
+          "Agree if the former client gives written permission to be introduced, without weighing other boundary concerns."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-024",
@@ -514,18 +899,34 @@
       "telehealth",
       "confidentiality"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A supervisee plans to conduct a remote supervision session from a busy coffee shop using headphones. The supervisee says no client names will be discussed. What should the supervisor do?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A supervisee proposes discussing detailed cases over an approved video platform while sitting in a public café with headphones. What should the supervisor require?",
     "opts": [
-      "Allow it because headphones prevent all confidentiality risk.",
-      "Require the supervisee to speak more quietly while remaining in the coffee shop.",
-      "Permit the setting only if the supervisee uses initials instead of client names.",
-      "Require a private setting and secure technology because details can identify clients without names."
+      "Send case summaries through secure messaging and discuss the same details verbally in the café.",
+      "Remain in the café and omit names while preserving the detailed case histories.",
+      "Remain in the café and speak quietly because the encrypted connection protects the discussion.",
+      "Move to a private setting and use the approved technology before discussing case details."
     ],
     "ans": 3,
-    "exp": "Supervision discussions may contain identifying information beyond a client's name. Privacy and secure communication require an appropriate setting and technology.",
-    "status": "approved"
+    "exp": "An approved connection protects transmission, not speech overheard nearby. Headphones and name removal do not resolve disclosure of identifiable case details in public.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Legal & Ethical Compliance",
+        "opts": [
+          "Move to a private setting and use the approved technology before discussing case details.",
+          "Remain in the café and omit names while preserving the detailed case histories.",
+          "Remain in the café and speak quietly because the encrypted connection protects the discussion."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-025",
@@ -537,17 +938,35 @@
       "continuity-of-care"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Professional Development and Counselor Self-Awareness",
-    "q": "A client with worsening eating-disorder symptoms declines the counselor's recommendation for urgent medical evaluation. The client appears able to understand the recommendation and consequences, and no immediate emergency threshold is apparent. What should the counselor do NEXT?",
-    "opts": [
-      "Document the informed refusal, reassess medical risk and decision-making capacity as indicated, explore barriers, and plan safety follow-up.",
-      "End counseling immediately because the client declined the recommendation.",
-      "Force the client to obtain medical care despite no emergency authority or threshold.",
-      "Avoid documenting the refusal because it could harm the therapeutic relationship."
+    "nce2027TaskRefs": [
+      "2B.7"
     ],
-    "ans": 0,
-    "exp": "When a client with decision-making capacity declines a recommendation and no emergency authority applies, the counselor should document the discussion and informed refusal, reassess risk, explore barriers and alternatives, and continue appropriate care and safety planning.",
-    "status": "approved"
+    "q": "A client with worsening restrictive eating declines recommended urgent medical evaluation, saying they cannot afford to miss work. The counselor has not established an emergency basis to override refusal. What should happen next?",
+    "opts": [
+      "Change the referral to routine nutrition counseling so the client can choose a less disruptive option.",
+      "Have the client sign a refusal form and use the signature as evidence that capacity and risk were addressed.",
+      "Clarify understanding and reasons for refusal, reassess current safety, and document an appropriate follow-up or escalation plan.",
+      "Accept the refusal and revisit evaluation at the next routine session if attendance remains consistent."
+    ],
+    "ans": 2,
+    "exp": "A form does not establish informed refusal, decision-making capacity, or safety. Assess understanding and evolving risk, discuss access barriers without minimizing urgency, and follow emergency procedures if the facts warrant them.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Have the client sign a refusal form and use the signature as evidence that capacity and risk were addressed.",
+          "Clarify understanding and reasons for refusal, reassess current safety, and document an appropriate follow-up or escalation plan.",
+          "Accept the refusal and revisit evaluation at the next routine session if attendance remains consistent."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-026",
@@ -558,18 +977,37 @@
       "assessment",
       "diagnosis"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client scores above the cutoff on a brief depression questionnaire during intake. The client reports recent bereavement and a chronic medical condition that causes fatigue. What is the BEST interpretation of the screening result?",
-    "opts": [
-      "The score establishes a depressive disorder because it exceeds the cutoff.",
-      "The score identifies a need for further assessment but should be integrated with clinical interview, context, medical factors, and functional impairment.",
-      "The score should be ignored because self-report measures cannot contribute to diagnosis.",
-      "The score proves that bereavement is the sole explanation for the symptoms."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.9"
     ],
-    "ans": 1,
-    "exp": "A positive screen indicates the need for further evaluation; it is not a diagnosis by itself. Clinical context, medical factors, symptoms, impairment, and interview findings matter.",
-    "status": "approved"
+    "q": "A client screens positive for depression after a bereavement. Most endorsed items concern fatigue and sleep, both of which predated the loss. How should the counselor use the result?",
+    "opts": [
+      "Attribute the score to bereavement and repeat the screen once the acute loss response subsides.",
+      "Treat the cutoff as diagnostic and use the interview only to identify contributors to the depressive disorder.",
+      "Use it to guide an interview about symptom onset, mood, functioning, health factors, and safety.",
+      "Rescore the form without the fatigue and sleep items and apply the published cutoff to the revised score."
+    ],
+    "ans": 2,
+    "exp": "A positive screen invites further assessment, not diagnosis. Timing and overlap with health symptoms matter; removing items generally invalidates the published scoring rule.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Use it to guide an interview about symptom onset, mood, functioning, health factors, and safety.",
+          "Attribute the score to bereavement and repeat the screen once the acute loss response subsides.",
+          "Treat the cutoff as diagnostic and use the interview only to identify contributors to the depressive disorder."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-027",
@@ -580,18 +1018,36 @@
       "sensitivity",
       "specificity"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A clinic lowers the cutoff score on a suicide-risk screening tool to reduce the chance of missing people at risk. Which change is MOST likely?",
-    "opts": [
-      "Specificity will increase, and fewer people will need follow-up assessment.",
-      "Both sensitivity and specificity will necessarily increase.",
-      "Sensitivity will increase, but more people who are not at the target risk level may screen positive.",
-      "The cutoff change will affect reliability but not classification results."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.9"
     ],
-    "ans": 2,
-    "exp": "Lowering a screening cutoff generally increases sensitivity while reducing specificity, leading to more positive screens that require follow-up assessment.",
-    "status": "approved"
+    "q": "Higher scores on a screener indicate greater likelihood of the target condition. A clinic lowers the positive cutoff in the same sample, and some people with and without the condition newly screen positive. What changes?",
+    "opts": [
+      "Sensitivity increases and specificity decreases.",
+      "Sensitivity and specificity both increase.",
+      "Sensitivity decreases and specificity increases.",
+      "Sensitivity increases and specificity stays the same."
+    ],
+    "ans": 0,
+    "exp": "More people with the condition test positive, improving sensitivity. More people without it also test positive, reducing specificity. Changing a threshold changes classification, not the underlying observations.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Sensitivity increases and specificity decreases.",
+          "Sensitivity decreases and specificity increases.",
+          "Sensitivity and specificity both increase."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-028",
@@ -603,17 +1059,35 @@
       "predictive-value"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A screening instrument has good sensitivity and specificity for a condition that is rare in a particular setting. A counselor assumes that most positive results indicate the condition is present. Which issue is the counselor overlooking?",
+    "nce2027TaskRefs": [
+      "2B.9"
+    ],
+    "q": "A screener has the same sensitivity and specificity in two clinics, but the condition is much less common in Clinic B. What should Clinic B expect about its positive results?",
     "opts": [
-      "The fact that reliability coefficients cannot be computed for rare conditions.",
-      "The requirement that sensitivity and specificity always be equal.",
-      "The principle that screening tools should never be used with rare conditions.",
-      "The effect of the condition's base rate on the proportion of positive results that are true positives."
+      "The same proportion of positive results will be true positives because accuracy is unchanged.",
+      "A smaller proportion of clients with the condition will test positive because there are fewer cases.",
+      "A larger proportion of positive results will be true positives because there are fewer cases.",
+      "A smaller proportion of positive results will be true positives."
     ],
     "ans": 3,
-    "exp": "When a condition is rare, even a good screening tool can yield a meaningful number of false positives. Positive predictive value depends partly on the base rate.",
-    "status": "approved"
+    "exp": "At fixed sensitivity and specificity, a lower base rate reduces positive predictive value. Sensitivity concerns the fraction of actual cases detected; positive predictive value concerns the fraction of positive results that are actual cases.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "A larger proportion of positive results will be true positives because there are fewer cases.",
+          "A smaller proportion of positive results will be true positives.",
+          "The same proportion of positive results will be true positives because accuracy is unchanged."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-029",
@@ -625,17 +1099,35 @@
       "score-interpretation"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client obtains a standard score of 110 on a measure with a standard error of measurement of 5. Which interpretation is MOST defensible?",
-    "opts": [
-      "The score should be interpreted as an estimate, with a plausible range around 110 depending on the confidence level used.",
-      "The client's true score is exactly 110.",
-      "The client scored in the 110th percentile.",
-      "The score cannot be interpreted because all standardized scores have measurement error."
+    "nce2027TaskRefs": [
+      "2B.10"
     ],
-    "ans": 0,
-    "exp": "Observed scores are estimates. The standard error of measurement supports interpretation using confidence intervals rather than treating the observed score as exact.",
-    "status": "approved"
+    "q": "A client scores 110 on a standardized measure. The manual gives an approximate interval of 100–120 for this result. A referral threshold is 115. What is the best interpretation?",
+    "opts": [
+      "The interval should be recomputed using the norm group's standard deviation in place of the score's measurement error.",
+      "The threshold is met because the upper confidence limit is higher than 115.",
+      "The threshold is definitively not met because only the observed score matters for interpretation.",
+      "The observed score is below 115, but the interval crosses the threshold, so consider the test's uncertainty and other relevant data."
+    ],
+    "ans": 3,
+    "exp": "The interval represents the uncertainty around the observed score and includes values on both sides of the threshold. It neither proves eligibility nor renders the score useless; any formal decision should also follow the program's actual rules.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The threshold is met because the upper confidence limit is higher than 115.",
+          "The threshold is definitively not met because only the observed score matters for interpretation.",
+          "The observed score is below 115, but the interval crosses the threshold, so consider the test's uncertainty and other relevant data."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-030",
@@ -646,18 +1138,36 @@
       "norms",
       "cultural-responsiveness"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A counselor considers using a career-interest inventory normed primarily on adults who differ substantially from a 16-year-old client's language background and educational context. What is the BEST use of the inventory if it is administered?",
-    "opts": [
-      "Treat the normative comparison as definitive because standardized scores are objective.",
-      "Explain the measure's limitations, integrate results with other information, and avoid overinterpreting normative comparisons.",
-      "Discard all assessment results because no tool can be culturally responsive.",
-      "Adjust the client's score upward based on the counselor's intuition about cultural bias."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.11"
     ],
-    "ans": 1,
-    "exp": "Normative limitations do not necessarily prohibit use, but they require transparent interpretation, multiple sources of data, and avoidance of unsupported score adjustments.",
-    "status": "approved"
+    "q": "A teen completed a career interest inventory using a language they understand, but the manual's percentile norms are based on working adults. No suitable teen norms were found. How should the counselor discuss the results?",
+    "opts": [
+      "Compare percentile scores with the teen's school grades to adjust for the age difference.",
+      "Suppress the norm group description and report only the highest adult percentile as the recommended career area.",
+      "Use item themes as tentative discussion material and explain why the adult percentiles cannot establish standing among similar teens.",
+      "Compare the teen with adults in the same interest areas and describe that percentile as typical for the teen's age."
+    ],
+    "ans": 2,
+    "exp": "Norm-referenced conclusions depend on the reference group. Qualitative discussion may be useful if the instrument is otherwise appropriate, but adult norms cannot establish standing among comparable teens, and grades do not correct the mismatch.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Compare percentile scores with the teen's school grades to adjust for the age difference.",
+          "Compare the teen with adults in the same interest areas and describe that percentile as typical for the teen's age.",
+          "Use item themes as tentative discussion material and explain why the adult percentiles cannot establish standing among similar teens."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-031",
@@ -669,17 +1179,33 @@
       "cronbach-alpha"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A new 30-item wellness scale produces a very high Cronbach's alpha. The developer concludes that the scale measures a single construct without further analysis. Which concern is MOST appropriate?",
+    "nce2027TaskRefs": [],
+    "q": "A wellness inventory with many overlapping items has an alpha of .94. Its developer says this proves that the inventory measures a single dimension. What is the best critique?",
     "opts": [
-      "A high alpha proves the scale has strong predictive validity.",
-      "A high alpha means every item has equal difficulty.",
-      "A high alpha alone does not establish that the scale is unidimensional or valid for its intended interpretation.",
-      "A high alpha cannot occur with a 30-item scale."
+      "High internal consistency can coexist with multiple related dimensions; examine the underlying structure separately.",
+      "High internal consistency establishes a single dimension if scores correlate with a related external measure.",
+      "High internal consistency demonstrates one dimension unless scores change substantially over time.",
+      "High internal consistency establishes that interrater differences do not affect the total score."
     ],
-    "ans": 2,
-    "exp": "Internal consistency is one form of reliability evidence. It does not by itself establish dimensionality, construct validity, or appropriateness of the intended score interpretation.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "Alpha summarizes internal consistency and can be increased by test length, item redundancy, or correlated dimensions. Evidence about structure, such as factor analysis, directly addresses the dimensionality claim.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "High internal consistency demonstrates one dimension unless scores change substantially over time.",
+          "High internal consistency can coexist with multiple related dimensions; examine the underlying structure separately.",
+          "High internal consistency establishes a single dimension if scores correlate with a related external measure."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-032",
@@ -691,17 +1217,33 @@
       "kappa"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "Two clinicians agree on 92% of binary risk classifications, yet Cohen's kappa is modest. Which explanation is MOST plausible?",
+    "nce2027TaskRefs": [],
+    "q": "Two clinicians agree on 92% of binary ratings but have a modest Cohen's kappa. Both assign the same category to most cases. What best explains the difference?",
     "opts": [
-      "Kappa is only appropriate for continuous scores.",
-      "High percent agreement always requires high kappa.",
-      "The clinicians must have used different rating categories.",
-      "The classifications may be highly imbalanced, so much observed agreement could be expected by chance."
+      "Kappa estimates stability across occasions, whereas percentage agreement compares clinicians.",
+      "The marginal ratings imply high expected agreement, which reduces agreement above chance.",
+      "Kappa weights extreme mismatches more heavily than ordinary mismatches even with only two categories.",
+      "Kappa discounts matches on whichever category is more clinically important."
     ],
-    "ans": 3,
-    "exp": "Kappa adjusts for agreement expected by chance. When one category is very common, high percent agreement can coexist with a modest kappa.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Cohen's kappa adjusts for expected agreement using the raters' marginal category frequencies. When both use one category heavily, expected agreement can be high even with a high observed match rate.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Kappa weights extreme mismatches more heavily than ordinary mismatches even with only two categories.",
+          "The marginal ratings imply high expected agreement, which reduces agreement above chance.",
+          "Kappa discounts matches on whichever category is more clinically important."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-033",
@@ -713,17 +1255,33 @@
       "construct-validity"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A newly developed measure of counseling self-efficacy correlates strongly with an established self-efficacy scale and weakly with an unrelated measure of preferred music style. What evidence does this pattern MOST directly support?",
+    "nce2027TaskRefs": [],
+    "q": "A coping-confidence scale correlates strongly with another coping-confidence measure but weakly with a measure of verbal ability. Both relationships were predicted from theory. What does the combined pattern support most directly?",
     "opts": [
-      "Convergent and discriminant evidence for construct validity.",
-      "Test-retest reliability.",
-      "Content validity established through expert review.",
-      "Predictive validity for later counseling performance."
+      "Internal consistency because the two confidence scores are associated.",
+      "Concurrent criterion evidence alone because all measures were administered together.",
+      "Convergent and discriminant evidence for the intended interpretation.",
+      "Content evidence because the scales cover different areas of functioning."
     ],
-    "ans": 0,
-    "exp": "Strong association with a related construct and weak association with an unrelated construct provide convergent and discriminant evidence supporting construct validity.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "The pattern concerns theoretically expected relationships with related and distinct constructs. Administering measures together does not by itself make one an external criterion, and the pattern does not address item consistency or content coverage.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Concurrent criterion evidence alone because all measures were administered together.",
+          "Content evidence because the scales cover different areas of functioning.",
+          "Convergent and discriminant evidence for the intended interpretation."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-034",
@@ -734,18 +1292,34 @@
       "validity",
       "predictive-validity"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A counselor wants to know whether a pretraining communication-skills measure forecasts supervisor ratings six months after a practicum begins. Which evidence would be MOST relevant?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A practicum director wants to show that a new entry measure forecasts later counseling performance. Which study most directly tests that claim?",
     "opts": [
-      "Agreement between two supervisors rating the same session on the same day.",
-      "A correlation between the pretraining measure and later supervisor ratings.",
-      "A review showing that items appear relevant to communication skills.",
-      "A correlation between the measure and another communication scale administered at intake."
+      "Compare scores on the measure at entry with scores on the same measure at the end of practicum.",
+      "Compare scores with a second theoretical measure of counseling knowledge given at entry.",
+      "Compare entry scores with independently rated counseling performance at the end of practicum.",
+      "Compare entry scores with performance ratings collected during the entry interview."
     ],
-    "ans": 1,
-    "exp": "Predictive validity concerns whether a measure relates to a later criterion. Same-time comparison would instead be concurrent validity evidence.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Predictive evidence links an earlier score to a later relevant criterion. Ratings at entry provide concurrent evidence; repeating the measure assesses score change or stability, not forecasting a different criterion.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Compare entry scores with independently rated counseling performance at the end of practicum.",
+          "Compare scores on the measure at entry with scores on the same measure at the end of practicum.",
+          "Compare entry scores with performance ratings collected during the entry interview."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-035",
@@ -756,18 +1330,36 @@
       "response-bias",
       "social-desirability"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A court-referred client denies every listed substance-use consequence on a self-report inventory, despite documented legal and occupational consequences. Which assessment concern is MOST salient?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4"
+    ],
+    "q": "An adult in a mandated program denies all alcohol-related consequences on a questionnaire. Records describe work absences but do not establish their cause. What is the best assessment response?",
     "opts": [
-      "The inventory has demonstrated perfect test-retest reliability.",
-      "The client necessarily meets criteria for a specific substance-use diagnosis.",
-      "The client's response style may limit validity, so collateral information and multiple data sources are important.",
-      "The counselor should disregard all client self-report in future sessions."
+      "Replace the self-report with the referral source's account because an outside source is less biased.",
+      "Treat the record as proof of underreporting and assign a severity level without further interviewing.",
+      "Clarify perceived consequences of disclosure and compare self-report with authorized records and interview evidence.",
+      "Repeat the questionnaire confidentially and treat any unchanged score as proof of accuracy."
     ],
     "ans": 2,
-    "exp": "Response bias may affect self-report, especially when external consequences are involved. The counselor should integrate data sources without assuming any single source is infallible.",
-    "status": "approved"
+    "exp": "External consequences may affect responding, but disagreement does not prove deception. Clarify context and reconcile data sources rather than accepting either the referral or the score as definitive.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Clarify perceived consequences of disclosure and compare self-report with authorized records and interview evidence.",
+          "Repeat the questionnaire confidentially and treat any unchanged score as proof of accuracy.",
+          "Treat the record as proof of underreporting and assign a severity level without further interviewing."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-036",
@@ -778,18 +1370,37 @@
       "children-adolescents",
       "multi-informant"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A parent reports severe attention problems at home, while a teacher reports few difficulties at school. The child reports anxiety before homework but not during class. What is the BEST next assessment step?",
-    "opts": [
-      "Average the reports to create a single severity score.",
-      "Diagnose attention-deficit/hyperactivity disorder because the parent report is more detailed.",
-      "Disregard the child's report because children cannot report internal experiences accurately.",
-      "Explore context, onset, task demands, anxiety, developmental history, and functional impairment across settings before reaching a conclusion."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6"
     ],
-    "ans": 3,
-    "exp": "Informant discrepancies can contain useful contextual information. Assessment should examine patterns across settings, task demands, developmental history, internal experience, and impairment.",
-    "status": "approved"
+    "q": "A parent endorses attention problems mainly during homework. The teacher reports no similar problems with equivalent classwork, and the child describes fear of making mistakes at home. What follow-up is most informative?",
+    "opts": [
+      "Ask a second teacher to rate the child and use the majority opinion to resolve the disagreement.",
+      "Compare demands, supports, onset, and impairment across settings, and explore the child's anxiety.",
+      "Repeat testing in a quiet room and give that score precedence over the setting differences.",
+      "Average ratings to estimate overall severity and compare the mean with the screening cutoff."
+    ],
+    "ans": 1,
+    "exp": "Disagreement can reflect meaningful context rather than error. Compare when symptoms occur and their impact, and consider alternatives to an attention disorder. An average or sheltered test setting may hide the distinction.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Average ratings to estimate overall severity and compare the mean with the screening cutoff.",
+          "Compare demands, supports, onset, and impairment across settings, and explore the child's anxiety.",
+          "Ask a second teacher to rate the child and use the majority opinion to resolve the disagreement."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-037",
@@ -800,18 +1411,36 @@
       "thought-process",
       "thought-content"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "During an interview, a client moves rapidly from one topic to another with only loosely connected associations. The client also expresses a fixed belief that coworkers are monitoring thoughts. Which mental-status distinction is MOST accurate?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.5"
+    ],
+    "q": "During an interview a client answers coherently, then later begins shifting between ideas that are difficult to connect. Throughout, the client expresses a fixed belief that coworkers receive their private thoughts. How should these two observations be classified?",
     "opts": [
-      "The rapid, loosely connected speech concerns thought process; the monitoring belief concerns thought content.",
-      "Both findings concern thought content only.",
-      "The rapid speech concerns perception; the belief concerns orientation.",
-      "Both findings concern memory functioning."
+      "The shifts describe thought process; the fixed belief describes thought content.",
+      "The shifts describe attention; the fixed belief describes thought process.",
+      "The shifts describe speech rate; the fixed belief describes perception.",
+      "The shifts describe thought content; the fixed belief describes insight."
     ],
     "ans": 0,
-    "exp": "Thought process concerns the form and organization of thinking; thought content concerns what the person believes or thinks about, including delusional beliefs.",
-    "status": "approved"
+    "exp": "The form and organization of ideas are thought process. A belief belongs to thought content; it is not a report of a sensory experience or a measure of the person's awareness of their condition.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The shifts describe attention; the fixed belief describes thought process.",
+          "The shifts describe thought process; the fixed belief describes thought content.",
+          "The shifts describe speech rate; the fixed belief describes perception."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-038",
@@ -822,18 +1451,37 @@
       "medical-rule-out",
       "delirium"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A 72-year-old client with no psychiatric history develops visual misperceptions, fluctuating attention, and disorientation over one day after starting treatment for an infection. Which assessment priority is BEST?",
-    "opts": [
-      "Begin long-term psychotherapy for a primary psychotic disorder.",
-      "Assess for a possible acute medical condition such as delirium and facilitate urgent medical evaluation.",
-      "Diagnose major neurocognitive disorder because the client is older.",
-      "Wait several weeks to see whether symptoms become more consistent."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.5",
+      "2B.7"
     ],
-    "ans": 1,
-    "exp": "Acute onset, fluctuating attention, and disorientation in the context of medical illness raise concern for delirium or another urgent medical condition.",
-    "status": "approved"
+    "q": "A 72-year-old with documented memory decline develops new visual misperceptions after an infection. Which accompanying finding most strongly supports urgent evaluation for possible delirium rather than attributing the change to the baseline condition?",
+    "opts": [
+      "The client has gradually become more dependent on family for managing finances.",
+      "The client has needed repeated reminders about appointments over the last year.",
+      "The client can describe the new visual experiences in considerable detail.",
+      "The client becomes markedly inattentive over hours and alternates between alertness and confusion."
+    ],
+    "ans": 3,
+    "exp": "A rapid, fluctuating disturbance of attention or awareness signals possible delirium, even over existing cognitive decline. Baseline memory problems and dependence do not explain that abrupt fluctuation; the new pattern calls for urgent medical evaluation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "The client has gradually become more dependent on family for managing finances.",
+          "The client becomes markedly inattentive over hours and alternates between alertness and confusion.",
+          "The client has needed repeated reminders about appointments over the last year."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-039",
@@ -845,17 +1493,35 @@
       "dissociation"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "During an initial intake, a client reports trauma-related symptoms but becomes detached and loses orientation when asked to describe the event. The client can still discuss current concerns and daily functioning. What should the counselor do NEXT?",
-    "opts": [
-      "Continue broad assessment of symptoms and history, returning to event details after the remaining questions are answered.",
-      "Pause event-specific questions, reorient the client, assess safety, and pace further assessment collaboratively.",
-      "Complete a standardized trauma checklist first and postpone discussion of current functioning until the client can narrate the event.",
-      "Use grounding, then resume the chronological trauma interview to distinguish avoidance from dissociation."
+    "nce2027TaskRefs": [
+      "2B.1"
     ],
-    "ans": 1,
-    "exp": "When trauma-related questioning triggers detachment and disorientation, the counselor should pause detailed event exploration, restore present orientation, assess immediate safety, and proceed at a pace the client can tolerate. Essential assessment of current symptoms and functioning can continue without requiring a complete trauma narrative. Grounding does not automatically mean the client is ready to resume detailed exposure to the event.",
-    "status": "approved"
+    "q": "During intake, detailed trauma questions caused disorientation. The counselor paused, reoriented the client, and addressed immediate safety. The client can now discuss sleep and daily routines but asks not to return to the account today. What is the best next assessment step?",
+    "opts": [
+      "Have the client write the full account privately before completing any symptom assessment.",
+      "Defer all discussion of symptoms and functioning until the client can tolerate a chronological interview.",
+      "Agree to assess current symptoms and functioning without requiring a detailed account today.",
+      "Resume the earlier questions at a slower pace because orientation has returned."
+    ],
+    "ans": 2,
+    "exp": "Reorientation does not necessarily mean readiness for detailed narration. Relevant assessment can continue collaboratively without pressing for a full account. Independent writing can reproduce the same problem and is not a prerequisite.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Agree to assess current symptoms and functioning without requiring a detailed account today.",
+          "Have the client write the full account privately before completing any symptom assessment.",
+          "Resume the earlier questions at a slower pace because orientation has returned."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-040",
@@ -866,18 +1532,37 @@
       "screening",
       "risk-assessment"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client endorses an item about wishing to be dead on a routine outcome questionnaire but says, 'I did not mean I would do anything.' What should the counselor do NEXT?",
-    "opts": [
-      "Document the denial and continue the planned session without further inquiry.",
-      "Require hospitalization because any endorsement establishes imminent danger.",
-      "Remove the questionnaire from future sessions because it created discomfort.",
-      "Conduct a focused suicide-risk assessment that explores ideation, intent, plan, means, history, protective factors, and current safety needs."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.2",
+      "2B.9"
     ],
-    "ans": 3,
-    "exp": "A positive suicide-related screen requires focused follow-up assessment. The response should not assume either no risk or imminent risk from a single item.",
-    "status": "approved"
+    "q": "A client selects a response indicating thoughts of death on a routine questionnaire but says, 'I was thinking about a bad night last week, not right now.' What should the counselor do next?",
+    "opts": [
+      "Assess depressive symptoms first and ask about intent only if the client meets the symptom threshold.",
+      "Repeat the item for today and use the revised score to determine whether follow-up is needed.",
+      "Clarify the recent and current thoughts and assess intent, planning, access, history, and protective factors.",
+      "Use the past-week wording to classify the positive as historical and schedule a routine risk review later."
+    ],
+    "ans": 2,
+    "exp": "A positive item calls for direct follow-up even if thoughts are not current. The nature of the recent thoughts and the client's present safety cannot be inferred from a revised score or the presence of a depressive diagnosis.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Repeat the item for today and use the revised score to determine whether follow-up is needed.",
+          "Clarify the recent and current thoughts and assess intent, planning, access, history, and protective factors.",
+          "Assess depressive symptoms first and ask about intent only if the client meets the symptom threshold."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-041",
@@ -888,18 +1573,36 @@
       "safety-planning",
       "intervention"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "After assessment, a client has intermittent suicidal thoughts without current intent and agrees to outpatient care. Which element is MOST consistent with a collaborative safety plan?",
-    "opts": [
-      "Specific warning signs, internal coping strategies, supportive contacts, professional resources, and steps to reduce access to lethal means as appropriate.",
-      "A signed promise that the client will not attempt suicide under any circumstances.",
-      "A requirement that the client disclose every suicidal thought to all family members.",
-      "A list of reasons the client should feel grateful."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "4.10"
     ],
-    "ans": 0,
-    "exp": "A collaborative safety plan identifies concrete coping and help-seeking steps, supports, professional resources, and means-safety measures as appropriate. A no-harm promise alone is not a substitute for assessment and planning.",
-    "status": "approved"
+    "q": "After a focused assessment supports outpatient care, the client has listed warning signs, coping steps, and support contacts. They say, 'When I get overwhelmed, I can't remember what to do.' Which next step makes the plan more usable?",
+    "opts": [
+      "Add a written pledge to use the plan before any future crisis and file it in the chart.",
+      "Expand the list of contacts until at least one is available at every hour, without rehearsing how to use it.",
+      "Ask the client to memorize all steps and bring the plan back next week to review errors.",
+      "Rehearse when and how to use the steps and agree on where the client can readily access the plan."
+    ],
+    "ans": 3,
+    "exp": "Practice and ready access turn a written list into actionable support. More contacts can be helpful but do not address the stated barrier if the client does not know when or how to use them. A pledge is not a substitute.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Add a written pledge to use the plan before any future crisis and file it in the chart.",
+          "Expand the list of contacts until at least one is available at every hour, without rehearsing how to use it.",
+          "Rehearse when and how to use the steps and agree on where the client can readily access the plan."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-042",
@@ -910,18 +1613,37 @@
       "withdrawal",
       "level-of-care"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "During intake, a client with long-term heavy alcohol use says, 'I stopped yesterday because I am serious about recovery.' The client appears mildly tremulous but is oriented and denies hallucinations. Which assessment priority is BEST?",
-    "opts": [
-      "Begin relapse-prevention counseling and defer withdrawal questions until the second session.",
-      "Assess withdrawal history, current symptoms, medical risk factors, prior complications, supports, and need for urgent medical evaluation or a higher level of care.",
-      "Assume withdrawal is mild because the client is oriented.",
-      "Recommend that the client manage symptoms alone to build confidence."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.3",
+      "2B.7"
     ],
-    "ans": 1,
-    "exp": "Alcohol withdrawal risk can change quickly. Assessment should address history, symptoms, prior complications, medical factors, and appropriate level of care rather than rely on one reassuring sign.",
-    "status": "approved"
+    "q": "A client is oriented and mildly tremulous one day after stopping heavy daily drinking. Which missing history would most directly increase concern for complicated withdrawal and affect disposition?",
+    "opts": [
+      "A seizure or delirium during a previous withdrawal episode.",
+      "Several past returns to drinking after outpatient counseling.",
+      "One prior period of abstinence followed by renewed cravings.",
+      "A tendency to use alcohol to settle ordinary social anxiety."
+    ],
+    "ans": 0,
+    "exp": "A history of withdrawal seizures or delirium increases concern even when the client is currently oriented. Relapse and anxiety histories inform treatment but do not indicate risk of complicated withdrawal as directly. Current symptoms warrant timely medical assessment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Several past returns to drinking after outpatient counseling.",
+          "A tendency to use alcohol to settle ordinary social anxiety.",
+          "A seizure or delirium during a previous withdrawal episode."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-043",
@@ -932,18 +1654,36 @@
       "medical-risk",
       "level-of-care"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client with restrictive eating reports increasing dizziness and occasional fainting but insists that therapy can continue weekly without medical involvement. Which assessment focus BEST guides the next step?",
-    "opts": [
-      "Whether the client can identify cognitive distortions about body image.",
-      "Whether the client prefers a psychodynamic or cognitive approach.",
-      "Medical stability, vital-risk indicators, recent course, compensatory behaviors, support, and whether a higher level of evaluation or care is needed.",
-      "Whether the client has read self-help material about nutrition."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.7"
     ],
-    "ans": 2,
-    "exp": "Potential medical instability requires assessment of immediate medical risk and level-of-care needs. Therapy orientation is secondary to safety and medical evaluation.",
-    "status": "approved"
+    "q": "A client reports escalating restriction and recent fainting. Their body weight is not below the clinic's usual referral threshold, and the client asks to continue weekly therapy only. What is the best response?",
+    "opts": [
+      "Repeat the weight measurement next week before deciding whether medical evaluation is indicated.",
+      "Refer to an outpatient nutrition provider first and seek medical evaluation if intake does not improve.",
+      "Use eating-disorder symptom severity scores to decide which level of care is needed before making a medical referral.",
+      "Arrange urgent medical evaluation for possible instability regardless of weight."
+    ],
+    "ans": 3,
+    "exp": "Fainting with escalating restriction raises concern for medical instability even in someone who is not underweight. The need for medical evaluation comes before reliance on weight, symptom scores, or a routine nutrition plan.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Repeat the weight measurement next week before deciding whether medical evaluation is indicated.",
+          "Refer to an outpatient nutrition provider first and seek medical evaluation if intake does not improve.",
+          "Arrange urgent medical evaluation for possible instability regardless of weight."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-044",
@@ -954,18 +1694,37 @@
       "developmental-disability",
       "diagnostic-overshadowing"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client with an intellectual disability becomes newly withdrawn, sleeps poorly, and stops attending a favored activity after a recent family death. Staff attribute the change to the client's disability. What should the counselor do?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.6"
+    ],
+    "q": "An adult with an intellectual disability stops a favorite activity and begins waking at night after a bereavement. Staff attribute it to the disability. What is the best diagnostic approach?",
     "opts": [
-      "Accept the staff explanation because behavioral changes are expected in intellectual disability.",
-      "Diagnose a psychotic disorder because the client is socially withdrawn.",
-      "Avoid assessment because staff know the client better than the counselor.",
-      "Assess the change in baseline functioning, grief, mood, medical factors, communication needs, and environmental context rather than attributing symptoms automatically to disability."
+      "Use staff ratings as the primary basis for interpreting the change because the client's communication is limited.",
+      "Use a new intellectual functioning score to determine whether the behavior is expected for the client's ability level.",
+      "Treat the timing as sufficient to attribute the change to bereavement and reassess only if it persists.",
+      "Use accessible interviewing and collateral history to compare baseline with current functioning and consider grief, mood, medical and environmental contributors."
     ],
     "ans": 3,
-    "exp": "Diagnostic overshadowing occurs when new symptoms are automatically attributed to an existing condition. The counselor should assess changes from baseline and consider emotional, medical, communication, and contextual factors.",
-    "status": "approved"
+    "exp": "Diagnostic overshadowing occurs when new concerns are explained away by an established disability. Comparing baseline and current functioning with accessible, multi-source assessment allows the counselor to consider several plausible explanations.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Treat the timing as sufficient to attribute the change to bereavement and reassess only if it persists.",
+          "Use accessible interviewing and collateral history to compare baseline with current functioning and consider grief, mood, medical and environmental contributors.",
+          "Use staff ratings as the primary basis for interpreting the change because the client's communication is limited."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-045",
@@ -976,18 +1735,37 @@
       "assessment",
       "diagnosis"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client reports hearing the voice of a deceased grandparent during a culturally meaningful mourning ritual. The experience is brief, comforting, and not associated with impairment, disorganization, or loss of reality testing. What is the BEST assessment response?",
-    "opts": [
-      "Explore the client's cultural and spiritual meaning, frequency, distress, control, impairment, and associated symptoms before drawing conclusions.",
-      "Diagnose a psychotic disorder because the client reports hearing a voice.",
-      "Assume the experience is healthy and avoid any further assessment.",
-      "Challenge the belief immediately to test whether it is fixed."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.5"
     ],
-    "ans": 0,
-    "exp": "Culturally meaningful experiences should not be pathologized automatically. The counselor should assess the client's meaning, distress, functioning, context, and related symptoms.",
-    "status": "approved"
+    "q": "A client describes a comforting sense of a deceased grandparent's presence during mourning. They now mention comparable experiences at work, where the experience can be distracting. What is the best response?",
+    "opts": [
+      "Limit the assessment to whether other mourners report the same phenomenon.",
+      "Diagnose a psychotic disorder provisionally because the experience occurs outside the ritual.",
+      "Explore how meaning, distress, and impact differ by setting and assess whether other symptoms are present.",
+      "Classify both experiences as nonclinical because the ritual experience is culturally understood."
+    ],
+    "ans": 2,
+    "exp": "Cultural meaning and functional impact should both inform assessment. Occurrence outside the ritual merits inquiry but is not diagnostic by itself; cultural acceptance of one experience does not settle the meaning or impact of the other.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Diagnose a psychotic disorder provisionally because the experience occurs outside the ritual.",
+          "Explore how meaning, distress, and impact differ by setting and assess whether other symptoms are present.",
+          "Classify both experiences as nonclinical because the ritual experience is culturally understood."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-046",
@@ -998,18 +1776,36 @@
       "integrated-assessment",
       "decision-making"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client obtains strong scores on a technical aptitude measure but reports low interest in technical work and places high value on interpersonal contact and predictable hours. Which interpretation BEST supports career planning?",
-    "opts": [
-      "The client should choose the technical field because aptitude is the strongest predictor of satisfaction.",
-      "Integrate aptitude with interests, values, work conditions, opportunities, and the client's priorities rather than treating one score as determinative.",
-      "Disregard aptitude because interests are the only meaningful career variable.",
-      "Tell the client to repeat the aptitude test until interests align with ability."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.10"
     ],
-    "ans": 1,
-    "exp": "Career decisions should integrate multiple sources of self-knowledge and occupational information. A strong aptitude score alone does not dictate a best fit.",
-    "status": "approved"
+    "q": "A client has high technical aptitude but prefers helping people and needs predictable hours. They ask whether the aptitude score means they should take a technical job. What is the best feedback?",
+    "opts": [
+      "Explain what the score measures and explore options that integrate ability, interests, values, and work conditions.",
+      "Rank technically demanding occupations by aptitude fit, then use schedule and interpersonal preferences to break ties.",
+      "Set aptitude aside and select jobs that match the client's highest expressed interest.",
+      "Recommend the highest-paying technical option with stable hours and revisit interests once the client is employed."
+    ],
+    "ans": 0,
+    "exp": "Aptitude gives information about potential performance in certain tasks; it does not measure enjoyment, work conditions, or fit. Integrate it with the client's goals and realistic occupational information without imposing a ranking of priorities.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Explain what the score measures and explore options that integrate ability, interests, values, and work conditions.",
+          "Set aptitude aside and select jobs that match the client's highest expressed interest.",
+          "Rank technically demanding occupations by aptitude fit, then use schedule and interpersonal preferences to break ties."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-047",
@@ -1020,18 +1816,36 @@
       "collateral-information",
       "consent"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A counselor believes that speaking with a client's partner would clarify changes in mood and functioning. The adult client is ambivalent and has not authorized contact. What should the counselor do?",
-    "opts": [
-      "Contact the partner because collateral information is clinically useful.",
-      "Tell the client that refusing collateral contact prevents any further assessment.",
-      "Explore the client's concerns, explain the purpose and limits, and obtain consent before contacting the partner unless an exception applies.",
-      "Ask the partner to call the counselor so the counselor does not technically initiate the contact."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2A.4"
     ],
-    "ans": 2,
-    "exp": "Collateral information can be useful but generally requires appropriate consent for an adult client unless a specific legal or emergency exception applies. The counselor should discuss purpose and concerns collaboratively.",
-    "status": "approved"
+    "q": "An adult client is hesitant about a counselor contacting their partner to clarify changes in sleep and activity. There is no safety exception or other authorization. What should the counselor do?",
+    "opts": [
+      "Have the partner initiate the call, then confirm the treatment relationship before requesting observations.",
+      "Explain the purpose and proposed limits, explore concerns, and defer contact unless the client authorizes it.",
+      "Ask the partner only about sleep and activity because the narrow scope protects the client's privacy.",
+      "Ask the client to sign a broad release so the counselor can decide later which questions to ask."
+    ],
+    "ans": 1,
+    "exp": "Clinical value does not establish permission. Discuss the proposed exchange and use alternatives if declined. Having the partner start the call does not authorize the counselor to confirm the treatment relationship or solicit collateral information.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Ask the partner only about sleep and activity because the narrow scope protects the client's privacy.",
+          "Explain the purpose and proposed limits, explore concerns, and defer contact unless the client authorizes it.",
+          "Have the partner initiate the call, then confirm the treatment relationship before requesting observations."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "ei2-048",
@@ -1042,18 +1856,37 @@
       "functional-impairment",
       "contextual-assessment"
     ],
-    "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client reports feeling anxious before giving occasional work presentations. The client prepares carefully, completes presentations successfully, and does not avoid opportunities or experience significant impairment. Which assessment conclusion is MOST appropriate?",
-    "opts": [
-      "Diagnose a disorder because anxiety occurs in a performance setting.",
-      "Diagnose social anxiety disorder because presentations involve evaluation.",
-      "Rule out all anxiety concerns because the client performs successfully.",
-      "Assess stress, severity, avoidance, duration, and impairment before determining whether a disorder is present."
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "2B.4",
+      "2B.12"
     ],
-    "ans": 3,
-    "exp": "Anxiety alone does not establish a disorder. Assessment should consider severity, persistence, avoidance, distress, functional impairment, and context.",
-    "status": "approved"
+    "q": "A client gives presentations successfully but experiences intense anticipatory distress and declines roles requiring more frequent speaking. Which conclusion is best supported at this point?",
+    "opts": [
+      "The client is functioning adequately because assigned presentations are completed, so further assessment is unnecessary.",
+      "Successful performance does not rule out a disorder; assess persistence, severity, avoidance, and impact on opportunities.",
+      "Declined roles establish a performance-only anxiety diagnosis without the need to assess duration or alternative causes.",
+      "The client's symptoms are clinically significant only if productivity declines in the current role."
+    ],
+    "ans": 1,
+    "exp": "Visible performance is only one aspect of functioning. Distress and avoidance can be consequential even if work quality remains high; neither the avoidance nor the setting alone establishes a diagnosis.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Successful performance does not rule out a disorder; assess persistence, severity, avoidance, and impact on opportunities.",
+          "Declined roles establish a performance-only anxiety diagnosis without the need to assess duration or alternative causes.",
+          "The client is functioning adequately because assigned presentations are completed, so further assessment is unnecessary."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "ei2-049",
@@ -1065,17 +1898,36 @@
       "clinical-significance"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "A client's symptom score decreases from 24 to 19 over four sessions. The counselor notes that the change exceeds the measure's expected random fluctuation, but the client still reports substantial work impairment. Which interpretation is BEST?",
-    "opts": [
-      "The change may be reliable, but also assess functioning, client experience, goals, and clinical significance.",
-      "The client has fully recovered because the score improved reliably.",
-      "The score change should be ignored because functioning is more important than measurement.",
-      "The counselor should end treatment because any reliable improvement indicates success."
+    "nce2027TaskRefs": [
+      "3B.7",
+      "3B.8"
     ],
-    "ans": 0,
-    "exp": "A reliable score change does not by itself establish clinically meaningful recovery. Functioning, client-defined goals, residual symptoms, and context remain important.",
-    "status": "approved"
+    "q": "A symptom score improves beyond the measure's reliable-change threshold, but the client has not returned to work and reports little progress on their main goal. How should the counselor interpret this?",
+    "opts": [
+      "Use the score to reduce visit frequency and reassess the work goal after the next review interval.",
+      "Recognize reliable symptom improvement and review residual impairment and the client's goals before deciding on treatment changes.",
+      "Treat the functioning report as proof the numerical change is measurement error.",
+      "Interpret the reliable score improvement as evidence that the client's treatment goal has been met."
+    ],
+    "ans": 1,
+    "exp": "Reliable change means the score difference is unlikely to reflect measurement error alone under the measure's assumptions. It does not establish recovery or meaningful functional progress; both data sources can inform treatment review.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Treatment Planning & Continuity of Care",
+        "opts": [
+          "Interpret the reliable score improvement as evidence that the client's treatment goal has been met.",
+          "Treat the functioning report as proof the numerical change is measurement error.",
+          "Recognize reliable symptom improvement and review residual impairment and the client's goals before deciding on treatment changes."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "ei2-050",
@@ -1087,16 +1939,34 @@
       "factitious-disorder"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Intake and Assessment",
-    "q": "During a benefits evaluation, a client reports symptoms that are inconsistent across interviews and appears primarily focused on obtaining a specific financial outcome. Which distinction is MOST relevant to further assessment?",
+    "nce2027TaskRefs": [
+      "2B.6"
+    ],
+    "q": "An evaluator reviewing a benefits claim notices inconsistent symptom reports. Which additional finding most strongly supports considering malingering rather than factitious disorder?",
     "opts": [
-      "Whether the client has a high score on a depression screener.",
-      "Whether intentional symptom production, if present, appears linked to an external incentive rather than assuming a psychiatric diagnosis.",
-      "Whether the counselor personally believes the client is trustworthy.",
-      "Whether inconsistent reporting proves the client has factitious disorder."
+      "Credible evidence that the person knowingly induced symptoms without an apparent outside reward.",
+      "Credible evidence that the person intentionally exaggerated symptoms to obtain compensation.",
+      "Symptoms differ across interviews and are more intense when the person is distressed.",
+      "An external financial incentive exists, but there is no evidence of intentional distortion."
     ],
     "ans": 1,
-    "exp": "Inconsistency alone does not prove deception. When intentional production is considered, the presence of an external incentive is relevant to distinguishing malingering from factitious presentations; assessment should remain careful and evidence-based.",
-    "status": "approved"
+    "exp": "Malingering requires intentional fabrication or exaggeration for external gain. The existence of an incentive or inconsistent reporting does not prove intent. Deception without an obvious external reward instead raises the possibility of a factitious presentation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Intake, Assessment, and Diagnosis"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Credible evidence that the person knowingly induced symptoms without an apparent outside reward.",
+          "Credible evidence that the person intentionally exaggerated symptoms to obtain compensation.",
+          "An external financial incentive exists, but there is no evidence of intentional distortion."
+        ],
+        "ans": 1
+      }
+    }
   }
 ]
