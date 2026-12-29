@@ -422,8 +422,8 @@
         </div>
         <div class="status-row">
           <span class="status-chip" id="mode-chip">Loading question bank</span>
-          <span class="status-chip">200 questions</span>
-          <span class="status-chip">3 hours 45 minutes</span>
+          <span class="status-chip" id="exam-count-chip">200 questions</span>
+          <span class="status-chip" id="exam-time-chip">3 hours 45 minutes</span>
         </div>
       </div>
 
@@ -473,7 +473,7 @@
         </p>
         <p id="exam-version-status" role="status">Select your test version to continue.</p>
         <p><strong>2. Choose your practice mode</strong></p>
-        <p>Each session presents 200 original multiple-choice questions. The practice form scores 160 questions and includes 40 unscored field-test questions that are not identified during testing.</p>
+        <p id="exam-profile-summary">Each session presents 200 original multiple-choice questions. The practice form scores 160 questions and includes 40 unscored field-test questions that are not identified during testing.</p>
         <div class="mode-grid">
           <button type="button" class="mode-choice" id="choose-study" disabled aria-disabled="true">
             <h3>Instant Answer Study Mode</h3>
@@ -481,7 +481,7 @@
           </button>
           <button type="button" class="mode-choice" id="choose-exam" disabled aria-disabled="true">
             <h3>Exam Simulation</h3>
-            <p>Use the 3-hour, 45-minute countdown. Answers remain hidden until grading. The first 100 questions lock after the scheduled midpoint break.</p>
+            <p id="exam-profile-mode-copy">Use the 3-hour, 45-minute countdown. Answers remain hidden until grading. The first 100 questions lock after the scheduled midpoint break.</p>
           </button>
         </div>
         <p><small>This independently authored practice does not reproduce confidential examination questions or psychometric scoring. Verify current examination requirements before testing.</small></p>
@@ -565,30 +565,23 @@
 
     const SITE_BASE = "https://xjessejohnson.github.io/jesse-study-guides/";
 
-    /*
-      Required companion-file format:
-        data/nce/manifest.json
-        {
-          "bankVersion": "2026.1",
-          "files": ["professional-practice-01.json", "intake-assessment-01.json"]
-        }
-
-      Every approved question requires:
-        id, family, domain, q, opts[4], ans, exp, status: "approved"
-    */
-
-    const EXAM_SIZE = 200;
-    const SCORED_SIZE = 160;
-    const TOTAL_SECONDS = 225 * 60;
-    const SCHEDULED_BREAK_SECONDS = 15 * 60;
-    const SCORED_SAMPLE = {
-      "Professional Practice and Ethics": 19,
-      "Intake, Assessment, and Diagnosis": 19,
-      "Areas of Clinical Focus": 47,
-      "Treatment Planning": 14,
-      "Counseling Skills and Interventions": 48,
-      "Core Counseling Attributes": 13
+    // The legacy profile keeps older manifests and four-choice records usable.
+    const LEGACY_PROFILE = {
+      questionCount: 200, scoredCount: 160, unscoredCount: 40,
+      choicesPerQuestion: 4, timeLimitMinutes: 225,
+      midpointBreak: { type: "scheduled", afterQuestion: 100, minutes: 15 },
+      scoredByDomain: {
+        "Professional Practice and Ethics": 19,
+        "Intake, Assessment, and Diagnosis": 19,
+        "Areas of Clinical Focus": 47,
+        "Treatment Planning": 14,
+        "Counseling Skills and Interventions": 48,
+        "Core Counseling Attributes": 13
+      }
     };
+    const PROFILE_BANKS = new Map();
+    let examProfile = LEGACY_PROFILE;
+    let selectedProfile = "current";
 
     let QUESTIONS = [];
     let QUESTION_BY_ID = new Map();
@@ -602,7 +595,7 @@
     let flagged = {};
     let revealed = {};
     let startedAt = 0;
-    let remaining = TOTAL_SECONDS;
+    let remaining = LEGACY_PROFILE.timeLimitMinutes * 60;
     let timerId = null;
     let breakId = null;
     let timerPaused = false;
@@ -616,7 +609,7 @@
     let bankReady = false;
     let bankLoadError = "";
     let startInProgress = false;
-    const SESSION_SCHEMA = "nce-exam-session-v4";
+    const SESSION_SCHEMA = "nce-exam-session-v5";
 
     const $ = id => document.getElementById(id);
     const main = $("exam-main");
@@ -665,41 +658,62 @@
       return QUESTION_BY_ID.get(id);
     }
 
+    function questionSignature(question) {
+      return JSON.stringify([question.family, question.domain, question.q, question.opts, question.ans]);
+    }
+
     function shuffledEntry(question, scored, correctSlot) {
-      const distractorOrder = shuffle([0, 1, 2, 3].filter(index => index !== question.ans));
-      const optOrder = distractorOrder.slice();
+      const optOrder = shuffle(question.opts.map((_, index) => index).filter(index => index !== question.ans));
       optOrder.splice(correctSlot, 0, question.ans);
-      return {
-        id: question.id,
-        family: question.family,
-        scored,
-        optOrder
-      };
+      return { id: question.id, family: question.family, scored, optOrder, signature: questionSignature(question) };
     }
 
     function displayQuestion(entry) {
       const base = qById(entry.id);
-      if (!base) throw new Error(`Question ${entry.id} is not present in the current question bank.`);
-      const order = Array.isArray(entry.optOrder) ? entry.optOrder : [0, 1, 2, 3];
-      return {
-        ...base,
-        opts: order.map(index => base.opts[index]),
-        ans: order.indexOf(base.ans)
-      };
+      if (!base) throw new Error(`Question ${entry.id} is not present in this exam profile.`);
+      const order = entry.optOrder;
+      return { ...base, opts: order.map(index => base.opts[index]), ans: order.indexOf(base.ans) };
     }
 
-    function validateQuestion(question) {
+    function validateQuestion(question, profile) {
       return Boolean(
-        question &&
-        typeof question.id === "string" && question.id.trim() &&
-        typeof question.family === "string" && question.family.trim() &&
-        typeof question.domain === "string" && question.domain.trim() &&
-        typeof question.q === "string" && question.q.trim() &&
-        Array.isArray(question.opts) && question.opts.length === 4 &&
+        question && [question.id, question.family, question.domain, question.q, question.exp]
+          .every(value => typeof value === "string" && value.trim()) &&
+        Object.hasOwn(profile.scoredByDomain, question.domain) &&
+        Array.isArray(question.opts) && question.opts.length === profile.choicesPerQuestion &&
         question.opts.every(option => typeof option === "string" && option.trim()) &&
-        Number.isInteger(question.ans) && question.ans >= 0 && question.ans < 4 &&
-        typeof question.exp === "string" && question.exp.trim()
+        new Set(question.opts.map(option => option.trim())).size === question.opts.length &&
+        Number.isInteger(question.ans) && question.ans >= 0 && question.ans < question.opts.length
       );
+    }
+
+    function validateProfile(profile, version) {
+      if (!profile || !profile.scoredByDomain || typeof profile.scoredByDomain !== "object" || Array.isArray(profile.scoredByDomain)) return false;
+      const { questionCount, scoredCount, unscoredCount, choicesPerQuestion, timeLimitMinutes, midpointBreak } = profile;
+      const quotas = Object.entries(profile.scoredByDomain);
+      const total = version === "current" ? 200 : 170;
+      const scored = version === "current" ? 160 : 140;
+      return questionCount === total && scoredCount === scored && unscoredCount === total - scored &&
+        choicesPerQuestion === (version === "current" ? 4 : 3) && timeLimitMinutes === 225 &&
+        midpointBreak?.afterQuestion === total / 2 && midpointBreak.minutes === 15 &&
+        midpointBreak.type === (version === "current" ? "scheduled" : "optional") &&
+        quotas.length === 6 && quotas.every(([domain, count]) => domain.trim() && Number.isInteger(count) && count > 0) &&
+        quotas.reduce((sum, [, count]) => sum + count, 0) === scored;
+    }
+
+    function storageKey(version) {
+      return `${SESSION_SCHEMA}-${BANK_VERSION}-${version}`;
+    }
+
+    function useProfile(version) {
+      const bank = PROFILE_BANKS.get(version);
+      if (!bank?.profile) return false;
+      selectedProfile = version;
+      examProfile = bank.profile;
+      QUESTIONS = bank.questions;
+      QUESTION_BY_ID = new Map(QUESTIONS.map(question => [question.id, question]));
+      STORAGE = storageKey(version);
+      return true;
     }
 
     async function fetchJson(url, label, cacheMode) {
@@ -726,94 +740,97 @@
       }
 
       BANK_VERSION = String(manifest.bankVersion || "1");
-      STORAGE = `${SESSION_SCHEMA}-${BANK_VERSION}`;
 
       const batches = await Promise.all(manifest.files.map(async fileName => {
         if (typeof fileName !== "string" || !fileName.endsWith(".json")) {
           throw new Error("The question-bank manifest contains an invalid file name.");
         }
         const fileUrl = new URL(`data/nce/${encodeURIComponent(fileName)}?v=${encodeURIComponent(BANK_VERSION)}`, SITE_BASE).href;
-        const records = await fetchJson(fileUrl, `Question file ${fileName}`, "default");
+        const records = await fetchJson(fileUrl, `Question file ${fileName}`, "no-cache");
         if (!Array.isArray(records)) throw new Error(`Question file ${fileName} must contain a JSON array.`);
         return records;
       }));
 
-      const invalid = [];
-      const ids = new Set();
-      QUESTIONS = batches.flat().filter(question => question?.status === "approved").filter(question => {
-        const isValid = validateQuestion(question);
-        const duplicateId = ids.has(question?.id);
-        if (!isValid || duplicateId) invalid.push(question?.id || "unknown");
-        if (question?.id) ids.add(question.id);
-        return isValid && !duplicateId;
-      });
-
-      if (invalid.length) console.warn("Ignored invalid or duplicate question records:", invalid);
-      QUESTION_BY_ID = new Map(QUESTIONS.map(question => [question.id, question]));
-      validateBankCoverage();
+      const eligible = batches.flat().filter(question => ["approved", "active"].includes(question?.status));
+      PROFILE_BANKS.clear();
+      for (const version of ["current", "2027"]) {
+        const profile = manifest.profiles?.[version] ?? (version === "current" ? LEGACY_PROFILE : null);
+        if (!validateProfile(profile, version)) {
+          PROFILE_BANKS.set(version, { error: profile ? "The manifest profile is invalid." : "The manifest does not yet define this exam profile." });
+          continue;
+        }
+        const ids = new Set();
+        const questions = [];
+        for (const item of eligible) {
+          const variant = item.profiles?.[version];
+          // Only explicitly mapped three-choice records can enter the updated exam.
+          if (version === "2027" && (!variant || !Array.isArray(variant.opts) || !Number.isInteger(variant.ans))) continue;
+          const question = variant ? { ...item, ...variant, id: item.id, family: item.family } : item;
+          if (!validateQuestion(question, profile) || ids.has(question.id)) continue;
+          ids.add(question.id);
+          questions.push(question);
+        }
+        let error = "";
+        try { selectQuestions(profile, questions, false); } catch (failure) { error = failure.message; }
+        PROFILE_BANKS.set(version, { profile, questions, error });
+      }
       bankReady = true;
     }
 
-    function validateBankCoverage() {
-      const familiesByDomain = new Map();
-      for (const question of QUESTIONS) {
-        if (!familiesByDomain.has(question.domain)) familiesByDomain.set(question.domain, new Set());
-        familiesByDomain.get(question.domain).add(question.family);
+    function selectQuestions(profile, questions, randomize) {
+      const eligible = randomize ? shuffle(questions) : questions;
+      const families = new Set(eligible.map(question => question.family));
+      const pools = new Map(Object.keys(profile.scoredByDomain).map(domain => [domain, new Map()]));
+      for (const question of eligible) {
+        const pool = pools.get(question.domain);
+        if (!pool.has(question.family)) pool.set(question.family, question);
       }
-
-      for (const [domain, required] of Object.entries(SCORED_SAMPLE)) {
-        const available = familiesByDomain.get(domain)?.size || 0;
-        if (available < required) {
-          throw new Error(`${domain} requires at least ${required} unique approved families; only ${available} are available.`);
+      const quotas = Object.entries(profile.scoredByDomain);
+      const short = quotas.filter(([domain, count]) => pools.get(domain).size < count)
+        .map(([domain, count]) => `${domain}: ${pools.get(domain).size}/${count}`);
+      if (families.size < profile.questionCount || short.length) {
+        throw new Error(`${families.size}/${profile.questionCount} eligible question families${short.length ? `; scored-domain shortages: ${short.join(", ")}` : ""}.`);
+      }
+      const slots = quotas.flatMap(([domain, count]) => Array(count).fill(domain));
+      const byFamily = new Map();
+      const scored = [];
+      // Match family to slot so an overlapping family cannot starve another domain.
+      function assign(index, seen) {
+        for (const [family, question] of pools.get(slots[index])) {
+          if (seen.has(family)) continue;
+          seen.add(family);
+          if (!byFamily.has(family) || assign(byFamily.get(family), seen)) {
+            byFamily.set(family, index);
+            scored[index] = question;
+            return true;
+          }
         }
+        return false;
       }
-
-      const uniqueFamilies = new Set(QUESTIONS.map(question => question.family));
-      if (uniqueFamilies.size < EXAM_SIZE) {
-        throw new Error(`The bank requires at least ${EXAM_SIZE} unique approved families; only ${uniqueFamilies.size} are available.`);
+      for (let index = 0; index < slots.length; index++) {
+        if (!assign(index, new Set())) throw new Error("Some question families overlap across domains; the scored quotas cannot all be met without repeats.");
       }
+      const used = new Set(byFamily.keys());
+      const fieldTest = [];
+      for (const question of eligible) {
+        if (fieldTest.length === profile.unscoredCount) break;
+        if (used.has(question.family)) continue;
+        fieldTest.push(question);
+        used.add(question.family);
+      }
+      if (fieldTest.length !== profile.unscoredCount) throw new Error("Not enough unique unscored question families.");
+      return { scored, fieldTest };
     }
 
     function buildForm() {
-      const selected = [];
-      const usedFamilies = new Set();
-      // Balance the correct answer position across the complete 200-question form.
-      // Shuffle the slots so positions are unpredictable while each letter is used 50 times.
-      const answerSlots = shuffle(Array.from({ length: EXAM_SIZE }, (_, index) => index % 4));
-      let answerSlotIndex = 0;
-      const nextAnswerSlot = () => answerSlots[answerSlotIndex++];
-
-      for (const [domain, required] of Object.entries(SCORED_SAMPLE)) {
-        const pool = shuffle(QUESTIONS.filter(question => question.domain === domain && !usedFamilies.has(question.family)));
-        let selectedForDomain = 0;
-
-        for (const question of pool) {
-          if (usedFamilies.has(question.family)) continue;
-          selected.push(shuffledEntry(question, true, nextAnswerSlot()));
-          usedFamilies.add(question.family);
-          selectedForDomain++;
-          if (selectedForDomain === required) break;
-        }
-
-        if (selectedForDomain !== required) {
-          throw new Error(`Unable to create the required scored sample for ${domain}.`);
-        }
-      }
-
-      const fieldTest = [];
-      const candidates = shuffle(QUESTIONS.filter(question => !usedFamilies.has(question.family)));
-      for (const question of candidates) {
-        if (usedFamilies.has(question.family)) continue;
-        fieldTest.push(shuffledEntry(question, false, nextAnswerSlot()));
-        usedFamilies.add(question.family);
-        if (fieldTest.length === EXAM_SIZE - SCORED_SIZE) break;
-      }
-
-      if (fieldTest.length !== EXAM_SIZE - SCORED_SIZE) {
-        throw new Error("Unable to select 40 unique field-test question families.");
-      }
-
-      return shuffle(selected.concat(fieldTest));
+      const { scored, fieldTest } = selectQuestions(examProfile, QUESTIONS, true);
+      const shift = Math.floor(Math.random() * examProfile.choicesPerQuestion);
+      const slots = shuffle(Array.from({ length: examProfile.questionCount }, (_, index) =>
+        (index + shift) % examProfile.choicesPerQuestion));
+      return shuffle([
+        ...scored.map((question, index) => shuffledEntry(question, true, slots[index])),
+        ...fieldTest.map((question, index) => shuffledEntry(question, false, slots[scored.length + index]))
+      ]);
     }
 
     function closeJumpMenu() {
@@ -828,14 +845,14 @@
       $("restart-btn").disabled = !active;
       $("pause-timer-btn").disabled = !active || mode !== "study";
 
-      const atExamMidpoint = mode === "exam" && current === 99 && !firstHalfLocked;
+      const atExamMidpoint = mode === "exam" && current === examProfile.midpointBreak.afterQuestion - 1 && !firstHalfLocked;
       $("break-btn").disabled = !active || (mode !== "study" && !atExamMidpoint);
       $("break-btn").textContent = mode === "study" ? "STUDY BREAK" : "MIDPOINT BREAK";
       $("break-btn").title = mode === "study"
         ? "Pause the Study Mode timer and take a break"
         : atExamMidpoint
           ? "Review first-half status and begin the scheduled break"
-          : "The scheduled break is available after Question 100";
+          : `The midpoint break is available after Question ${examProfile.midpointBreak.afterQuestion}`;
 
       updatePauseControl();
     }
@@ -853,7 +870,7 @@
 
     function syncRemaining() {
       if (!mode || timerPaused || sessionPhase !== "testing") return;
-      remaining = Math.max(0, TOTAL_SECONDS - Math.floor((Date.now() - startedAt) / 1000));
+      remaining = Math.max(0, (examProfile.timeLimitMinutes * 60) - Math.floor((Date.now() - startedAt) / 1000));
     }
 
     function maybeSave() {
@@ -876,11 +893,13 @@
     }
 
     function save() {
-      if (!mode || form.length !== EXAM_SIZE || !STORAGE || STORAGE === "nceMockExam-unloaded") return;
+      if (!mode || form.length !== examProfile.questionCount || !STORAGE || STORAGE === "nceMockExam-unloaded") return;
       try {
         syncRemaining();
         localStorage.setItem(STORAGE, JSON.stringify({
           bankVersion: BANK_VERSION,
+          profile: selectedProfile,
+          savedAt: Date.now(),
           mode,
           form,
           current,
@@ -907,7 +926,8 @@
     }
 
     function setModeChoices(enabled, busy = false) {
-      const canStart = enabled && !busy && $("exam-version").value === "current";
+      const chosen = PROFILE_BANKS.get($("exam-version").value);
+      const canStart = enabled && !busy && Boolean(chosen?.profile && !chosen.error);
       [$("choose-study"), $("choose-exam")].forEach(button => {
         if (!button) return;
         button.disabled = !canStart;
@@ -917,22 +937,30 @@
 
     function updateExamVersionChoice() {
       const version = $("exam-version").value;
-      const isCurrent = version === "current";
-      const isUpdated = version === "2027";
-
-      $("exam-outline").textContent = isCurrent
+      const chosen = PROFILE_BANKS.get(version);
+      const p = chosen?.profile;
+      const label = version === "2027" ? "July 2027 NCE" : "Current NCE";
+      $("exam-outline").textContent = version === "current"
         ? "Original independent practice • current outline"
-        : isUpdated ? "Original independent practice • July 2027 outline" : "Original independent practice";
-      $("exam-version-status").textContent = isUpdated
-        ? "The July 2027 practice form is not available yet."
-        : bankLoadError ? `Current NCE question bank unavailable: ${bankLoadError}`
-        : isCurrent ? (bankReady ? "Current NCE selected. Choose a practice mode." : "Loading the current NCE question bank…")
-        : "Select your test version to continue.";
-
+        : version === "2027" ? "Original independent practice • July 2027 outline" : "Original independent practice";
+      $("exam-version-status").textContent = bankLoadError ? `Question bank unavailable: ${bankLoadError}`
+        : !version ? "Select your test version to continue."
+        : !bankReady ? `Loading questions for the ${label}…`
+        : chosen?.error ? `${label} full mock not ready: ${chosen.error}`
+        : `${label} selected. Choose a practice mode.`;
+      const minutes = p?.timeLimitMinutes ?? 225;
+      const timeLabel = `${Math.floor(minutes / 60)} hours ${minutes % 60} minutes`;
+      $("exam-count-chip").textContent = p ? `${p.questionCount} questions` : "Question count by version";
+      $("exam-time-chip").textContent = timeLabel;
+      $("exam-profile-summary").textContent = p
+        ? `This form presents ${p.questionCount} original practice questions with ${p.choicesPerQuestion} choices each: ${p.scoredCount} scored and ${p.unscoredCount} unscored. Unscored items are not identified during testing.`
+        : "Select an exam version to see its question count and format.";
+      $("exam-profile-mode-copy").textContent = p
+        ? `Uses a ${timeLabel} countdown. Answers remain hidden until grading. The first ${p.midpointBreak.afterQuestion} questions lock at submission${p.midpointBreak.type === "optional" ? "; the midpoint break is optional" : "; the midpoint break follows"}.`
+        : "Use the countdown for the selected exam. Answers remain hidden until grading.";
+      if (!mode) timerText.textContent = formatTime(minutes * 60);
       setModeChoices(bankReady && !mode, startInProgress);
-      if (bankReady && !mode) {
-        $("mode-chip").textContent = isCurrent ? "Choose a mode" : isUpdated ? "July 2027 form not yet available" : "Choose an NCE version";
-      }
+      if (bankReady && !mode) $("mode-chip").textContent = !version ? "Choose an NCE version" : chosen?.error ? "Form not ready" : "Choose a mode";
     }
 
     function showStartupMessage(type, title, message) {
@@ -947,18 +975,16 @@
     }
 
     function start(which) {
-      if ($("exam-version").value !== "current") return;
-      if (!bankReady) {
-        showStartupMessage("error", "Question bank still loading", "Please wait for the loading status to change to ‘Choose a mode’ before starting an exam.");
-        return;
-      }
-      if (startInProgress || mode) return;
+      const version = $("exam-version").value;
+      const bank = PROFILE_BANKS.get(version);
+      if (!bankReady || !bank?.profile || bank.error || startInProgress || mode) return;
+      useProfile(version);
       startInProgress = true;
       setModeChoices(false, true);
 
       try {
         const nextForm = buildForm();
-        if (!Array.isArray(nextForm) || nextForm.length !== EXAM_SIZE) throw new Error("The practice form could not be created from the current question bank.");
+        if (!Array.isArray(nextForm) || nextForm.length !== examProfile.questionCount) throw new Error("The practice form could not be created from the current question bank.");
 
         mode = which;
         form = nextForm;
@@ -966,7 +992,7 @@
         answers = {};
         flagged = {};
         revealed = {};
-        remaining = TOTAL_SECONDS;
+        remaining = (examProfile.timeLimitMinutes * 60);
         startedAt = Date.now();
         timerPaused = false;
         scheduledBreakUsed = false;
@@ -978,13 +1004,13 @@
         closeModal("mode-modal", false);
         $("mode-chip").textContent = which === "exam" ? "Exam Simulation" : "Instant Answer Study";
         $("timer-label").textContent = which === "exam" ? "TIME REMAINING" : "OPTIONAL STUDY TIMER";
-        timerText.textContent = formatTime(TOTAL_SECONDS);
+        timerText.textContent = formatTime((examProfile.timeLimitMinutes * 60));
         render();
         setControls(true);
         startTimerInterval();
         updateTimer();
         save();
-        announce(`Started ${which === "exam" ? "Exam Simulation" : "Instant Answer Study"}. Question 1 of ${EXAM_SIZE}.`);
+        announce(`Started ${which === "exam" ? "Exam Simulation" : "Instant Answer Study"}. Question 1 of ${examProfile.questionCount}.`);
       } catch (error) {
         console.error("Unable to start exam.", error);
         clearInterval(timerId);
@@ -992,6 +1018,8 @@
         form = [];
         sessionPhase = "idle";
         $("mode-chip").textContent = "Question bank issue";
+        openModal("mode-modal");
+        $("exam-version-status").textContent = `Unable to start: ${error.message}`;
         showStartupMessage("error", "Unable to start the practice form", `${error.message} Check the manifest and JSON files, then refresh.`);
       } finally {
         startInProgress = false;
@@ -1000,12 +1028,12 @@
     }
 
     function questionIsLocked(index) {
-      return mode === "exam" && firstHalfLocked && index < 100;
+      return mode === "exam" && firstHalfLocked && index < examProfile.midpointBreak.afterQuestion;
     }
 
     function render() {
       if (!mode || !form.length) return;
-      if (questionIsLocked(current)) current = 100;
+      if (questionIsLocked(current)) current = examProfile.midpointBreak.afterQuestion;
 
       const entry = form[current];
       const question = displayQuestion(entry);
@@ -1018,10 +1046,10 @@
       }).join("");
 
       const previousDisabled = current === 0 || questionIsLocked(current - 1);
-      const isMidpoint = mode === "exam" && current === 99 && !firstHalfLocked;
+      const isMidpoint = mode === "exam" && current === examProfile.midpointBreak.afterQuestion - 1 && !firstHalfLocked;
       const nextControl = current < form.length - 1
         ? isMidpoint
-          ? '<button type="button" class="primary" id="begin-break">REVIEW &amp; START BREAK</button>'
+          ? `<button type="button" class="primary" id="begin-break">${examProfile.midpointBreak.type === "optional" ? "SUBMIT &amp; CONTINUE WITHOUT BREAK" : "REVIEW &amp; START BREAK"}</button>`
           : '<button type="button" class="primary" id="next">NEXT →</button>'
         : '<button type="button" class="primary" id="finish">FINISH &amp; GRADE</button>';
 
@@ -1113,7 +1141,7 @@
       }
 
       const beginBreakButton = $("begin-break");
-      if (beginBreakButton) beginBreakButton.addEventListener("click", promptMidpointBreak);
+      if (beginBreakButton) beginBreakButton.addEventListener("click", () => promptMidpointBreak(examProfile.midpointBreak.type !== "optional"));
 
       const finish = $("finish");
       if (finish) finish.addEventListener("click", confirmFinish);
@@ -1137,8 +1165,11 @@
     function navigateTo(targetIndex) {
       if (targetIndex < 0 || targetIndex >= form.length || questionIsLocked(targetIndex)) return;
       closeJumpMenu();
-      if (mode === "exam" && !firstHalfLocked && current <= 99 && targetIndex >= 100) {
-        promptMidpointBreak();
+      if (mode === "exam" && !firstHalfLocked && current < examProfile.midpointBreak.afterQuestion && targetIndex >= examProfile.midpointBreak.afterQuestion) {
+        const midpointIndex = examProfile.midpointBreak.afterQuestion - 1;
+        if (current !== midpointIndex) navigateTo(midpointIndex);
+        else if (examProfile.midpointBreak.type !== "optional") promptMidpointBreak(true);
+        else announce("Choose Midpoint Break, or submit and continue without a break.");
         return;
       }
       current = targetIndex;
@@ -1155,34 +1186,42 @@
       }
     }
 
-    function promptMidpointBreak() {
-      if (mode !== "exam" || firstHalfLocked || current !== 99) return;
-      const firstHalf = form.slice(0, 100);
+    function promptMidpointBreak(takePause = true) {
+      if (mode !== "exam" || firstHalfLocked || current !== examProfile.midpointBreak.afterQuestion - 1) return;
+      const firstHalf = form.slice(0, examProfile.midpointBreak.afterQuestion);
       const unanswered = firstHalf.filter(item => answers[item.id] == null).length;
       const flaggedCount = firstHalf.filter(item => flagged[item.id]).length;
       const message =
         `First-half review: ${unanswered} unanswered and ${flaggedCount} flagged question(s).\n\n` +
-        "After the scheduled break, Questions 1–100 will be locked and cannot be reviewed or changed. Begin the break?";
+        `Submitting locks questions 1–${examProfile.midpointBreak.afterQuestion}. ${takePause ? "Submit and begin the break?" : "Submit and continue without a break?"}`;
 
-      if (window.confirm(message)) beginScheduledBreak();
+      if (window.confirm(message)) beginScheduledBreak(takePause);
     }
 
-    function beginScheduledBreak() {
+    function beginScheduledBreak(takePause = true) {
+      syncRemaining();
+      if (remaining <= 0) { gradeExam(true); return; }
       firstHalfLocked = true;
-      scheduledBreakUsed = true;
-      current = 100;
+      scheduledBreakUsed = takePause;
+      current = examProfile.midpointBreak.afterQuestion;
+      if (!takePause) {
+        render();
+        save();
+        announce(`First half submitted. Question ${current + 1} of ${form.length}.`);
+        return;
+      }
       sessionPhase = "scheduled-break";
-      breakEndsAt = Date.now() + SCHEDULED_BREAK_SECONDS * 1000;
+      breakEndsAt = Date.now() + (examProfile.midpointBreak.minutes * 60) * 1000;
       clearInterval(timerId);
-      $("break-title").textContent = "Scheduled Midpoint Break";
-      $("break-copy").textContent = "Your examination timer is paused for up to 15 minutes. Questions 1–100 are now locked. Select Return to Exam whenever you are ready.";
+      $("break-title").textContent = examProfile.midpointBreak.type === "optional" ? "Optional Midpoint Break" : "Scheduled Midpoint Break";
+      $("break-copy").textContent = `Your examination timer is paused for up to ${examProfile.midpointBreak.minutes} minutes. Questions 1–${examProfile.midpointBreak.afterQuestion} are now locked. Select Return to Exam whenever you are ready.`;
       $("end-break").textContent = "RETURN TO EXAM";
       openModal("break-modal", false);
       updateBreakClock();
       clearInterval(breakId);
       breakId = window.setInterval(updateBreakClock, 1000);
       save();
-      announce("Scheduled midpoint break started. The first 100 questions are locked.");
+      announce(`Midpoint break started. The first ${examProfile.midpointBreak.afterQuestion} questions are locked.`);
     }
 
     function updateBreakClock() {
@@ -1195,7 +1234,7 @@
     function takeBreak() {
       if (!mode) return;
       if (mode === "exam") {
-        if (current === 99 && !firstHalfLocked) promptMidpointBreak();
+        if (current === examProfile.midpointBreak.afterQuestion - 1 && !firstHalfLocked) promptMidpointBreak();
         return;
       }
 
@@ -1221,7 +1260,7 @@
         timerPaused = !studyBreakResume;
         studyBreakResume = false;
         sessionPhase = "testing";
-        if (!timerPaused) startedAt = Date.now() - (TOTAL_SECONDS - remaining) * 1000;
+        if (!timerPaused) startedAt = Date.now() - ((examProfile.timeLimitMinutes * 60) - remaining) * 1000;
         startTimerInterval();
         updatePauseControl();
         render();
@@ -1233,12 +1272,12 @@
       if (mode === "exam" && sessionPhase === "scheduled-break") {
         sessionPhase = "testing";
         breakEndsAt = 0;
-        startedAt = Date.now() - (TOTAL_SECONDS - remaining) * 1000;
+        startedAt = Date.now() - ((examProfile.timeLimitMinutes * 60) - remaining) * 1000;
         startTimerInterval();
         render();
         updateTimer();
         save();
-        announce("Break ended. Question 101 of 200.");
+        announce(`Break ended. Question ${current + 1} of ${form.length}.`);
       }
     }
 
@@ -1246,7 +1285,7 @@
       if (mode !== "study" || sessionPhase !== "testing") return;
       if (timerPaused) {
         timerPaused = false;
-        startedAt = Date.now() - (TOTAL_SECONDS - remaining) * 1000;
+        startedAt = Date.now() - ((examProfile.timeLimitMinutes * 60) - remaining) * 1000;
         startTimerInterval();
       } else {
         syncRemaining();
@@ -1303,7 +1342,7 @@
           <h2 class="results-title" tabindex="-1">Results</h2>
           <div class="results-grid">
             <div class="result"><b>${right}</b><span>Scored Practice Correct</span></div>
-            <div class="result"><b>${SCORED_SIZE - right}</b><span>Scored Incorrect / Open</span></div>
+            <div class="result"><b>${examProfile.scoredCount - right}</b><span>Scored Incorrect / Open</span></div>
             <div class="result"><b>${percentage}%</b><span>Practice Percentage</span></div>
             <div class="result"><b>${formatTime(remaining)}</b><span>Time Remaining</span></div>
           </div>
@@ -1346,14 +1385,14 @@
       answers = {};
       flagged = {};
       revealed = {};
-      remaining = TOTAL_SECONDS;
+      remaining = (examProfile.timeLimitMinutes * 60);
       timerPaused = false;
       scheduledBreakUsed = false;
       firstHalfLocked = false;
       sessionPhase = "idle";
       breakEndsAt = 0;
       studyBreakResume = false;
-      timerText.textContent = formatTime(TOTAL_SECONDS);
+      timerText.textContent = formatTime((examProfile.timeLimitMinutes * 60));
       $("timer-label").textContent = "TIME REMAINING";
       $("exam-version").value = "";
       updateExamVersionChoice();
@@ -1431,7 +1470,7 @@
       answers = {};
       flagged = {};
       revealed = {};
-      remaining = TOTAL_SECONDS;
+      remaining = (examProfile.timeLimitMinutes * 60);
       startedAt = 0;
       timerPaused = false;
       scheduledBreakUsed = false;
@@ -1445,25 +1484,34 @@
       try { if (STORAGE) localStorage.removeItem(STORAGE); } catch (error) { console.warn("Unable to discard saved session.", error); }
     }
 
-    function restore() {
+    function restore(version) {
       let saved;
       try {
+        if (!useProfile(version)) return false;
         const raw = localStorage.getItem(STORAGE);
         if (!raw) return false;
         saved = JSON.parse(raw);
         const validSession = saved &&
-          saved.bankVersion === BANK_VERSION &&
+          saved.bankVersion === BANK_VERSION && saved.profile === version &&
           (saved.mode === "study" || saved.mode === "exam") &&
           Array.isArray(saved.form) &&
-          saved.form.length === EXAM_SIZE &&
-          saved.form.every(entry => qById(entry?.id) && typeof entry.family === "string" && Array.isArray(entry.optOrder) && entry.optOrder.length === 4);
+          saved.form.length === examProfile.questionCount &&
+          new Set(saved.form.map(entry => entry?.family)).size === examProfile.questionCount &&
+          saved.form.filter(entry => entry?.scored === true).length === examProfile.scoredCount &&
+          saved.form.every(entry => {
+            const question = qById(entry?.id);
+            return question && entry.family === question.family && entry.signature === questionSignature(question) &&
+              Array.isArray(entry.optOrder) && entry.optOrder.length === question.opts.length &&
+              new Set(entry.optOrder).size === question.opts.length &&
+              entry.optOrder.every(i => Number.isInteger(i) && i >= 0 && i < question.opts.length);
+          });
         if (!validSession) {
           discardSavedSession();
           return false;
         }
 
         mode = saved.mode;
-        $("exam-version").value = "current";
+        $("exam-version").value = version;
         updateExamVersionChoice();
         form = saved.form;
         current = Math.min(Math.max(Number(saved.current) || 0, 0), form.length - 1);
@@ -1471,7 +1519,7 @@
         flagged = saved.flagged && typeof saved.flagged === "object" ? saved.flagged : {};
         revealed = saved.revealed && typeof saved.revealed === "object" ? saved.revealed : {};
         startedAt = Number(saved.startedAt) || Date.now();
-        remaining = Number.isFinite(saved.remaining) ? Math.max(0, saved.remaining) : TOTAL_SECONDS;
+        remaining = Number.isFinite(saved.remaining) ? Math.max(0, saved.remaining) : (examProfile.timeLimitMinutes * 60);
         timerPaused = mode === "study" && Boolean(saved.timerPaused);
         scheduledBreakUsed = Boolean(saved.scheduledBreakUsed);
         firstHalfLocked = Boolean(saved.firstHalfLocked);
@@ -1479,7 +1527,7 @@
         breakEndsAt = Number(saved.breakEndsAt) || 0;
         studyBreakResume = Boolean(saved.studyBreakResume);
 
-        if (firstHalfLocked && current < 100) current = 100;
+        if (firstHalfLocked && current < examProfile.midpointBreak.afterQuestion) current = examProfile.midpointBreak.afterQuestion;
         closeModal("mode-modal", false);
         $("mode-chip").textContent = mode === "exam" ? "Exam Simulation" : "Instant Answer Study";
         $("timer-label").textContent = mode === "exam" ? "TIME REMAINING" : "OPTIONAL STUDY TIMER";
@@ -1488,8 +1536,8 @@
         setControls(true);
 
         if (sessionPhase === "scheduled-break" && breakEndsAt > Date.now()) {
-          $("break-title").textContent = "Scheduled Midpoint Break";
-          $("break-copy").textContent = "Your examination timer is paused for up to 15 minutes. Questions 1–100 are now locked. Select Return to Exam whenever you are ready.";
+          $("break-title").textContent = examProfile.midpointBreak.type === "optional" ? "Optional Midpoint Break" : "Scheduled Midpoint Break";
+          $("break-copy").textContent = `Your examination timer is paused for up to ${examProfile.midpointBreak.minutes} minutes. Questions 1–${examProfile.midpointBreak.afterQuestion} are now locked. Select Return to Exam whenever you are ready.`;
           $("end-break").textContent = "RETURN TO EXAM";
           openModal("break-modal", false);
           updateBreakClock();
@@ -1504,7 +1552,7 @@
           const savedPhase = sessionPhase;
           sessionPhase = "testing";
           if (savedPhase === "scheduled-break") {
-            startedAt = Date.now() - (TOTAL_SECONDS - remaining) * 1000;
+            startedAt = Date.now() - ((examProfile.timeLimitMinutes * 60) - remaining) * 1000;
             breakEndsAt = 0;
           }
           startTimerInterval();
@@ -1518,6 +1566,21 @@
         clearRuntimeState();
         return false;
       }
+    }
+
+    function restoreMostRecent() {
+      let versions = ["current", "2027"];
+      try {
+        const savedAt = version => {
+          try { return Number(JSON.parse(localStorage.getItem(storageKey(version)))?.savedAt) || 0; }
+          catch { return 0; }
+        };
+        versions = versions.sort((a, b) => savedAt(b) - savedAt(a));
+      } catch { /* Can still try the default ordering. */ }
+      for (const version of versions) if (restore(version)) return true;
+      $("exam-version").value = "";
+      updateExamVersionChoice();
+      return false;
     }
 
     $("exam-version").addEventListener("change", updateExamVersionChoice);
@@ -1571,8 +1634,8 @@
     loadQuestionBank()
       .then(() => {
         enableExamModes();
-        if (!restore()) {
-          showStartupMessage("ready", "Choose an NCE version to begin.", `Loaded ${QUESTIONS.length} approved question records from bank version ${BANK_VERSION}.`);
+        if (!restoreMostRecent()) {
+          showStartupMessage("ready", "Choose an NCE version to begin.", "Choose your test date to see whether a full practice form is ready.");
         }
       })
       .catch(error => {
