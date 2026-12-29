@@ -8,17 +8,33 @@
       "empathy"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'Since the layoff, I feel useless, and at home everyone acts as though I should already be over it.' Which response BEST demonstrates accurate empathy?",
+    "nce2027TaskRefs": [],
+    "q": "A client says, 'Losing my job was hard, but what really hurts is hearing my family say this should feel like a fresh start.' Which response best conveys accurate empathy for the personal meaning of the experience?",
     "opts": [
-      "Many people lose jobs; focusing on the future may help you move forward.",
-      "The layoff has shaken your sense of worth, and feeling misunderstood at home adds to the hurt.",
-      "Your family may be trying to encourage you in the way they know.",
-      "What has been most difficult about looking for work since the layoff?"
+      "You feel frustrated that restarting your job search is taking longer than expected.",
+      "You wish your family would ask what kind of practical help you need right now.",
+      "You are grieving a loss that your family is already treating as an opportunity.",
+      "You feel discouraged about losing your job and uncertain about what comes next."
     ],
-    "ans": 1,
-    "exp": "Accurate empathy reflects the client's emotional experience and personal meaning without minimizing, advising, or defending others.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "The best reflection captures the tension between the client's sense of loss and the family's optimism. The other reflections are plausible but either miss that contrast or add concerns that the client did not express.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "You wish your family would ask what kind of practical help you need right now.",
+          "You are grieving a loss that your family is already treating as an opportunity.",
+          "You feel discouraged about losing your job and uncertain about what comes next."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-002",
@@ -28,18 +44,34 @@
       "core-skills",
       "paraphrasing"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I applied to three programs, but each rejection makes me wonder whether I should give up.' Which counselor response is the BEST paraphrase?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client says, 'I wanted to apply again, but after three rejections I'm not sure it's worth doing.' Which response is primarily a paraphrase of content?",
     "opts": [
-      "You sound discouraged by the repeated rejections.",
-      "You have made several attempts, and the setbacks have you questioning whether to continue.",
-      "Would applying to more programs help you feel more hopeful?",
-      "What feedback, if any, have the programs provided?"
+      "Part of you still hopes to get in, and another part feels worn down by the setbacks.",
+      "After several unsuccessful applications, you are reconsidering whether to apply again.",
+      "You sound discouraged and uncertain after hearing no several times.",
+      "It seems the rejections have made continuing feel like another chance to be disappointed."
     ],
     "ans": 1,
-    "exp": "A paraphrase restates the central content and meaning of the client's message concisely. A reflection of feeling would focus primarily on emotion.",
-    "status": "approved"
+    "exp": "A paraphrase concisely restates the client's message about attempts and the decision ahead. The alternatives emphasize feelings, infer a reason for hesitation, or reflect emotional ambivalence.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "It seems the rejections have made continuing feel like another chance to be disappointed.",
+          "After several unsuccessful applications, you are reconsidering whether to apply again.",
+          "You sound discouraged and uncertain after hearing no several times."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-003",
@@ -49,18 +81,34 @@
       "core-skills",
       "reflection-of-feeling"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client states, 'I keep agreeing to extra work even though I am exhausted, and then I resent everyone.' Which response BEST reflects feeling?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client says, 'I said yes to covering the shift again. They didn't even thank me, and I spent the ride home fuming.' Which response most directly reflects feeling?",
     "opts": [
-      "You are taking on more work than you can manage.",
-      "You want to be helpful, but resentment builds when your own limits are overlooked.",
-      "Would a planning tool help you manage the extra assignments?",
-      "Your coworkers may not understand how much you have taken on."
+      "You covered another shift, and no one acknowledged what you did.",
+      "Taking on extra work seems to help keep things running, but it also leaves you with less time.",
+      "You may be wondering whether to say no when they need coverage again.",
+      "You felt angry and taken for granted when the extra effort went unacknowledged."
     ],
-    "ans": 1,
-    "exp": "A reflection of feeling identifies the emotional experience embedded in the client's statement while remaining tentative and client-centered.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "The best response names the anger and its emotional meaning. Restating events is a paraphrase, while predicting a next decision or describing a trade-off does not directly reflect the feeling.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "You covered another shift, and no one acknowledged what you did.",
+          "You felt angry and taken for granted when the extra effort went unacknowledged.",
+          "Taking on extra work seems to help keep things running, but it also leaves you with less time."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-004",
@@ -70,18 +118,34 @@
       "core-skills",
       "attending"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client pauses after describing a difficult conversation with a parent. Which counselor response is MOST likely to encourage continued exploration without directing the content?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client pauses briefly, then starts to resume a difficult story. Which intervention most directly signals attention without taking over the client's direction?",
     "opts": [
-      "Ask the client to explain the parent's behavior in chronological order",
-      "Mm-hmm... take your time.",
-      "Reflect that the pause may mean the client is not ready to continue",
-      "Ask whether the client would prefer to move to a different topic"
+      "Summarize the story so far and invite the client to correct the summary.",
+      "Offer a brief 'mm-hmm' and allow the client to continue.",
+      "Reflect, 'You seem unsure whether to go on,' and pause.",
+      "Ask, 'What happened after that?' and wait for the account."
     ],
     "ans": 1,
-    "exp": "A minimal encourager communicates attention and invites the client to continue without taking over the direction of the conversation.",
-    "status": "approved"
+    "exp": "A minimal encourager conveys attention without specifying the next topic or interpreting the pause. An open prompt, reflection, or summary can also help but contributes more direction in this moment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Reflect, 'You seem unsure whether to go on,' and pause.",
+          "Ask, 'What happened after that?' and wait for the account.",
+          "Offer a brief 'mm-hmm' and allow the client to continue."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-005",
@@ -91,18 +155,34 @@
       "core-skills",
       "open-questions"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Which question is MOST consistent with an open, client-centered counseling style?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client reports pressure from family to change jobs but seems unsure whether changing jobs is their own goal. Which open question best supports client agency before forming a plan?",
     "opts": [
-      "Do you agree that your supervisor is the problem?",
-      "Why did you ignore the warning signs?",
-      "What changes would feel most meaningful to you right now?",
-      "Have you stopped having panic attacks?"
+      "What has kept you from taking the next step toward a different job?",
+      "What parts of your current job would you most like to leave behind?",
+      "What would make your family feel more comfortable with your decision?",
+      "What, if anything, would you want to change about your work situation?"
     ],
-    "ans": 2,
-    "exp": "Open questions invite exploration and support client agency. The other options are leading, judgmental, or narrowly closed.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "The best question leaves open whether the client wants a change and invites their priorities. The other questions are open in form but presuppose a change or make family approval the center of the decision.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "What, if anything, would you want to change about your work situation?",
+          "What has kept you from taking the next step toward a different job?",
+          "What would make your family feel more comfortable with your decision?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-006",
@@ -112,18 +192,34 @@
       "core-skills",
       "immediacy"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client becomes quiet whenever the counselor asks about anger and then changes the subject. Which use of immediacy is MOST appropriate?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [],
+    "q": "Whenever the counselor asks about anger, the client looks away and shifts topics. Which response uses immediacy rather than interpreting the pattern or asking for its history?",
     "opts": [
-      "I notice anger is harder to discuss when it comes up between us. What do you notice?",
-      "It may feel difficult to put your anger into words right now.",
-      "Would another topic feel safer to explore before returning to anger?",
-      "What do you remember learning about expressing anger in your family?"
+      "What did people around you do when you expressed anger growing up?",
+      "Changing topics may help protect you from conflict when anger comes up.",
+      "Anger seems difficult to put into words, even when you know what you're feeling.",
+      "I notice we shift topics when I ask about anger. What's that moment like for you here with me?"
     ],
-    "ans": 0,
-    "exp": "Immediacy respectfully addresses what is happening in the counseling relationship or present interaction and invites the client's perspective.",
-    "status": "approved"
+    "ans": 3,
+    "exp": "Immediacy names what is happening between counselor and client now and invites the client's account. Reflection, historical exploration, and interpretation can be useful but do not directly examine the current interaction.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "What did people around you do when you expressed anger growing up?",
+          "I notice we shift topics when I ask about anger. What's that moment like for you here with me?",
+          "Anger seems difficult to put into words, even when you know what you're feeling."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-007",
@@ -134,17 +230,33 @@
       "silence"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "After a client says, 'I never told anyone that before,' the client begins to cry and looks down. What is the BEST initial counselor response?",
+    "nce2027TaskRefs": [],
+    "q": "After a first disclosure of a painful experience, a client becomes tearful, remains oriented, and seems to be gathering their thoughts. There is no sign of acute overwhelm. Which response best uses therapeutic silence?",
     "opts": [
-      "Would you like to tell me what the tears mean?",
-      "I can stay with you; we do not have to rush this moment.",
-      "Do the tears seem connected to something from earlier in your life?",
-      "Let's move to another topic so you can regain composure."
+      "Remain attentive and allow a pause, then check in if the client appears stuck or overwhelmed.",
+      "Guide a brief grounding exercise to reduce the intensity before allowing a pause.",
+      "Offer a reflection about the loneliness of keeping the experience private and ask whether it fits.",
+      "Ask the client whether they would prefer to continue or move to another topic."
     ],
-    "ans": 1,
-    "exp": "Purposeful silence can communicate presence and allow emotional processing. The counselor should remain attentive rather than rushing to fill the space.",
-    "status": "approved"
+    "ans": 0,
+    "exp": "Silence is purposeful here because the client appears to be processing and can remain engaged. A reflection, choice prompt, or grounding exercise may help later, but each would interrupt a pause the client is using.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Ask the client whether they would prefer to continue or move to another topic.",
+          "Remain attentive and allow a pause, then check in if the client appears stuck or overwhelmed.",
+          "Offer a reflection about the loneliness of keeping the experience private and ask whether it fits."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-008",
@@ -155,17 +267,33 @@
       "summarization"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Near the end of a session, a client has discussed conflict with a partner, fear of abandonment, and a wish to communicate more directly. What is the BEST use of summarization?",
+    "nce2027TaskRefs": [],
+    "q": "Near the end of a session, a client has described pulling away during arguments, fearing a breakup, and wanting to make requests directly. Which response best uses a summary to support the transition to the next session?",
     "opts": [
-      "Would you like to decide whether this relationship is worth continuing?",
-      "Your partner's behavior seems to be the main source of the conflict.",
-      "You have described fear of loss, withdrawing during conflict, and wanting more direct communication. What stands out?",
-      "What earlier experiences might explain your fear of abandonment?"
+      "You want to communicate more directly with your partner even though it feels risky.",
+      "Let's use next time to practice asking your partner to listen without interrupting.",
+      "You pull back when conflict raises the fear of losing the relationship, and you want to try asking more directly. What should we carry forward?",
+      "What earlier experience do you think explains why conflict feels like a threat to the relationship?"
     ],
     "ans": 2,
-    "exp": "A summary organizes key themes and can help the client identify a next step while preserving collaboration.",
-    "status": "approved"
+    "exp": "The best option integrates multiple themes and invites the client to set the next focus. A single reflection captures only one strand, and a proposed exercise or historical question does not summarize the session.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "You pull back when conflict raises the fear of losing the relationship, and you want to try asking more directly. What should we carry forward?",
+          "Let's use next time to practice asking your partner to listen without interrupting.",
+          "You want to communicate more directly with your partner even though it feels risky."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-009",
@@ -175,18 +303,36 @@
       "motivational-interviewing",
       "ambivalence"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'Drinking helps me relax after work, but I hate missing my children's activities.' Which response is the BEST double-sided reflection?",
-    "opts": [
-      "Your drinking is putting your relationship with your children at risk.",
-      "Alcohol gives you relief, while missing time with your children concerns you.",
-      "What makes it difficult to stop drinking after work?",
-      "It sounds like you are ready to enter treatment now."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "A double-sided reflection acknowledges both sustain talk and change talk without argument, judgment, or premature direction.",
-    "status": "approved"
+    "q": "A client says, 'Drinking calms me after work, and lately I've missed events I wanted to attend with my kids.' Which response is a double-sided reflection that preserves the client's ambivalence?",
+    "opts": [
+      "Drinking helps you unwind, and you're concerned that it's costing you time with your kids.",
+      "Alcohol is starting to interfere with being the kind of parent you want to be.",
+      "You get relief after a hard day, and you aren't sure your drinking needs to change.",
+      "You're using a familiar way to relax, and you're ready to stop relying on it."
+    ],
+    "ans": 0,
+    "exp": "A double-sided reflection includes both the benefit of continuing and the client's own concern about change. It should not invent readiness or replace the stated cost with a different position.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Alcohol is starting to interfere with being the kind of parent you want to be.",
+          "You get relief after a hard day, and you aren't sure your drinking needs to change.",
+          "Drinking helps you unwind, and you're concerned that it's costing you time with your kids."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-010",
@@ -197,17 +343,35 @@
       "resistance"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client referred by an employer says, 'I do not think I need counseling, and I am only here because I was told to come.' What is the MOST appropriate motivational interviewing response?",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "An employee referred for counseling says, 'My manager wanted this. I don't see anything I need to change.' Which response best engages the client using motivational interviewing?",
     "opts": [
-      "Before we continue, can you acknowledge that counseling is necessary?",
-      "It sounds like attending was not your choice. What might make this time useful?",
-      "Your employer may have noticed concerns that are difficult for you to see.",
-      "Could we explore what led your employer to recommend counseling?"
+      "What has your manager noticed that they think might be worth changing?",
+      "You didn't choose to come. Given that you're here, what would make this time worthwhile for you?",
+      "Would it be all right if I explain how other employees have benefited from counseling?",
+      "It sounds like you may see the issue differently; let's compare your account with your manager's."
     ],
     "ans": 1,
-    "exp": "Motivational interviewing emphasizes autonomy, accurate reflection, and collaboration rather than confrontation or labeling.",
-    "status": "approved"
+    "exp": "Acknowledging the lack of choice and asking what the client values reduces discord and preserves autonomy. Exploring the referral or offering information may help, but neither initially shifts ownership as directly to the client.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "It sounds like you may see the issue differently; let's compare your account with your manager's.",
+          "What has your manager noticed that they think might be worth changing?",
+          "You didn't choose to come. Given that you're here, what would make this time worthwhile for you?"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-011",
@@ -218,17 +382,35 @@
       "change-talk"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client is considering reducing cannabis use but is uncertain about making a change. Which question is MOST likely to evoke change talk?",
-    "opts": [
-      "What has made it difficult for you to stop using cannabis?",
-      "What do you enjoy most about continuing your current pattern?",
-      "If you made one small change, what benefit might matter most to you?",
-      "Would you agree that cannabis is causing serious problems in your life?"
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 2,
-    "exp": "The question invites the client to articulate personally meaningful reasons and possibilities for change without imposing a conclusion.",
-    "status": "approved"
+    "q": "A client is considering using cannabis less often and values being more present with family. Which question most directly elicits the client's own reasons for change rather than inviting a commitment?",
+    "opts": [
+      "If you used cannabis less often, what difference would you most hope to notice?",
+      "What do you get from cannabis that you would not want to lose?",
+      "On what day this week could you commit to using less?",
+      "What would make reducing your use difficult on stressful evenings?"
+    ],
+    "ans": 0,
+    "exp": "The anticipated benefit evokes reasons for change. A quit commitment asks for mobilizing language instead, while barriers and benefits of continued use are more likely to draw sustain talk in this moment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "If you used cannabis less often, what difference would you most hope to notice?",
+          "What would make reducing your use difficult on stressful evenings?",
+          "On what day this week could you commit to using less?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-012",
@@ -239,17 +421,35 @@
       "self-efficacy"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I have tried to manage my anxiety before, and nothing worked.' Which counselor response BEST supports self-efficacy in motivational interviewing?",
-    "opts": [
-      "Past attempts show that you have not found the right approach yet.",
-      "What helped during times of even slight improvement, and what strengths did you use?",
-      "Would it help to focus on what you can control now?",
-      "Following a structured plan may help you manage anxiety more effectively."
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "Supporting self-efficacy includes helping the client identify prior successes, strengths, and realistic sources of confidence.",
-    "status": "approved"
+    "q": "A client doubts they can follow through on managing anxiety after several setbacks but mentions making it through one difficult meeting last week. Which response most directly strengthens confidence through the client's own evidence?",
+    "opts": [
+      "How confident are you today, and what would make managing anxiety worthwhile?",
+      "Can I tell you a coping method that has worked for other clients in similar meetings?",
+      "What did you do that helped you get through that meeting, and what could you use again?",
+      "What would matter most to you if anxiety were less disruptive at work?"
+    ],
+    "ans": 2,
+    "exp": "The successful meeting is a concrete mastery experience. Identifying the client's own effective actions builds confidence more directly than eliciting reasons for change or providing outside advice.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "How confident are you today, and what would make managing anxiety worthwhile?",
+          "What would matter most to you if anxiety were less disruptive at work?",
+          "What did you do that helped you get through that meeting, and what could you use again?"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-013",
@@ -259,18 +459,36 @@
       "cognitive-behavioral",
       "automatic-thoughts"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I made one mistake in the presentation, so everyone thinks I am incompetent.' Which counselor intervention BEST reflects cognitive therapy?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "After a presentation, a client says, 'Everyone must think I'm incompetent.' The counselor wants to evaluate that automatic thought through guided discovery. Which response best fits?",
     "opts": [
-      "Ask the client to identify evidence supporting and contradicting the conclusion and consider alternative explanations.",
-      "Explain that the client is overgeneralizing and should replace the thought with a positive one",
-      "Explore whether the presentation mistake reflects an unresolved need for parental approval",
-      "Encourage the client to avoid future presentations until confidence improves"
+      "What did you observe that supports that conclusion, and what might suggest another explanation?",
+      "What might you do next time to reduce anxiety before the presentation begins?",
+      "Could you notice that sentence as a thought without deciding whether it's accurate?",
+      "What would it mean about you if one colleague did think you were incompetent?"
     ],
     "ans": 0,
-    "exp": "Cognitive therapy uses guided discovery to examine automatic thoughts, evidence, assumptions, and alternative interpretations.",
-    "status": "approved"
+    "exp": "Guided discovery tests the interpretation against evidence and explores alternatives. The downward arrow explores underlying meaning; observing the thought without evaluating it is closer to defusion. Coping preparation does not evaluate the thought.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Could you notice that sentence as a thought without deciding whether it's accurate?",
+          "What did you observe that supports that conclusion, and what might suggest another explanation?",
+          "What would it mean about you if one colleague did think you were incompetent?"
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-014",
@@ -281,17 +499,35 @@
       "behavioral-experiment"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client believes, 'If I ask a question in class, everyone will notice that I am stupid.' After identifying the prediction, which next step is MOST consistent with a behavioral experiment?",
-    "opts": [
-      "Ask the client to repeat a positive statement before each class.",
-      "Plan a low-risk question, identify the prediction, and review what actually happens.",
-      "Explain why the prediction is irrational and encourage the client to dismiss it.",
-      "Wait until the client feels confident before trying to participate."
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "A behavioral experiment tests a specific prediction through planned action and later review of observable results.",
-    "status": "approved"
+    "q": "A client predicts, 'If I ask a short question in a meeting, at least one coworker will laugh.' Which plan most clearly tests the prediction as a cognitive-behavioral experiment?",
+    "opts": [
+      "Rehearse questions with the counselor and rate how believable the prediction feels afterward.",
+      "List occasions when coworkers behaved respectfully and reread the list before the meeting.",
+      "Ask increasingly difficult questions across several meetings and chart distress after each one.",
+      "Agree on a meeting and question, record the prediction, then compare observed reactions with it."
+    ],
+    "ans": 3,
+    "exp": "A behavioral experiment specifies a prediction, an observable test, and a comparison of outcome with expectation. Graduated exposure may also generate new learning, but tracking distress alone does not test whether coworkers laugh.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Agree on a meeting and question, record the prediction, then compare observed reactions with it.",
+          "Rehearse questions with the counselor and rate how believable the prediction feels afterward.",
+          "Ask increasingly difficult questions across several meetings and chart distress after each one."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-015",
@@ -302,17 +538,35 @@
       "cognitive-restructuring"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Which intervention BEST distinguishes cognitive restructuring from thought suppression?",
-    "opts": [
-      "Teach the client to stop unwanted thoughts as soon as they appear.",
-      "Examine the thought's evidence and usefulness, then develop a balanced alternative.",
-      "Encourage distraction whenever a distressing thought occurs.",
-      "Avoid situations that tend to trigger negative thinking."
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "Cognitive restructuring evaluates and modifies unhelpful cognitions; it does not require eliminating thoughts or avoiding triggers.",
-    "status": "approved"
+    "q": "A client concludes, 'One missed deadline means I'm unreliable.' Which homework task best illustrates cognitive restructuring rather than disengaging from or suppressing the thought?",
+    "opts": [
+      "Label it 'the unreliable story' and return to the task without testing whether it's true.",
+      "Shift attention to a neutral task whenever the thought starts repeating.",
+      "Rehearse a reassuring statement each time the thought appears, without reviewing the evidence.",
+      "Review evidence for and against the conclusion and write a more balanced appraisal."
+    ],
+    "ans": 3,
+    "exp": "Restructuring examines the appraisal and develops a credible alternative. Labeling without evaluating may be useful for defusion, and redirection or reassurance may alter attention without revising the underlying interpretation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Label it 'the unreliable story' and return to the task without testing whether it's true.",
+          "Review evidence for and against the conclusion and write a more balanced appraisal.",
+          "Rehearse a reassuring statement each time the thought appears, without reviewing the evidence."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-016",
@@ -322,18 +576,36 @@
       "rebt",
       "irrational-beliefs"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I must be liked by everyone, and it is awful when anyone disapproves of me.' Which REBT intervention is MOST consistent with the approach?",
-    "opts": [
-      "Identify rigid demands and catastrophizing, then practice more flexible beliefs.",
-      "Encourage the client to seek approval from people who matter most.",
-      "Explore whether the belief reflects a pattern in the counseling relationship.",
-      "Accept the belief without examining how it affects the client's emotions."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "REBT targets rigid demands, catastrophizing, and other irrational beliefs through active disputation and development of more flexible beliefs.",
-    "status": "approved"
+    "q": "A client says, 'A respected colleague disapproved of me. I have to win everyone's approval.' Which intervention most specifically applies rational emotive behavior therapy?",
+    "opts": [
+      "Explore when the client first learned that approval determined whether a relationship was safe.",
+      "Label the demand as a thought and practice taking action without trying to evaluate it.",
+      "Dispute why approval must be universal and practice expressing it as a preference rather than a demand.",
+      "Evaluate the evidence that coworkers actually disapprove and estimate how probable disapproval is."
+    ],
+    "ans": 2,
+    "exp": "The distinctive target is rigid demandingness: preferring approval does not mean needing it from everyone. Estimating whether others disapprove tests a prediction but can leave the absolute rule untouched.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Dispute why approval must be universal and practice expressing it as a preference rather than a demand.",
+          "Evaluate the evidence that coworkers actually disapprove and estimate how probable disapproval is.",
+          "Label the demand as a thought and practice taking action without trying to evaluate it."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-017",
@@ -343,18 +615,36 @@
       "acceptance-commitment-therapy",
       "defusion"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I am having the thought that I will fail,' and practices noticing the sentence as a mental event rather than a fact. Which ACT process is illustrated?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "A client repeats 'I am having the thought that I will fail.' The thought remains, but it feels less like an instruction the client must follow. Which acceptance and commitment therapy process is being practiced most directly?",
     "opts": [
       "Cognitive defusion",
-      "Systematic desensitization",
-      "Free association",
-      "Response cost"
+      "Cognitive restructuring",
+      "Self-as-context",
+      "Acceptance of emotional discomfort"
     ],
     "ans": 0,
-    "exp": "Cognitive defusion changes the client's relationship to thoughts by helping them be observed as mental events rather than literal truths.",
-    "status": "approved"
+    "exp": "Defusion loosens literal attachment to a specific thought. Acceptance concerns willingness to experience internal events; self-as-context concerns a broader observing perspective. The thought's factual accuracy is not being disputed.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Cognitive defusion",
+          "Acceptance of emotional discomfort",
+          "Self-as-context"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-018",
@@ -365,17 +655,35 @@
       "values"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client feels anxious about reconnecting with friends but identifies friendship as an important value. Which ACT-consistent intervention is BEST?",
-    "opts": [
-      "Wait until anxiety is gone before reconnecting with friends.",
-      "Choose a small step toward friendship while allowing anxiety to be present.",
-      "Challenge the thought until the client no longer feels anxious.",
-      "Prioritize symptom reduction before discussing personal values."
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "ACT emphasizes values-guided action and willingness to experience difficult internal events rather than requiring symptoms to disappear first.",
-    "status": "approved"
+    "q": "A client who values friendship wants to reconnect but expects anxiety. They can already identify the value; the session goal is to translate it into committed action. Which next step best fits?",
+    "opts": [
+      "Spend the week noticing and naming anxious sensations without setting a contact goal.",
+      "Write about what being a good friend means and identify other related values.",
+      "Practice relaxation before contacting anyone and wait to act until anxiety is manageable.",
+      "Choose a small contact with a friend and make room for anxiety while following through."
+    ],
+    "ans": 3,
+    "exp": "Committed action puts an identified value into practice without requiring distress to disappear first. Mindful observation and values clarification can prepare for action, but neither is the behavioral step requested here.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Spend the week noticing and naming anxious sensations without setting a contact goal.",
+          "Choose a small contact with a friend and make room for anxiety while following through.",
+          "Write about what being a good friend means and identify other related values."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-019",
@@ -386,17 +694,35 @@
       "behavioral-activation"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A depressed client has stopped hobbies, avoids friends, and spends most days in bed. Which intervention has the MOST direct behavioral-activation focus?",
-    "opts": [
-      "Schedule manageable, meaningful activities and track mood and participation.",
-      "Wait for motivation to return before planning activities.",
-      "Explore whether withdrawal reflects unconscious resistance to change.",
-      "Encourage the client to avoid situations that bring up difficult feelings."
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "Behavioral activation increases engagement with valued or reinforcing activities through realistic, planned steps rather than waiting for mood to improve first.",
-    "status": "approved"
+    "q": "Following assessment of safety and medical needs, a client with depression reports staying in bed because usual activities no longer feel rewarding. Which first homework assignment best applies behavioral activation?",
+    "opts": [
+      "Set a daily mood rating and increase activity only when ratings show improvement.",
+      "Schedule one manageable activity linked to a valued role and record participation and mood.",
+      "Track thoughts that predict the activity won't be worthwhile and challenge them before attempting it.",
+      "List enjoyable activities and try one on a day when energy and interest return."
+    ],
+    "ans": 1,
+    "exp": "Behavioral activation schedules feasible engagement rather than waiting for motivation or making cognitive change a prerequisite. Monitoring what happens can show how activity affects mood or a sense of accomplishment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "List enjoyable activities and try one on a day when energy and interest return.",
+          "Track thoughts that predict the activity won't be worthwhile and challenge them before attempting it.",
+          "Schedule one manageable activity linked to a valued role and record participation and mood."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-020",
@@ -406,18 +732,36 @@
       "behavioral",
       "systematic-desensitization"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client with a dog phobia learns relaxation skills and works through a graded hierarchy from viewing a picture of a dog to standing near a calm dog. Which intervention is illustrated?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "A counselor arranges gradual contact with dog-related cues. Which added element identifies classical systematic desensitization rather than graded exposure alone?",
     "opts": [
-      "Systematic desensitization",
-      "Exposure and response prevention",
-      "Paradoxical intention",
-      "Response cost"
+      "Pair each step in the hierarchy with a practiced relaxation response.",
+      "Move from pictures to in-person encounters according to a graded fear hierarchy.",
+      "Reinforce each completed step with an agreed reward to increase practice.",
+      "Repeat each step and compare feared predictions with what actually occurs."
     ],
     "ans": 0,
-    "exp": "Systematic desensitization combines relaxation or an incompatible response with gradual exposure through a fear hierarchy.",
-    "status": "approved"
+    "exp": "Classical systematic desensitization combines a graded hierarchy with an incompatible response such as relaxation. A hierarchy alone defines gradual exposure but does not identify desensitization specifically.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Repeat each step and compare feared predictions with what actually occurs.",
+          "Pair each step in the hierarchy with a practiced relaxation response.",
+          "Move from pictures to in-person encounters according to a graded fear hierarchy."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-021",
@@ -427,18 +771,36 @@
       "behavioral",
       "ocd"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "During treatment for obsessive-compulsive symptoms, a client touches a public doorknob and then delays the usual hand-washing ritual while anxiety rises and gradually falls. Which intervention is being used?",
-    "opts": [
-      "Exposure and response prevention",
-      "Aversion therapy",
-      "Token economy",
-      "Free association"
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "Exposure and response prevention involves exposure to an obsessional trigger while preventing the associated compulsion.",
-    "status": "approved"
+    "q": "A client with obsessive-compulsive symptoms sends a routine email, then feels an urge to reread the sent message repeatedly and ask a friend whether it sounded offensive. Which plan best implements exposure and response prevention?",
+    "opts": [
+      "Send the message after identifying evidence that the recipient is unlikely to take offense.",
+      "Send the planned message and practice leaving it unchecked without asking for reassurance.",
+      "Practice imagining a mistake, then obtain feedback before trying a real message.",
+      "Send the planned message and reread it once to verify that the feared mistake did not happen."
+    ],
+    "ans": 1,
+    "exp": "The client approaches the trigger and refrains from both checking and reassurance seeking. One ordinary proofreading step might be appropriate in a different plan, but checking here is proposed specifically to obtain certainty after exposure.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Practice imagining a mistake, then obtain feedback before trying a real message.",
+          "Send the planned message and practice leaving it unchecked without asking for reassurance.",
+          "Send the planned message and reread it once to verify that the feared mistake did not happen."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-022",
@@ -448,18 +810,36 @@
       "behavioral",
       "shaping"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor reinforces a socially anxious client first for making eye contact, then for greeting a peer, and later for starting a brief conversation. This is an example of:",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "To build independent greetings, a counselor initially reinforces a quiet prompted greeting, later reinforces only audible greetings, and eventually reinforces greetings the client initiates without a prompt. Which learning procedure best describes the changing criterion?",
     "opts": [
-      "Extinction",
-      "Shaping",
-      "Flooding",
-      "Projection"
+      "Prompt fading as the sole procedure",
+      "Shaping by successive approximations",
+      "Differential reinforcement of an incompatible behavior",
+      "Chaining separate steps into a behavior sequence"
     ],
     "ans": 1,
-    "exp": "Shaping reinforces successive approximations—small behaviors that increasingly resemble the desired target behavior.",
-    "status": "approved"
+    "exp": "Shaping raises the criterion as behavior comes closer to the target. Prompts may also be faded, but the defining feature in the vignette is reinforcing increasingly close versions of the same target behavior.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Chaining separate steps into a behavior sequence",
+          "Prompt fading as the sole procedure",
+          "Shaping by successive approximations"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-023",
@@ -470,17 +850,35 @@
       "reinforcement"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A student skips class to avoid anxiety about speaking. The immediate relief makes skipping more likely in the future. This pattern is BEST described as:",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "A student leaves class as anxiety about speaking rises. Anxiety drops immediately after leaving, and the student now leaves more often. Which consequence explains the increase in leaving?",
     "opts": [
+      "Negative punishment",
       "Positive reinforcement",
       "Negative reinforcement",
-      "Positive punishment",
       "Extinction"
     ],
-    "ans": 1,
-    "exp": "Negative reinforcement increases a behavior because it removes or reduces an aversive experience; here, skipping temporarily reduces anxiety.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Leaving becomes more frequent because it reduces an aversive experience. That is negative reinforcement, not negative punishment, which reduces behavior by removing a reinforcing stimulus.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Positive reinforcement",
+          "Negative punishment",
+          "Negative reinforcement"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-024",
@@ -490,18 +888,36 @@
       "behavioral",
       "token-economy"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor is helping a residential program implement a token economy. Which plan is MOST likely to be effective and ethical?",
-    "opts": [
-      "Define target behaviors, clear token rules, consistent rewards, and review procedures.",
-      "Give tokens whenever staff believe residents are making an effort.",
-      "Change reinforcement rules often to maintain residents' attention.",
-      "Withhold basic services when residents do not earn enough tokens."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "A token economy requires clear observable behaviors, consistent contingencies, meaningful reinforcers, and ongoing monitoring. Basic rights and essential care should not be used as contingencies.",
-    "status": "approved"
+    "q": "A residential program wants to improve punctual attendance at optional skills groups through a token economy. Which design best supports consistent, ethical implementation?",
+    "opts": [
+      "Record attendance consistently and decide at the end of each week which behaviors qualify for tokens.",
+      "Use a clear attendance criterion, consistent token delivery, and optional rewards that do not affect essential care.",
+      "Award tokens for attendance and allow residents to use them for earlier access to routine services.",
+      "Let staff award tokens for overall engagement so each resident's effort can be judged individually."
+    ],
+    "ans": 1,
+    "exp": "Observable criteria and predictable delivery make the contingency understandable and implementable. Individualized reinforcers can be appropriate, but staff discretion about whether the target occurred or access to essential care should not drive the program.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Award tokens for attendance and allow residents to use them for earlier access to routine services.",
+          "Let staff award tokens for overall engagement so each resident's effort can be judged individually.",
+          "Use a clear attendance criterion, consistent token delivery, and optional rewards that do not affect essential care."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-025",
@@ -511,18 +927,36 @@
       "solution-focused",
       "miracle-question"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor asks, 'Suppose a miracle happened tonight and this problem was resolved. What would be the first small sign tomorrow that tells you life is different?' Which approach is MOST associated with this question?",
-    "opts": [
-      "Solution-focused brief therapy",
-      "Classical psychoanalysis",
-      "REBT",
-      "Structural family therapy"
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "The miracle question is a hallmark solution-focused intervention that helps clients describe preferred, observable future outcomes.",
-    "status": "approved"
+    "q": "A client can describe what they want to stop but not what improvement would look like. Which prompt best applies the miracle question?",
+    "opts": [
+      "How have you kept the problem from becoming worse in spite of what has happened?",
+      "If today is a three out of ten, what would tell you tomorrow was a four?",
+      "If the problem resolved overnight and you didn't know it yet, what would be the first small sign in the morning?",
+      "Think of a recent morning when the problem eased. What did you do differently then?"
+    ],
+    "ans": 2,
+    "exp": "The miracle question describes observable signs of a preferred future after an imagined resolution. The other prompts are also solution-focused but target exceptions, scaling, or coping rather than the miracle scenario.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "If the problem resolved overnight and you didn't know it yet, what would be the first small sign in the morning?",
+          "Think of a recent morning when the problem eased. What did you do differently then?",
+          "If today is a three out of ten, what would tell you tomorrow was a four?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-026",
@@ -533,17 +967,35 @@
       "exceptions"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says conflict with a roommate is constant. Which question BEST seeks an exception in solution-focused brief therapy?",
+    "nce2027TaskRefs": [
+      "4.6"
+    ],
+    "q": "A client says, 'Every conversation about chores turns into a fight.' Which question most directly looks for an exception that could inform a next step?",
     "opts": [
-      "Why does your roommate make conflict so difficult?",
-      "When has the conflict been less intense, and what was different then?",
-      "What earlier experiences might explain your choice of roommate?",
-      "Would you describe the relationship as unhealthy overall?"
+      "What would a household conversation look like if the conflict were resolved by tomorrow?",
+      "When did you last discuss a chore without escalating, and what was different about that exchange?",
+      "When tension rises, how do you keep the disagreement from getting worse?",
+      "On a scale from zero to ten, where would you place your ability to discuss chores today?"
     ],
     "ans": 1,
-    "exp": "Exception questions identify times when the problem is absent or less severe and explore behaviors or conditions that can be built upon.",
-    "status": "approved"
+    "exp": "An exception is a real instance when the expected problem was absent or less intense. Coping, preferred-future, and scaling questions are useful solution-focused alternatives but ask for different information.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "When did you last discuss a chore without escalating, and what was different about that exchange?",
+          "What would a household conversation look like if the conflict were resolved by tomorrow?",
+          "When tension rises, how do you keep the disagreement from getting worse?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-027",
@@ -554,17 +1006,35 @@
       "scaling"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client rates confidence about job interviewing as 4 on a 0-to-10 scale. Which follow-up BEST reflects solution-focused scaling?",
-    "opts": [
-      "Why is your confidence not higher yet?",
-      "What keeps your confidence from being lower, and what would a move to five look like?",
-      "Practice interviews until you feel completely confident.",
-      "Does this score suggest that you have social anxiety?"
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "Solution-focused scaling explores existing strengths and concrete indicators of a small, achievable improvement.",
-    "status": "approved"
+    "q": "A client rates confidence about interviewing as four on a zero-to-ten scale. Which follow-up uses that rating to identify existing resources and a small, observable improvement?",
+    "opts": [
+      "What kept you from choosing five, and what could interfere with reaching it?",
+      "What was different on the last day you felt more confident than you do now?",
+      "What's already helping you reach four, and what would you be doing at five that you aren't doing now?",
+      "What would tell you the issue was fully resolved and your confidence had reached ten?"
+    ],
+    "ans": 2,
+    "exp": "Asking what supports the current rating elicits resources; describing behavior at five makes progress concrete and attainable. The exception question may identify resources but does not use the scale to define the next increment.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "What was different on the last day you felt more confident than you do now?",
+          "What kept you from choosing five, and what could interfere with reaching it?",
+          "What's already helping you reach four, and what would you be doing at five that you aren't doing now?"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-028",
@@ -574,18 +1044,36 @@
       "narrative",
       "externalization"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor asks, 'When does Anxiety try to take control of your day, and what helps you push back?' Which narrative practice is illustrated?",
-    "opts": [
-      "Externalize anxiety by treating it as separate from the client and exploring its influence.",
-      "Interpret the client's anxiety as an unconscious wish.",
-      "Expose the client to feared situations until anxiety declines.",
-      "Pair relaxation with the trigger to reduce the response."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "The counselor gives anxiety a separate identity rather than defining the client by the problem. This externalizing practice allows the client to examine the problem's influence and identify ways of responding differently.",
-    "status": "approved"
+    "q": "A client says, 'I am an anxious person, and that is just who I am.' Which response most directly starts the narrative practice of separating the problem from the person and examining its influence?",
+    "opts": [
+      "Who taught you that being anxious should define a person, and whose interests does that belief serve?",
+      "What changes would others notice if you were living according to a preferred story?",
+      "When have you taken an important step despite anxiety, and what does that suggest about you?",
+      "If you gave this anxiety a name, when would you say it has the most influence on your choices?"
+    ],
+    "ans": 3,
+    "exp": "Externalization separates the problem from the client's identity and maps its effects. The alternatives point toward unique outcomes, deconstructing social messages, and elaborating a preferred narrative, which are related but distinct tasks.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Who taught you that being anxious should define a person, and whose interests does that belief serve?",
+          "When have you taken an important step despite anxiety, and what does that suggest about you?",
+          "If you gave this anxiety a name, when would you say it has the most influence on your choices?"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-029",
@@ -596,17 +1084,35 @@
       "unique-outcomes"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client describes a dominant story of being a failure. Which counselor question BEST seeks a unique outcome in narrative therapy?",
-    "opts": [
-      "What experiences confirm that you have always been unsuccessful?",
-      "Can you recall a recent action that did not fit the failure story?",
-      "Why do you continue to describe yourself so negatively?",
-      "Would avoiding difficult situations help prevent further failure?"
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 1,
-    "exp": "A unique-outcome question identifies an experience that does not fit the problem-saturated narrative and can support development of an alternative story.",
-    "status": "approved"
+    "q": "A client says, 'I always give up when someone tells me no.' Which narrative question most directly seeks a unique outcome rather than naming the problem or exploring its origins?",
+    "opts": [
+      "Can you recall a time you kept pursuing something after a refusal? What did you do that day?",
+      "If you wrote the next chapter differently, what would other people notice first?",
+      "Where did you learn that persistence only counts if other people approve?",
+      "When does the 'give-up story' most influence what you decide to do?"
+    ],
+    "ans": 0,
+    "exp": "A unique outcome is a real experience that does not fit the dominant story. Naming the story, examining its origin, and imagining a preferred future may support narrative work but do not identify a lived counterexample.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Can you recall a time you kept pursuing something after a refusal? What did you do that day?",
+          "When does the 'give-up story' most influence what you decide to do?",
+          "If you wrote the next chapter differently, what would other people notice first?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-030",
@@ -617,17 +1123,35 @@
       "wdep"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor asks what a client wants, what the client is doing now, whether the behavior is working, and what specific plan the client is willing to try. This sequence is BEST known as:",
-    "opts": [
-      "WDEP",
-      "OARS",
-      "ABC model",
-      "BASIC ID"
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "WDEP refers to Wants, Doing, Evaluation, and Planning, a common framework in Reality Therapy.",
-    "status": "approved"
+    "q": "A client wants closer friendships but usually declines invitations. In Reality Therapy's Wants, Doing, Evaluation, and Planning sequence, the counselor has clarified what the client wants and what the client currently does. Which question best moves to evaluation?",
+    "opts": [
+      "What do you usually do just after you receive an invitation?",
+      "How well is turning down invitations helping you get the connection you want?",
+      "Which invitation could you accept this week, and when would you respond?",
+      "What would a closer friendship look like on a typical week?"
+    ],
+    "ans": 1,
+    "exp": "Evaluation invites the client to judge whether current behavior serves their wants. Clarifying what friendship looks like is Wants, describing current responses is Doing, and committing to a particular action is Planning.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "How well is turning down invitations helping you get the connection you want?",
+          "Which invitation could you accept this week, and when would you respond?",
+          "What would a closer friendship look like on a typical week?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-031",
@@ -637,18 +1161,36 @@
       "gestalt",
       "empty-chair"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client speaks to an empty chair as though a deceased parent were present, then moves to the other chair and responds from the parent's perspective. Which approach is MOST associated with this technique?",
-    "opts": [
-      "Gestalt therapy",
-      "Trait-and-factor career counseling",
-      "Behavioral contracting",
-      "Solution-focused brief therapy"
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.6"
     ],
-    "ans": 0,
-    "exp": "Empty-chair dialogue is a Gestalt experiential technique used to facilitate present-focused exploration of internal conflicts or unfinished business.",
-    "status": "approved"
+    "q": "A client has unfinished feelings toward a deceased parent. Which intervention best illustrates Gestalt empty-chair work rather than another experiential technique?",
+    "opts": [
+      "Invite the client to describe a representative conflict scene while tracking the emotions it evokes.",
+      "Invite the client to put a self-critical voice in one chair and an opposing part of the self in another.",
+      "Invite the client to address the parent as if present in an empty chair and attend to what arises now.",
+      "Invite the client to write a letter to the parent and discuss whether to keep or discard it."
+    ],
+    "ans": 2,
+    "exp": "In empty-chair dialogue the chair represents an absent person, and the client engages directly in the imagined exchange. Two-chair work between parts of the self addresses intrapersonal conflict. Imagery and letter writing may also be experiential but are not the procedure described.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Invite the client to put a self-critical voice in one chair and an opposing part of the self in another.",
+          "Invite the client to describe a representative conflict scene while tracking the emotions it evokes.",
+          "Invite the client to address the parent as if present in an empty chair and attend to what arises now."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-032",
@@ -658,18 +1200,34 @@
       "person-centered",
       "core-conditions"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "Which set includes the three core conditions most associated with person-centered counseling?",
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [],
+    "q": "A client expects the counselor's approval to depend on making a particular life choice. Which response most directly conveys Rogers's unconditional positive regard rather than empathy or congruence alone?",
     "opts": [
-      "Congruence, unconditional positive regard, and empathic understanding",
-      "Interpretation, transference, and resistance",
-      "Reinforcement, punishment, and extinction",
-      "Hierarchy, coalition, and boundary making"
+      "It sounds as though choosing differently from what others want has felt lonely and risky.",
+      "You seem to value independence, and choosing for yourself might help you honor that value.",
+      "My respect for you isn't contingent on which choice you make; we can explore each without judgment.",
+      "I notice I started offering suggestions too quickly; I'd like to slow down and listen."
     ],
-    "ans": 0,
-    "exp": "Rogers emphasized counselor congruence, unconditional positive regard, and empathic understanding as conditions that facilitate constructive change.",
-    "status": "approved"
+    "ans": 2,
+    "exp": "Unconditional positive regard is acceptance of the client without making worth depend on a choice or behavior. Naming loneliness reflects empathy, and acknowledging the counselor's own process illustrates congruence.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "My respect for you isn't contingent on which choice you make; we can explore each without judgment.",
+          "It sounds as though choosing differently from what others want has felt lonely and risky.",
+          "I notice I started offering suggestions too quickly; I'd like to slow down and listen."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-033",
@@ -679,18 +1237,34 @@
       "psychodynamic",
       "transference"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client begins reacting to the counselor as though the counselor will criticize and abandon the client in the same way a parent did. Which concept is MOST relevant?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [],
+    "q": "A client experiences the counselor's routine rescheduling request as a sign of impending abandonment and describes having expected the same thing from an inconsistently available parent. Which concept best accounts for the relational expectation directed at the counselor?",
     "opts": [
-      "Transference",
-      "Countertransference",
       "Projection",
-      "Cognitive defusion"
+      "Transference",
+      "Displacement",
+      "Countertransference"
     ],
-    "ans": 0,
-    "exp": "Transference involves redirecting feelings, expectations, or relational patterns from earlier significant relationships toward the counselor.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Transference is the repetition of expectations or feelings from earlier relationships in the current therapeutic relationship. Countertransference concerns the counselor's reactions. Projection and displacement do not capture the reenacted relational expectation as precisely.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Transference",
+          "Projection",
+          "Displacement"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-034",
@@ -700,18 +1274,37 @@
       "psychodynamic",
       "countertransference"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor notices unusually strong protectiveness toward a client whose experiences resemble the counselor's own history. What is the MOST appropriate response?",
-    "opts": [
-      "Assume the reaction reflects empathy and requires no further attention.",
-      "Monitor the reaction and seek supervision to protect treatment objectivity.",
-      "Share personal history to explain the counselor's strong reaction.",
-      "Let the client make all clinical decisions without guidance."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "1A.2",
+      "1B.9"
     ],
-    "ans": 1,
-    "exp": "Strong counselor reactions can affect objectivity. Reflection, supervision, consultation, and appropriate boundaries help protect the client and treatment.",
-    "status": "approved"
+    "q": "A counselor notices making extra between-session contact with one client who reminds them of a sibling they used to protect. Contact is clinically unchanged for comparable clients. What is the best next step?",
+    "opts": [
+      "Recommend transfer to a colleague before assessing whether the pattern can be addressed in supervision.",
+      "Tell the client why the counselor feels protective so the client can judge whether the contact is helpful.",
+      "Maintain the extra contact while tracking outcomes to see whether the reaction has been clinically useful.",
+      "Review the boundary change and take the personal reaction to supervision before making further exceptions."
+    ],
+    "ans": 3,
+    "exp": "The personal reaction may be shaping the treatment boundary. Reflecting on the pattern and seeking supervision helps restore intentional care. Disclosure or referral can be considered if clinically appropriate but is not the automatic first response.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Professional Development & Counselor Self-Awareness",
+        "opts": [
+          "Tell the client why the counselor feels protective so the client can judge whether the contact is helpful.",
+          "Maintain the extra contact while tracking outcomes to see whether the reaction has been clinically useful.",
+          "Review the boundary change and take the personal reaction to supervision before making further exceptions."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-035",
@@ -722,17 +1315,35 @@
       "linking"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "In a counseling group, one member describes fear of disappointing family, and another mentions a similar fear of failing as a parent. Which leader intervention BEST demonstrates linking?",
-    "opts": [
-      "Ask members to avoid comparing their family experiences.",
-      "Highlight the shared concern and invite the members to respond to each other.",
-      "Explain that both members show the same dependency pattern.",
-      "Change topics before the group begins comparing experiences."
+    "nce2027TaskRefs": [
+      "4.5"
     ],
-    "ans": 1,
-    "exp": "Linking connects members around shared themes and shifts interaction from leader-centered discussion to member-to-member engagement.",
-    "status": "approved"
+    "q": "In a counseling group, two members separately describe feeling responsible for keeping their families from being disappointed. Which response best uses linking rather than summarizing the group theme for the leader?",
+    "opts": [
+      "You both described trying not to disappoint your families. What did you recognize in each other's experiences?",
+      "You seem to have similar expectations of yourselves. How did each of you first learn them?",
+      "I hear a shared theme of responsibility. Let's identify other themes I should put on the board.",
+      "I wonder how many members have had this experience. Would you raise your hand if it sounds familiar?"
+    ],
+    "ans": 0,
+    "exp": "Linking names a connection and invites the members to engage with one another. A thematic summary, parallel questions to individuals, or a show of hands can identify common ground without facilitating that interaction.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "You both described trying not to disappoint your families. What did you recognize in each other's experiences?",
+          "I hear a shared theme of responsibility. Let's identify other themes I should put on the board.",
+          "You seem to have similar expectations of yourselves. How did each of you first learn them?"
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-036",
@@ -742,18 +1353,36 @@
       "group-counseling",
       "blocking"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A group member pressures another member to disclose trauma details and criticizes the member for declining. What should the group leader do FIRST?",
-    "opts": [
-      "Allow the disagreement because confrontation promotes group growth.",
-      "Stop the pressure, protect the member's choice, and address the group process.",
-      "Ask the member to disclose more to strengthen group cohesion.",
-      "Remove the member who declined to share from the group."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.5"
     ],
-    "ans": 1,
-    "exp": "Blocking stops harmful or counterproductive behavior and protects group safety before further processing occurs.",
-    "status": "approved"
+    "q": "One group member repeatedly urges another to describe a trauma after the person has said no. The second member is becoming quiet and appears uncomfortable. What should the leader do first?",
+    "opts": [
+      "Ask the first member to explain the intention behind the questions to the group.",
+      "Ask the pressured member how being urged to speak is affecting them before interrupting.",
+      "Pause the discussion and plan to address the pressure individually after the session.",
+      "Interrupt the pressure, affirm the right to pass, and then address the interaction with the group."
+    ],
+    "ans": 3,
+    "exp": "Blocking stops the counterproductive interaction and protects the member's choice. Exploring intentions or impact can follow, but first asking the pressured member to respond can extend the unwanted spotlight.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Ask the pressured member how being urged to speak is affecting them before interrupting.",
+          "Interrupt the pressure, affirm the right to pass, and then address the interaction with the group.",
+          "Pause the discussion and plan to address the pressure individually after the session."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-037",
@@ -764,17 +1393,35 @@
       "process-intervention"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A group member frequently gives long, detailed stories and leaves little time for others. Which leader response is MOST appropriate?",
-    "opts": [
-      "Tell the member publicly that the stories are taking too much time.",
-      "Allow the member to continue so the person feels fully heard.",
-      "Summarize the central theme and invite other members to respond.",
-      "Ask the group to decide whether the member should remain."
+    "nce2027TaskRefs": [
+      "4.5"
     ],
-    "ans": 2,
-    "exp": "The leader can protect group process while validating the member by respectfully focusing the material and inviting member-to-member interaction.",
-    "status": "approved"
+    "q": "A member with a recurring pattern of long stories has again used much of the check-in period. The content is relevant, and other members have not yet spoken. Which in-session intervention best protects time without dismissing the speaker?",
+    "opts": [
+      "Let the member finish the full account and negotiate limits privately after the group.",
+      "Briefly reflect the member's central concern, then invite responses or check-ins from others.",
+      "Ask the member to explain why it has been difficult to stop speaking when others are waiting.",
+      "Shift to a structured round immediately without acknowledging the concern just raised."
+    ],
+    "ans": 1,
+    "exp": "A brief validating summary creates a respectful transition and gives others a way into the session. Private coaching can help with the recurring pattern but does not restore participation now. A structured round can help without requiring an abrupt, unacknowledged cutoff.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Let the member finish the full account and negotiate limits privately after the group.",
+          "Briefly reflect the member's central concern, then invite responses or check-ins from others.",
+          "Shift to a structured round immediately without acknowledging the concern just raised."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-038",
@@ -784,18 +1431,36 @@
       "group-counseling",
       "yalom-factors"
     ],
-    "difficulty": "easy",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A group member says, 'I thought I was the only one who felt this way, and hearing others describe it makes me feel less alone.' Which therapeutic factor is MOST evident?",
-    "opts": [
-      "Universality",
-      "Transference",
-      "Immediacy",
-      "Paradoxical intention"
+    "difficulty": "moderate",
+    "nce2027TaskRefs": [
+      "4.5"
     ],
-    "ans": 0,
-    "exp": "Universality refers to the relief and connection members may experience when they recognize that others share similar concerns.",
-    "status": "approved"
+    "q": "After hearing other members describe similar doubts about parenting, a member says, 'Nothing has changed at home, but now I don't think I'm the only parent who feels this way.' Which group therapeutic factor is most directly illustrated?",
+    "opts": [
+      "Instillation of hope",
+      "Group cohesiveness",
+      "Universality",
+      "Interpersonal learning"
+    ],
+    "ans": 2,
+    "exp": "The immediate benefit comes from recognizing a shared experience. Cohesion refers more broadly to belonging and connection, while hope emphasizes expectation of improvement. Both can follow universality but are not the specific change described.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Core Counseling Attributes"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Instillation of hope",
+          "Group cohesiveness",
+          "Universality"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-039",
@@ -805,18 +1470,36 @@
       "family-systems",
       "structural-family-therapy"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A structural family therapist asks a parent and teenager to demonstrate their usual argument about homework during the session so interaction patterns can be observed and reshaped. Which technique is illustrated?",
-    "opts": [
-      "Enactment",
-      "Free association",
-      "Miracle question",
-      "Aversion therapy"
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.1"
     ],
-    "ans": 0,
-    "exp": "Enactment brings a family's typical interaction into the session so the therapist can observe and help restructure patterns.",
-    "status": "approved"
+    "q": "During family counseling, each person describes a typical disagreement differently. The therapist asks the parent and adolescent to begin the same conversation with each other in session, as they usually would at home. What structural technique is the therapist initiating?",
+    "opts": [
+      "Reframing",
+      "Interactional tracking",
+      "Boundary making",
+      "Enactment"
+    ],
+    "ans": 3,
+    "exp": "Enactment brings the interaction itself into the room instead of relying on a report. Tracking helps follow the sequence, boundary making may alter who participates, and reframing changes meaning; those moves can occur during an enactment but are not the invitation itself.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Boundary making",
+          "Enactment",
+          "Interactional tracking"
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-040",
@@ -826,18 +1509,36 @@
       "family-systems",
       "structural-family-therapy"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A therapist observes that a parent routinely relies on a child for emotional support during adult conflicts. Which structural family intervention is MOST relevant?",
-    "opts": [
-      "Boundary making to clarify more appropriate generational roles",
-      "Thought stopping to eliminate family conflict",
-      "Free association to uncover hidden wishes",
-      "Systematic desensitization for attachment"
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.1"
     ],
-    "ans": 0,
-    "exp": "Boundary making in structural family therapy addresses overly diffuse or rigid boundaries and helps reorganize interactions and roles.",
-    "status": "approved"
+    "q": "During adult disagreements, a parent turns to a child to decide who is right. Which structural intervention most directly changes the boundary maintaining the pattern?",
+    "opts": [
+      "Ask each person what they believe would happen if the child stopped participating.",
+      "Have the adults speak to each other and coach them to leave the child out of the decision.",
+      "Trace when the child enters the disagreement so the family can see the sequence.",
+      "Reframe the child's involvement as an attempt to reduce tension between the adults."
+    ],
+    "ans": 1,
+    "exp": "Boundary making directly reorganizes participation and restores the separation between adult and child roles. Mapping the sequence, reframing the behavior, and exploring expectations may prepare for the change without implementing it.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Reframe the child's involvement as an attempt to reduce tension between the adults.",
+          "Trace when the child enters the disagreement so the family can see the sequence.",
+          "Have the adults speak to each other and coach them to leave the child out of the decision."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-041",
@@ -848,17 +1549,35 @@
       "circular-questioning"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A family therapist asks a father, 'When your daughter withdraws after an argument, how does your spouse usually respond?' Which systemic technique is being used?",
+    "nce2027TaskRefs": [
+      "4.1"
+    ],
+    "q": "A family is discussing a teenager's withdrawal at dinner. Which question is circular rather than linear, strategic, or focused primarily on one person's internal experience?",
     "opts": [
-      "Circular questioning",
-      "Behavioral rehearsal",
-      "Interpretation",
-      "Scaling"
+      "When your teenager gets quiet and you ask more questions, how does your partner respond, and what does the teenager do next?",
+      "What do you think caused your teenager to stop talking at dinner?",
+      "What might you ask your teenager to do differently the next time everyone sits down?",
+      "What emotion comes up for you when you notice the teenager is quiet?"
     ],
     "ans": 0,
-    "exp": "Circular questions explore reciprocal interaction patterns by asking one person about relationships and responses among others.",
-    "status": "approved"
+    "exp": "A circular question investigates how one person's response influences others and what happens next. A question about the initial cause, a desired action, or one person's feelings does not by itself map reciprocal interaction.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "What might you ask your teenager to do differently the next time everyone sits down?",
+          "What do you think caused your teenager to stop talking at dinner?",
+          "When your teenager gets quiet and you ask more questions, how does your partner respond, and what does the teenager do next?"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-042",
@@ -868,18 +1587,36 @@
       "family-systems",
       "bowen"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "During parental conflict, a teenager is repeatedly drawn in to carry messages and calm both parents. In Bowen family systems theory, this pattern is BEST described as:",
-    "opts": [
-      "Triangulation",
-      "Externalization",
-      "Shaping",
-      "Corrective emotional experience"
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.1"
     ],
-    "ans": 0,
-    "exp": "Triangulation occurs when a third person is drawn into tension between two people, often temporarily stabilizing but maintaining the broader pattern.",
-    "status": "approved"
+    "q": "Whenever two parents are in conflict, they separately ask their teenager to relay messages. The parents become calmer for a time but do not address the disagreement directly. Which Bowenian concept most precisely explains how tension is being managed?",
+    "opts": [
+      "Multigenerational transmission process",
+      "Emotional cutoff",
+      "Triangulation",
+      "Family projection process"
+    ],
+    "ans": 2,
+    "exp": "A third person is drawn into a tense dyad, stabilizing it temporarily without resolving the conflict. Family projection focuses on transmitting parental emotional concerns to a child, not specifically using a third relationship to regulate tension between two people.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Emotional cutoff",
+          "Family projection process",
+          "Triangulation"
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-043",
@@ -890,17 +1627,35 @@
       "strategic-family-therapy"
     ],
     "difficulty": "difficult",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A therapist instructs a couple to schedule a brief argument at a specific time each evening rather than trying to suppress all conflict. Which strategic intervention is MOST closely illustrated?",
-    "opts": [
-      "Prescribing the symptom",
-      "Reflecting feeling",
-      "Systematic desensitization",
-      "Token economy"
+    "nce2027TaskRefs": [
+      "4.1"
     ],
-    "ans": 0,
-    "exp": "Prescribing the symptom is a paradoxical directive that may alter a client's relationship to a problematic pattern and reveal interactional control.",
-    "status": "approved"
+    "q": "After ruling out coercion and safety concerns, a therapist asks two adults who repeatedly debate a minor household issue to have that same debate deliberately during a brief scheduled period at home. Which strategic technique is illustrated?",
+    "opts": [
+      "Prescribing a behavioral alternative",
+      "Assigning an ordeal",
+      "Reframing the symptom",
+      "Prescribing the symptom"
+    ],
+    "ans": 3,
+    "exp": "Prescribing the symptom makes part of the unwanted pattern deliberate under agreed conditions. Reframing changes its meaning, prescribing an alternative replaces the behavior, and an ordeal attaches an effortful task rather than prescribing the same pattern itself.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Prescribing a behavioral alternative",
+          "Prescribing the symptom",
+          "Reframing the symptom"
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-044",
@@ -910,18 +1665,36 @@
       "crisis-intervention",
       "de-escalation"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client arrives highly agitated, pacing, speaking loudly, and clenching fists after receiving upsetting news. There is no immediate evidence of a weapon. What should the counselor do FIRST?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.10"
+    ],
+    "q": "A client begins pacing and speaking loudly after receiving upsetting news. The client is responsive to simple questions, and there is no immediate indication of an attack. Which initial counselor response best supports de-escalation and safety?",
     "opts": [
-      "Use a calm tone, maintain appropriate space, assess immediate safety, and support de-escalation.",
-      "Ask the client to identify the cognitive distortion driving the agitation before intervening",
-      "Move closer and use firm physical guidance to direct the client to a chair",
-      "Continue the planned intake questions to preserve session structure"
+      "Allow space, use brief calm statements, and assess immediate danger while staying engaged.",
+      "Begin a structured review of what happened so the client can identify the trigger and regain control.",
+      "Bring additional staff into the room before engaging verbally, even though the client remains responsive.",
+      "Ask the client to sit and complete a grounding sequence before asking about immediate danger."
     ],
     "ans": 0,
-    "exp": "In acute agitation, the counselor prioritizes safety, calm communication, appropriate physical space, and de-escalation before routine exploration.",
-    "status": "approved"
+    "exp": "Maintaining appropriate distance and using simple calm communication supports engagement while danger is assessed. Grounding may help after the initial safety check. Additional support may be needed if risk rises, but having staff crowd the room is not the best first step in the stated presentation.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Allow space, use brief calm statements, and assess immediate danger while staying engaged.",
+          "Ask the client to sit and complete a grounding sequence before asking about immediate danger.",
+          "Begin a structured review of what happened so the client can identify the trigger and regain control."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-045",
@@ -932,17 +1705,35 @@
       "safety-planning"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client with elevated but not imminent suicide risk agrees to collaborative safety planning. Which component is MOST appropriate to include?",
-    "opts": [
-      "Include warning signs, coping steps, supports, emergency contacts, and means-safety steps.",
-      "Ask the client to promise not to experience suicidal thoughts again.",
-      "List only the counselor's phone number for future crises.",
-      "Require the client to manage future crises without outside help."
+    "nce2027TaskRefs": [
+      "4.10"
     ],
-    "ans": 0,
-    "exp": "A collaborative safety plan identifies warning signs, coping steps, social and professional supports, emergency options, and appropriate means-safety measures.",
-    "status": "approved"
+    "q": "After assessing elevated but nonimminent suicide risk, a counselor and client are drafting a safety plan. The draft lists warning signs, coping skills, a friend, and emergency contacts. What addition most directly addresses an important remaining gap?",
+    "opts": [
+      "Add a daily mood-rating threshold and instruct the client to seek help only if the score crosses it.",
+      "Add a written promise to call the counselor before acting on suicidal thoughts.",
+      "Collaborate on concrete steps to make the environment safer by reducing access to potentially lethal means.",
+      "Add a second crisis number and ask the client to memorize both numbers instead of recording them."
+    ],
+    "ans": 2,
+    "exp": "A safety plan includes practical environmental safety steps as well as coping and contact information. A promise or score does not substitute for those steps or for timely help when risk escalates. The plan should be accessible and actionable.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Collaborate on concrete steps to make the environment safer by reducing access to potentially lethal means.",
+          "Add a written promise to call the counselor before acting on suicidal thoughts.",
+          "Add a second crisis number and ask the client to memorize both numbers instead of recording them."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-046",
@@ -953,17 +1744,35 @@
       "transferable-skills"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client leaving military service wants to identify capabilities that may apply to civilian roles. Which counseling intervention is MOST appropriate?",
-    "opts": [
-      "Connect demonstrated skills with interests, values, occupational information, and client goals.",
-      "Recommend the occupation with the highest available salary.",
-      "Set aside military experience because it does not transfer to civilian work.",
-      "Choose a career based only on a personality assessment."
+    "nce2027TaskRefs": [
+      "4.3"
     ],
-    "ans": 0,
-    "exp": "Career counseling can integrate transferable skills with the client's interests, values, goals, and reliable occupational information.",
-    "status": "approved"
+    "q": "A client leaving military service says civilian employers will not understand the client's past roles. Which exercise best develops the ability to identify and communicate transferable skills?",
+    "opts": [
+      "Compare civilian job titles with military job titles and apply wherever a title has a close match.",
+      "Create a list of civilian credentials the client lacks and postpone translating prior work until deciding on training.",
+      "Translate examples from prior work into civilian skill language and check how those skills match target job duties.",
+      "Use a career interest profile to rank fields before examining the client's prior responsibilities."
+    ],
+    "ans": 2,
+    "exp": "Transferable-skill analysis starts with demonstrated behavior and tests its relevance to specific occupational tasks. Interests and credential gaps can inform choices, but job titles or scores alone do not show what experience transfers.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Compare civilian job titles with military job titles and apply wherever a title has a close match.",
+          "Translate examples from prior work into civilian skill language and check how those skills match target job duties.",
+          "Use a career interest profile to rank fields before examining the client's prior responsibilities."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-047",
@@ -974,17 +1783,35 @@
       "decision-making"
     ],
     "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client is choosing between a stable job that offers financial security and a lower-paying training program aligned with long-term interests. Which counselor response BEST supports ethical career decision-making?",
-    "opts": [
-      "Recommend the stable job because financial security should come first.",
-      "Clarify values, review constraints, and support an informed client decision.",
-      "Encourage the client to disregard family and financial responsibilities.",
-      "Wait until the client can identify a risk-free option."
+    "nce2027TaskRefs": [
+      "4.3"
     ],
-    "ans": 1,
-    "exp": "The counselor supports informed self-determination by helping the client clarify values, gather relevant information, consider constraints, and make the decision.",
-    "status": "approved"
+    "q": "A client can accept a stable job now or pursue lower-paid training aligned with a long-term goal. Both routes are feasible, and the client asks the counselor which to pick. Which response best supports informed career decision-making?",
+    "opts": [
+      "Compare each option against the client's priorities and constraints, then let the client weigh the trade-offs.",
+      "Use a decision matrix with financial stability weighted most heavily because its benefit is more measurable.",
+      "Suggest taking the stable job as a reversible step and revisit interests after income is secured.",
+      "Recommend the training route if an interest inventory confirms stronger long-term fit."
+    ],
+    "ans": 0,
+    "exp": "A decision tool can help only if the client supplies the priorities and weights. An interest score or a counselor's view of stability can inform the discussion but should not determine the choice.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Counseling Skills and Interventions"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Recommend the training route if an interest inventory confirms stronger long-term fit.",
+          "Use a decision matrix with financial stability weighted most heavily because its benefit is more measurable.",
+          "Compare each option against the client's priorities and constraints, then let the client weigh the trade-offs."
+        ],
+        "ans": 2
+      }
+    }
   },
   {
     "id": "csi-048",
@@ -994,18 +1821,34 @@
       "consultation",
       "indirect-client-care"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A school counselor consults with a teacher about a student's classroom behavior. Which action BEST establishes an effective consultation relationship?",
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [],
+    "q": "A teacher asks a school counselor to take over management of a student's classroom behavior. The counselor plans a consultation rather than assuming classroom responsibility. What is the best first step?",
     "opts": [
-      "Clarify the concern, roles, confidentiality limits, goals, and follow-up plan.",
-      "Assume the teacher will use every recommendation without further discussion.",
-      "Share unrelated student details to provide a complete picture.",
-      "Take responsibility for managing the teacher's classroom indefinitely."
+      "Provide a classroom strategy first and define responsibilities after the teacher reports whether it worked.",
+      "Agree on an observable concern, clarify each role and information-sharing limits, and set a review point.",
+      "Request a broad release so the teacher can review background details and suggest goals independently.",
+      "Observe the student and deliver a written plan for the teacher to implement before agreeing on a goal."
     ],
-    "ans": 0,
-    "exp": "Effective consultation begins with a clear, collaborative agreement about the problem, roles, confidentiality limits, goals, and follow-up.",
-    "status": "approved"
+    "ans": 1,
+    "exp": "Consultation begins by jointly defining the concern and clarifying roles, privacy, and how progress will be reviewed. Observation or recommendations can follow. Broad disclosure is not needed to agree on a focused classroom concern.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Treatment Planning"
+      },
+      "2027": {
+        "domain": "Indirect Client Care",
+        "opts": [
+          "Observe the student and deliver a written plan for the teacher to implement before agreeing on a goal.",
+          "Agree on an observable concern, clarify each role and information-sharing limits, and set a review point.",
+          "Provide a classroom strategy first and define responsibilities after the teacher reports whether it worked."
+        ],
+        "ans": 1
+      }
+    }
   },
   {
     "id": "csi-049",
@@ -1015,18 +1858,37 @@
       "therapeutic-alliance",
       "client-feedback"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A client says, 'I do not think you understand me, and I leave sessions feeling worse.' What should the counselor do NEXT?",
-    "opts": [
-      "Defend the current approach because the counselor has specialized training.",
-      "Invite feedback, acknowledge the rupture, and reconsider goals and approach together.",
-      "Explain that feeling worse is necessary for therapeutic progress.",
-      "End counseling immediately without discussing other options."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "4.12",
+      "3B.8"
     ],
-    "ans": 1,
-    "exp": "Client feedback can identify a rupture or mismatch. A collaborative response acknowledges the concern, seeks understanding, and adjusts care or refers when indicated.",
-    "status": "approved"
+    "q": "A client says, 'When I tell you what hurts, you give me a worksheet. I leave feeling talked over.' What is the best next response?",
+    "opts": [
+      "Acknowledge the impact, ask what felt missed, and discuss what a more useful response would look like.",
+      "Offer a different counselor before asking what the client would want to change about the current work.",
+      "Explain why worksheets are part of the approach and offer a shorter version to see whether that helps.",
+      "Stop using worksheets and switch approaches without revisiting the experience in the room."
+    ],
+    "ans": 0,
+    "exp": "Repair begins with recognizing the client's experience and inviting feedback about the relationship. Changing the tool or explaining its purpose might eventually help, but doing so immediately can repeat the pattern of responding before understanding.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Provision of Counseling Interventions",
+        "opts": [
+          "Acknowledge the impact, ask what felt missed, and discuss what a more useful response would look like.",
+          "Explain why worksheets are part of the approach and offer a shorter version to see whether that helps.",
+          "Stop using worksheets and switch approaches without revisiting the experience in the room."
+        ],
+        "ans": 0
+      }
+    }
   },
   {
     "id": "csi-050",
@@ -1036,17 +1898,35 @@
       "treatment-implementation",
       "informed-consent"
     ],
-    "difficulty": "moderate",
-    "nce2027Focus": "Provision of Counseling Interventions",
-    "q": "A counselor proposes a new intervention that has potential benefits and foreseeable emotional discomfort. What should occur before implementing it?",
-    "opts": [
-      "Explain the intervention, risks, benefits, alternatives, and the client's right to decide.",
-      "Begin because evidence-based interventions do not require further discussion.",
-      "Tell the client that discomfort is unavoidable and consent is optional.",
-      "Request a signature without reviewing the information with the client."
+    "difficulty": "difficult",
+    "nce2027TaskRefs": [
+      "2A.1"
     ],
-    "ans": 0,
-    "exp": "Informed consent is an ongoing process. Before a material change in treatment, the counselor should provide understandable information and support the client's voluntary decision-making.",
-    "status": "approved"
+    "q": "A client consented to general counseling at intake. The counselor now proposes an intervention that may initially intensify distress, and the client says, 'I'll do it if you think I have to.' What should the counselor do before starting?",
+    "opts": [
+      "Describe the possible distress and rely on the original consent unless the client raises further objections.",
+      "Have the client sign an intervention form, then review any questions that arise during the first exercise.",
+      "Begin with a brief trial and seek specific consent once the client has experienced enough to judge it.",
+      "Explain the expected benefits, foreseeable risks, and alternatives, check understanding, and confirm a voluntary choice."
+    ],
+    "ans": 3,
+    "exp": "Consent is ongoing and the proposed material change calls for understandable disclosure and voluntary agreement before implementation. Deference to the counselor, prior general consent, and a signature alone do not demonstrate an informed choice.",
+    "status": "active",
+    "reviewedBy": "AI editorial and structural QA",
+    "reviewedDate": "2026-12-29",
+    "profiles": {
+      "current": {
+        "domain": "Professional Practice and Ethics"
+      },
+      "2027": {
+        "domain": "Intake & Assessment",
+        "opts": [
+          "Have the client sign an intervention form, then review any questions that arise during the first exercise.",
+          "Explain the expected benefits, foreseeable risks, and alternatives, check understanding, and confirm a voluntary choice.",
+          "Describe the possible distress and rely on the original consent unless the client raises further objections."
+        ],
+        "ans": 1
+      }
+    }
   }
 ]
