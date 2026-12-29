@@ -19,3 +19,13 @@
 @media(max-width:760px){.cyber-launcher .game-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px}.cyber-launcher .game-card-top{height:120px}.cyber-launcher .game-icon-badge{width:90px;height:90px;font-size:42px}.cyber-launcher .game-desc{font-size:14px}.cyber-launcher .game-title,.cyber-launcher .game-desc{margin:0 10px}}
 @media(max-width:430px){.cyber-launcher .game-choice-grid{grid-template-columns:1fr}.cyber-launcher .game-card-top{height:140px}}
 @media(prefers-reduced-motion:reduce){.cyber-launcher *{transition:none!important}}
+
+/* CISSP uses standalone grid rather than modal */
+.grid.cyber-launcher{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid.cyber-launcher .card{padding:0 0 18px;background:#0a1019;border:1px solid #75ff1955;border-radius:14px;overflow:hidden;color:#fff;text-align:left}
+.grid.cyber-launcher .game-art{display:block;width:100%;height:170px;object-fit:contain;padding:18px;background:radial-gradient(ellipse,#164b44,#10132b 60%,#090b12);border-bottom:1px solid #75ff1944}
+.grid.cyber-launcher h2,.grid.cyber-launcher p{margin:12px 16px;color:#fff}
+.grid.cyber-launcher p{color:#cbd5e1}
+.grid.cyber-launcher .play{display:inline-block;margin:8px 16px;color:#75ff19}
+@media(max-width:760px){.grid.cyber-launcher{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid.cyber-launcher .game-art{height:130px}}
+@media(max-width:430px){.grid.cyber-launcher{grid-template-columns:1fr}}
