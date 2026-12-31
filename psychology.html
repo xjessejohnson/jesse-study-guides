@@ -114,6 +114,10 @@
 @media(prefers-reduced-motion:reduce){.ps-navigating .site{animation:none}.ps-dissolve{display:none}}
 </style>
 <noscript><style>.rw-stage,.rw-controls,.rw-legend{display:none}</style></noscript>
+<style>
+.rw-item{transition:filter .25s ease!important;will-change:transform,opacity}
+.rw-item::before,.rw-item::after{transition:inset .25s ease,border-color .25s ease,border-width .25s ease,box-shadow .25s ease}
+</style>
 </head>
 <body>
 <main class="site">
@@ -236,6 +240,9 @@
     const last=items.length-1, angleStep=2*Math.PI/items.length;
     let index=0,pos=0,raf=0,rx=0,ry=0,D=0,slotPx=100,bank=0;
     let gesture=null,ignoreClickUntil=0;
+    // goal and pos are unbounded so the wheel can keep turning; index is goal wrapped to an item.
+    let goal=0,vel=0;
+    const wrap=v=>((v%items.length)+items.length)%items.length;
     let wheelAt=-Infinity,wheelTotal=0,wheelUsed=false;
     const dots=items.map((item,i)=>{
       const b=document.createElement('button');
@@ -280,40 +287,44 @@
         panels[i].hidden=!selected;
         dots[i].setAttribute('aria-current',String(selected));
       });
-      prev.setAttribute('aria-disabled',String(index===0));
-      next.setAttribute('aria-disabled',String(index===last));
       count.textContent=(index+1)+' / '+items.length;
       status.textContent=names[index]+(items[index].dataset.live?', live':', coming soon')+', '+(index+1)+' of '+items.length;
     }
     function stop(){if(raf)cancelAnimationFrame(raf);raf=0;}
-    function select(i){
+    function go(target){
       stop();
-      const from=pos, target=clamp(i,0,last), delta=target-from;
-      if(index!==target){index=target;sync();}
-      const startBank=bank;
-      if(reduced.matches||Math.abs(delta)<.003){pos=target;bank=0;draw();return;}
-      const start=performance.now(),duration=Math.min(790,440+Math.abs(delta)*85);
+      goal=target;
+      if(index!==wrap(goal)){index=wrap(goal);sync();}
+      if(reduced.matches){pos=goal;vel=0;bank=0;draw();return;}
+      let then=performance.now();
+      // Critically damped spring: eases in and out, and keeps its speed if redirected.
       function frame(now){
-        const t=clamp((now-start)/duration,0,1);
-        const ease=t*t*(3-2*t);
-        pos=from+delta*ease;
-        bank=t===1?0:startBank*(1-ease)-Math.sign(delta)*44*Math.sin(Math.PI*t);
+        let dt=clamp((now-then)/1000,0,.05);then=now;
+        while(dt>0){const s=Math.min(dt,1/120);vel+=((goal-pos)*75-vel*2*Math.sqrt(75))*s;pos+=vel*s;dt-=s;}
+        const done=Math.abs(goal-pos)<.001&&Math.abs(vel)<.01;
+        if(done){pos=goal;vel=0;}
         draw();
-        raf=t<1?requestAnimationFrame(frame):0;
+        raf=done?0:requestAnimationFrame(frame);
       }
       raf=requestAnimationFrame(frame);
     }
-    prev.addEventListener('click',()=>{if(index>0)select(index-1);});
-    next.addEventListener('click',()=>{if(index<last)select(index+1);});
+    const step=d=>go(goal+d);
+    // Jump to an item the short way around.
+    function select(i){
+      const half=items.length/2;
+      go(goal+wrap(i-index+half)-half);
+    }
+    prev.addEventListener('click',()=>step(-1));
+    next.addEventListener('click',()=>step(1));
     stage.addEventListener('keydown',e=>{
       if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
-      const target={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:last}[e.key];
-      if(!Number.isInteger(target))return;
-      e.preventDefault();stage.focus({preventScroll:true});select(target);
+      const move={ArrowLeft:()=>step(-1),ArrowRight:()=>step(1),Home:()=>select(0),End:()=>select(last)}[e.key];
+      if(!move)return;
+      e.preventDefault();stage.focus({preventScroll:true});move();
     });
     items.forEach((item,i)=>item.addEventListener('click',e=>{
       if(performance.now()<ignoreClickUntil&&e.detail!==0){e.preventDefault();return;}
-      if(i!==index||Math.abs(pos-i)>.25){e.preventDefault();select(i);}
+      if(i!==index||Math.abs(pos-goal)>.25){e.preventDefault();select(i);}
       else if(!item.dataset.live)e.preventDefault();
     }));
     stage.addEventListener('pointerdown',e=>{
@@ -327,11 +338,13 @@
       if(!g.drag){
         if(Math.hypot(dx,dy)<8)return;
         if(Math.abs(dx)<1.22*Math.abs(dy)){gesture=null;return;}
-        g.drag=true;g.from=pos;stop();stage.classList.add('is-drag');
+        g.drag=true;g.from=pos;g.x=e.clientX;g.lastX=e.clientX;g.lastT=e.timeStamp;g.v=0;stop();vel=0;stage.classList.add('is-drag');
         try{stage.setPointerCapture(e.pointerId);}catch(_){}
       }
-      g.dx=dx;
-      if(!reduced.matches){const progress=clamp(-dx/slotPx,-1,1);pos=clamp(g.from+progress,0,last);bank=-progress*23;draw();}
+      g.dx=e.clientX-g.x;
+      const ms=e.timeStamp-g.lastT;
+      if(ms>0){g.v=g.v*.4+(-(e.clientX-g.lastX)/slotPx/ms*1000)*.6;g.lastX=e.clientX;g.lastT=e.timeStamp;}
+      if(!reduced.matches){pos=g.from-g.dx/slotPx;draw();}
       if(e.cancelable)e.preventDefault();
     });
     function end(e,cancelled){
@@ -339,9 +352,12 @@
       gesture=null;
       if(!g.drag)return;
       stage.classList.remove('is-drag');ignoreClickUntil=performance.now()+300;
-      const dx=g.dx, quick=performance.now()-g.t<300;
-      const threshold=quick?26:clamp(slotPx*.24,34,66);
-      select(cancelled||Math.abs(dx)<threshold?index:index+(dx<0?1:-1));
+      const dx=g.dx, start=Math.round(g.from);
+      // A flick carries its speed into the spin; a pause before lifting does not.
+      const speed=cancelled||e.timeStamp-g.lastT>90?0:clamp(g.v,-7,7);
+      let target=cancelled?goal:Math.round((reduced.matches?g.from-dx/slotPx:pos)+speed*.16);
+      if(!cancelled&&target===start&&Math.abs(dx)>clamp(slotPx*.24,26,66))target=start+(dx<0?1:-1);
+      vel=speed;go(target);
     }
     window.addEventListener('pointerup',e=>end(e,false));
     window.addEventListener('pointercancel',e=>end(e,true));
@@ -358,12 +374,12 @@
       wheelAt=now;
       if(wheelUsed)return;
       wheelTotal+=raw*(e.deltaMode===1?16:e.deltaMode===2?stage.clientWidth:1);
-      if(Math.abs(wheelTotal)>=32){wheelUsed=true;select(index+Math.sign(wheelTotal));}
+      if(Math.abs(wheelTotal)>=32){wheelUsed=true;step(Math.sign(wheelTotal));}
     },{passive:false});
     measure();sync();stage.classList.add('is-ready');
     if('ResizeObserver' in window)new ResizeObserver(measure).observe(stage);
     else window.addEventListener('resize',measure);
-    reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();pos=index;bank=0;draw();}});
+    reduced.addEventListener?.('change',()=>{if(reduced.matches){stop();pos=goal;vel=0;bank=0;draw();}});
   })();
 
   // Warm only an intended study hub. Navigation never waits for prefetch to finish.
