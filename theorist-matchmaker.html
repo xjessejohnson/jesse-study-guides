@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Theorist Matchmaker | Jesse's Study Guides</title>
+<meta name="description" content="Light stained-glass windows by matching counseling theorists to their ideas. NCE practice game.">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#130d24;--stone:#221a3a;--lead:#0b0812;--ink:#f6eedf;--soft:#bdb2d4;--gold:#f4bd4f;--right:#5fd3a0;--wrong:#ff7b72}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#130d24}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0,#33245c 0,var(--night) 70%) fixed;color:var(--ink);font:17px/1.4 'Atkinson Hyperlegible',system-ui,sans-serif;min-height:100dvh}
+h1,h2,.name{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:560px;margin:auto;padding:max(10px,env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;min-height:44px}
+header a,header button{color:var(--soft);background:none;border:0;font:inherit;text-decoration:none;padding:8px 0;cursor:pointer}
+.panes{flex:1;display:flex;gap:4px;justify-content:center}
+.panes i{width:100%;max-width:26px;height:8px;border-radius:2px;background:#3a3057}
+.panes i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.stage{position:relative;height:clamp(190px,34dvh,330px);margin:6px 0 8px}
+.stage svg{display:block;width:100%;height:100%;pointer-events:none}
+.glass{filter:grayscale(.9) brightness(.42);transition:filter .9s ease}
+.lit .glass{filter:none}
+.rays{opacity:0;transition:opacity .9s}.lit .rays{opacity:1}
+.emblem{filter:brightness(.8);transition:filter .7s}.lit .emblem{filter:drop-shadow(0 0 3px #fff8)}
+.clue{text-align:center;min-height:82px}
+.clue h2{margin:0;font-size:clamp(21px,5.8vw,28px);line-height:1.15;font-weight:800}
+.clue p{margin:5px 0 0;color:var(--soft);font-size:15px}
+.choices{display:grid;gap:9px;margin-top:12px}
+.choices button{min-height:56px;padding:9px 14px;border-radius:14px 14px 14px 4px;border:2px solid #4b3d75;background:var(--stone);color:var(--ink);font:700 17px/1.25 'Atkinson Hyperlegible',system-ui,sans-serif;cursor:pointer;text-align:left}
+@media(hover:hover){.choices button:hover:not(:disabled){border-color:var(--gold)}}
+.choices button:disabled{cursor:default;opacity:.45}
+.choices button.ok{opacity:1;border-color:var(--right);background:#173c34}
+.choices button.no{opacity:1;border-color:var(--wrong);background:#43202b}
+.choices small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.after{margin-top:12px;padding:12px 14px;border-left:4px solid var(--gold);background:#0b081299;border-radius:4px 12px 12px 4px}
+.after p{margin:0 0 10px}
+.big{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--gold);color:#241500;font:800 18px Fraunces,Georgia,serif;cursor:pointer}
+.quiet{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;border:2px solid #4b3d75;background:none;color:var(--ink);font:inherit;cursor:pointer}
+h1{text-align:center;font-size:clamp(34px,10vw,50px);line-height:1.02;margin:8px 0;font-weight:800}
+.lead{text-align:center;color:var(--soft);margin:0 auto 16px;max-width:34ch}
+.wall{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.wall button{padding:0;border:0;background:none;cursor:pointer}
+.wall svg{display:block;width:100%;height:auto}
+.wall .emblem{display:none}.wall .lit .emblem{display:inline}
+.info{text-align:center;min-height:74px;color:var(--soft)}.info b{color:var(--ink);display:block}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes pop{40%{transform:scale(1.045)}}.lit>svg{animation:pop .7s ease}
+@keyframes nudge{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}.miss{animation:nudge .3s 2}
+</style></head><body>
+<div class="wrap" id="app"></div>
+<script>
+const BANK=[{"n": "Sigmund Freud", "s": "Psychoanalytic", "c": "Psychosexual stages", "d": "Oral, anal, phallic, latency, and genital stages", "w": "Freud proposed psychosexual stages and emphasized unconscious conflict.", "f": "depth"}, {"n": "Carl Jung", "s": "Analytical psychology", "c": "Collective unconscious", "d": "Shared archetypal patterns and inherited symbols", "w": "Jung described the collective unconscious and archetypes.", "f": "depth"}, {"n": "Carl Rogers", "s": "Humanistic", "c": "Unconditional positive regard", "d": "Acceptance that is not contingent on behavior", "w": "Rogers emphasized empathy, congruence, and unconditional positive regard.", "f": "human"}, {"n": "Aaron Beck", "s": "Cognitive therapy", "c": "Cognitive triad", "d": "Negative views of self, world, and future", "w": "Beck described the cognitive triad and automatic thoughts.", "f": "think"}, {"n": "Albert Ellis", "s": "REBT", "c": "ABCDE model", "d": "Activating event, belief, consequence, dispute, effective belief", "w": "Ellis developed rational emotive behavior therapy and the ABC model.", "f": "think"}, {"n": "B. F. Skinner", "s": "Behaviorism", "c": "Operant conditioning", "d": "Consequences shape the future frequency of behavior", "w": "Skinner studied reinforcement and punishment as consequences of behavior.", "f": "learn"}, {"n": "Ivan Pavlov", "s": "Classical conditioning", "c": "Conditioned response", "d": "A learned response to a previously neutral stimulus", "w": "Pavlov demonstrated classical conditioning through stimulus association.", "f": "learn"}, {"n": "John Watson", "s": "Behaviorism", "c": "Little Albert experiment", "d": "A young child learns to fear a white rat paired with a loud noise", "w": "Watson, with Rosalie Rayner, showed that fear can be conditioned.", "f": "learn"}, {"n": "Edward Thorndike", "s": "Connectionism", "c": "Law of effect", "d": "Responses followed by satisfying outcomes become more likely", "w": "Thorndike's law of effect anticipated later operant learning principles.", "f": "learn"}, {"n": "Albert Bandura", "s": "Social cognitive", "c": "Observational learning", "d": "Learning by watching models and consequences", "w": "Bandura highlighted modeling, vicarious reinforcement, and reciprocal determinism.", "f": "learn"}, {"n": "Julian Rotter", "s": "Social learning", "c": "Locus of control", "d": "Beliefs about whether outcomes depend on self or outside forces", "w": "Rotter developed the internal-external locus of control construct.", "f": "learn"}, {"n": "Walter Mischel", "s": "Personality", "c": "Person-situation interaction", "d": "Behavior reflects both personal factors and situations", "w": "Mischel emphasized situational context in understanding behavior.", "f": "trait"}, {"n": "Erik Erikson", "s": "Psychosocial", "c": "Psychosocial stages", "d": "Eight lifespan conflicts from trust to integrity", "w": "Erikson proposed eight psychosocial stages across the lifespan.", "f": "grow"}, {"n": "Jean Piaget", "s": "Cognitive development", "c": "Cognitive stages", "d": "Sensorimotor through formal operational development", "w": "Piaget described four stages of cognitive development.", "f": "grow"}, {"n": "Lev Vygotsky", "s": "Sociocultural", "c": "Zone of proximal development", "d": "What a learner can do with guidance but not yet alone", "w": "Vygotsky emphasized social learning, scaffolding, and the ZPD.", "f": "grow"}, {"n": "Urie Bronfenbrenner", "s": "Ecological systems", "c": "Ecological systems theory", "d": "Nested environmental systems shape development", "w": "Bronfenbrenner described interacting environmental systems.", "f": "grow"}, {"n": "Abraham Maslow", "s": "Humanistic", "c": "Hierarchy of needs", "d": "Needs from physiological survival toward self-actualization", "w": "Maslow proposed a hierarchy of human needs.", "f": "human"}, {"n": "Rollo May", "s": "Existential", "c": "Existential anxiety", "d": "Anxiety connected to freedom, choice, and responsibility", "w": "May explored existential anxiety, courage, and being.", "f": "human"}, {"n": "Viktor Frankl", "s": "Logotherapy", "c": "Will to meaning", "d": "Finding meaning even amid suffering", "w": "Frankl founded logotherapy around the human search for meaning.", "f": "human"}, {"n": "Fritz Perls", "s": "Gestalt", "c": "Empty-chair technique", "d": "Experiential dialogue that builds present awareness", "w": "Perls is associated with Gestalt therapy and experiential techniques.", "f": "human"}, {"n": "Alfred Adler", "s": "Individual psychology", "c": "Social interest", "d": "Belonging, contribution, inferiority, and lifestyle", "w": "Adler emphasized social interest and purposeful striving.", "f": "depth"}, {"n": "Harry Stack Sullivan", "s": "Interpersonal", "c": "Interpersonal theory", "d": "Personality and distress develop through relationships", "w": "Sullivan viewed personality as shaped through relationships.", "f": "depth"}, {"n": "John Bowlby", "s": "Attachment", "c": "Attachment theory", "d": "Early caregiver bonds shape expectations of security", "w": "Bowlby described attachment as a system supporting security.", "f": "grow"}, {"n": "Mary Ainsworth", "s": "Attachment", "c": "Strange Situation", "d": "Observing infant responses to caregiver separation and reunion", "w": "Ainsworth developed the Strange Situation and identified attachment patterns.", "f": "grow"}, {"n": "Salvador Minuchin", "s": "Structural family", "c": "Family subsystems and boundaries", "d": "Family organization, hierarchy, coalitions, and boundaries", "w": "Minuchin developed structural family therapy.", "f": "family"}, {"n": "Murray Bowen", "s": "Family systems", "c": "Differentiation of self", "d": "Balancing emotional connection with autonomous thinking", "w": "Bowen's theory includes differentiation, triangles, and multigenerational patterns.", "f": "family"}, {"n": "Virginia Satir", "s": "Family therapy", "c": "Congruent communication", "d": "Matching internal experience with authentic expression", "w": "Satir emphasized self-esteem, congruence, and family communication.", "f": "family"}, {"n": "Jay Haley", "s": "Strategic family", "c": "Strategic interventions", "d": "Planned directives designed to shift interaction patterns", "w": "Haley helped develop strategic family therapy.", "f": "family"}, {"n": "Steve de Shazer", "s": "Solution-focused", "c": "Miracle question", "d": "Imagine the problem is gone and identify signs of change", "w": "De Shazer co-developed solution-focused brief therapy.", "f": "family"}, {"n": "William Glasser", "s": "Reality therapy", "c": "Choice theory", "d": "Behavior guided by attempts to meet basic psychological needs", "w": "Glasser developed reality therapy and choice theory.", "f": "think"}, {"n": "George Kelly", "s": "Personal construct", "c": "Personal constructs", "d": "People interpret events through their own meaning dimensions", "w": "Kelly described people as using personal constructs to anticipate events.", "f": "think"}, {"n": "Donald Meichenbaum", "s": "Cognitive-behavioral", "c": "Stress inoculation training", "d": "Coping skills rehearsed to manage stressful situations", "w": "Meichenbaum developed stress inoculation training.", "f": "think"}, {"n": "Arnold Lazarus", "s": "Multimodal therapy", "c": "BASIC I.D.", "d": "Behavior, affect, sensation, imagery, cognition, relationships, drugs", "w": "Lazarus's multimodal assessment considers seven interacting dimensions.", "f": "think"}, {"n": "Martin Seligman", "s": "Positive psychology", "c": "Learned helplessness", "d": "Perceived lack of control can reduce attempts to change outcomes", "w": "Seligman researched learned helplessness and positive psychology.", "f": "think"}, {"n": "Gordon Allport", "s": "Trait theory", "c": "Cardinal, central, and secondary traits", "d": "Different levels of influence in personality traits", "w": "Allport distinguished cardinal, central, and secondary traits.", "f": "trait"}, {"n": "Raymond Cattell", "s": "Trait theory", "c": "Sixteen personality factors", "d": "Factor-analytic approach to describing personality", "w": "Cattell used factor analysis to identify 16 primary personality factors.", "f": "trait"}, {"n": "Costa and McCrae", "s": "Five-Factor Model", "c": "Big Five personality traits", "d": "Openness, conscientiousness, extraversion, agreeableness, neuroticism", "w": "Costa and McCrae helped establish the Five-Factor Model.", "f": "trait"}];
+// jewel tones per family of theory: [deep, mid, bright]
+const HUE={depth:['#3b2378','#6a43c0','#b48cff'],learn:['#7a3b0d','#c9671b','#ffb25c'],human:['#7c1f4b','#c23a72','#ff8fb8'],
+think:['#0d4f6b','#1783a8','#69d3ee'],grow:['#14573a','#23915c','#7fe0a4'],family:['#7a2020','#bb3b34','#ff9178'],trait:['#1f3380','#3457c4','#8fabff']};
+const FAMILY={depth:'Depth psychology',learn:'Learning and behavior',human:'Humanistic and existential',think:'Cognitive and choice',grow:'Development and attachment',family:'Family systems',trait:'Personality and traits'};
+// Original emblems, drawn in a 100 x 100 box. y=yellow, w=white, k=lead, r=red, b=blue
+const C={y:'#ffd46b',w:'#fff6e4',k:'#140e22',r:'#ff6f61',b:'#8fd8ff',g:'#8ee6a0'};
+const p=(d,f='w')=>`<path d="${d}" fill="${C[f]||f}" stroke="${C.k}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+const l=(d,c='w',s=5)=>`<path d="${d}" fill="none" stroke="${C[c]||c}" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const o=(x,y,r,f='w')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C[f]||f}" stroke="${C.k}" stroke-width="3"/>`;
+const t=(x,y,s,txt,f='k')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" font-family="Georgia,serif" font-weight="700" fill="${C[f]}">${txt}</text>`;
+const person=(x,y,s,f='w')=>o(x,y,7*s,f)+p(`M${x-10*s} ${y+28*s}Q${x-10*s} ${y+9*s} ${x} ${y+9*s}Q${x+10*s} ${y+9*s} ${x+10*s} ${y+28*s}Z`,f);
+const heart=(x,y,s,f='r')=>p(`M${x} ${y+12*s}C${x-24*s} ${y-4*s} ${x-8*s} ${y-18*s} ${x} ${y-5*s}C${x+8*s} ${y-18*s} ${x+24*s} ${y-4*s} ${x} ${y+12*s}Z`,f);
+const ART={
+'Sigmund Freud':l('M2 40Q14 34 26 40T50 40T74 40T98 40','b')+p('M50 14L66 40H34Z','w')+p('M34 43H66L86 68L68 92L40 96L14 72Z','b'),
+'Carl Jung':o(50,50,42,'b')+l('M50 10V90M10 50H90M22 22L78 78M78 22L22 78','k',2)+o(50,50,25,'w')+p('M58 30A22 22 0 1 0 58 70A27 27 0 0 1 58 30Z','y'),
+'Carl Rogers':o(50,34,17,'y')+l('M50 6V10M22 34H27M73 34H78M30 13L34 18M70 13L66 18','y')+p('M8 56Q14 50 22 62L48 80V94Q22 90 12 74Z','w')+p('M92 56Q86 50 78 62L52 80V94Q78 90 88 74Z','w'),
+'Aaron Beck':p('M50 8L92 82H8Z','b')+o(50,14,12)+o(14,80,12)+o(86,80,12)+person(50,42,.8,'y'),
+'Albert Ellis':p('M8 30H30V84H8Z','w')+p('M38 36L58 30L72 80L52 86Z','y')+p('M62 54L76 40L98 70L84 84Z','r')+t(19,62,20,'A')+t(55,64,20,'B')+t(80,68,20,'C'),
+'B. F. Skinner':p('M10 14H90V88H10Z','#3b2b55')+l('M28 14V88M72 14V88','#ffffff55',2)+p('M14 46H40V58H14Z','y')+o(40,52,7,'r')+o(66,74,7,'y')+o(79,80,6,'y')+l('M66 14V34','w')+p('M54 34H80L72 46H62Z','w'),
+'Ivan Pavlov':l('M50 6V18')+p('M50 16C28 16 28 42 26 60L16 74H84L74 60C72 42 72 16 50 16Z','y')+o(50,82,9,'w')+l('M10 40Q4 52 10 64M90 40Q96 52 90 64'),
+'John Watson':p('M14 66Q14 40 44 42Q66 30 76 46L94 60L74 66Q66 80 40 78Q18 80 14 66Z','w')+o(66,40,9,'w')+o(78,55,2.5,'k')+l('M16 68Q2 70 6 86Q20 94 34 88','w',4)+l('M20 12L32 26M40 8L43 24M8 30L24 34','y',6),
+'Edward Thorndike':p('M10 18H90V90H10Z','#3b2b55')+l('M24 18V90M38 18V90M62 18V90M76 18V90','w',3)+p('M38 40H62V90H38Z','k')+p('M50 50L56 62L69 63L59 71L63 84L50 77L37 84L41 71L31 63L44 62Z','y'),
+'Albert Bandura':person(28,24,1.9,'w')+person(72,46,1.3,'y')+l('M46 30Q62 22 68 34','b',4)+p('M62 30L72 40L74 27Z','b'),
+'Julian Rotter':o(50,52,40,'w')+p('M50 16L60 52H40Z','r')+p('M50 88L40 52H60Z','b')+o(50,52,6,'y')+person(50,0,.55,'y'),
+'Walter Mischel':o(34,40,20,'y')+p('M50 56Q50 38 66 40Q72 24 86 36Q100 38 96 52Q96 62 82 62H58Q50 62 50 56Z','w')+person(36,58,1.3,'w')+l('M70 70L64 84M84 70L78 84','b'),
+'Erik Erikson':[0,1,2,3,4,5,6,7].map(i=>p(`M${6+i*11} ${88-i*9}H${17+i*11}V94H${6+i*11}Z`,i%2?'y':'w')).join('')+person(84,2,.75,'b'),
+'Jean Piaget':p('M10 60H44V94H10Z','y')+p('M48 60H82V94H48Z','b')+p('M29 24H63V58H29Z','r')+p('M46 4L62 22H30Z','w')+t(27,85,24,'1')+t(65,85,24,'2')+t(46,49,24,'3'),
+'Lev Vygotsky':o(50,50,44,'#ffffff33')+o(50,50,29,'b')+o(50,50,14,'y')+l('M70 94V34M86 94V34M70 48H86M70 62H86M70 76H86','w',4),
+'Urie Bronfenbrenner':o(50,50,45,'b')+o(50,50,35,'w')+o(50,50,25,'y')+o(50,50,15,'r')+person(50,42,.55),
+'Abraham Maslow':p('M50 6L63 27H37Z','y')+p('M37 29H63L72 44H28Z','b')+p('M28 46H72L80 60H20Z','g')+p('M20 62H80L88 76H12Z','#ffad5c')+p('M12 78H88L96 92H4Z','r'),
+'Rollo May':p('M16 8H66V92H16Z','#0b0816')+p('M66 8L90 20V80L66 92Z','y')+o(72,52,3,'k')+person(40,44,1.3)+t(40,28,20,'?','w'),
+'Viktor Frankl':p('M50 8C66 26 62 42 50 46C38 42 34 26 50 8Z','y')+p('M50 26C57 34 56 40 50 43C44 40 43 34 50 26Z','r')+p('M38 50H62V88H38Z','w')+p('M22 88H78L70 96H30Z','b')+l('M20 30L30 34M80 30L70 34M18 52H28M82 52H72','y',3),
+'Fritz Perls':l('M28 10V92M28 56H74M74 56V92M28 14H40M28 34H40M40 10V56','w',7)+l('M62 24Q86 14 90 34Q92 48 74 46L66 56','b',4),
+'Alfred Adler':l('M24 36L50 24L76 36M24 36L34 68H66L76 36','y',5)+person(50,6,1)+person(20,28,1)+person(80,28,1)+person(34,58,1)+person(66,58,1),
+'Harry Stack Sullivan':person(20,30,1.5)+person(80,30,1.5,'b')+l('M34 46C46 28 54 64 66 46C54 28 46 64 34 46Z','y',5),
+'John Bowlby':l('M8 66Q50 100 92 66','#c99257',12)+l('M10 74Q50 90 90 70M16 66Q50 76 84 66','#8a5a32',4)+o(38,58,13,'y')+o(62,58,13,'y')+heart(50,26,1.4),
+'Mary Ainsworth':p('M54 8H92V92H54Z','#3b2b55')+p('M54 8L76 18V84L54 92Z','y')+person(34,34,1.6)+person(16,58,.9,'b')+l('M22 62L28 56','w',3),
+'Salvador Minuchin':p('M6 8H94V92H6Z','#ffffff22')+l('M6 50H16M24 50H34M42 50H50M58 50H66M74 50H84','y',5)+person(32,14,.9)+person(68,14,.9)+person(22,60,.8,'b')+person(50,60,.8,'b')+person(78,60,.8,'b'),
+'Murray Bowen':l('M50 18L18 76H82Z','y',4)+o(36,50,17,'#8fd8ff99')+o(64,50,17,'#ff6f6199')+person(50,4,.9)+person(18,66,.9)+person(82,66,.9),
+'Virginia Satir':p('M8 14H62V50H34L20 64V50H8Z','w')+p('M92 40H44V74H68L82 90V74H92Z','b')+heart(35,30,.9)+heart(68,56,.9),
+'Jay Haley':p('M10 10H90V90H10Z','w')+l('M30 10V90M50 10V90M70 10V90M10 30H90M10 50H90M10 70H90','k',2)+l('M20 80Q20 40 60 40L60 22','r',7)+p('M50 24L60 8L70 24Z','r'),
+'Steve de Shazer':l('M24 92L66 46','w',8)+p('M70 6L76 26L96 30L78 40L82 60L66 46L46 52L56 34L44 18L64 22Z','y')+o(22,30,4,'b')+o(84,74,4,'b')+o(36,56,3,'w'),
+'William Glasser':l('M50 92V58L22 34M50 58L78 34','w',8)+o(22,28,16,'r')+o(50,16,14,'y')+o(78,28,16,'g')+p('M42 46L50 34L58 46Z','b'),
+'George Kelly':o(28,44,22,'#8fd8ffcc')+o(74,44,22,'#ff6f61cc')+l('M48 40Q51 34 54 40M6 40L2 30M96 40L98 30','y',5)+l('M18 80H82M18 74V86M82 74V86','w',4),
+'Donald Meichenbaum':p('M50 4L90 18V48Q88 80 50 96Q12 80 10 48V18Z','b')+l('M58 20L40 52H54L42 80','y',8)+l('M24 30V48M76 30V48','w',4),
+'Arnold Lazarus':['B','A','S','I','C','I','D'].map((c,i)=>{const a=i/7*6.283-1.571,x=50+35*Math.cos(a),y=50+35*Math.sin(a);return o(x,y,12,['y','w','b','g','r','w','y'][i])+t(x,y+6,16,c)}).join('')+o(50,50,11,'w'),
+'Martin Seligman':l('M16 92V34Q50 0 84 34V92M32 92V24M50 92V16M68 92V24','w',4)+p('M62 92V46L84 38V84Z','#ffd46b99')+person(40,54,1.2,'b'),
+'Gordon Allport':p('M50 4L62 36L96 38L69 58L80 92L50 72L20 92L31 58L4 38L38 36Z','b')+o(50,52,20,'w')+o(50,52,9,'y'),
+'Raymond Cattell':[...Array(16)].map((_,i)=>p(`M${8+(i%4)*22} ${8+Math.floor(i/4)*22}h18v18h-18z`,['y','w','b','r','g'][(i*3)%5])).join(''),
+'Costa and McCrae':[['O','y'],['C','w'],['E','r'],['A','g'],['N','b']].map(([c,f],i)=>{const a=i*72;return `<g transform="rotate(${a} 50 50)">`+p('M50 50C24 36 32 4 50 4C68 4 76 36 50 50Z',f)+`</g>`+t(50+31*Math.sin(a*.01745),56-31*Math.cos(a*.01745),17,c)}).join('')
+};
+let uid=0;
+// An arched window: leaded panes in the family colors with the emblem in the middle
+function windowSVG(m,lit,emblem=true,box="-60 -10 320 320"){
+  const h=HUE[m.f],id='c'+(uid++),arch='M10 298V110Q10 34 100 6Q190 34 190 110V298Z';
+  let panes='';const cx=100,cy=150,n=14;
+  for(let i=0;i<n;i++){const a=i/n*6.283,b=(i+1)/n*6.283;panes+=`<path d="M${cx} ${cy}L${cx+260*Math.cos(a)} ${cy+260*Math.sin(a)}L${cx+260*Math.cos(b)} ${cy+260*Math.sin(b)}Z" fill="${h[i%3]}" stroke="#0b0812" stroke-width="3"/>`}
+  return `<span class="${lit?'lit':''}" style="display:contents"><svg viewBox="${box}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><clipPath id="${id}"><path d="${arch}"/></clipPath><radialGradient id="${id}g"><stop offset="0" stop-color="${h[2]}" stop-opacity=".75"/><stop offset="1" stop-color="${h[2]}" stop-opacity="0"/></radialGradient></defs>
+  <ellipse class="rays" cx="100" cy="150" rx="158" ry="165" fill="url(#${id}g)"/>
+  <g class="glass"><g clip-path="url(#${id})">${panes}<circle cx="100" cy="150" r="78" fill="${h[1]}" stroke="#0b0812" stroke-width="5"/><circle cx="100" cy="150" r="66" fill="${h[0]}" stroke="#0b0812" stroke-width="3"/><path d="M10 262H190M55 262V298M100 262V298M145 262V298" stroke="#0b0812" stroke-width="4"/></g></g>
+  ${emblem?`<g class="emblem" transform="translate(48 98) scale(1.04)">${ART[m.n]}</g>`:`<text class="emblem" x="100" y="177" text-anchor="middle" font-size="78" font-family="Georgia,serif" fill="#f6eedf">?</text>`}
+  <path d="${arch}" fill="none" stroke="#0b0812" stroke-width="11"/><path d="${arch}" fill="none" stroke="#8a7ab4" stroke-width="3"/></svg></span>`;
+}
+const app=document.getElementById('app'),KEY='jsg-theorist-windows';
+const mem={get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
+let lit=mem.get(),queue=[],done=0,size=8,firstTry=0,missed=new Set(),cur,answered=false;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const count=()=>BANK.filter(m=>lit[m.n]).length;
+const nav=right=>`<header><a href="nce-games.html">← Games</a><span class="panes"></span>${right||''}</header>`;
+function home(){
+  const c=count(),show=BANK.find(m=>m.n==='Ivan Pavlov');
+  app.innerHTML=nav()+`<h1>Theorist Matchmaker</h1><p class="lead">Name who is behind each idea and light their window. ${c?`You have lit ${c} of ${BANK.length}.`:'There are ${BANK.length} to light.'}</p>
+  <div class="stage">${windowSVG(show,true)}</div>
+  <button class="big" id="go">Play a round of 8</button><button class="quiet" id="see">See my windows</button>`;
+  go.onclick=start;see.onclick=wall;scrollTo(0,0);
+}
+function start(){
+  // unlit windows first, then a few lit ones for review
+  const fresh=shuffle(BANK.filter(m=>!lit[m.n])),old=shuffle(BANK.filter(m=>lit[m.n]));
+  const keep=Math.min(old.length,Math.max(2,8-fresh.length));
+  queue=shuffle([...old.slice(0,keep),...fresh.slice(0,8-keep),...old.slice(keep)].slice(0,8));
+  size=queue.length;done=0;firstTry=0;missed=new Set();ask();
+}
+function ask(){
+  if(!queue.length)return finish();
+  cur=queue[0];answered=false;
+  const reverse=!!lit[cur.n]&&!missed.has(cur.n);
+  // wrong answers come from the same family first, so the choices are worth thinking about
+  const others=shuffle(BANK.filter(m=>m!==cur));
+  const wrong=[...others.filter(m=>m.f===cur.f).slice(0,1),...others.filter(m=>m.f!==cur.f)].slice(0,2);
+  const opts=shuffle([cur,...wrong]);
+  app.innerHTML=nav('<button id="quit">Quit</button>')+`<div class="stage" id="stage">${windowSVG(cur,false,!reverse)}</div>
+  <div class="clue">${reverse?`<h2 class="name">${cur.n}</h2><p>Which idea belongs to this window?</p>`:`<h2>${cur.c}</h2><p>${cur.d}</p>`}</div>
+  <div class="choices">${opts.map((m,i)=>`<button data-i="${BANK.indexOf(m)}">${reverse?m.c:m.n}</button>`).join('')}</div><div id="after" aria-live="polite"></div>`;
+  document.querySelector('.panes').innerHTML=Array.from({length:size},(_,i)=>`<i class="${i<done?'on':''}"></i>`).join('');
+  quit.onclick=home;
+  app.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>answer(b,BANK[b.dataset.i],reverse));
+  scrollTo(0,0);
+}
+function answer(btn,pick,reverse){
+  if(answered)return;answered=true;
+  const good=pick===cur;queue.shift();
+  app.querySelectorAll('.choices button').forEach(b=>{b.disabled=true;const m=BANK[b.dataset.i];
+    if(m===cur)b.classList.add('ok');else if(b===btn)b.classList.add('no');
+    if(!good&&(m===cur||b===btn))b.insertAdjacentHTML('beforeend',`<small>${reverse?m.n:m.c}</small>`)});
+  if(good){done++;if(!missed.has(cur.n))firstTry++;lit[cur.n]=1;mem.set(lit);
+    const s=document.getElementById('stage');s.innerHTML=windowSVG(cur,false);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>s.firstElementChild.classList.add('lit')));
+    if(navigator.vibrate)navigator.vibrate(25);
+  }else{missed.add(cur.n);queue.splice(Math.min(2,queue.length),0,cur);stage.classList.add('miss')}
+  after.innerHTML=`<div class="after"><p>${good?cur.w:'Not this time. '+cur.w+' This window will come back.'}</p><button class="big" id="next">${queue.length?'Next':'See my results'}</button></div>`;
+  next.onclick=ask;next.focus({preventScroll:true});after.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function finish(){
+  app.innerHTML=nav()+`<h1>Round complete</h1><p class="lead">${firstTry} of ${size} right on the first try. ${count()} of ${BANK.length} windows are lit.</p>`+wallHTML()+
+  `<button class="big" id="go">Play another round</button><button class="quiet" id="back">Home</button>`;
+  go.onclick=start;back.onclick=home;wire();scrollTo(0,0);
+}
+const wallHTML=()=>`<div class="wall">${BANK.map((m,i)=>`<button data-i="${i}" aria-label="${lit[m.n]?m.n:'Unlit window'}">${windowSVG(m,!!lit[m.n],true,"0 0 200 304")}</button>`).join('')}</div><div class="info" aria-live="polite">Tap a window to read about it.</div>`;
+function wire(){app.querySelectorAll('.wall button').forEach(b=>b.onclick=()=>{const m=BANK[b.dataset.i],i=app.querySelector('.info');
+  i.innerHTML=lit[m.n]?`<b>${m.n}: ${m.c}</b>${m.d}`:`<b>Still dark</b>Part of ${FAMILY[m.f]}.`;i.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+function wall(){
+  app.innerHTML=nav()+`<h1>Your windows</h1><p class="lead">${count()} of ${BANK.length} lit</p>`+wallHTML()+`<button class="big" id="go">Play a round of 8</button><button class="quiet" id="back">Home</button>`;
+  go.onclick=start;back.onclick=home;wire();scrollTo(0,0);
+}
+home();
+</script></body></html>
