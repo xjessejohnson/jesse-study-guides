@@ -160,10 +160,21 @@ function answer(btn,pick,reverse){
   if(good){done++;if(!missed.has(cur.n))firstTry++;lit[cur.n]=1;mem.set(lit);
     const s=document.getElementById('stage');s.innerHTML=windowSVG(cur,false);
     requestAnimationFrame(()=>requestAnimationFrame(()=>s.firstElementChild.classList.add('lit')));
+    portrait(s,cur);
     if(navigator.vibrate)navigator.vibrate(25);
   }else{missed.add(cur.n);queue.splice(Math.min(2,queue.length),0,cur);stage.classList.add('miss')}
   after.innerHTML=`<div class="after"><p>${good?cur.w:'Not this time. '+cur.w+' This window will come back.'}</p><button class="big" id="next">${queue.length?'Next':'See my results'}</button></div>`;
   next.onclick=ask;next.focus({preventScroll:true});after.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+// Portraits are optional: assets/theorists/<last name>.jpg. Without a file the emblem stays.
+const slug=m=>m.n.split(' ').pop().toLowerCase();
+function portrait(stage,m){
+  const src=`assets/theorists/${slug(m)}.jpg`,img=new Image();
+  img.onload=()=>{const svg=stage.querySelector('svg');if(!svg||!svg.isConnected)return;
+    const id='p'+(uid++);
+    svg.querySelector('.emblem').setAttribute('transform','translate(72 222) scale(.56)');
+    svg.querySelector('.emblem').insertAdjacentHTML('beforebegin',`<clipPath id="${id}"><circle cx="100" cy="150" r="66"/></clipPath><image href="${src}" x="34" y="84" width="132" height="132" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><circle cx="100" cy="150" r="66" fill="none" stroke="#0b0812" stroke-width="4"/>`)};
+  img.src=src;
 }
 function finish(){
   app.innerHTML=nav()+`<h1>Round complete</h1><p class="lead">${firstTry} of ${size} right on the first try. ${count()} of ${BANK.length} windows are lit.</p>`+wallHTML()+
