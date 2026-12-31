@@ -345,7 +345,7 @@
     }
     window.addEventListener('pointerup',e=>end(e,false));
     window.addEventListener('pointercancel',e=>end(e,true));
-    stage.addEventListener('lostpointercapture',e=>end(e,true));
+    stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)end(e,true);});
     stage.addEventListener('dragstart',e=>e.preventDefault());
     stage.addEventListener('wheel',e=>{
       if(e.ctrlKey||gesture)return;
