@@ -327,41 +327,62 @@
       if(i!==index||Math.abs(pos-goal)>.25){e.preventDefault();select(i);}
       else if(!item.dataset.live)e.preventDefault();
     }));
-    stage.addEventListener('pointerdown',e=>{
-      if(!e.isPrimary||e.button!==0||gesture)return;
+    // Touch uses touch events so a slanted swipe can be claimed before the page scrolls.
+    // Mouse and pen use pointer events.
+    function begin(id,x,y,t){
       ignoreClickUntil=0;
-      gesture={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),drag:false,from:pos,dx:0};
-    });
-    stage.addEventListener('pointermove',e=>{
-      const g=gesture;if(!g||e.pointerId!==g.id)return;
-      const dx=e.clientX-g.x,dy=e.clientY-g.y;
+      gesture={id,x,y,drag:false,from:pos,base:goal,dx:0,lastX:x,lastT:t,v:0};
+    }
+    // Returns true when the movement belongs to the wheel, not to page scrolling.
+    function move(x,y,t){
+      const g=gesture,dx=x-g.x,dy=y-g.y;
+      const sideways=Math.abs(dx)>=.65*Math.abs(dy); // up to about 55 degrees off level
       if(!g.drag){
-        if(Math.hypot(dx,dy)<8)return;
-        if(Math.abs(dx)<1.22*Math.abs(dy)){gesture=null;return;}
-        g.drag=true;g.from=pos;g.x=e.clientX;g.lastX=e.clientX;g.lastT=e.timeStamp;g.v=0;stop();vel=0;stage.classList.add('is-drag');
-        try{stage.setPointerCapture(e.pointerId);}catch(_){}
+        if(Math.hypot(dx,dy)<7)return sideways&&Math.abs(dx)>1;
+        if(!sideways){gesture=null;return false;}
+        g.drag=true;g.from=pos;stop();vel=0;stage.classList.add('is-drag');
       }
-      g.dx=e.clientX-g.x;
-      const ms=e.timeStamp-g.lastT;
-      if(ms>0){g.v=g.v*.4+(-(e.clientX-g.lastX)/slotPx/ms*1000)*.6;g.lastX=e.clientX;g.lastT=e.timeStamp;}
-      if(!reduced.matches){pos=g.from-g.dx/slotPx;draw();}
-      if(e.cancelable)e.preventDefault();
-    });
-    function end(e,cancelled){
-      const g=gesture;if(!g||e.pointerId!==g.id)return;
+      g.dx=dx;
+      const ms=t-g.lastT;
+      if(ms>0){g.v=g.v*.4+(-(x-g.lastX)/slotPx/ms*1000)*.6;g.lastX=x;g.lastT=t;}
+      if(!reduced.matches){pos=g.from-dx/slotPx;draw();}
+      return true;
+    }
+    function release(t,cancelled){
+      const g=gesture;if(!g)return;
       gesture=null;
       if(!g.drag)return;
       stage.classList.remove('is-drag');ignoreClickUntil=performance.now()+300;
-      const dx=g.dx, start=Math.round(g.from);
       // A flick carries its speed into the spin; a pause before lifting does not.
-      const speed=cancelled||e.timeStamp-g.lastT>90?0:clamp(g.v,-7,7);
-      let target=cancelled?goal:Math.round((reduced.matches?g.from-dx/slotPx:pos)+speed*.16);
-      if(!cancelled&&target===start&&Math.abs(dx)>clamp(slotPx*.24,26,66))target=start+(dx<0?1:-1);
-      vel=speed;go(target);
+      const speed=cancelled||t-g.lastT>90?0:clamp(g.v,-7,7), dir=g.dx<0?1:-1;
+      let target=Math.round((reduced.matches?g.from-g.dx/slotPx:pos)+speed*.16);
+      // Any deliberate swipe moves at least one sphere, even while the wheel is still turning.
+      if(Math.abs(g.dx)>22&&speed*dir>-1)target=dir>0?Math.max(target,g.base+1):Math.min(target,g.base-1);
+      const reach=Math.abs(g.dx)>slotPx*1.4?2:1; // one swipe, one sphere, unless dragged far
+      vel=reach>1?speed:clamp(speed,-3,3);go(clamp(target,g.base-reach,g.base+reach));
     }
-    window.addEventListener('pointerup',e=>end(e,false));
-    window.addEventListener('pointercancel',e=>end(e,true));
-    stage.addEventListener('lostpointercapture',e=>{if(e.target===stage)end(e,true);});
+    const finger=list=>[...list].find(p=>gesture&&p.identifier===gesture.id);
+    stage.addEventListener('touchstart',e=>{
+      if(e.touches.length>1){release(e.timeStamp,true);return;}
+      const p=e.changedTouches[0];begin(p.identifier,p.clientX,p.clientY,e.timeStamp);
+    },{passive:true});
+    stage.addEventListener('touchmove',e=>{
+      const p=finger(e.changedTouches);
+      if(p&&move(p.clientX,p.clientY,e.timeStamp)&&e.cancelable)e.preventDefault();
+    },{passive:false});
+    stage.addEventListener('touchend',e=>{if(finger(e.changedTouches))release(e.timeStamp,false);});
+    stage.addEventListener('touchcancel',e=>{if(finger(e.changedTouches))release(e.timeStamp,true);});
+    stage.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='touch'||!e.isPrimary||e.button!==0||gesture)return;
+      begin(e.pointerId,e.clientX,e.clientY,e.timeStamp);
+    });
+    stage.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch'||!gesture||e.pointerId!==gesture.id)return;
+      if(move(e.clientX,e.clientY,e.timeStamp)&&gesture.drag){try{stage.setPointerCapture(e.pointerId);}catch(_){}}
+    });
+    const lift=(e,cancelled)=>{if(e.pointerType!=='touch'&&gesture&&e.pointerId===gesture.id)release(e.timeStamp,cancelled);};
+    window.addEventListener('pointerup',e=>lift(e,false));
+    window.addEventListener('pointercancel',e=>lift(e,true));
     stage.addEventListener('dragstart',e=>e.preventDefault());
     stage.addEventListener('wheel',e=>{
       if(e.ctrlKey||gesture)return;
